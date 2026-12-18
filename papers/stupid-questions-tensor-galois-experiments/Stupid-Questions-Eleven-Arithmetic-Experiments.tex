@@ -1,0 +1,1222 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue,pdftitle={Stupid Questions: Eleven Arithmetic Experiments},pdfauthor={Jason Gray}]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Stupid Questions: Eleven Arithmetic Experiments}
+\fancyhead[R]{\small Jason Gray}
+\fancyfoot[C]{\thepage}
+
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{2pt}
+\setcounter{tocdepth}{1}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\followup}{\par\smallskip\noindent\textbf{Further direction.} }
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{thm}[prop]{Theorem}
+\newtheorem{cor}[prop]{Corollary}
+
+\title{\color{MidnightBlue}\bfseries\LARGE Stupid Questions:\\[4pt]
+\Large Eleven Arithmetic Experiments in Tensor Galois Theory}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We carry out eleven interrelated arithmetic experiments that take structural analogies between number theory, multilinear algebra, dynamical systems, and universal algebra literally, testing where competing definitions first part company and proving sharp structural theorems for each model. Sections~1--11 formulate the eleven starting constructions and their opening obstructions; Sections~12--24 resolve each experiment in depth and establish six main bodies of results.
+
+Our principal unconditional results establish: (i) the exact cancellative quotient of finite free commutative unital integral orders with \'etale rational algebra, proving that a product isomorphism $A \otimes C \simeq B \otimes C$ can always be replaced by a $C$-algebra isomorphism and that the minimum auxiliary rank equals the smallest Galois orbit among integral evaluation-lattice permutations, alongside cyclotomic pairs with unbounded power-of-two minimum erasing rank, effective division and root algorithms, and locally isomorphic split Frobenius orders that remain permanently distinct under all tensor multipliers (Theorem~\ref{thm:A}; Sections~\ref{sec:orders} and~\ref{sec:handle}); (ii) exact recovery of any finite $G$-set from its counts of $H$-invariant unary and binary operations together with one semilattice-existence bit per subgroup, contrasted with an infinite prime-order family where all positive unrestricted arities coincide, exact separation of two four-letter involutions by associative and semilattice counts, and classification of product-preserving clock changes by supernatural numbers (Theorem~\ref{thm:B}; Sections~\ref{sec:laws} and~\ref{sec:own}); (iii) quantitative balanced-cut row independence for real algebraic irrationals under growing adversarial column erasures on a density-one set of dyadic scales via the quantitative Subspace Theorem, together with unconditional resolution of binary coordinate-shadow ambiguity by a single base-eight digit sum (Theorem~\ref{thm:C}; Sections~3 and~\ref{sec:digits}); (iv) the exact index law, NP-hardness, parity-check FPT algorithm, and complete binary-code recovery from unordered index multisets for overlapping multiquadratic prime-tensor bases, plus the exact restriction-and-lifting algorithm for fractional copies of finite Frobenius sets (Theorem~\ref{thm:D}; Sections~1, 8, 11, \ref{sec:inventory}, and~\ref{sec:fraction}); and (v) an optimal six-product bilinear multiplier for $\F_8$ assembled without repair from two locally irreducible seven-product parents with precisely four viable subsets out of $16{,}384$, unrestricted local-to-global integral realization and arbitrarily delayed odd-depth height obstructions for multi-readout number fossils, unique recovery of digit values and positional weights from coprime mixed-radix collisions, and polynomial average growth of simultaneous carry-free first contacts (Theorem~\ref{thm:F}; Sections~2, 5, 9, 10, \ref{sec:meeting}, \ref{sec:radix}, \ref{sec:offspring}, and~\ref{sec:fossil}).
+
+Finally, we determine unconditionally the unique minimal Galois reading field for any R\'edei triple-symbol questionnaire with rejection, and---conditional on Dedekind GRH (as asserted in~\cite{oai}) and on the planar two-error arithmetic tensor bound~\cite{atg}, respectively---establish the sharp typical online leading bit cost $\binom{n-1}{2} + O(n)$ for prescribing R\'edei slices and the sharp three-terminal layered-medium price $\tfrac{1}{2}(D_{AB}+D_{BC}+D_{CA})\log_2 d$ attained by two distinct interface crossings (Theorem~\ref{thm:E}; Sections~4, 7, \ref{sec:questionnaire}, and~\ref{sec:optics}). A companion Lean~4.36.0 library formally verifies the exact algebraic, combinatorial, coding, scattering, metric-cut, Galois-descent, and height-obstruction cores with zero custom axioms, and a deterministic Python script checks all finite witnesses.
+\end{abstract}
+
+\section*{Introduction}
+
+If there is an arithmetic of tensors, where are the prime tensors? Taking such questions literally catches us in the act of deciding what a factor, a root, a price, or a symmetry could mean before a theory has hardened around one convention. When two natural definitions give opposite answers, our aim is to identify the very first object on which they disagree and then determine the exact theorem governing that disagreement.
+
+Sections~1--11 present eleven compact experiments: prime-tensor factorization of multiquadratic orders (\S1), prime-dependent front propagation (\S2), digit-array entanglement for algebraic irrationals (\S3), triple linking via R\'edei symbols (\S4), mixed-radix digit scattering (\S5), integral Frobenius handles (\S6), layered-medium tensor optics (\S7), Cartesian roots of finite Frobenius sets (\S8), recombinant multiplications (\S9), finite linear complexity of number fossils (\S10), and cancellation in an arithmetic of arithmetics (\S11). Sections~12--24 return to every one of these eleven experiments and pursue three further structural collisions on integral orders, anonymous algebraic laws, and self-consistent counts.
+
+\medskip
+\noindent\textbf{Scope and companion release.}
+This paper develops the complete eleven-experiment study across Sections~1--24. The subsequent extensions of Sections~\ref{sec:orders}, \ref{sec:laws}, and~\ref{sec:own}---specifically the common-multiplier tower reaching rank $64{,}000$, the exclusion of alternating, sporadic, and $\mathrm{PSL}_2(q)$ socles, nine-letter and nilpotent associative-table recovery, and quartic undecidability---are developed separately in the companion release \emph{The Arithmetic of Arithmetics} (\nolinkurl{tensor-galois-rank64000-tower-and-quartic-undecidability}).
+
+\subsection*{Headline Results}
+
+We summarize the main theorems proved in Sections~1--24 in six thematic statements. Unconditional results (using only classical published mathematics) are stated first in each case; conditional results explicitly name their external analytic or tensor-geometric hypotheses.
+
+\begin{maintheorem}[Integral quotient of orders and minimum erasing orbit; \S\S\ref{sec:orders}, \ref{sec:handle}]\label{thm:A}
+Let $A$ and $B$ be finite free commutative unital $\Z$-orders of positive rank with \'etale rational algebras, split over a finite Galois number field $K/\Q$ with group $G = \Gal(K/\Q)$, and let $\mathcal{I}$ be the finite set of point permutations identifying their integral evaluation lattices $\Lambda_A, \Lambda_B \subset \OO_K^a$.
+\begin{enumerate}
+\item (\emph{Cancellative quotient}, Theorem~\ref{thm:erase}.) There exists a nonzero-rank order $C$ with $A \otimes_\Z C \simeq B \otimes_\Z C$ as rings if and only if $\mathcal{I} \neq \emptyset$, equivalently $A \otimes_\Z \OO_K \simeq B \otimes_\Z \OO_K$ as $\OO_K$-algebras. In particular, if $A_\Q$ and $B_\Q$ are split over $\Q$, no multiplier can erase a distinction.
+\item (\emph{Holding the multiplier fixed and minimal orbit formula}, Theorem~\ref{thm:hold}.) Any ring isomorphism $A \otimes_\Z C \simeq B \otimes_\Z C$ implies the existence of a (possibly different) $C$-algebra isomorphism, and the least rank of an erasing order is exactly
+\[
+ \min_C \operatorname{rank} C \;=\; \min_{P \in \mathcal{I}} |GP|,
+\]
+attained by the maximal order of a subfield of $K$. Effective finite algorithms list all stable quotients $Y$ of $A$ by $B$ and all stable $r$-th roots $Y$ of $A$ together with their minimum erasing ranks (Corollary~\ref{cor:orderroot}).
+\item (\emph{Local-to-global obstructions}, Theorems~\ref{thm:cyclo} and~\ref{thm:holes}.) For every power of two $n = 2^k \ge 2$, explicit cyclotomic orders agree locally at every place, disagree globally, and have least erasing rank exactly $n$. Conversely, there exist locally isomorphic split rank-$4$ Frobenius orders with identical closed-surface invariants and identical Smith invariants for all handle powers that remain permanently nonisomorphic after tensoring with any common order.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Anonymous operations, semilattice recovery, and clock changes; \S\S\ref{sec:laws}, \ref{sec:own}]\label{thm:B}
+For a finite group $G$ and a nonempty finite $G$-set $X$, let $\mathcal{L}_r(X) = \{f \colon X^r \to X\}$ carry the conjugation $G$-action.
+\begin{enumerate}
+\item (\emph{Exact recognition}, Theorem~\ref{thm:laws}.) The tuple of invariants $(|\mathcal{L}_1(X)^H|, |\mathcal{L}_2(X)^H|, \sigma_H(X))$ over all subgroups $H \le G$---where $\sigma_H(X) \in \{0,1\}$ records whether $X$ admits an $H$-invariant semilattice law---determines $X$ up to $G$-equivariant bijection.
+\item (\emph{Failure of unrestricted arities and associative separation}.) For every prime $p$, two nonisomorphic $C_p$-sets of size $p^p$ have isomorphic $C_p$-sets of operations $\mathcal{L}_r(X)$ at every positive arity $r \ge 1$. For $p = 2$, the two four-letter involutions $2C_2$ and $2C_1 + C_2$ both admit $65{,}536$ invariant binary tables, yet one has a Cartesian square root and the other does not; restricting to associative tables gives $48$ versus $132$, and restricting to semilattices gives $0$ versus $6$.
+\item (\emph{Self-consistent counts and clock changes}, Proposition~\ref{prop:count} and Theorem~\ref{thm:clock}.) Every additive, multiplicative nonnegative integer count on finite permutations has the form $\nu(X) = \sum_{j \mid s} j c_j(X)$ for a supernatural number $s$, and ordinary cardinality is the unique one satisfying $\nu(\mathcal{L}_1(C_j)) = \nu(C_j)^{\nu(C_j)}$ for all $j \ge 1$. Every semiring endomorphism of finite permutations commuting with all power maps $X \mapsto X^{[m]}$ is a supernatural clock change $T_s$, and only the identity is invertible.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Balanced-cut digit independence and octal shadow resolution; \S\S3, \ref{sec:digits}]\label{thm:C}
+Let $\alpha \in \R$ be a fixed algebraic irrational and $b \ge 2$ an integer base.
+\begin{enumerate}
+\item (\emph{Quantitative balanced-cut independence}, Theorem~\ref{thm:rate}.) Folding the first $m^2$ base-$b$ digits of $\alpha$ at dyadic scale $m = 2^j$ into an $m \times m$ array, there exists $C = C(\alpha, b) > 0$ such that for every $k \ge 2$ and $D \ge 0$, at most $\exp(C(k^2 \log(2k) + k\log(D+2)))$ scales $j$ fail the test that the first $k$ rows together with the row of ones remain linearly independent over $\Q$ after any $D$ adversarial column erasures. On a density-one set of dyadic scales $j$, one may take $k = \lfloor c \sqrt{\log j / \log\log j}\rfloor$ and $D = \lfloor \exp(c\sqrt{\log j \log\log j})\rfloor$ simultaneously.
+\item (\emph{Octal resolution of binary shadows}, Proposition~\ref{prop:shadow}.) Among all $2^j$-bit integers indexed by $\F_2^j$, the $j$ coordinate-direction pair-sum projections leave precisely one ambiguous unordered pair---the even and odd digit-parity masks---and a single base-eight digit sum distinguishes them for every $j \ge 1$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Prime tensors and fractional copies; \S\S1, 8, 11, \ref{sec:inventory}, \ref{sec:fraction}]\label{thm:D}
+\begin{enumerate}
+\item (\emph{Overlapping multiquadratic inventories}, Proposition~\ref{prop:code} and Theorem~\ref{thm:prices}.) For an $n$-dimensional binary space $V$ supported on distinct primes $p \equiv 1 \pmod 4$, every basis $\mathcal{B}$ of $V$ yields a product order of index $\prod_p p^{2^{n-2}(w_p - 1)}$. The minimizing unordered basis is unique; computing it from a generator matrix and prime list is NP-hard (even for polynomially bounded primes), admits a $2^h \operatorname{poly}$-time algorithm for parity-check rank $h$, and the unordered multiset of all basis indices uniquely determines the binary code $V$.
+\item (\emph{Fractional copies of Frobenius sets}, Proposition~8.1, Proposition~11.1, and Theorem~\ref{thm:lift}.) For a finite Frobenius set $X$ of order $L$ and size $a^r$ ($r \ge 2$), the least size of a nonempty auxiliary set $Z$ with $XZ \simeq Y^r Z$ for some $Y$ is the least divisor $d \mid L$ such that $X^{[d]}$ admits an exact $r$-th root $W$ whose $j$-cycle counts $c_j$ are divisible by $d_j = \prod_{p \mid j} p^{v_p(d)}$ for every $j$, attained by a single $d$-cycle.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[R\'edei slice fields, GRH bit cost, and optics; \S\S4, 7, \ref{sec:questionnaire}, \ref{sec:optics}]\label{thm:E}
+\begin{enumerate}
+\item (\emph{Unconditional slice realization and minimal reading field}, Theorems~\ref{thm:link} and~\ref{thm:field}.) For any admissible list of $m$ primes ($p_i \equiv 1 \pmod 8$, pairwise quadratic residues), every binary prescription on its $s = \binom{m}{2}$ unordered pairs is realized as the R\'edei triple-symbol slice of a new admissible prime of natural density $2^{-2 - m - s}$. For any function $f \colon \F_2^s \to S$ with translation-period group $P(f)$, the unique smallest Galois reading field with rejection of ineligible primes is $L^{P(f)}$.
+\item (\emph{Conditional GRH online bit cost}, Corollary~\ref{cor:height}, Theorem~\ref{thm:typical}, and Corollary~\ref{cor:stream}.) Assuming the Dedekind GRH input~\cite{oai} for the eligibility field $B$ and its quadratic subextensions in $L$, worst-case sequential height satisfies $H(n) \le (n-1)^2 + (n-1) + O(\log(n+1))$ (against the unconditional counting lower bound $\binom{n}{3}/n$), while an online strategy for a uniform random labelled $n$-vertex array succeeds with probability $1 - O(n^{-2})$ at maximum log-height $\binom{n-1}{2} + 2(n-1) + O(\log n)$, matching the online counting lower bound in leading constant; moreover, every slice is realized by a product of two primes of log-height $s + 2m + O(\log(m+2))$.
+\item (\emph{Three-terminal optics in a layered medium}, Proposition~\ref{prop:cuts} and Theorem~\ref{thm:rays}.) On any finite weighted graph with terminals $A, B, C$ and shortest-path metric $D$, the exact integral asymptotic cost per copy of sharing a size-$d$ index is at most $\tfrac{1}{2}(D_{AB}+D_{BC}+D_{CA})\log_2 d$, attained via a Behrend progression-free triangle construction. Assuming the planar two-error arithmetic tensor lower bound~\cite{atg}, this price is sharp even in the presence of simultaneous ordinary and $2$-adically divisible errors, and across a two-medium interface the optimal construction uses two distinct interface crossings.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Offspring, fossils, scattering, and fronts; \S\S2, 5, 9, 10, \ref{sec:meeting}, \ref{sec:radix}, \ref{sec:offspring}, \ref{sec:fossil}]\label{thm:F}
+\begin{enumerate}
+\item (\emph{Optimal offspring without repair}, Theorem~\ref{thm:child}.) Two explicit seven-product bilinear multipliers $A$ and $B$ for $\F_8 = \F_2[z]/(z^3+z+1)$ neither admit term deletion nor any two-for-one pure-tensor substitution, yet taking the first four instructions of $A$ and the first two of $B$ yields an optimal six-product multiplier $C$; among all $2^{14} = 16{,}384$ subsets of the pooled instructions, precisely four ($A$, $B$, $C$, and $(A \cup B)\setminus C$) compute multiplication in $\F_8$.
+\item (\emph{Integral realization and delayed height obstruction}, Proposition~\ref{prop:history} and Theorem~\ref{thm:delay}.) Without height bounds, an integer vector prefix admits a $d$-state autonomous integral linear realization if and only if it admits unrelated realizations modulo every prime power. Under a box height bound $h + 1$ with $h = p^a$ ($p \ge 5$, $a \ge 1$), an explicit three-step two-readout fossil has exact two-state realizations separately for each readout and jointly modulo $p^j$ for every $1 \le j \le 2a$, yet requires dimension three modulo $p^{2a+1}$ and over $\Z$, where every exact two-state transition matrix has a diagonal entry of absolute value at least $h^2 - h/2$.
+\item (\emph{Inverse coprime scattering and average first contacts}, Theorem~\ref{thm:radix} and Proposition~18.1.) For coprime $p, q \ge 2$, the unlabelled mixed-radix collision table with fixed origins has a one-dimensional solution space, uniquely recovering ordinary digit values and positional weights $P = p$, $Q = q$ up to one common scale. In the two-prime impulse $u_j(t+1) = 2 u_{j-1}(t) + 3 u_{j+1}(t)$, the count $A(t)$ of passing first-contact thresholds satisfies $N^{1+\eta} \ll \sum_{t < N} A(t) \ll N^{\log_2 3}$ with $\eta = \tfrac{1}{2}(\tfrac{1}{2} - \frac{\log(9/2)}{3\log 3}) > 0$.
+\end{enumerate}
+\end{maintheorem}
+
+\medskip
+\noindent\textbf{Reading routes.}
+For the arithmetic of orders and anonymous operations, read \S\S1, 8, 11, \ref{sec:orders}, \ref{sec:fraction}, \ref{sec:laws}, and~\ref{sec:own}. For R\'edei linking and nearly sharp bit counting, read \S4 and \S\ref{sec:questionnaire}. For an exact finite calculation that can be checked directly by hand, start with the two $\F_8$ multipliers in \S\ref{sec:offspring} or the delayed number fossil in \S\ref{sec:fossil}. Appendix~\ref{app:repro} records the accompanying Lean~4.36.0 formalization and exact Python verification suite.
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\section{Where are the prime tensors?}
+Write $M_A$ for multiplication in a finite free unital commutative algebra $A$. Allow independent invertible linear changes in the two input modules and the output. There is a useful simplification in this class. Suppose $h(xy) = f(x)g(y)$ for three bijective linear maps $f, g, h \colon A \to B$ between unital commutative algebras (over $\Z$ or over $\Q$). Setting $y = 1$ and $x = 1$ gives
+\[
+ h(x) = f(x)g(1) = f(1)g(x)
+\]
+for all $x \in A$. Since $f$ and $h$ are bijective, multiplication by $g(1)$ on $B$ is bijective; hence there exists $u \in B$ with $g(1)u = 1$, so $g(1)$ is a unit in $B$. Symmetrically, $f(1)$ is a unit in $B$, and therefore $h(1) = f(1)g(1)$ is a unit in $B$. Defining $\phi(x) = h(1)^{-1} h(x)$ gives $\phi(1) = 1$ and
+\[
+ \phi(xy) = f(1)^{-1} g(1)^{-1} f(x) g(y) = \bigl(h(1)^{-1} f(x) g(1)\bigr)\bigl(h(1)^{-1} f(1) g(y)\bigr) = \phi(x)\phi(y),
+\]
+so $\phi$ is an algebra isomorphism. Here we factor only into multiplication tensors of such algebras, with the tensor product as multiplication and rank one as the unit.
+
+Put $K_d = \Q(\sqrt{d})$. Over $\Q$, any two of $K_5, K_{13}, K_{65}$ give the same biquadratic field by tensor product. Dimension two is prime, so these are genuinely different factorizations. Over $\Z$, the products of maximal orders have indices $1, 5, 13$, in the order $(5,13)$, $(5,65)$, and $(13,65)$. The discrepancy has a simple general law.
+
+\begin{prop}[Cost of a change of square classes]
+Take $n \ge 2$ pairwise coprime squarefree integers $d_1, \ldots, d_n > 1$ congruent to $1$ modulo $4$. In $K = \Q(\sqrt{d_1}, \ldots, \sqrt{d_n})$, choose a binary invertible matrix $B \in \mathrm{GL}_n(\F_2)$ with columns giving the new radicands $e_j = \prod_i d_i^{B_{ij}}$. Put $w_i = \sum_j B_{ij}$ in the integers. The suborder $A_B$ generated by the maximal quadratic orders for the $e_j$ satisfies
+\[
+ [\OO_K : A_B] = \prod_{i=1}^n d_i^{\,2^{n-2}(w_i - 1)}.
+\]
+Only permutation matrices give the full maximal order among these choices.
+\end{prop}
+\begin{proof}
+Because the $d_i$ have pairwise disjoint prime supports, their square classes are independent in $\Q^\times / (\Q^\times)^2$. Every invertible $B \in \mathrm{GL}_n(\F_2)$ therefore produces $n$ independent square classes $e_1, \ldots, e_n$, so the rational tensor product $\bigotimes_{j=1}^n \Q(\sqrt{e_j})$ is isomorphic to $K$. Since each maximal order $\OO_{K_{e_j}}$ is free over $\Z$, the integral tensor product $A_B \simeq \bigotimes_{j=1}^n \OO_{K_{e_j}}$ maps injectively into $\OO_K$.
+
+Each $e_j$ is a product of pairwise coprime squarefree integers congruent to $1 \pmod 4$, hence is itself squarefree and congruent to $1 \pmod 4$, so $\disc(\OO_{K_{e_j}}) = e_j$. Because the trace matrix of a tensor product of algebras is the Kronecker product of their trace matrices, the determinant identity $\det(M_1 \otimes \cdots \otimes M_n) = \prod_{j=1}^n (\det M_j)^{2^{n-1}}$ yields
+\[
+ \disc(A_B) = \prod_{j=1}^n \disc(\OO_{K_{e_j}})^{2^{n-1}} = \prod_{j=1}^n e_j^{2^{n-1}} = \prod_{i=1}^n d_i^{\,2^{n-1} w_i}.
+\]
+For the identity matrix $B = I$, the quadratic subfields $K_{d_i}$ have pairwise coprime discriminants $d_i$; induction via the coprime-discriminant compositum theorem~\cite{conrad} shows that $A_I = \OO_K$ and hence $\disc(\OO_K) = \prod_{i=1}^n d_i^{\,2^{n-1}}$. Dividing the two discriminants gives
+\[
+ [\OO_K : A_B]^2 = \frac{\disc(A_B)}{\disc(\OO_K)} = \prod_{i=1}^n d_i^{\,2^{n-1}(w_i - 1)},
+\]
+and taking positive square roots yields the formula. Since $B$ is invertible, no row of $B$ is zero, so $w_i \ge 1$ for every $i$. Equality $[\OO_K : A_B] = 1$ forces $w_i = 1$ for every $i$; combined with invertibility, every row and column has weight one, so $B$ is a permutation matrix.
+\end{proof}
+
+There is a small inverse observation here. At a prime dividing $d_i$, the valuation of the index determines the entire row weight $w_i$, yet it need not determine the row itself. For example, the column supports $\{1,2\}, \{2\}, \{3\}$ and $\{1,3\}, \{2\}, \{3\}$ give invertible matrices with the same row weights and different columns, even up to permutation. Both pay for $d_1$. A test that forgets which columns share $d_1$ loses a real distinction.
+
+\followup Remove the disjoint-support assumption, determine whether the minimum-index basis can be computed efficiently or recovered from the unordered multiset of indices, and analyze cancellation under tensor products (resolved in Sections~\ref{sec:orders}, \ref{sec:inventory}, and~\ref{sec:fraction}).
+
+\section{A different light cone at each prime}
+Start with $u_j(0) = \mathbf{1}_{j=0}$ on the integer line and evolve by
+\[
+ u_j(t+1) = 2 u_{j-1}(t) + 3 u_{j+1}(t).
+\]
+A site is visible at precision $p^k$ if its value is nonzero modulo $p^k$. This is the support of a response to one impulse, with no claim about physical velocities. By induction on $t$, at position $2r - t$ the amplitude is
+\[
+ U_t(r) = 2^r 3^{t-r} \binom{t}{r}, \qquad 0 \le r \le t,
+\]
+and zero at sites of opposite parity or outside $[-t, t]$. Modulo $2$ only the leftmost site $r = 0$ survives; modulo $3$ only the rightmost site $r = t$ survives. An observer buys a wider field of view by retaining more digits.
+
+\begin{prop}[Two moving fronts]
+Suppose $k_t, \ell_t \ge 1$ satisfy $k_t / t \to a$ and $\ell_t / t \to b$ for finite $a, b \ge 0$. The rightmost site visible modulo $2^{k_t}$, divided by $t$, tends to $2\min(a,1) - 1$. The leftmost site visible modulo $3^{\ell_t}$, divided by $t$, tends to $1 - 2\min(b,1)$. The number of sites visible to both, divided by $t$, tends to
+\[
+ \bigl(\min(a,1) + \min(b,1) - 1\bigr)_+.
+\]
+\end{prop}
+\begin{proof}
+Put $c_p(r) = v_p\binom{t}{r}$. By Legendre's formula,
+\[
+ c_p(r) = \sum_{j=1}^{\lfloor \log_p t \rfloor} \left( \left\lfloor \frac{t}{p^j} \right\rfloor - \left\lfloor \frac{r}{p^j} \right\rfloor - \left\lfloor \frac{t-r}{p^j} \right\rfloor \right).
+\]
+Each summand belongs to $\{0,1\}$, so $0 \le c_p(r) \le \lfloor \log_p t \rfloor$ for all $t \ge 1$ and $0 \le r \le t$. The exact visibility conditions are $r + c_2(r) < k_t$ and $t - r + c_3(r) < \ell_t$. Because $c_2(r) \ge 0$, every $2$-visible index satisfies $r \le \min(k_t - 1, t)$, while $c_2(r) \le \lfloor \log_2 t \rfloor$ guarantees that every index $0 \le r < \min(k_t - \lfloor \log_2 t \rfloor, t + 1)$ is $2$-visible; furthermore $r = 0$ is always $2$-visible since $c_2(0) = 0 < k_t$. Thus the maximum $2$-visible index $r_{\max}(t)$ satisfies
+\[
+ \min(k_t, t+1) - \lfloor \log_2 t \rfloor - 1 \le r_{\max}(t) \le \min(k_t - 1, t),
+\]
+and converting $r$ to spatial position $2r - t$ and dividing by $t$ yields $(2 r_{\max}(t) - t)/t \to 2\min(a,1) - 1$. Symmetrically, every $3$-visible index satisfies $r \ge \max(t + 1 - \ell_t, 0)$, every index with $\max(t + 1 - \ell_t + \lfloor \log_3 t \rfloor, 0) \le r \le t$ is $3$-visible, and $r = t$ is always $3$-visible, giving $(2 r_{\min}(t) - t)/t \to 1 - 2\min(b,1)$.
+
+For simultaneous visibility, the outer interval $[\max(t+1-\ell_t, 0),\, \min(k_t - 1, t)]$ and inner interval $[\max(t+1-\ell_t + \lfloor\log_3 t\rfloor, 0),\, \min(k_t - 1 - \lfloor\log_2 t\rfloor, t)]$ differ in cardinality by at most $\lfloor\log_2 t\rfloor + \lfloor\log_3 t\rfloor + 2 = O(\log t)$. The number of integers in the outer interval is $(\min(k_t, t+1) + \min(\ell_t, t+1) - (t+1))_+$. Dividing by $t$ and letting $t \to \infty$ gives $(\min(a,1) + \min(b,1) - 1)_+$.
+\end{proof}
+
+\noindent\textbf{At first contact.}
+If $k + \ell \le t + 1$, no site can satisfy both $r < k$ and $t - r < \ell$. For $k + \ell = t + 2$, there is a unique candidate index $r = k - 1$ (since $r \le k - 1$ and $r \ge t + 1 - \ell = k - 1$), and it is simultaneously visible modulo $2^k$ and $3^\ell$ precisely when $c_2(r) = c_3(r) = 0$, i.e., $\gcd\bigl(\binom{t}{r}, 6\bigr) = 1$. At $t = 4$ the interior candidate $r = 2$ fails; at $t = 5$ the candidate $r = 1$ passes; at $t = 2^m$ every interior candidate fails because $(1+X)^{2^m} = 1 + X^{2^m}$ over $\F_2$. The limiting front conceals the arithmetic of contact.
+
+\followup Count the passing first-contact thresholds $A(t)$ on average and study higher-dimensional prime-dependent updates (resolved in Section~\ref{sec:meeting}).
+
+\section{How entangled is the expansion of a number?}
+Let $\alpha \in \R$ be algebraic and irrational, with fractional digits $a_1, a_2, \ldots \in \{0, \ldots, b-1\}$ in base $b \ge 2$. Fold them into successive rows of length $m$. If the resulting infinite matrix has rational rank $r$, restricting to $r$ pivot columns distinguishes all of its rows, so at most $b^r$ distinct rows can occur. Any length-$m$ factor of the infinite digit word straddles at most two consecutive rows, so the subword complexity $P(m)$ satisfies
+\[
+ P(m) \le m b^{2r}.
+\]
+The theorem of Adamczewski and Bugeaud~\cite{ab} gives $P(m)/m \to \infty$, forcing $r \to \infty$. That argument, however, permits an arbitrarily long wait for the rows witnessing the rank.
+
+\subsection*{A finite version}
+The following deduction uses the same Diophantine mechanism as the digit results of Lin~\cite{lin}, isolated directly for a finite tensor cut.
+
+\begin{prop}
+Fix $k \ge 1$ and $C > 0$. Choose any $k$ disjoint length-$m$ blocks of the base-$b$ fractional digits of $\alpha$, starting after $s_i$ digits with $0 \le s_i \le Cm$. For all sufficiently large $m$, the $k$ digit rows together with the row of ones are linearly independent over $\Q$, uniformly in the starting positions. Deleting any bounded number $D$ of columns preserves this conclusion for all sufficiently large $m$.
+\end{prop}
+\begin{proof}
+Suppose the first assertion fails for infinitely many $m$. Each column vector of the $(k+1) \times m$ matrix belongs to the finite set $\{0, \ldots, b-1\}^k \times \{1\}$, so only finitely many subsets of columns can occur across all $m$. Passing to an infinite subsequence where the set of occurring columns is constant yields a single nonzero integral dependence $(c_0, c_1, \ldots, c_k) \in \Z^{k+1}$ valid along the subsequence. Discard all digit rows with $c_i = 0$ (since the row of ones is nonzero, at least one digit row must remain), order the remaining starts increasingly as $s_1 < \cdots < s_h$ with $h \ge 1$, and relabel their nonzero coefficients as $c_1, \ldots, c_h$.
+
+Let $B_i = \sum_{r=0}^{m-1} a_{s_i + 1 + r} b^{m-1-r}$ be the integer formed by the $i$-th block. Taking the inner product of the linear dependence with $(b^{m-1}, b^{m-2}, \ldots, 1)$ gives $\sum_{i=1}^h c_i B_i + c_0 (b^m - 1)/(b - 1) = 0$, hence
+\[
+ (b - 1) \sum_{i=1}^h c_i B_i + c_0 (b^m - 1) = 0.
+\]
+By definition of fractional digits, $B_i / b^m = \{\alpha b^{s_i}\} - \theta_i b^{-m}$ with $0 \le \theta_i < 1$. Setting $N = (b-1)\sum_{i=1}^h c_i \lfloor \alpha b^{s_i} \rfloor - c_0 \in \Z$, we obtain
+\[
+ (b-1)\alpha \sum_{i=1}^h c_i b^{s_i} - N
+ = (b-1)\sum_{i=1}^h c_i \bigl(\{\alpha b^{s_i}\} - B_i / b^m\bigr) - c_0 b^{-m}
+ = O(b^{-m}).
+\]
+Since the blocks are disjoint, $s_{i+1} - s_i \ge m$ for each $i$, so for large $m$ the dominating term $c_h b^{s_h}$ ensures $\sum_{i=1}^h c_i b^{s_i} \neq 0$. If $s_h$ remains bounded along a subsequence, then $h = 1$ (since $s_2 - s_1 \ge m \to \infty$), and $|(b-1) c_1 b^{s_1} \alpha - N| = O(b^{-m})$ contradicts the irrationality of $\alpha$. Thus $s_h \to \infty$.
+
+Apply the $p$-adic Subspace Theorem~\cite{st} to the integer vectors $\mathbf{x} = (N, b^{s_1}, \ldots, b^{s_h}) \in \Z^{h+1}$. Let $S = \{\infty\} \cup \{p \text{ prime} : p \mid b\}$. At $v = \infty$, take the $h+1$ linearly independent forms $L_{\infty, 0}(\mathbf{x}) = (b-1)\alpha \sum_{i=1}^h c_i x_i - x_0$ and $L_{\infty, i}(\mathbf{x}) = x_i$ ($1 \le i \le h$), which have determinant $\pm 1$. At each prime $p \mid b$, take the $h+1$ coordinate forms $L_{p, i}(\mathbf{x}) = x_i$ ($0 \le i \le h$). Since $|b^{s_i}|_\infty \prod_{p \mid b} |b^{s_i}|_p = 1$ and $|N|_p \le 1$, the double product satisfies
+\[
+ \prod_{v \in S} \prod_{i=0}^h |L_{v, i}(\mathbf{x})|_v \le |L_{\infty, 0}(\mathbf{x})|_\infty = O(b^{-m}).
+\]
+Moreover, $\max(|N|, b^{s_h}) = O(b^{s_h}) = O(b^{Cm})$, so $b^{-m}$ is a negative power of the naive height of $\mathbf{x}$. Dividing $\mathbf{x}$ by $g = \gcd(N, b^{s_1}, \ldots, b^{s_h})$ leaves the double product unchanged because every prime factor of $g$ divides $b$ and hence belongs to $S$, so $\prod_{v \in S} |g|_v = 1$ by the product formula. By the $p$-adic Subspace Theorem, infinitely many vectors $\mathbf{x}$ lie in a fixed proper rational subspace:
+\[
+ \lambda_0 N + \sum_{i=1}^h \lambda_i b^{s_i} = 0
+\]
+for fixed rational numbers $(\lambda_0, \ldots, \lambda_h) \neq \mathbf{0}$. Dividing by $b^{s_h}$ and noting that $b^{s_i - s_h} \le b^{-m} \to 0$ for all $i < h$ while $N / b^{s_h} \to (b-1) c_h \alpha$, we obtain $\lambda_0 (b-1) c_h \alpha + \lambda_h = 0$. Irrationality of $\alpha$ forces $\lambda_0 = \lambda_h = 0$. Repeating this dominance argument on the remaining separated powers $b^{s_1}, \ldots, b^{s_{h-1}}$ forces $\lambda_i = 0$ for all $i$, a contradiction.
+
+Finally, deleting at most $D$ columns from $m$ columns partitions the remaining indices into at most $D + 1$ contiguous intervals, so by the pigeonhole principle at least one clean contiguous run has length $m' \ge \lceil (m - D)/(D + 1) \rceil$. Restricting all $k$ blocks to that run produces $k$ disjoint blocks of length $m'$ whose starting offsets satisfy $s_i' \le Cm + m \le (C + 1)(D + 1) m' + D$, so the first assertion applies for all sufficiently large $m$.
+\end{proof}
+
+For the binary tensor of the first $2^n$ digits with the first $j$ address bits on the row side, every fixed $j$ eventually gives full row rank $2^j$ by taking $m = 2^{n-j}$. Here $j$ is fixed \emph{before} $n$ grows.
+
+\followup Obtain an explicit growing rank rate and growing adversarial erasure tolerance on the balanced cut $m = 2^j$, and test discrete tomography across bases (resolved in Section~\ref{sec:digits}).
+
+\section{How complicated a knot can the primes tie?}
+Call a list of distinct primes \emph{admissible} if each satisfies $p_i \equiv 1 \pmod 8$ and each is a quadratic residue modulo all the others. For distinct indices write $T_{ijk} = [p_i, p_j, p_k] \in \F_2$ for the additive R\'edei symbol. Positive primes in this family satisfy the local Hilbert conditions by the pairwise residue tests, the congruence modulo $8$, and positivity, and their discriminants have disjoint support. We follow Stevenhagen's convention~\cite[Corollary~5.2, Lemma~7.7, Definition~7.8, and Theorem~7.9]{redei}, under which $T_{ijk}$ is symmetric in all three arguments; set repeated-index entries to zero by convention. The knot analogy comes from arithmetic topology of triple linking~\cite{km}.
+
+\begin{thm}[Prescribing a whole slice at once]\label{thm:link}
+Fix any admissible list of $m$ primes. Every binary prescription on its $\binom{m}{2}$ unordered pairs is realized by the triple symbols with one additional admissible prime. The set of such additional primes has natural density among all primes equal to
+\[
+ 2^{-2 - m - \binom{m}{2}}.
+\]
+Consequently every symmetric binary array on unordered triples is realizable, with infinitely many choices at each extension.
+\end{thm}
+\begin{proof}
+Let $B = \Q(\zeta_8, \sqrt{p_1}, \ldots, \sqrt{p_m})$. Because $-1, 2, p_1, \ldots, p_m$ generate independent classes in $\Q^\times / (\Q^\times)^2$, we have $[B : \Q] = 2^{m+2}$ and $\Gal(B/\Q) \cong \F_2^{m+2}$. For each unordered pair $\{i, j\}$, choose a minimally ramified dihedral extension $F_{ij}/\Q$ of degree $8$ as in~\cite{redei} containing the biquadratic subfield $E_{ij} = \Q(\sqrt{p_i}, \sqrt{p_j})$, so that $\Gal(F_{ij}/E_{ij}) = Z(\Gal(F_{ij}/\Q)) \cong \F_2$. For any odd prime $p$ splitting completely in $B$ and outside the ramified primes, its Frobenius in $F_{ij}/\Q$ lies in the central subgroup $\Gal(F_{ij}/E_{ij})$, and its value is precisely the R\'edei bit $[p_i, p_j, p]$ under Stevenhagen's convention.
+
+Let $L$ be the compositum of $B$ and all $F_{ij}$. Restriction embeds $\Gal(L/B)$ into $\prod_{i<j} \Gal(F_{ij}/E_{ij}) \cong \F_2^{\binom{m}{2}}$, and since each factor is central in $\Gal(F_{ij}/\Q)$ and $B/\Q$ is abelian, $\Gal(L/B)$ is central in $\Gal(L/\Q)$. To prove surjectivity, for each $1 \le i \le m$ let $g_i \in \Gal(L/\Q)$ be any lift of the automorphism of $B$ flipping $\sqrt{p_i}$ and fixing $\zeta_8$ and all $\sqrt{p_k}$ ($k \neq i$). In $\Gal(F_{ij}/\Q) \cong D_4$, the images of $g_i$ and $g_j$ project to the two distinct generators of $\Gal(E_{ij}/\Q) \cong \F_2^2$; since any two elements of $D_4$ with independent images in $D_4/Z(D_4)$ fail to commute, their commutator $[g_i, g_j]$ restricts to the unique nontrivial central element of $\Gal(F_{ij}/\Q)$. On every other pair field $F_{uv}$ ($\{u,v\} \neq \{i,j\}$), at least one of $g_i, g_j$ fixes $E_{uv}$ and therefore lies in the center of $\Gal(F_{uv}/\Q)$, forcing $[g_i, g_j]|_{F_{uv}} = 1$. Thus the commutators $[g_i, g_j]$ form the standard basis of $\prod_{i<j} \Gal(F_{ij}/E_{ij})$, independently of the chosen lifts. In particular,
+\[
+ D_m = [L : \Q] = 2^{2 + m + \binom{m}{2}}.
+\]
+Every prescribed bit vector on the $\binom{m}{2}$ pairs therefore corresponds to a single central element of $\Gal(L/\Q)$, forming a conjugacy class of size one. By the Chebotarev density theorem, the primes with this Frobenius class have natural density $1/D_m$. Restriction to $B$ enforces $p \equiv 1 \pmod 8$ and $(p_i/p) = (p/p_i) = 1$ for every $i$, while the old primes ramify in $B$ and cannot recur. Induction realizes any prescribed finite array.
+\end{proof}
+
+This proof avoids assuming linear disjointness of the dihedral fields directly. Conditional on the new prime passing the congruence modulo $8$ and all pairwise quadratic tests, the slice is uniform in natural density for each fixed old list.
+
+\subsection*{A four-prime experiment}
+Keep $17, 89, 257$ fixed. For pairs in lexicographic order take $\beta = x + 4\sqrt{p}$ with $x = -19, -23, 41$, respectively; in each case $x^2 - 16p = q$ for the pair $(p, q)$. These choices are minimal: the principal ideal $(\beta)$ has prime norm $q$ and becomes even in valuation above $q$ after adjoining $\sqrt{q}$, leaving no relative ramification over $E$ away from $2$. At $2$, $\beta \equiv 1 \pmod 4$, so the minimal polynomial of $(1+\sqrt{\beta})/2$ over $E$ has unit discriminant at $2$. At a new split prime $r$, the R\'edei bit is $0$ or $1$ according as $\beta$ reduces to a square or nonsquare modulo $r$; both square roots of $p$ modulo $r$ give the same Legendre symbol because their product is $x^2 - 16p = q$, a square modulo $r$. The old triple has bit $0$. Searching upwards from $258$ yields the smallest admissible prime for each of the eight slices:
+
+\begin{center}
+\begin{tabular}{c r@{\qquad}c r}
+\toprule
+Bits & $r$ & Bits & $r$\\\midrule
+000 & 4297 & 100 & 6673\\
+001 & 2297 & 101 & 2801\\
+010 & 3793 & 110 & 4441\\
+011 & 769  & 111 & 1913\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The price of writing a knot}
+Let $H(n)$ be the worst case, over all symmetric binary arrays on unordered triples of $\{1, \ldots, n\}$, of the least possible $\max_i \log_2 p_i$ among realizing admissible prime lists. The labels need not put the primes in size order.
+
+\begin{cor}\label{cor:height}
+Unconditionally, $H(n) \ge \binom{n}{3}/n$. Assuming the extended Riemann hypothesis for the Dedekind zeta functions of the fields $L$ constructed above (as asserted in~\cite{oai}),
+\[
+ H(n) \le (n-1)^2 + (n-1) + O(\log(n+1)).
+\]
+In particular, the optimal worst-case order in bits per largest prime is quadratic under this analytic input. The construction is sequential.
+\end{cor}
+\begin{proof}
+At most $2^{nh}$ ordered lists of $n$ primes satisfy $\max_i p_i \le 2^h$, and they must cover $2^{\binom{n}{3}}$ distinct arrays; taking base-$2$ logarithms yields $H(n) \ge \binom{n}{3}/n$.
+
+For the upper bound, each $F_{ij}/\Q$ is unramified outside $\{p_i, p_j\}$ by minimality and the congruence $p_i \equiv 1 \pmod 8$. Hence $L/\Q$ is unramified outside $\{2, p_1, \ldots, p_m\}$. At each odd prime $p_i$, ramification is tame because $D_m = [L:\Q]$ is a power of $2$; at every prime $\mathfrak{P} \mid p_i$ with ramification index $e$, the different exponent is $e - 1 < e$, so $v_{p_i}(\disc L) = D_m (1 - 1/e) < D_m$. At $2$, $L/\Q(\zeta_8)$ is unramified, so the discriminant tower formula gives $v_2(\disc L) = [L:\Q(\zeta_8)] v_2(\disc \Q(\zeta_8)) = (D_m / 4) \cdot 8 = 2 D_m$. Combining all ramified primes yields
+\[
+ \log |\disc L| \le D_m \left( \log 4 + \sum_{i=1}^m \log p_i \right).
+\]
+By the Lagarias--Odlyzko / Bach--Sorenson least-prime estimate under Dedekind GRH~\cite[Introduction]{cheb}, the desired singleton conjugacy class in $\Gal(L/\Q)$ is realized by an unramified rational prime
+\[
+ p_{m+1} \ll \bigl(\log |\disc L| + D_m + 1\bigr)^2 \ll D_m^2 \left(1 + \sum_{i=1}^m \log p_i\right)^2.
+\]
+Writing $h_m = \max_{1 \le i \le m} \log_2 p_i$ and recalling $\log_2(D_m^2) = 2(2 + m + \binom{m}{2}) = m^2 + m + 4$, taking base-$2$ logarithms gives
+\[
+ \log_2 p_{m+1} \le m^2 + m + O(1) + 2\log_2(1 + m h_m).
+\]
+Choosing an absolute constant $C$ sufficiently large that $m^2 + m + O(1) + 2\log_2(1 + C m (m+1)^2) \le C(m+2)^2$ for all $m \ge 1$ gives $h_m \le C(m+1)^2$ by induction. Substituting this polynomial bound back into $2\log_2(1 + m h_m) = O(\log(m+2))$ and taking the running maximum over $m \le n-1$ gives $H(n) \le (n-1)^2 + (n-1) + O(\log(n+1))$.
+\end{proof}
+
+The Dedekind GRH input is asserted in the December~11, 2026 OpenAI preprint~\cite{oai}. The construction of arrays, the natural density, and the counting lower bound require no such input.
+
+For an adversarial last request with the first $m$ primes fixed, counting slices forces at least $\binom{m}{2}$ bits on the last prime. There is also a tensor-rank consequence: on three disjoint blocks of $s$ labels, one can prescribe an arbitrary $s \times s \times s$ binary tensor. At most $2^{3sr}$ such tensors have tensor rank at most $r$ over $\F_2$ (writing $r$ simple summands with zeros permitted), so some admissible lists have tensor rank at least $\lceil s^2/3 \rceil$ on this restriction while all pairwise symbols vanish.
+
+\followup Determine the minimal Galois field needed to answer a partial or structured slice questionnaire, and close the factor-of-two leading-constant gap for typical online requests (resolved in Section~\ref{sec:questionnaire}).
+
+\section{Do digits scatter like particles?}
+Let $2 \le p \le q$ be arbitrary integers. The mixed-radix collision rule is
+\[
+ a + pb = c + qd, \qquad 0 \le a, d < p, \quad 0 \le b, c < q.
+\]
+It exchanges the two radices while preserving the represented integer in $\{0, \ldots, pq - 1\}$. Uniqueness of mixed-radix expansion yields the Yang--Baxter braid relation for three exchanges, an expository identification studied by Simon~\cite{simon}.
+
+\begin{prop}[Cost across the two species]
+In the zero-one tensor of the collision, group $(a, d)$ as rows against $(b, c)$ as columns. This matrix has rank $p^2$ over every field, and all of its nonzero Smith invariants equal $1$. Write $q = hp + s$ with $0 \le s < p$. The squared nonzero singular values are $h + 1$ with multiplicity $ps$ and $h$ with multiplicity $p(p - s)$.
+\end{prop}
+\begin{proof}
+Distinct rows $(a, d)$ determine distinct values of $a - qd = c - pb$ because $|a - a'| < p \le q$ prevents a tie when $d \neq d'$. Hence the row supports are pairwise disjoint. For fixed $a, d \in \{0, \ldots, p-1\}$, solutions $(b, c)$ with $0 \le b, c < q$ correspond bijectively to integers $k = c + qd \in [qd, qd + q)$ satisfying $k \equiv a \pmod p$: given such $k$, we set $c = k - qd \in [0, q)$ and $b = (k - a)/p$. Since $k \ge 0$ and $0 \le a < p$, congruence $k \equiv a \pmod p$ forces $k \ge a$; at the top end, $k \le pq - 1$ with $k \equiv a \pmod p$ implies $k \le pq - (p - a)$, so $0 \le b \le q - 1$.
+
+Among the $q = hp + s$ consecutive integers in $[qd, qd + q)$, exactly $s$ residue classes modulo $p$ occur $h + 1$ times and the remaining $p - s$ classes occur $h$ times. Since $h = \lfloor q/p \rfloor \ge 1$, every row support is nonempty. Picking one nonzero column from each row yields a $p^2 \times p^2$ identity minor, proving rank $p^2$ over every field and Smith invariants $(1, \ldots, 1)$. Because the row supports are disjoint, the row Gram matrix is diagonal with entries equal to the support sizes: $ps$ entries equal to $h + 1$ and $p(p - s)$ entries equal to $h$.
+\end{proof}
+
+The minimum dimension of an exact one-index factorization across this cut is therefore $p^2$ even modulo a prime dividing either radix. Moving $m$ radix-$p$ digits past $n$ radix-$q$ digits gives rank $\min(p^m, q^n)^2$ across the final species cut (treating each block as one radix), whereas multiplying the ranks of $mn$ individual crossings gives $p^{2mn}$.
+
+\followup Reconstruct positional values and weights from unlabelled collision tables (resolved in Section~\ref{sec:radix}).
+
+\section{Can a surface count for us?}
+In the oriented two-dimensional Frobenius algebra construction~\cite{kock}, take $A = \Z[x]/(x^2 - d)$ with counit $\epsilon(a + bx) = b$. The basis $1, x$ has dual basis $x, 1$. A handle acts by multiplication by $H = 2x$, so $H^2 = 4d$ and closing a genus-$g$ surface yields
+\[
+ Z_{2m} = 0, \qquad Z_{2m+1} = 2(4d)^m.
+\]
+Using the trace instead of $\epsilon$ need not give a perfect integral pairing.
+
+\subsection*{A local test for the price of undoing a handle}
+More generally, let $A = \Z[x]/(f)$ with $f$ monic of degree $n$ and separable over $\Q$, and let $\epsilon \colon A \to \Z$ read the coefficient of $x^{n-1}$ in the standard representative. The pairing $(u, v) \mapsto \epsilon(uv)$ is perfect over $\Z$: reversing the columns of its Gram matrix in the basis $1, x, \ldots, x^{n-1}$ yields a lower-triangular matrix with ones on the diagonal. Consider the polynomial
+\[
+ C(X, Y) = \frac{f(X) - f(Y)}{X - Y} = \sum_{j=0}^{n-1} X^j g_j(Y) \in \Z[X, Y].
+\]
+In $A \otimes_\Z A$, we have $(X - Y) C(X, Y) = f(X) - f(Y) = 0$, hence $X C(X, Y) = Y C(X, Y)$ and therefore $h(X) C(X, Y) = h(Y) C(X, Y)$ for every polynomial $h$. Because the coefficient of $Y^{n-1}$ in $C(X, Y)$ is $1$, applying $\mathrm{id} \otimes \epsilon$ to $C(X, Y)$ gives $1$; applying $\mathrm{id} \otimes \epsilon$ to $h(X) C(X, Y) = h(Y) C(X, Y)$ therefore gives
+\[
+ h(x) = \sum_{j=0}^{n-1} \epsilon\bigl(h(x) g_j(x)\bigr) x^j,
+\]
+proving that $\{g_j(x)\}$ is the exact dual basis to $\{x^j\}$ and that $C$ is the inverse pairing tensor. Applying multiplication $A \otimes_\Z A \to A$ sends $C$ to the handle element $H = C(x, x) = f'(x)$. The determinant of multiplication by $H$ is therefore $\prod_{f(\lambda)=0} f'(\lambda) = \pm \disc(f)$.
+
+A handle is reversible over $\Z_p$ precisely at primes $p \nmid \disc(f)$. Over $\Z$, the least positive integer $N$ such that $N H^{-1}$ is integral equals the exponent of the finite abelian group $A / f'(x)A$, which is the largest Smith invariant of multiplication by $H$. In the quadratic example with $d \neq 0$, the handle matrix is $\left(\begin{smallmatrix} 0 & 2d \\ 2 & 0 \end{smallmatrix}\right)$, so the least denominator is $2|d|$ even though $|\det H| = 4|d|$.
+
+If $\epsilon'$ is another perfect functional on $A$, then $\epsilon'(a) = \epsilon(ua)$ for a unique unit $u \in A^\times$, changing the handle to $u^{-1} H$ and preserving its Smith invariants even when closed amplitudes change.
+
+\followup Determine whether closed-surface invariants and Smith invariants of all handle powers recover an integral Frobenius order (resolved negatively in Section~\ref{sec:handle}).
+
+\section{Put a pane of glass in the tensor theorem}
+A wire crossing between two half-planes of prices $a, b > 0$ from $(0, h)$ to $(d, -k)$ ($h, k > 0$) has optimal crossing abscissa minimizing $a\sqrt{h^2 + x^2} + b\sqrt{k^2 + (d-x)^2}$, which by strict convexity obeys Snell's law $a \sin\theta_1 = b \sin\theta_2$. A single wire does not test how a shared index behaves across a medium.
+
+The planar two-error arithmetic tensor theorem~\cite{atg} places a convex-hull half-perimeter in the lower bound for a shared index in the plane under its asymptotic error hypotheses. A tempting strategy for other media is to map the whole network nonexpandingly into one plane and apply the planar bound. Here is the first limitation of a single plane.
+
+\begin{prop}[What one plane can miss]
+On the three-arm star tree with arms of unit length, allow only edges of the tree and unrestricted exact local linear tensor operations over a field. For an index of size $N$ shared at the three leaves, the least $\sum_e \log_2 D_e$ of the three wire dimensions is $3\log_2 N$. Yet the largest terminal half-perimeter under any nonexpanding map of the whole tree into $\R^2$ is $3\sqrt{3}/2$.
+\end{prop}
+\begin{proof}
+The target tensor is $\sum_{i=1}^N e_i \otimes e_i \otimes e_i$. Each leaf flattening has rank $N$, so $D_e \ge N$ on each arm, and a copying tensor at the center attains $\sum_e \log_2 D_e = 3\log_2 N$. For any nonexpanding map of the tree into $\R^2$, translate the center to the origin; the three leaf images $x_1, x_2, x_3 \in \R^2$ satisfy $\|x_i\| \le 1$, so
+\[
+ \sum_{1 \le i < j \le 3} \|x_i - x_j\|^2 = 3 \sum_{i=1}^3 \|x_i\|^2 - \Bigl\|\sum_{i=1}^3 x_i\Bigr\|^2 \le 9.
+\]
+By Cauchy--Schwarz, $\sum_{i < j} \|x_i - x_j\| \le \sqrt{3 \cdot 9} = 3\sqrt{3}$, giving half-perimeter at most $3\sqrt{3}/2$. Three unit vectors at angles $2\pi/3$ attain equality.
+\end{proof}
+
+Forgetting the auxiliary hub would allow an equilateral triangle of side $2$, whose center cannot serve three unit arms.
+
+\followup Combine multiple budgeted planar comparisons to obtain the sharp three-terminal cost in an arbitrary finite or layered medium (resolved in Section~\ref{sec:optics}).
+
+\section{The square root of an arithmetic}
+Over a fixed finite field, finite \'etale algebras are classified by their finite sets of geometric points equipped with the Frobenius permutation: a degree-$d$ field factor corresponds to a $d$-cycle, and tensor product corresponds to Cartesian product with the diagonal permutation. Let $F_m(X)$ count the points of $X$ fixed by the $m$-th power of the permutation.
+
+\begin{prop}[A finite root test]
+For a nonempty finite Frobenius set $X$ of permutation order $L$ and integer $r \ge 2$, an $r$-th Cartesian power root $Y$ ($Y^r \simeq X$) exists if and only if $G_d = F_d(X)^{1/r}$ is an integer for every $d \mid L$ and
+\[
+ c_d = \frac{1}{d} \sum_{e \mid d} \mu(d/e) G_e
+\]
+is a nonnegative integer for every $d \mid L$. When it exists, $Y$ is unique up to isomorphism.
+\end{prop}
+\begin{proof}
+A nonempty permutation $Y$ and its diagonal action on $Y^r$ have the same order (seen on the diagonal copy of $Y$), so any $r$-th root $Y$ has order $L$. Fixed-point counts multiply under Cartesian product ($F_m(Y^r) = F_m(Y)^r$) and satisfy $F_m(Y) = \sum_{d \mid m} d c_d(Y)$, where $c_d(Y)$ is the number of $d$-cycles of $Y$. M\"obius inversion proves necessity and uniqueness. Conversely, if every $c_d$ is a nonnegative integer, constructing $Y$ with $c_d$ cycles of length $d$ yields $F_d(Y^r) = G_d^r = F_d(X)$ for every $d \mid L$, hence for every $m \ge 1$ (since $F_m$ depends only on $\gcd(m, L)$), and therefore $Y^r \simeq X$.
+\end{proof}
+
+A fixed point plus a $3$-cycle ($C_1 + C_3$) has $F_1 = 1 = 1^2$ and $F_3 = 4 = 2^2$, so every fixed-point count is a square, yet a square root would require $c_3 = (2-1)/3$, which is not an integer. Cancellation also fails: multiplying either $2C_1$ or $C_2$ by $C_2$ yields $2C_2$.
+
+\subsection*{Which multipliers cancel?}
+Multiplication by a finite Frobenius set $Y$ is cancellative on all finite Frobenius sets precisely when $Y$ has a fixed point ($F_1(Y) > 0$). If $F_1(Y) > 0$, then $F_m(Y) \ge F_1(Y) > 0$ for every $m \ge 1$, so $F_m(X_1) F_m(Y) = F_m(X_2) F_m(Y)$ implies $F_m(X_1) = F_m(X_2)$ for all $m$, hence $X_1 \simeq X_2$. Conversely, if $Y$ is empty, cancellation fails trivially; if $Y$ is nonempty of order $L > 1$ with $F_1(Y) = 0$, define signed cycle counts $c_d = L \mu(d) / d \in \Z$ for $d \mid L$ and separate positive and negative parts into finite Frobenius sets $X_+$ and $X_-$ of orders dividing $L$. For every $m \ge 1$, writing $g = \gcd(m, L)$,
+\[
+ F_m(X_+) - F_m(X_-) = \sum_{d \mid g} d \cdot \frac{L \mu(d)}{d} = L \sum_{d \mid g} \mu(d) = \begin{cases} L & \text{if } \gcd(m, L) = 1, \\ 0 & \text{if } \gcd(m, L) > 1. \end{cases}
+\]
+In particular, $F_1(X_+) - F_1(X_-) = L > 0$ so $X_+ \not\simeq X_-$ (while $|X_+| - |X_-| = F_L(X_+) - F_L(X_-) = 0$). Whenever $\gcd(m, L) = 1$, the $m$-th power of the permutation on $Y$ generates the same cyclic subgroup as the first power, so $F_m(Y) = F_1(Y) = 0$. Therefore $(F_m(X_+) - F_m(X_-)) F_m(Y) = 0$ for every $m \ge 1$, giving $X_+ \times Y \simeq X_- \times Y$.
+
+\followup Determine the minimum auxiliary size required to take an $r$-th root after tensoring (resolved in Section~\ref{sec:fraction}), and investigate cancellation for integral orders (resolved in Section~\ref{sec:orders}).
+
+\section{Can two arithmetics have offspring?}
+Fix a basis including the unit. In the two-parameter family $x^2 = a + bx$, let the parents have $(a, b) = (0, 1)$ and $(1, 0)$. Both give $\Q \times \Q$ over the rationals. Exchanging one coefficient yields $x^2 = 0$ (a nonzero nilpotent) and $x^2 = x + 1$ (the field $\Q(\sqrt{5})$). Coordinate choice does real work; over $\Z$, the two parents already have distinct discriminants $1$ and $4$.
+
+For any bilinear multiplication $M$, write its associator as $A(M)(x, y, z) = M(M(x, y), z) - M(x, M(y, z))$. Suppose $M$, $M + P$, and $M + Q$ are all associative. Expanding $A(M + P + Q) - A(M + P) - A(M + Q) + A(M)$ cancels all pure terms and leaves the mixed associator
+\begin{align*}
+ A(M + P + Q)(x, y, z)
+ &= P(Q(x, y), z) + Q(P(x, y), z) \\
+ &\quad - P(x, Q(y, z)) - Q(x, P(y, z)).
+\end{align*}
+Thus the recombined multiplication $M + P + Q$ is associative if and only if this mixed term vanishes identically (preserving a common unit whenever $P$ and $Q$ vanish on unit inputs). In rank three, start with a unit and $x, y$ spanning a square-zero ideal. Let $P$ set $x^2 = x$ and $Q$ set $y^2 = x$, each changing one product. Both single edits remain associative, yet after recombination $(yy)x = x$ whereas $y(yx) = 0$.
+
+\followup Require both parents and every viable child to compute the same fixed bilinear map, and test whether two locally irreducible inferior implementations can recombine into an optimal algorithm without repair (resolved in Section~\ref{sec:offspring}).
+
+\section{The paleontology of a number}
+Write an integer as a fixed-length word $a_0, \ldots, a_{N-1}$ in a specified order and base, including any initial padding. One possible past is a time-independent linear device of dimension $d$ over a field with output $a_i = u^\top A^i v$. Its Hankel matrix $(a_{i+j})_{0 \le i < m,\, 0 \le j < n}$ with $m + n - 1 \le N$ factors through dimension $d$ as $(u^\top A^i)(A^j v)$, so any nonzero $(d+1) \times (d+1)$ minor witnesses a history it could not have had.
+
+Here is a trap for the unwary archaeologist. For the prefix $(0, \ldots, 0, 1)$ of $N - 1$ zeros and a final one, every available Hankel rectangle has rank at most $1$. Yet the smallest time-independent linear device has dimension $N$: the vectors $v, Av, \ldots, A^{N-1} v$ must be linearly independent, because at their first dependence every subsequent $A^k v$ would lie in the span of earlier ones and hence be annihilated by $u^\top$, contradicting $u^\top A^{N-1} v = 1$. A shift on $N$ states attains dimension $N$.
+
+\subsection*{An exact finite repair}
+Given a nonempty prefix $(a_0, \ldots, a_{N-1})$ over a field, find the least $d \in \{0, \ldots, N\}$ for which there exist scalars $c_0, \ldots, c_{d-1}$ satisfying
+\[
+ a_{i+d} = \sum_{j=0}^{d-1} c_j a_{i+j} \qquad (0 \le i < N - d),
+\]
+where $d = 0$ requires the zero word. Necessity follows from Cayley--Hamilton applied to the $d \times d$ transition matrix $A$; sufficiency follows from shifting the initial $d$-tuple and placing $(c_0, \ldots, c_{d-1})$ in the last row of the companion matrix. This standard finite linear-complexity criterion handles the final impulse because it includes the inhomogeneous final column.
+
+\followup Require integral realizations with bounded entry height and multiple readouts, and test whether local modular histories determine global integral dimension (resolved in Section~\ref{sec:fossil}).
+
+\section{The arithmetic of arithmetics}
+Work first in the universe of finite Frobenius sets from \S8, with disjoint union as addition and Cartesian product as multiplication. Fixed-point counts embed this semiring into sequences of nonnegative integers with pointwise operations, subject to the M\"obius congruences of \S8. Insisting on cancellation produces a much smaller quotient.
+
+\begin{prop}[What division erases]
+On nonempty finite Frobenius sets, define $X \sim Y$ if $X \times Z \simeq Y \times Z$ for some nonempty $Z$. Then $X \sim Y$ if and only if $|X| = |Y|$. Consequently every multiplicative map to a cancellative commutative monoid factors through cardinality.
+\end{prop}
+\begin{proof}
+Equality of cardinalities is necessary because $|X \times Z| = |X| |Z|$ and $|Z| > 0$. Conversely, if $|X| = |Y|$ and $L$ is a common multiple of the permutation orders of $X$ and $Y$, then multiplying either set by a single $L$-cycle $C_L$ produces $|X|$ copies of $C_L$, so $X \times C_L \simeq Y \times C_L$. In any cancellative target monoid, cancelling the image of $C_L$ equates the images of $X$ and $Y$.
+\end{proof}
+
+We can also price the information erased. Suppose $|X| = |Y|$ and $L$ is a common multiple of their orders. Then the minimum size of a nonempty erasing set $Z$ is
+\[
+ \min\bigl\{d \mid L : F_m(X) = F_m(Y) \text{ for every } m \text{ with } d \mid m \mid L\bigr\}.
+\]
+Indeed, if $Z$ contains an $e$-cycle, then $F_{ke}(Z) \ge e > 0$ for every $k \ge 1$, so $X \times Z \simeq Y \times Z$ forces $F_n(X) = F_n(Y)$ whenever $e \mid n$. Put $g = \gcd(e, L) \le e \le |Z|$, and let $g \mid m \mid L$. For every prime $p$, let $\alpha = v_p(e)$, $\beta = v_p(L)$, and $\gamma = v_p(m)$; then $\min(\alpha, \beta) \le \gamma \le \beta$. If $\alpha \le \beta$, then $\alpha \le \gamma$ so $\min(\max(\alpha, \gamma), \beta) = \gamma$; if $\alpha > \beta$, then $\gamma = \beta$ so again $\min(\max(\alpha, \gamma), \beta) = \beta = \gamma$. Thus $\gcd(\operatorname{lcm}(e, m), L) = m$, whence $F_m(X) = F_{\operatorname{lcm}(e,m)}(X) = F_{\operatorname{lcm}(e,m)}(Y) = F_m(Y)$. So $g$ is eligible and $g \le |Z|$. Conversely, for any eligible $d \mid L$, taking $Z = C_d$ gives $F_n(C_d) = 0$ unless $d \mid n$, in which case $\gcd(n, L)$ is a multiple of $d$ dividing $L$ and $F_n(X) = F_{\gcd(n, L)}(X) = F_{\gcd(n, L)}(Y) = F_n(Y)$; thus $X \times C_d \simeq Y \times C_d$.
+
+For integral orders $A, B, C$ in \'etale rational algebras with positive ranks, the trace-matrix identity
+\[
+ \disc(A \otimes_\Z C) = \disc(A)^{\operatorname{rank} C} \disc(C)^{\operatorname{rank} A}
+\]
+implies that orders of equal rank with different absolute discriminants can never be identified by any nonzero-rank multiplier $C$.
+
+\followup Determine whether locally isomorphic integral orders with identical discriminants can still resist or submit to erasure by an integral multiplier, and compute the exact minimum erasing rank (resolved in Section~\ref{sec:orders}).
+
+
+\clearpage
+\section{Can one prime answer a questionnaire?}\label{sec:questionnaire}
+
+Suppose a new admissible prime must report whether the total number of R\'edei triple links against a fixed admissible list is odd. How much of the full slice field must we build? Now change one word and ask whether the total number is \emph{zero}. Both questions have one-bit answers, yet their field costs differ exponentially.
+
+For distribution over triples, compare~\cite{ikz}. Retain $B$, $L$, and $V = \Gal(L/B) = \F_2^s$ from Theorem~\ref{thm:link}, where $s = \binom{m}{2}$, and put $b = [B : \Q] = 2^{m+2}$. A finite Galois extension $D/\Q$ \emph{reads} a function $f \colon V \to S$ if the Frobenius conjugacy class of $p$ in $\Gal(D/\Q)$ determines $f(w(p))$ for every prime $p$ splitting completely in $B$ outside finitely many exceptions. We say $D$ reads $f$ \emph{with rejection} if the Frobenius class in $\Gal(D/\Q)$ also distinguishes primes splitting completely in $B$ from all other unramified primes (returning a dedicated rejection symbol off the eligible set). Put
+\[
+ P(f) = \{v \in V : f(w + v) = f(w) \text{ for all } w \in V\}.
+\]
+
+\begin{thm}[The least field of a question]\label{thm:field}
+With rejection of ineligible primes, the unique smallest Galois reading field for $f$ is $L^{P(f)}$. Even when eligibility is supplied externally, any Galois reading field $D$ satisfies $BD \supseteq L^{P(f)}$. A system of $r$ linearly independent $\F_2$-linear tests has each consistent answer at natural density $1/(b 2^r)$. The single yes/no test of membership in a nonempty affine subspace of codimension $r$ requires the same field degree $b 2^r$ with rejection.
+\end{thm}
+\begin{proof}
+Because $V = \Gal(L/B)$ is central in $\Gal(L/\Q)$, every subgroup $P(f) \le V$ is normal in $\Gal(L/\Q)$, so $L^{P(f)}/\Q$ is Galois and each element of $V / P(f)$ forms a singleton central conjugacy class in $\Gal(L^{P(f)}/\Q)$. Thus $L^{P(f)}$ reads $f$ with rejection.
+
+Conversely, let $D/\Q$ be a Galois reading field for $f$, and form the Galois compositum $LD/\Q$. Let $H = \Gal(LD/BD) \le \Gal(LD/\Q)$, and let $\pi \colon \Gal(LD/\Q) \to \Gal(L/\Q)$ be restriction. Every $h \in H$ fixes $B$, so $\pi(h) \in V$. Given any $w \in V$, pick a lift $\tilde{w} \in \Gal(LD/\Q)$ with $\pi(\tilde{w}) = w$. Because $\tilde{w}$ and $\tilde{w}h$ have the same restriction to $BD$ (and hence to $D$), Chebotarev's density theorem supplies infinitely many unramified primes with Frobenius class containing $\tilde{w}$ and infinitely many with Frobenius class containing $\tilde{w}h$. Both sets split completely in $B$ (hence are eligible) and have identical Frobenius classes in $\Gal(D/\Q)$, forcing $f(w) = f(w + \pi(h))$. Therefore $\pi(H) \le P(f)$, which by Galois correspondence implies $L^{P(f)} \subseteq (LD)^H = BD$.
+
+If $D$ also rejects ineligible primes, take any $\tau \in \Gal(LD/D)$. Primes with Frobenius class containing $\tau$ have trivial Frobenius in $\Gal(D/\Q)$, agreeing with primes splitting completely in $LD$ (which are eligible). Rejection forces every such prime to split completely in $B$, so $\tau|_B = 1$. Hence $B \subseteq D$, giving $D = BD \supseteq L^{P(f)}$. Finally, for a surjective linear map $T \colon V \to \F_2^r$ and for the indicator function of any nonempty fibre of $T$, the period subgroup $P(f)$ is precisely $\ker T$ (of index $2^r$ in $V$), yielding degree $[L^{\ker T} : \Q] = b 2^r$ and Chebotarev density $1/(b 2^r)$ per consistent linear answer.
+\end{proof}
+
+Parity has $r = 1$ and needs degree $2b$ for $s > 0$, whereas the all-zero test has $P(f) = \{0\}$ and requires degree $2^s b$. Writing $F_{ij} = E_{ij}(\sqrt{\beta_{ij}})$ as in \S4, each row of a linear system adjoins over $B$ the square root of the product of the indicated $\beta_{ij}$; the isolating commutators show that these square classes have rank $r$. In particular, all vertex parities of a connected graph cost only $m - 1$ rows (the sum of all vertex parities vanishes). Under Dedekind GRH for the quotient field $L^{\ker T}$, the discriminant bound of Corollary~\ref{cor:height} gives a realization of any consistent rank-$r$ linear answer by an eligible prime of at most
+\[
+ 2m + 2r + O\Bigl(1 + \log_2\Bigl(1 + \sum_{i=1}^m \log p_i\Bigr)\Bigr)
+\]
+bits.
+
+\subsection*{What a typical request costs}
+The worst-case bound spends two bits per freely chosen bit. We remove the factor of two for almost all requests by invoking Dedekind GRH solely for $B$ and for the quadratic extensions $L_\chi/B$ inside $L$ corresponding to nonzero characters $\chi$ of the answer space $\F_2^r$ (each of degree $2b$ over $\Q$).
+
+\begin{thm}[Mean square at a moving list]\label{thm:typical}
+For $r$ independent $\F_2$-linear slice questions, let $N_y$ count the eligible primes in $(X, 2X]$ giving answer $y \in \F_2^r$ ($X \ge 3$). Put $M = (\operatorname{Li}(2X) - \operatorname{Li}(X))/b$ and $Q = 1 + \sum_{i=1}^m \log p_i + \log X$. Assuming Dedekind GRH for $B$ and for the quadratic extensions $L_\chi/B$ ($\chi \neq 1$), uniformly in the admissible list and linear questions,
+\[
+ \sum_{y \in \F_2^r} \Bigl(N_y - \frac{M}{2^r}\Bigr)^2 \ll X Q^4, \qquad
+ \frac{\#\{y \in \F_2^r : N_y = 0\}}{2^r} \ll \frac{2^r b^2 Q^6}{X}.
+\]
+When the old bit lengths are polynomial in $m$, a uniform random full slice ($r = s$) has least log-height $s + O(m + \log m)$ with probability tending to $1$ as $m \to \infty$.
+\end{thm}
+\begin{proof}
+Consider the unnormalized Walsh transform $\widehat{N}(\chi) = \sum_{y \in \F_2^r} \chi(y) N_y$ for $\chi \in \widehat{\F_2^r}$. At $\chi = 1$, $\widehat{N}(1)$ counts primes in $(X, 2X]$ splitting completely in $B$, so $\widehat{N}(1) - M$ is the Chebotarev error for the singleton identity class in $\Gal(B/\Q)$. At each $\chi \neq 1$, the map $w \mapsto \chi(f(w))$ is a rank-$1$ linear test whose minimal reading field $L_\chi$ has degree $2b$ by Theorem~\ref{thm:field}, and $\widehat{N}(\chi)$ is the difference between the counts of primes in $(X, 2X]$ falling in the two singleton central classes of $\Gal(L_\chi/\Q)$, whose equal main terms $\frac{1}{2} M$ cancel.
+
+By the explicit GRH Chebotarev theorem of Greni\'e and Molteni~\cite[Theorem~1.1]{gm}, the Chebyshev prime-power error for a singleton class in a Galois field $K/\Q$ is $O(\sqrt{X} (\log X + (\log |\disc K|)/[K:\Q]) \log X)$. Since $L_\chi \subseteq L$, the tame and dyadic discriminant bound of \S4 gives $(\log |\disc L_\chi|)/[L_\chi : \Q] \le \log 4 + \sum_{i=1}^m \log p_i \le Q$. Removing prime powers costs $O(\sqrt{X} \log X)$, removing ramified primes costs $O((m + 1)\log X)$, and partial summation gives $|\widehat{N}(\chi) - \mathbf{1}_{\chi = 1} M| \ll \sqrt{X} Q^2$ uniformly in $\chi$. By Parseval's identity on $\F_2^r$,
+\[
+ \sum_{y \in \F_2^r} \Bigl(N_y - \frac{M}{2^r}\Bigr)^2
+ = \frac{1}{2^r} \sum_{\chi \in \widehat{\F_2^r}} \bigl|\widehat{N}(\chi) - \mathbf{1}_{\chi = 1} M\bigr|^2
+ \ll X Q^4.
+\]
+Each missing answer $y$ with $N_y = 0$ contributes $(M/2^r)^2$ to the left-hand side. Because $M \gg X / (b \log X) \ge X / (b Q)$, we deduce
+\[
+ \#\{y : N_y = 0\} \cdot \frac{X^2}{2^{2r} b^2 Q^2} \ll X Q^4
+ \implies \frac{\#\{y : N_y = 0\}}{2^r} \ll \frac{2^r b^2 Q^6}{X}.
+\]
+For $r = s$ and old bit lengths polynomial in $m$, taking $X = 2^s b^2 m^C$ with $C$ sufficiently large makes the hole fraction $o(1)$ while $\log_2(2X) = s + 2m + O(\log m)$. Conversely, at most $2^{s - m}$ primes lie below $2^{s - m}$, covering at most a $2^{-m}$ fraction of the $2^s$ slices.
+\end{proof}
+
+\begin{cor}[A stream and a second meaning of prime]\label{cor:stream}
+Assuming the Dedekind GRH inputs of Theorem~\ref{thm:typical} along all prefixes, an online strategy for a uniform random labelled $n$-vertex array succeeds with probability $1 - O(n^{-2})$ and maximum log-height at most $\binom{n-1}{2} + 2(n-1) + O(\log n)$. Conversely, any online strategy that fixes its first $n - 1$ primes before seeing the last slice succeeds below $\binom{n-1}{2} - u$ bits with probability at most $2^{-u}$. Moreover, for any fixed admissible list of polynomial bit length, \emph{every} slice is realized by a squarefree product of two distinct admissible primes, each of log-height at most $s + 2m + O(\log(m+2))$.
+\end{cor}
+\begin{proof}
+At step $m \in \{1, \ldots, n - 1\}$, select the first matching prime in $(X_m, 2X_m]$ with $X_m = 2^{\binom{m}{2}} 2^{2m+4} n^{30}$, declaring failure if none exists. Along every surviving prefix, $Q = O(n^3)$ and the newly requested slice is uniform on $\F_2^{\binom{m}{2}}$ and independent of the past, so Theorem~\ref{thm:typical} bounds the step-$m$ failure probability by $O(n^{-12})$; summing over $m < n$ gives total failure probability $O(n^{-2})$ and maximum log-height $\binom{n-1}{2} + 2(n-1) + O(\log n)$. The lower bound follows by conditioning on the first $n - 1$ primes (and any independent randomness): fewer than $2^{\binom{n-1}{2} - u}$ primes lie below $2^{\binom{n-1}{2} - u}$, covering at most a $2^{-u}$ fraction of the $2^{\binom{n-1}{2}}$ slices.
+
+For the two-prime product, choose $X = 2^s b^2 m^C$ large enough that the sets $A_1, A_2 \subseteq \F_2^s$ of slices realized by admissible primes in $(X, 2X]$ and $(2X, 4X]$, respectively, each have cardinality strictly greater than $2^{s-1}$ by Theorem~\ref{thm:typical}. For every target slice $y \in \F_2^s$, the translate $y + A_2$ has $|A_1| + |y + A_2| > 2^s$, so $A_1 \cap (y + A_2) \neq \emptyset$. Picking $p_1 \in (X, 2X]$ and $p_2 \in (2X, 4X]$ realizing $a_1 \in A_1$ and $a_2 = y + a_1 \in A_2$, linearity of the R\'edei symbol in its third argument~\cite[Theorem~7.9]{redei} gives $[p_i, p_j, p_1 p_2] = [p_i, p_j, p_1] + [p_i, p_j, p_2] = y_{ij}$ for all $i < j$.
+\end{proof}
+
+\subsection*{Compatibility graphs and local replacement travel}
+Given a fixed admissible background list and a finite menu of replacements for one slot, each with a prescribed slice, declare two replacements compatible when they are quadratic residues of one another. \emph{Every} simple graph on the menu is realizable independently of the slices: inductively, the previously chosen replacement primes $q_1, \ldots, q_{k-1}$ are unramified in $L$, so adjoining $\sqrt{q_1}, \ldots, \sqrt{q_{k-1}}$ to $L$ yields a multiquadratic extension of degree $2^{k-1}$ linearly disjoint from $L$ (detected by odd valuation at each $q_j$). Chebotarev's theorem therefore simultaneously prescribes the desired central slice in $\Gal(L/\Q)$ and all quadratic residue signs $(q_j / q_k)$.
+
+Finally, for a fixed background and rank-$r$ linear prescription with $D = b 2^r$, under Dedekind GRH for the quotient field $L^{\ker T}$ there exists a replacement prime in $(X, X + C D \sqrt{X} Q^3]$ whenever $X \ge 3$ and $C D \sqrt{X} Q^3 \le X$, for an absolute constant $C$: subtracting the Greni\'e--Molteni singleton error $O(\sqrt{X} Q^2)$ at both endpoints from the main term $\ge (C D \sqrt{X} Q^3) / (D \log(2X)) \ge C \sqrt{X} Q^2$ makes the count strictly positive for sufficiently large $C$.
+
+\section{How much arithmetic must we add to lose a distinction?}\label{sec:orders}
+
+Throughout this section, an \emph{order} is a finite free commutative unital $\Z$-algebra of positive rank whose rational algebra $A_\Q = A \otimes_\Z \Q$ is \'etale. Ring homomorphisms preserve units. Let $A$ and $B$ be orders of equal rank $a$, and choose a finite Galois number field $K/\Q$ splitting both $A_\Q$ and $B_\Q$. Evaluating a $\Z$-basis of $A$ on all $a$ algebra embeddings $A_\Q \to K$ produces an invertible $a \times a$ matrix $U_A$ with entries in $\OO_K$, whose columns span an $\OO_K$-lattice $\Lambda_A \subset \OO_K^a$ depending only on the ordering of the $a$ geometric points of $A_\Q$.
+
+\begin{thm}[The cancellative quotient of integral orders]\label{thm:erase}
+The following conditions are equivalent:
+\begin{enumerate}
+\item $A \otimes_\Z C \simeq B \otimes_\Z C$ as rings for some order $C$;
+\item $\Lambda_A$ and $\Lambda_B$ agree up to a permutation of the $a$ coordinates over $\OO_K$;
+\item $A \otimes_\Z \OO_K \simeq B \otimes_\Z \OO_K$ as $\OO_K$-algebras.
+\end{enumerate}
+In particular, one may take $C = \OO_K$ for the splitting field of $A$ and $B$ alone. If $A_\Q$ and $B_\Q$ are split over $\Q$, no multiplier $C$ can erase a distinction between nonisomorphic orders.
+\end{thm}
+\begin{proof}
+$(3) \Leftrightarrow (2) \Rightarrow (1)$: Over $K$, every $K$-algebra isomorphism $A_K \xrightarrow{\sim} B_K$ permutes the $a$ primitive idempotents, hence acts in split coordinates by a permutation matrix $P$. Such a permutation maps $A \otimes_\Z \OO_K$ onto $B \otimes_\Z \OO_K$ if and only if $P(\Lambda_A) = \Lambda_B$, equivalently $U_B^{-1} P U_A \in \mathrm{GL}_a(\OO_K)$. Thus $(2) \Leftrightarrow (3)$, and forgetting the $\OO_K$-scalar structure gives $(3) \Rightarrow (1)$ with $C = \OO_K$.
+
+$(1) \Rightarrow (2)$: Assume $A \otimes_\Z C \simeq B \otimes_\Z C$ as rings. Enlarge $K$ to a finite Galois number field $E$ that also splits $C_\Q$, set $R = \OO_E$, and write $X_R = X \otimes_\Z R$. Then $A_R \otimes_R C_R \simeq B_R \otimes_R C_R$ as $R$-algebras. Because $C_\Q$ is split over $E$ and every element of $C$ is integral over $\Z$, choosing one geometric point of $C_\Q$ supplies an $R$-algebra homomorphism $C_R \to R$. For any nonzero finite torsion-free $R$-algebra $T$ with \'etale generic fibre $T_E$, every $R$-algebra map from $A_R, B_R$, or $C_R$ to $T$ is uniquely determined by its generic extension to $E$-algebras, so all three homomorphism sets into $T$ are finite; moreover, composing $C_R \to R \to T$ shows $\#\operatorname{Hom}_R(C_R, T) \ge 1$. Applying $\operatorname{Hom}_R(-, T)$ to $A_R \otimes_R C_R \simeq B_R \otimes_R C_R$ yields
+\[
+ \#\operatorname{Hom}_R(A_R, T) \cdot \#\operatorname{Hom}_R(C_R, T)
+ = \#\operatorname{Hom}_R(B_R, T) \cdot \#\operatorname{Hom}_R(C_R, T),
+\]
+and dividing by the positive integer $\#\operatorname{Hom}_R(C_R, T)$ gives
+\[
+ \#\operatorname{Hom}_R(A_R, T) = \#\operatorname{Hom}_R(B_R, T).
+\]
+
+We now apply Lov\'asz's proper-image inclusion-exclusion method~\cite{lov} to $T = B_R$. Let $\mathcal{S}_0$ be the set of proper $R$-subalgebras of $B_R$ that arise as images of maps in $\operatorname{Hom}_R(A_R, B_R) \cup \operatorname{Hom}_R(B_R, B_R)$. Because both homomorphism sets are finite, $\mathcal{S}_0$ is finite; let $S_1, \ldots, S_m$ be its maximal elements under inclusion. Every nonempty intersection $S_I = \bigcap_{i \in I} S_i$ ($I \subseteq \{1, \ldots, m\}$) contains $R \cdot 1_{B_R}$, is finitely generated and torsion-free over $R$, and has reduced (hence \'etale) generic fibre inside the \'etale $E$-algebra $B_E$. Therefore $\#\operatorname{Hom}_R(A_R, S_I) = \#\operatorname{Hom}_R(B_R, S_I)$ for every $I \neq \emptyset$. By inclusion-exclusion, the number of surjective $R$-algebra homomorphisms onto $B_R$ satisfies
+\[
+ \#\operatorname{Surj}_R(A_R, B_R)
+ = \sum_{I \subseteq \{1,\ldots,m\}} (-1)^{|I|} \#\operatorname{Hom}_R(A_R, S_I)
+ = \#\operatorname{Surj}_R(B_R, B_R) \ge 1
+\]
+(where $S_\emptyset = B_R$ and $\mathrm{id}_{B_R} \in \operatorname{Surj}_R(B_R, B_R)$). Let $\psi \colon A_R \twoheadrightarrow B_R$ be a surjective $R$-algebra homomorphism. From $A \otimes_\Z C \simeq B \otimes_\Z C$ and $\operatorname{rank} C > 0$ we have $\operatorname{rank}_R A_R = \operatorname{rank}_R B_R = a$, so $\psi \otimes_R E$ is a surjection between $a$-dimensional $E$-vector spaces and hence injective; since $A_R$ is torsion-free, $\ker \psi = 0$ and $\psi$ is an $R$-algebra isomorphism.
+
+In split coordinates, $\psi$ acts by a permutation matrix $P$ such that $U_B^{-1} P U_A$ and its inverse have entries in $R = \OO_E$. Since $U_A$, $U_B$, and $P$ already have entries in $K$, the entries of $U_B^{-1} P U_A$ and $(U_B^{-1} P U_A)^{-1}$ lie in $K \cap \OO_E = \OO_K$. Thus $P(\Lambda_A) = \Lambda_B$ over $\OO_K$.
+\end{proof}
+
+As an immediate illustration, for products of maximal quadratic orders with odd discriminants $d_i > 1$ congruent to $1 \pmod 4$ (\S1), the geometric points are sign vectors and the residue-field equivalence relation at a prime above $p$ partitions them into cosets of the coordinate space spanned by factors divisible by $p$. Intersecting these relations over every nonempty set $S$ of primes recovers the base-$2$ logarithm of the coset size, hence the number of factors divisible by every prime in $S$; inclusion-exclusion recovers the multiset of prime supports. Even equal-index examples from \S1 cannot erase one another.
+
+\subsection*{An arbitrarily large minimum eraser}
+Can local isomorphism at every place rescue cancellation? Fix $n = 2^k$ ($k \ge 1$), a primitive $2n$-th root of unity $\zeta$, $K = \Q(\zeta)$, and $O = \OO_K = \Z[\zeta]$. Choose a prime $\ell \equiv 1 \pmod{2n}$ and define
+\[
+ R = \Z + \ell O, \qquad A = R[x]/(x^n - 1), \qquad B = R[y]/(y^n + 1).
+\]
+
+\begin{thm}[Local roots and the price of a global one]\label{thm:cyclo}
+The orders $A$ and $B$ are isomorphic locally at every place (including $\R$), are globally nonisomorphic, and satisfy $\min\{\operatorname{rank} C : A \otimes_\Z C \simeq B \otimes_\Z C\} = n$.
+\end{thm}
+\begin{proof}
+At every prime $p \neq \ell$, we have $R \otimes_\Z \Z_p = O \otimes_\Z \Z_p = \Z_p[\zeta]$ (and $R \otimes_\Z \R = O \otimes_\Z \R$), so the assignment $y \mapsto \zeta x$ defines a local isomorphism $B \otimes_\Z \Z_p \xrightarrow{\sim} A \otimes_\Z \Z_p$ (and similarly over $\R$). At $p = \ell$, because $\ell \equiv 1 \pmod{2n}$, the separable polynomial $Y^n + 1$ splits completely over $\F_\ell$; by Hensel's lemma, $\Z_\ell$ contains a root $\omega$ of $Y^n + 1$, and $y \mapsto \omega x$ gives an $R_\ell$-algebra isomorphism $B \otimes_\Z \Z_\ell \xrightarrow{\sim} A \otimes_\Z \Z_\ell$. Globally, tensoring with $O$ supplies the scalar $\zeta \in O$, giving $B \otimes_\Z O \xrightarrow{\sim} A \otimes_\Z O$ with $\operatorname{rank} O = \varphi(2n) = n$.
+
+Conversely, suppose $A \otimes_\Z C \simeq B \otimes_\Z C$ as rings for an order $C$. Pulling back $y \otimes 1$ yields an element of $A \otimes_\Z C$ whose $n$-th power is $-1$; evaluating at $x = 1$ (via $A \to R$, $x \mapsto 1$) yields an element $z \in R \otimes_\Z C$ with $z^n = -1$. Choose a common normal field splitting $K$ and $C_\Q$, fix a geometric evaluation $c \colon C_\Q \to \overline{\Q}$ landing on a field factor $D$ of $C_\Q$, and fix a prime ideal $\mathfrak{L}$ above $\ell$. As $\sigma$ ranges over all embeddings of $K$, every element of $R = \Z + \ell O$ takes the same value modulo $\mathfrak{L}$ under all $\sigma$, so all values $(\sigma, c)(z)$ agree modulo $\mathfrak{L}$. Since each $(\sigma, c)(z)$ is a root of $Y^n + 1$ and $\gcd(\ell, 2n) = 1$, the derivative $n Y^{n-1}$ is invertible at every root modulo $\mathfrak{L}$; hence distinct roots of $Y^n + 1$ remain distinct modulo $\mathfrak{L}$. Therefore $(\sigma, c)(z)$ is independent of $\sigma$, which forces $z \in 1 \otimes C_\Q$. Consequently every field factor $D$ of $C_\Q$ contains a root of the irreducible cyclotomic polynomial $\Phi_{2n}(Y) = Y^n + 1$, forcing $\operatorname{rank} C \ge [D : \Q] \ge n$. In particular $C = \Z$ is impossible, so $A \not\simeq B$.
+\end{proof}
+
+\subsection*{Holding the multiplier fixed and computing the exact minimum rank}
+A ring isomorphism $A \otimes_\Z C \simeq B \otimes_\Z C$ need not preserve the auxiliary factor $C$. The next theorem removes that obstruction and computes the exact least rank.
+
+\begin{thm}[The multiplier can be held fixed]\label{thm:hold}
+If $A \otimes_\Z C \simeq B \otimes_\Z C$ as rings, then $A \otimes_\Z C \simeq B \otimes_\Z C$ as $C$-algebras (possibly via a different isomorphism). Let $\mathcal{I}$ be the set of evaluation-lattice permutations from Theorem~\ref{thm:erase}, and let $G = \Gal(K/\Q)$ act on $\mathcal{I}$ by transport of structure, $(\sigma \cdot P) = \pi_B(\sigma) P \pi_A(\sigma)^{-1}$. Then
+\[
+ \min_C \operatorname{rank} C \;=\; \min_{P \in \mathcal{I}} |GP|,
+\]
+where the minimum of the empty set is $\infty$. Whenever an erasing order exists, an optimal multiplier is realized by the maximal order $\OO_D$ of a subfield $D \subseteq K$.
+\end{thm}
+\begin{proof}
+Let $T$ be any order equipped with a ring homomorphism $\alpha \colon C \to T$. Counting ordinary ring homomorphisms into $T$ gives
+\begin{align*}
+ \#\operatorname{Hom}(A, T) \cdot \#\operatorname{Hom}(C, T)
+ &= \#\operatorname{Hom}(A \otimes_\Z C, T) \\
+ &= \#\operatorname{Hom}(B \otimes_\Z C, T)
+ = \#\operatorname{Hom}(B, T) \cdot \#\operatorname{Hom}(C, T).
+\end{align*}
+Because $\alpha \in \operatorname{Hom}(C, T)$, we have $\#\operatorname{Hom}(C, T) \ge 1$, so $\#\operatorname{Hom}(A, T) = \#\operatorname{Hom}(B, T)$. By the universal property of the tensor product, $\operatorname{Hom}_{C\text{-alg}}(A \otimes_\Z C, T) \cong \operatorname{Hom}(A, T)$ for the fixed $C$-algebra structure $\alpha$ on $T$, and similarly for $B$. Thus $\#\operatorname{Hom}_{C\text{-alg}}(A \otimes_\Z C, T) = \#\operatorname{Hom}_{C\text{-alg}}(B \otimes_\Z C, T)$ for every order $T$ with a $C$-algebra structure. Repeating the finite proper-image inclusion-exclusion proof of Theorem~\ref{thm:erase} with $T = B \otimes_\Z C$ and $C$-algebra homomorphisms (noting every intersection of proper $C$-subalgebra images contains the image of $C$ and is finite torsion-free with \'etale rational algebra) produces a surjective, hence bijective, $C$-algebra isomorphism $A \otimes_\Z C \xrightarrow{\sim} B \otimes_\Z C$.
+
+Choose any field factor $D$ of $C_\Q$ inside $\overline{\Q}$. The projection $C \to \OO_D$ lets us base-change the $C$-algebra isomorphism to an $\OO_D$-algebra isomorphism $A \otimes_\Z \OO_D \xrightarrow{\sim} B \otimes_\Z \OO_D$. Splitting over $KD$ yields a permutation matrix $P \in \mathcal{I}$ (using $K \cap \OO_{KD} = \OO_K$ as before) that is invariant under the restriction image of $\Gal(KD/D)$ in $G = \Gal(K/\Q)$, which is $\Gal(K / K \cap D)$. Hence the stabilizer $G_P$ contains $\Gal(K / K \cap D)$, so
+\[
+ |GP| = [G : G_P] \le [K \cap D : \Q] \le [D : \Q] \le \operatorname{rank} C.
+\]
+
+Conversely, given $P \in \mathcal{I}$, let $D = K^{G_P}$ be the fixed field of its stabilizer, so $[D : \Q] = |GP|$. For every $\sigma \in G_P$, the evaluation matrices satisfy $\sigma(U_A) = \pi_A(\sigma) U_A$ and $\sigma(U_B) = \pi_B(\sigma) U_B$, while $\sigma \cdot P = P$ means $\pi_B(\sigma) P = P \pi_A(\sigma)$. Therefore
+\[
+ \sigma\bigl(U_B^{-1} P U_A\bigr) = U_B^{-1} \pi_B(\sigma)^{-1} P \pi_A(\sigma) U_A = U_B^{-1} P U_A.
+\]
+Hence every entry of $U_B^{-1} P U_A$ and of its inverse lies in $K^{G_P} \cap \OO_K = \OO_D$, defining an $\OO_D$-algebra isomorphism $A \otimes_\Z \OO_D \xrightarrow{\sim} B \otimes_\Z \OO_D$ with $\operatorname{rank} \OO_D = |GP|$.
+\end{proof}
+
+For a simultaneous multiplier $C$ serving finitely many pairs $(A_i, B_i)$ (with separate isomorphisms permitted), taking a common splitting field $K$ yields the exact minimum rank $\min_{(P_i) \in \prod_i \mathcal{I}_i} |G \cdot (P_i)|$ under the diagonal Galois action.
+
+\subsection*{Effective division and root extraction for integral orders}
+
+\begin{cor}[Effective division and root extraction]\label{cor:orderroot}
+Given orders $A$ and $B$, there is an effective finite procedure listing up to isomorphism all orders $Y$ such that $A$ and $B \otimes_\Z Y$ become isomorphic after tensoring with some common order, together with the minimum erasing rank for each $Y$. Likewise, for any integer $r \ge 2$, an effective finite procedure lists all orders $Y$ such that $A$ and $Y^{\otimes r}$ become isomorphic after tensoring with a common order; all successful $Y$ are mutually equivalent under erasure.
+\end{cor}
+\begin{proof}
+Rank equality determines the candidate rank $m$ (or rules out solutions immediately). Because absolute discriminants survive erasure (\S11), any solution $Y$ must satisfy
+\[
+ |\disc A| = |\disc B|^m |\disc Y|^{\operatorname{rank} B}, \qquad |\disc A| = |\disc Y|^{r m^{r-1}}
+\]
+in the quotient and $r$-th root problems, respectively, pinning down $|\disc Y|$ as a positive integer (or ruling out solutions if the divisibility or exact power fails).
+
+To enumerate all orders $Y$ of rank $m$ with given $|\disc Y|$ effectively without an external field-table oracle, embed $Y$ into $\R^{r_1} \times \mathbb{C}^{r_2} \subset \mathbb{C}^m$ via its $m$ complex algebra embeddings (where $r_1 + 2r_2 = m$). Under the standard Euclidean metric on $\mathbb{C}^m$, the image of $Y$ is a full-rank lattice of real covolume $2^{-r_2} \sqrt{|\disc Y|} \le \sqrt{|\disc Y|}$. Every nonzero $y \in Y$ is a nonzero algebraic integer in at least one field factor of $Y_\Q$, so by the AM--GM inequality on the coordinates of that factor its Euclidean norm satisfies $\|y\| \ge 1$. Thus the first successive minimum satisfies $\lambda_1 \ge 1$. By Minkowski's second theorem, the $m$-th successive minimum obeys
+\[
+ \lambda_m \le \frac{2^m \operatorname{covol}(Y)}{\operatorname{vol}(B_m) \lambda_1^{m-1}} \le \frac{2^m \sqrt{|\disc Y|}}{\operatorname{vol}(B_m)} =: T,
+\]
+where $B_m$ is the Euclidean unit ball in $\R^m$. Hence $Y$ contains $m$ linearly independent elements $v_1, \ldots, v_m$ of norm at most $\lceil T \rceil$. Their evaluation matrix $V$ has $1 \le |\det V| \le \lceil T \rceil^m$ by Hadamard's inequality, so the sublattice $L_0 = \bigoplus_{i=1}^m \Z v_i \subseteq Y$ has index $h = [Y : L_0] \le \lceil T \rceil^m$. Since $\|v_i v_j\| \le \|v_i\| \|v_j\| \le \lceil T \rceil^2$, Cramer's rule and Hadamard's inequality bound every structure constant of $v_i v_j$ in the basis $\{v_k\}$ to lie in $h^{-1}\Z$ with absolute value at most $\lceil T \rceil^{m+1}$. Enumerating all finitely many such rational multiplication tables and all intermediate lattices $L_0 \subseteq Y \subseteq h^{-1} L_0$, checking associativity, commutativity, ring closure, existence of a unit, and the prescribed nonzero trace discriminant (which guarantees \'etale rational algebra), deduplicating via Galois-equivariant integral permutations, and applying Theorem~\ref{thm:hold} to each survivor completes the algorithm.
+
+For uniqueness of $r$-th roots up to erasure, suppose $Y_1^{\otimes r} \otimes C_1 \simeq A \otimes C_1$ and $Y_2^{\otimes r} \otimes C_2 \simeq A \otimes C_2$. Splitting $A, Y_1, Y_2, C_1, C_2$ over a common Galois ring of integers $R = \OO_E$ gives $(Y_{1, R})^{\otimes r} \simeq (Y_{2, R})^{\otimes r}$ as $R$-algebras by Theorem~\ref{thm:erase}. For every test algebra $T$ as in Theorem~\ref{thm:erase}, $\#\operatorname{Hom}_R(Y_{1, R}, T)^r = \#\operatorname{Hom}_R(Y_{2, R}, T)^r$; taking nonnegative real $r$-th roots equates the counts, and Lov\'asz's proper-image argument yields $Y_{1, R} \simeq Y_{2, R}$, so $Y_1$ and $Y_2$ are equivalent under erasure.
+\end{proof}
+
+\section{The expense of losing columns}\label{sec:digits}
+
+Let $b \ge 2$ be a fixed integer base and $\alpha \in \R$ a fixed algebraic irrational of degree $d$. At dyadic scale $j \ge 0$, set $m = 2^j$ and fold the first $m^2$ base-$b$ fractional digits of $\alpha$ into $m$ consecutive rows of length $m$. In base $2$, this is the balanced address cut of $2j$ bits (high bits as rows, low bits as columns). All ranks below are over $\Q$.
+
+\begin{thm}[A rate on almost every dyadic scale]\label{thm:rate}
+There exists $C = C(\alpha, b) > 0$ such that for every $k \ge 2$ and $D \ge 0$, at most
+\[
+ \exp\bigl\{C\bigl(k^2 \log(2k) + k \log(D + 2)\bigr)\bigr\}
+ \tag{D}\label{eq:bad}
+\]
+nonnegative integers $j$ fail the test that the first $k$ rows together with the row of ones are linearly independent over $\Q$ after \emph{any} $D$ or fewer adversarial column erasures (counting arrays with $m < k$ as failures). Consequently, for a sufficiently small $c = c(\alpha, b) > 0$ and a set of dyadic scales $j$ of natural density $1$, one may take simultaneously
+\[
+ k = \left\lfloor c \sqrt{\frac{\log j}{\log\log j}} \right\rfloor, \qquad
+ D = \left\lfloor \exp\bigl(c\sqrt{\log j \log\log j}\bigr) \right\rfloor.
+\]
+\end{thm}
+\begin{proof}
+Set $t = 2^{\lceil \log_2(2D + 2) \rceil}$, so $2D + 2 \le t < 4D + 4$. Ignore scales with $m < C_0 t k^3 \log(2k)$, where $C_0 = C_0(\alpha, b)$ will be chosen sufficiently large (these contribute at most $O(\log(tk))$ scales). Divide the $m$ columns into $t$ consecutive blocks of length $l = m/t \in \Z_{\ge 1}$. Since $D < t/2$, any choice of at most $D$ erased columns leaves at least one clean interval $u \in \{0, \ldots, t - 1\}$ completely untouched.
+
+If the first $k$ rows and the row of ones become linearly dependent after erasure, then they are dependent on the clean interval $u$. Taking a maximal independent subset of rows on interval $u$, adjoining one dependent row, selecting pivot columns, and clearing the corresponding minor by Cramer's rule produces a nonzero integral dependence $(c_0, c_1, \ldots, c_k) \in \Z^{k+1}$ with $|c_i| \le B := (b(k+1))^{k+1}$ (by Hadamard's bound on $(k+1)\times(k+1)$ matrices with entries in $\{0, \ldots, b-1\}$). At least one digit row has nonzero coefficient. There are at most $t (2B + 1)^{k+1}$ choices for the pair consisting of the clean interval index $u$ and the nonzero relation vector.
+
+Fix one such choice. Let $0 \le a_1 < a_2 < \cdots < a_h < kt$ be the distinct integers $u + tv$ for the $h \ge 1$ digit rows $v \in \{0, \ldots, k-1\}$ with nonzero coefficients, relabelled $c_1, \ldots, c_h$. Setting $P_l = \sum_{i=1}^h c_i b^{a_i l}$, the block-integer calculation of \S3 produces an integer $N_l$ such that
+\[
+ E_l = N_l - (b - 1) \alpha P_l
+\]
+satisfies $|E_l| \le O_b(kB) b^{-l} \le b^{-l/2}$ once $C_0$ is large enough that $O_b(kB) \le b^{l/2}$. On the other hand, dominance of the top power gives $P_l \neq 0$ and $|P_l| \le k B b^{a_h l} \le k B b^{kt l}$. Evaluating a primitive minimal polynomial of $\alpha$ at $N_l / ((b - 1) P_l)$ and bounding its derivative near $\alpha$ gives Liouville's lower bound $|E_l| \gg_{\alpha, b} |P_l|^{1-d}$, whence
+\[
+ b^{-C_1 k t l} \le |E_l| \le b^{-l/2}
+\]
+for a constant $C_1 = C_1(\alpha, b) \ge 1$. If $a_h = 0$ (so $h = 1$ and $P_l = c_1$), then $|E_l| \gg_{\alpha, b} B^{1-d}$, which contradicts $|E_l| \le b^{-l/2}$ for all retained scales. Hence $a_h \ge 1$.
+
+Apply the quantitative $p$-adic Subspace Theorem of Bugeaud and Evertse~\cite[Theorem~5.1]{be} to the vectors $\mathbf{x}_l = (N_l, b^{a_1 l}, \ldots, b^{a_h l}) \in \Z^{n}$ ($n = h + 1 \le k + 1$) with auxiliary parameter $\Psi = b^{ktl}$ (determined by the last coordinate since $a_h \ge 1$). At $v = \infty$, use the linear forms $L_{\infty, 0}(\mathbf{x}) = x_0 - (b - 1)\alpha \sum_{i=1}^h c_i x_i$ and $L_{\infty, i}(\mathbf{x}) = x_i$ ($1 \le i \le h$) with exponents $-1/(2kt)$ and $a_i/(kt)$; at each $p \mid b$, use the coordinate forms with exponents $0$ and $-a_i v_p(b) \log p / (kt \log b)$. Both determinants are $\pm 1$, the power exponents cancel across $S = \{\infty\} \cup \{p \mid b\}$ leaving exponent sum $-\varepsilon = -1/(2kt)$, and the forms have degree at most $d$ and inhomogeneous height $H = O_{\alpha, b}(B)$. Our lower cutoff $m \ge C_0 t k^3 \log(2k)$ ensures $\Psi > \max(2H, n^{2n/\varepsilon})$, so~\cite[Theorem~5.1]{be} covers all retained vectors $\mathbf{x}_l$ by at most $\exp(O_{\alpha, b}(k^2 + k\log(2kt)))$ proper rational subspaces of $\Q^n$.
+
+We now bound the number of scales $l$ contained in any single proper subspace. Take any $h + 1$ scales $l_0 < l_1 < \cdots < l_h$ with successive ratios $l_{i}/l_{i-1} \ge 4 C_1 k t + 4$, and form the $(h+1) \times (h+1)$ matrix whose $i$-th row ($0 \le i \le h$) is $\mathbf{x}_{l_i}$. Subtracting $(b - 1)\alpha \sum_{q=1}^h c_q$ times column $q$ from column $0$ leaves the determinant unchanged and replaces column $0$ by $(E_{l_0}, \ldots, E_{l_h})^\top$. Expand the determinant over permutations $\sigma \in S_{\{0, \ldots, h\}}$, setting $a_0 = 0$: the $\sigma$-term has magnitude $|E_{l_{\sigma(0)}}| \cdot b^{\sum_{q=0}^h a_q l_{\sigma(q)}}$. Since $0 = a_0 \le a_1 < \cdots < a_h$ and $l_0 < l_1 < \cdots < l_h$, the rearrangement inequality gives $\sum_{q=0}^h a_q l_{\sigma(q)} \le \sum_{q=0}^h a_q l_q$ for every $\sigma$:
+\begin{itemize}
+\item If $\sigma(0) \ge 1$, then $|E_{l_{\sigma(0)}}| / |E_{l_0}| \le b^{-l_1/2 + C_1 k t l_0} \le b^{-(C_1 k t + 2) l_0}$, while the power product does not increase.
+\item If $\sigma(0) = 0$ and $\sigma \neq \mathrm{id}$, then $\sigma$ restricts to a non-identity permutation on $\{1, \ldots, h\}$ where both $a_1 < \cdots < a_h$ and $l_1 < \cdots < l_h$ are strictly increasing; hence $\sigma$ has an inversion $1 \le p < q \le h$ with $\sigma(p) > \sigma(q)$, which reduces $\sum_{q=1}^h a_q l_{\sigma(q)}$ below the identity sum by at least $(a_q - a_p)(l_{\sigma(p)} - l_{\sigma(q)}) \ge l_2 - l_1 \ge l_0$.
+\end{itemize}
+For sufficiently large $C_0$, $b^{l_0} > (h + 1)!$, so the diagonal term strictly dominates the sum of all other $(h+1)! - 1$ terms and the determinant is nonzero. Consequently, no proper subspace can contain more than $h$ dyadic exponents $j$ in the same residue class modulo $\lceil \log_2(4 C_1 k t + 4) \rceil$. Multiplying the number of interval-relation choices, the number of exceptional subspaces, the modulus, and $h$ (and adding the omitted small scales) yields~\eqref{eq:bad}.
+
+Finally, on each dyadic interval $J \le j < 2J$, evaluating~\eqref{eq:bad} at the largest values of $k$ and $D$ achieved on $[J, 2J)$ gives at most $O(J^{1/2})$ bad scales when $c$ is small enough that $2 C c^2 < 1/2$. Summing over dyadic intervals shows that the set of good scales has natural density $1$.
+\end{proof}
+
+Disjoint surviving pivot minors also yield a spectral tail bound: if deleting any $D$ columns leaves rank $k$ on the unaugmented $k$ rows, greedily extracting $\lfloor D/k \rfloor + 1$ disjoint invertible $k \times k$ minors (each having least singular value at least $(kb)^{1-k}$) shows that the squared $k$-th singular value of the normalized array is at least $(\lfloor D/k \rfloor + 1)(kb)^{2-2k} / (b^2 m^2)$, which tends to zero at the parameters of Theorem~\ref{thm:rate} and does not yield positive entropy density.
+
+\subsection*{Discrete tomography and a change of base}
+Index the $2^j$ bits of an integer $a \in \{0, \ldots, 2^{2^j} - 1\}$ (least significant bit first, zero-padded) by binary addresses $x \in \F_2^j$. For a chosen set of nonzero directions $v \in \F_2^j$, reveal every ordinary integer pair sum $a_x + a_{x+v}$ indexed by the unordered pair $\{x, x+v\}$.
+
+\begin{prop}[The blind spot and a change of base]\label{prop:shadow}
+There exists an ambiguous pair of distinct $2^j$-bit arrays with identical pair sums in the chosen directions if and only if no odd number of chosen directions sums to zero in $\F_2^j$. If the directions span a subspace of dimension $h$, any ambiguous pair differs in at least $2^h$ bits, and this bound is sharp. For the $j \ge 1$ standard coordinate directions, the unique ambiguous unordered pair consists of the even and odd digit-parity masks, and a single ordinary base-eight digit sum distinguishes them for \emph{every} $j \ge 1$.
+\end{prop}
+\begin{proof}
+Let $\delta_x = a_x - a'_x \in \{-1, 0, 1\}$. Equality of all pair sums means $\delta_{x+v} = -\delta_x$ for every $x \in \F_2^j$ and every chosen direction $v$. Thus $\delta$ is determined on each coset of the span $W$ of the chosen directions by its value at one point, reversing sign at each step. An odd linear relation $\sum_{r=1}^{2t+1} v_r = 0$ forces $\delta_x = (-1)^{2t+1} \delta_x = -\delta_x$, hence $\delta \equiv 0$. Conversely, if no odd sum vanishes, there exists a linear functional $\varphi \colon W \to \F_2$ taking value $1$ on every chosen direction; setting $\delta_x = (-1)^{\varphi(x)}$ on one coset of $W$ and $0$ elsewhere defines two distinct binary arrays differing on all $2^h$ points of that coset with identical pair sums.
+
+For the $j$ coordinate directions, $W = \F_2^j$ and $\varphi(x) = \operatorname{popcount}(x) \bmod 2$ is unique, so the unique ambiguous unordered pair consists of the two complementary parity masks. Their integer difference (up to sign) is
+\[
+ \sum_{x=0}^{2^j - 1} (-1)^{\operatorname{popcount}(x)} 2^x
+ = \prod_{i=0}^{j-1} \bigl(1 - 2^{2^i}\bigr).
+\]
+Because $2$ has multiplicative order $3$ modulo $7$ and $2^i$ is never divisible by $3$, we have $2^{2^i} \equiv 2$ or $4 \pmod 7$ for every $i \ge 0$, so $7 \nmid (1 - 2^{2^i})$. Since $7$ is prime, the product is nonzero modulo $7$. Because $8 \equiv 1 \pmod 7$, the ordinary base-$8$ digit sum of any nonnegative integer agrees with the integer modulo $7$, separating the two masks for every $j \ge 1$.
+\end{proof}
+
+\section{A prime inventory with a computational obstruction}\label{sec:inventory}
+
+Now allow overlapping ramification in the setting of \S1. Let $V \subseteq \F_2^N$ be an $n$-dimensional binary linear code ($n \ge 2$) supported on $N$ distinct primes $p_1, \ldots, p_N \equiv 1 \pmod 4$, with no coordinate identically zero on $V$. Each codeword $v \in V$ encodes the squarefree radicand $d(v) = \prod_{v_p = 1} p$, and every basis $\mathcal{B}$ of $V$ defines a product order $A_{\mathcal{B}} = \bigotimes_{v \in \mathcal{B}} \OO_{\Q(\sqrt{d(v)})}$ inside the multiquadratic field $K$ of $V$. Write $w_p(\mathcal{B}) = \#\{v \in \mathcal{B} : v_p = 1\}$.
+
+\begin{prop}[The cheapest inventory]\label{prop:code}
+For every basis $\mathcal{B}$ of $V$, the index in $\OO_K$ is
+\[
+ [\OO_K : A_{\mathcal{B}}] = \prod_p p^{\,2^{n-2}(w_p(\mathcal{B}) - 1)}.
+\]
+The minimizing unordered basis is unique. Computing it from a binary generator matrix and the list of primes is NP-hard under polynomial-time oracle reductions, even when all primes are polynomially bounded. If a parity-check matrix of $V$ has rank $h = N - n$, the minimizing basis can be found in time $2^h \operatorname{poly}(N, \sum \log p)$.
+\end{prop}
+\begin{proof}
+By the conductor-discriminant formula, $\disc(\OO_K)$ is the product of the discriminants of the $2^n - 1$ nontrivial quadratic characters indexed by $V \setminus \{0\}$. Every active coordinate $p$ takes value $1$ on exactly $2^{n-1}$ codewords in $V$ (since the coordinate functional is nonzero on $V$), and no prime outside the support (including $2$) ramifies because all radicands are odd and $\equiv 1 \pmod 4$. Hence $\disc(\OO_K) = \prod_p p^{2^{n-1}}$. As in \S1, $\disc(A_{\mathcal{B}}) = \prod_{v \in \mathcal{B}} d(v)^{2^{n-1}} = \prod_p p^{2^{n-1} w_p(\mathcal{B})}$; dividing and taking square roots yields the index formula.
+
+Minimizing $[\OO_K : A_{\mathcal{B}}]$ is equivalent to minimizing $\prod_{v \in \mathcal{B}} d(v)$ (equivalently $\sum_{v \in \mathcal{B}} \log d(v)$). Because unique prime factorization makes all $d(v)$ pairwise distinct, the standard greedy matroid algorithm---scanning $V \setminus \{0\}$ in increasing order of $d(v)$ and retaining each vector independent of those already selected---produces the unique optimal unordered basis (at every cutoff it attains the full rank of available vectors, hence dominates every rival basis coordinate by coordinate when sorted).
+
+For NP-hardness, start from an arbitrary instance of binary minimum-distance decoding (NP-hard by Vardy's theorem~\cite{vardy}) on $N$ active coordinates with dimension at least $2$. Replicate each coordinate $M = N^3$ times into identical bits, obtaining a code of length $NM$ and the same dimension. Assign the first $NM$ primes $\equiv 1 \pmod 4$ in $M$ consecutive rounds of $N$ primes, $p_{r,1} < \cdots < p_{r,N} < p_{r+1,1}$, assigning $p_{r,u}$ to the $r$-th copy of coordinate $u$. By the prime number theorem for arithmetic progressions, $p_{M, N} = O(NM \log(NM)) = O(N^4 \log N)$, so these primes are polynomially bounded and sieved in polynomial time. For any two original coordinates $u, v \in \{1, \ldots, N\}$, telescoping within-round differences gives
+\[
+ \sum_{r=1}^M \log p_{r, u} - \sum_{r=1}^M \log p_{r, v}
+ \le \sum_{r=1}^M (\log p_{r, N} - \log p_{r, 1})
+ \le \log p_{M, N} - \log p_{1, 1} < \log p_{M, N},
+\]
+whereas every coordinate contributes at least $M \log 5 = N^3 \log 5$. For all sufficiently large $N$, we have $N \log p_{M, N} < M \log 5$, so any codeword of Hamming weight $w + 1$ has strictly larger product $d(v)$ than any codeword of weight $w$ (small $N$ are handled directly). Hence the first vector of the unique greedy minimizing basis is a minimum-weight nonzero codeword of the original code.
+
+For the FPT algorithm in parity-check rank $h$, maintain the current greedy partial basis $S$ (initially empty). To find the smallest $d(v)$ outside $\operatorname{span}(S)$, compute a basis $\psi_1, \ldots, \psi_{n - |S|}$ of linear functionals on $\F_2^N$ vanishing on $\operatorname{span}(S)$; any $v \in V \setminus \operatorname{span}(S)$ satisfies $\psi_j(v) = 1$ for at least one $j$. For each $j$, append $\psi_j(v) = 1$ to the $h$ parity checks $H v = 0$ (total $h + 1$ checks, hence $2^{h+1}$ syndromes) and run dynamic programming over the $N$ coordinates, keeping for each syndrome the minimum product $d(v)$ achieved so far and its predecessor. Because multiplying by a positive prime preserves order, omitting or taking each coordinate is optimal. Taking the minimum over $j$ yields the next greedy basis element in $O(2^h \operatorname{poly})$ bit operations.
+\end{proof}
+
+\begin{thm}[Recovering the code from prices alone]\label{thm:prices}
+The unordered multiset (or even the underlying set) of all basis indices $[\OO_K : A_{\mathcal{B}}]$ as $\mathcal{B}$ ranges over bases of $V$, with $n$ known, uniquely determines the binary linear code $V$.
+\end{thm}
+\begin{proof}
+Every active coordinate functional $\ell_p \colon V \to \F_2$ is nonzero; since $n \ge 2$, extending a vector with $\ell_p(v) = 1$ and a vector with $\ell_p(v') = 0$ to a basis and replacing $v'$ by $v + v'$ yields a basis with $w_p = 2$, so every active prime $p$ divides at least one index. For each index, its $p$-adic valuation divided by $2^{n-2}$ plus $1$ recovers the weight vector $(w_p(\mathcal{B}))_p$.
+
+Two active coordinates $p, q$ define the same functional on $V$ if and only if $w_p(\mathcal{B}) = w_q(\mathcal{B})$ for every basis $\mathcal{B}$: indeed, if $\ell_p \neq \ell_q$ are both nonzero, they are linearly independent over $\F_2$, so there exist $u_1, u_2 \in V$ with $(\ell_p, \ell_q)(u_1) = (1, 0)$ and $(\ell_p, \ell_q)(u_2) = (0, 1)$; extending $\{u_1, u_2\}$ to a basis $\mathcal{B}$ and replacing $u_2$ by $u_1 + u_2$ produces a basis with $w_p = 2$ and $w_q = 1$. Retain one representative per equivalence class of identical coordinates.
+
+A subset $I$ of distinct representative functionals is linearly independent in $V^*$ if and only if there exists a basis $\mathcal{B}$ with $w_p(\mathcal{B}) = 1$ for every $p \in I$: if $\{\ell_p : p \in I\}$ is linearly independent, extending it to a basis of $V^*$ and taking the dual basis $\mathcal{B}$ of $V$ gives $w_p(\mathcal{B}) = 1$ for all $p \in I$; conversely, if $w_p(\mathcal{B}) = 1$ for all $p \in I$, then each $\ell_p$ ($p \in I$) is a standard dual basis vector with respect to $\mathcal{B}$, and since the $\ell_p$ are distinct they are distinct dual basis vectors, hence linearly independent. Thus the set of index vectors recovers the exact family of independent sets, hence all circuits (minimal dependent sets) of the representable binary matroid. Over $\F_2$, the indicator vector of every circuit is a linear relation in $V^\perp$, and the circuits span $V^\perp$ (inductively subtract a circuit contained in the support of any nonzero relation). Restoring the duplicated coordinates recovers $V^\perp$, hence $V$.
+\end{proof}
+
+\subsection*{The first wrong Euler factor}
+For finite permutations with cardinality as height and Cartesian product as multiplication, the formal Dirichlet series of isomorphism types is $\sum_{n \ge 1} p(n) n^{-s}$, where $p(n)$ is the partition function, while the formal Euler product over indecomposable nonunits counts unordered factorizations. At $n = 4$, the two distinct products $C_2^2$ and $C_2 (2C_1)$ both equal $2C_2$, so the Euler product coefficient is $6$ against $p(4) = 5$. Neither series has a real half-plane of absolute convergence: choosing arbitrary subsets of parts $\{2, \ldots, k\}$ and padding with $1$-cycles gives at least $2^{k-1}$ partitions of $k(k+1)/2$ (and similarly at prime heights, forcing superpolynomial growth in $n$ of indecomposables).
+
+\section{The exact cost of a fractional copy}\label{sec:fraction}
+Write $X^{[d]}$ for the finite Frobenius set $X$ with its permutation replaced by its $d$-th power, and $Y^r$ for the $r$-fold Cartesian power. We seek the smallest nonempty $Z$ such that
+\[
+ X \times Z \simeq Y^r \times Z
+\]
+for some finite Frobenius set $Y$. Even when $X^{[d]}$ has an $r$-th root $W$, that root must lift to $W = Y^{[d]}$ for an original-clock permutation $Y$. Compare~\cite{dress, fds}.
+
+\begin{thm}[Restriction and lifting]\label{thm:lift}
+Let $X$ be a nonempty finite Frobenius set of permutation order $L$ and cardinality $a^r$ ($r \ge 2$). For each positive divisor $d \mid L$, test whether $X^{[d]}$ admits an exact $r$-th root $W$ by Proposition~8.1; discard $d$ if none exists. When $W$ exists with $c_j$ cycles of length $j$, require additionally that
+\[
+ d_j := \prod_{p \mid j} p^{v_p(d)} \quad\text{divides } c_j \quad\text{for every } j \ge 1.
+\]
+The least surviving divisor $d \mid L$ is the minimum possible cardinality $|Z|$, attained by $Z = C_d$. If $|X|$ is not an $r$-th power, no such $Z$ and $Y$ exist.
+\end{thm}
+\begin{proof}
+Cardinality forces $|X| = |Y|^r$, so non-$r$-th powers are impossible. If $Z$ contains an $e$-cycle, then $F_{em}(Z) \ge e > 0$ for every $m \ge 1$, so $X \times Z \simeq Y^r \times Z$ forces $F_{em}(X) = F_{em}(Y)^r$ for all $m \ge 1$, equivalently $X^{[e]} \simeq (Y^{[e]})^r$. Conversely, $X^{[e]} \simeq (Y^{[e]})^r$ implies $X \times C_e \simeq Y^r \times C_e$.
+
+We characterize when a finite permutation $W$ is isomorphic to $Y^{[e]}$ for some $Y$. Under the $e$-th power, a single $m$-cycle splits into $k = \gcd(m, e)$ cycles of length $j = m/k$. Thus an original cycle produces $k$ cycles of length $j$ if and only if $k \mid e$ and $\gcd(j, e/k) = 1$. Factoring into primes, $k \mid e$ and $\gcd(j, e/k) = 1$ hold if and only if $v_p(k) = v_p(e)$ for every prime $p \mid j$ and $0 \le v_p(k) \le v_p(e)$ for every prime $p \nmid j$, i.e., if and only if $d_j(e) := \prod_{p \mid j} p^{v_p(e)}$ divides $k$ and $k \mid e$. Grouping the $c_j$ cycles of length $j$ in $W$ into batches of size $d_j(e)$ (each lifted to a single $(j \cdot d_j(e))$-cycle) is therefore possible if and only if $d_j(e) \mid c_j$ for every $j \ge 1$.
+
+Now set $d = \gcd(e, L) \le e \le |Z|$. Because $X$ has order $L$, $F_{em}(X) = F_{\gcd(em, L)}(X) = F_{\gcd(dm, L)}(X) = F_{dm}(X)$ for all $m \ge 1$, so $X^{[d]} \simeq X^{[e]}$ has the exact same unique $r$-th root $W$. Since $d \mid e$, we have $d_j(d) \mid d_j(e)$ for every $j$, so $d_j(d) \mid c_j$ still holds. Thus $d$ survives the test and $d \le |Z|$. Conversely, any surviving $d \mid L$ lifts $W$ to a $Y$ with $X \times C_d \simeq Y^r \times C_d$. Finally, $d = L$ always survives because $X^{[L]} = a^r C_1$ has root $W = a C_1$ with $d_1(L) = 1 \mid a$.
+\end{proof}
+
+For $X = C_{p^2}$ (size $p^2$), at $d = p$ the restriction $X^{[p]} = p C_p$ has root $W = C_p$, which fails the lifting test $p \mid 1$; hence the least auxiliary size is $p^2$ (whereas $X = p^2 C_{p^2}$ lifts at $d = p$). For a positive rational exponent $u/v$ in lowest terms, the same algorithm applies to $X^u \times Z \simeq Y^v \times Z$.
+
+\section{What can a handle remember?}\label{sec:handle}
+
+Consider the split rank-$2$ order
+\[
+ R_s = \{(a, b) \in \Z^2 : a \equiv b \pmod s\}, \qquad \epsilon_s(a, b) = \frac{b - a}{s}.
+\]
+In the basis $1, x = (0, s)$ we have $x^2 = sx$, and $\epsilon_s$ reads the $x$-coefficient. The handle $H = 2x - s$ has split values $(-s, s)$, matrix $\left(\begin{smallmatrix} -s & 0 \\ 2 & s \end{smallmatrix}\right)$, square $H^2 = s^2 I$, and Smith invariants $(1, s^2)$ for odd $s$. In rank $4$, compare $R_p \otimes_\Z R_p$ and $R_{p^2} \times R_{p^2}$ for an odd prime $p$ (with product and sum functionals, respectively): both have identical closed-surface invariants ($Z_{2m} = 0$, $Z_{2m+1} = 4 p^{4m}$), yet their handles have distinct Smith invariants $(1, p^2, p^2, p^4)$ versus $(1, 1, p^4, p^4)$. Even all handle powers still miss a permanent global distinction.
+
+\begin{thm}[All powers can miss a permanent distinction]\label{thm:holes}
+For any two distinct odd primes $p$ and $q$, there exist split rank-$4$ integral orders $R_1$ and $R_2$ with perfect Frobenius functionals that are isomorphic as Frobenius algebras locally at every place, have identical closed-surface invariants and identical Smith invariants for every handle power $H^k$ ($k \ge 1$), and cannot be identified even after tensoring with any nonzero-rank order $C$.
+\end{thm}
+\begin{proof}
+Define two suborders of $\Z^4$ by
+\begin{align*}
+ R_1 &= \{a \in \Z^4 : a_1 \equiv a_2,\, a_3 \equiv a_4 \pmod{pq}\}, \\
+ R_2 &= \{a \in \Z^4 : a_1 \equiv a_2,\, a_3 \equiv a_4 \pmod p;\ a_1 \equiv a_4,\, a_3 \equiv a_2 \pmod q\},
+\end{align*}
+both equipped with the linear functional $\epsilon(a) = (a_1 - a_2 + a_3 - a_4)/(pq)$. Note that $\epsilon$ is integral on both $R_1$ and $R_2$ because $a_1 - a_2 + a_3 - a_4 \equiv 0$ modulo $p$ and modulo $q$ (writing $(a_1 - a_4) + (a_3 - a_2)$ at $q$ for $R_2$). At $p$, both $R_1 \otimes \Z_p$ and $R_2 \otimes \Z_p$ equal $R_p \times R_p$ with $\epsilon = q^{-1}(\epsilon_p \oplus \epsilon_p)$, a unit multiple of a perfect Frobenius pairing. At $q$, swapping coordinates $2$ and $4$ defines a Frobenius isomorphism $(R_2 \otimes \Z_q, \epsilon) \xrightarrow{\sim} (R_1 \otimes \Z_q, \epsilon)$. At every prime $\ell \nmid pq$ (and over $\R$), both orders equal $\Z_\ell^4$ with diagonal unit-weight pairing $\epsilon$. Hence $(R_1, \epsilon)$ and $(R_2, \epsilon)$ are integrally perfect Frobenius algebras and locally isomorphic at every place.
+
+Because $R_1$ and $R_2$ are locally isomorphic as Frobenius algebras everywhere, the determinantal ideals of every handle power $H^k$ coincide at every prime, forcing identical Smith invariants for all $k \ge 1$; over $\Q$, both handles equal $(pq, -pq, pq, -pq)$ with identical closed-surface invariants. However, an idempotent $e \in \Z^4$ has coordinates in $\{0, 1\}$, and since $p, q \ge 3$, congruence modulo $p$ or $q$ among elements of $\{0, 1\}$ forces equality. Thus $R_1$ has exactly $4$ idempotents: $(0,0,0,0)$, $(1,1,0,0)$, $(0,0,1,1)$, and $(1,1,1,1)$, whereas $R_2$ forces $e_1 = e_2 = e_3 = e_4$ and has only $2$ idempotents. Hence $R_1 \not\simeq R_2$. Since $(R_1)_\Q \simeq (R_2)_\Q \simeq \Q^4$ are split over $\Q$, Theorem~\ref{thm:erase} implies that $R_1 \otimes_\Z C \not\simeq R_2 \otimes_\Z C$ for every nonzero-rank order $C$.
+\end{proof}
+
+\section{Counting the first meetings}\label{sec:meeting}
+
+Let $A(t) = \#\{0 \le r \le t : \gcd(\binom{t}{r}, 6) = 1\}$ count the passing first-contact choices of \S2. By Lucas's theorem, $\gcd(\binom{t}{r}, 6) = 1$ holds if and only if every base-$2$ digit of $r$ is at most the corresponding base-$2$ digit of $t$, and every base-$3$ digit of $r$ is at most the corresponding base-$3$ digit of $t$. For fixed $r$, writing $r_{p, i}$ for the $i$-th base-$p$ digit of $r$ and setting
+\[
+ \delta_p(r) = \prod_{i \ge 0} \Bigl(1 - \frac{r_{p, i}}{p}\Bigr),
+\]
+the Chinese remainder theorem implies that the natural density of $t \in \N$ dominating $r$ in bases $2$ and $3$ is exactly $\delta_2(r) \delta_3(r)$, periodic modulo $2^a 3^b$ once $r < 2^a$ and $r < 3^b$.
+
+\begin{prop}[There are polynomially many meetings on average]
+For all integers $N \ge 2$,
+\[
+ N^{1 + \eta} \ll \sum_{t < N} A(t) \ll N^{\log_2 3}, \qquad
+ \eta = \frac{1}{2} \left( \frac{1}{2} - \frac{\log(9/2)}{3 \log 3} \right) > 0.
+\]
+\end{prop}
+\begin{proof}
+First verify $\eta > 0$: $\frac{1}{2} > \frac{\log(9/2)}{3\log 3} \iff \frac{3}{2}\log 3 > \log(9/2) \iff 3^3 > (9/2)^2 \iff 27 > 81/4 = 20.25$ (numerically $\eta \approx 0.02183$).
+
+For the lower bound, assume $N \ge 12$ (small $N$ are absorbed in the implied constant) and set $R = \lfloor \sqrt{N/12} \rfloor \ge 1$. Let $2^a$ and $3^b$ be the smallest powers of $2$ and $3$ with $2^a \ge R$ and $3^b \ge R$, so $2^a < 2R$, $3^b < 3R$, and $P := 2^a 3^b < 6 R^2 \le N/2$. For every $0 \le r < R$, digit domination forces $t \ge r$, and the interval $[0, N)$ contains $\lfloor N/P \rfloor \ge N/(2P)$ complete periods of length $P$, each contributing $P \delta_2(r) \delta_3(r)$ valid values of $t$. Hence
+\[
+ \sum_{t < N} A(t) \ge \frac{N}{2} \sum_{r = 0}^{R - 1} \delta_2(r) \delta_3(r).
+\]
+By the AM--GM inequality,
+\[
+ \frac{1}{R} \sum_{r = 0}^{R - 1} \delta_2(r) \delta_3(r)
+ \ge \exp\left( \frac{1}{R} \sum_{r = 0}^{R - 1} \bigl(\log \delta_2(r) + \log \delta_3(r)\bigr) \right).
+\]
+For each $p \in \{2, 3\}$ and each digit position $i$, the function $d \mapsto \log(1 - d/p)$ is strictly decreasing on $\{0, \ldots, p - 1\}$. As $r$ runs over $\{0, \ldots, R - 1\}$, its $i$-th base-$p$ digit consists of complete cycles through $\{0, \ldots, p - 1\}$ followed by a possibly incomplete initial segment biased toward smaller digits; hence the average of $\log(1 - r_{p, i}/p)$ over $0 \le r < R$ is at least the full-cycle mean $\frac{1}{p}\sum_{d=0}^{p-1} \log(1 - d/p)$, which equals $-\frac{1}{2}\log 2$ for $p = 2$ and $\frac{1}{3}\log(2/9) = -\frac{1}{3}\log(9/2)$ for $p = 3$. Summing over $a$ binary digits and $b$ ternary digits yields
+\[
+ \sum_{r = 0}^{R - 1} \delta_2(r) \delta_3(r) \ge R \cdot 2^{-a/2} (9/2)^{-b/3}
+ \gg R^{1 - \frac{1}{2} - \frac{\log(9/2)}{3 \log 3}}
+ = R^{2\eta} \gg N^\eta,
+\]
+proving $\sum_{t < N} A(t) \gg N^{1 + \eta}$.
+
+For the upper bound, drop the ternary condition: at each binary digit position, the pair $(r_{2, i}, t_{2, i})$ has only $3$ legal choices $(0, 0), (0, 1), (1, 1)$. For $N \le 2^m$, there are at most $3^m$ pairs $(r, t)$ with $0 \le r \le t < 2^m$, giving $\sum_{t < N} A(t) \le 3^{\lceil \log_2 N \rceil} \le 3 N^{\log_2 3}$.
+\end{proof}
+
+\subsection*{A cone that explodes at positive precision}
+Let an impulse evolve in two dimensions by the Laurent polynomial $1 + X + 2^a Y$ ($a \ge 1$). At $(i, j)$ in the integral triangle $i, j \ge 0$, $i + j \le t$, the binary valuation is $aj + v_2\binom{t}{j} + v_2\binom{t-j}{i}$, with the binomial valuations lying in $[0, 2\log_2(t+1)]$. For any positive precision rate $\lambda > 0$, the scaled $2$-visible sites converge in Hausdorff distance to the triangle clipped by $ay \le \lambda$, whereas at fixed finite precision $2^K$ all transverse positions remain bounded (and for $a \ge K$ the dynamics coincides identically with $1 + X$ modulo $2^K$). Modulo $3$, the coefficient $2^a$ is a unit and any positive precision rate reveals the full triangle. Finally, if a lossless reversible register must record both the leftmost binary amplitude $3^t u \pmod{2^k}$ and the rightmost ternary amplitude $2^t u \pmod{3^\ell}$ for an unknown initial impulse $u$, the Chinese remainder theorem forces at least $2^k 3^\ell$ distinguishable states.
+
+
+\section{Can a collision invent place value?}\label{sec:radix}
+
+Remove the numerical values from the letters in \S5. The two alphabets can still be tracked through the collision, and we first assume each alphabet carries a distinguished origin $0$. We seek real (or field-valued) functions $f, g$ vanishing at these origins, together with unknown positive multipliers $P, Q$, such that
+\[
+ f(a) + P g(b) = g(c) + Q f(d)
+\]
+on the supplied collision table $(a, b) \mapsto (c, d)$. Linearizing the problem by introducing separate functions $G(b)$ and $F(d)$ for the high positions yields an exact rigidity theorem.
+
+\begin{thm}[Two coprime species recover the arithmetic]\label{thm:radix}
+Let $p, q \ge 2$ be coprime integers, and let $K$ be any field. Consider the homogeneous linear system for functions $f, F \colon \{0, \ldots, p-1\} \to K$ and $g, G \colon \{0, \ldots, q-1\} \to K$ vanishing at $0$ and satisfying
+\[
+ f(a) + G(b) = g(c) + F(d)
+\]
+whenever $a + pb = c + qd$ ($0 \le a, d < p$; $0 \le b, c < q$). The solution space has dimension $1$, spanned by the ordinary place-value solution $f(a) = a$, $g(c) = c$, $G(b) = pb$, and $F(d) = qd$. Consequently, over $\R$ (or any field of characteristic $0$), every nonzero solution of $f(a) + P g(b) = g(c) + Q f(d)$ forces $P = p$, $Q = q$, and ordinary digits up to one common scale. If the zero-origin normalizations are removed, the solution space gains exactly three additive degrees of freedom (four constants subject to $f(0) + G(0) = g(0) + F(0)$).
+\end{thm}
+\begin{proof}
+Index the table rows by $n = a + pb = c + qd \in \{0, \ldots, pq - 1\}$. Whenever $n < pq - 1$ has $a = n \bmod p < p - 1$ and $c = n \bmod q < q - 1$, stepping from $n$ to $n + 1$ preserves both $b = \lfloor n/p \rfloor$ and $d = \lfloor n/q \rfloor$ while advancing $a \mapsto a + 1$ and $c \mapsto c + 1$. Subtracting the equation at $n$ from the equation at $n + 1$ gives
+\[
+ f(a + 1) - f(a) = g(c + 1) - g(c).
+\]
+Because $\gcd(p, q) = 1$, the Chinese remainder theorem guarantees that every pair $(a, c)$ with $0 \le a < p - 1$ and $0 \le c < q - 1$ occurs as $(n \bmod p, n \bmod q)$ for a unique $n \in \{0, \ldots, pq - 1\}$ (and necessarily $n < pq - 1$ since $a < p - 1$ and $c < q - 1$). Therefore all first differences $f(a + 1) - f(a)$ and $g(c + 1) - g(c)$ equal a single constant $s \in K$. Since $f(0) = g(0) = 0$, we obtain $f(a) = s a$ and $g(c) = s c$.
+
+Set $\widetilde{G}(b) = G(b) - s p b$ and $\widetilde{F}(d) = F(d) - s q d$. Subtracting $s(a + pb) = s(c + qd)$ from the collision equation leaves
+\[
+ \widetilde{G}(\lfloor n/p \rfloor) = \widetilde{F}(\lfloor n/q \rfloor) \qquad (0 \le n \le pq - 1).
+\]
+For every $0 \le n < pq - 1$, at most one of $p$ and $q$ can divide $n + 1$ (since $1 \le n + 1 \le pq - 1$ and $\gcd(p, q) = 1$). Hence stepping from $n$ to $n + 1$ leaves either $\lfloor n/p \rfloor$ or $\lfloor n/q \rfloor$ unchanged, so the common value $\widetilde{G}(\lfloor n/p \rfloor) = \widetilde{F}(\lfloor n/q \rfloor)$ is constant across all $n \in \{0, \ldots, pq - 1\}$. Evaluating at $n = 0$ gives $\widetilde{G}(0) = G(0) = 0$, hence $\widetilde{G} \equiv 0$ and $\widetilde{F} \equiv 0$, i.e., $G(b) = s p b$ and $F(d) = s q d$.
+
+For the nonlinear problem $G(b) = P g(b)$ and $F(d) = Q f(d)$ with $s \neq 0$ in characteristic $0$, evaluating at $b = 1$ and $d = 1$ forces $P = p$ and $Q = q$. Without the origin normalizations, replacing $f, g, G, F$ by $f - f(0), g - g(0), G - G(0), F - F(0)$ reduces immediately to the normalized case subject to the single linear relation $f(0) + G(0) = g(0) + F(0)$.
+\end{proof}
+
+By contrast, when $p = q$, any injective normalized labelling $f = g$ with any $P = Q > 0$ satisfies the collision table, while the bare swap $(a, b) \mapsto (b, a)$ forces $P = Q = 1$.
+
+\section{One index through two media}\label{sec:optics}
+
+On a fixed finite connected undirected graph with positive edge lengths $l_e$, let $Y$ be a tensor product of shared diagonal indices of dimensions $d_I \ge 2$ on named nonempty subsets $I$ of vertices (placing a trivial leg at unused sites). At block length $n$, a resource allocation is a capacity vector $(c_e(n))_e \ge 0$ charged at total cost $\sum_e l_e c_e(n)$. In each of $2^{o(n)}$ summands, take a tensor product of edge wires of dimensions at most $2^{c_e(n)}$ and apply arbitrary local complex linear maps at the vertices; sum these summands to form $Z_n$. Assume in the output bases that
+\[
+ Y^{\otimes n} = Z_n + G_n + L_n, \qquad Z_n \in 2^{-b_n}\Z, \quad G_n \in 2^{q_n}\Z
+\]
+entrywise, with integers $b_n \ge 0$, $q_n \ge 1$, $b_n / q_n \to 0$, and $\|L_n\|_F / \|Y\|_F^n \to 0$.
+
+\begin{prop}[All planar comparisons with one allowance]\label{prop:cuts}
+Assume the planar two-error arithmetic tensor lower bound~\cite[Corollary following the planar two-error theorem]{atg}. Let $\{f_i\}$ be any finite collection of planar placements of the vertex set into $\R^2$ and $\lambda_i \ge 0$ weights satisfying $\sum_i \lambda_i \|f_i(v) - f_i(w)\|_2 \le l_{vw}$ on every edge $vw$. Then the limiting inferior cost per copy satisfies
+\[
+ \liminf_{n \to \infty} \frac{1}{n} \sum_e l_e c_e(n) \;\ge\; \sum_i \lambda_i \sum_I \Delta(f_i(I)) \log_2 d_I,
+\]
+where $\Delta(S)$ is the half-perimeter of the convex hull of $S \subset \R^2$ (for a segment, its length). Moreover, the supremum of the right-hand side over all feasible weighted planar placements equals the exact finite cut-packing linear program
+\[
+ \max_{z_U \ge 0} \;\sum_U z_U \sum_{I \text{ crossing } U} \log_2 d_I
+ \qquad \text{subject to}\quad \sum_{U : e \text{ crosses } U} z_U \le l_e.
+\]
+\end{prop}
+\begin{proof}
+For each placement $f_i$, coalesce vertices mapped to the same point in $\R^2$; this permutes and groups output legs without changing the Frobenius norm or either error lattice, and coalesced wires become free local tensors. Whenever a coalesced site carries multiple copies of the same index $I$, apply the local coordinate projection onto entries with equal labels across those copies; this preserves $\|Y^{\otimes n}\|_F$, cannot increase $\|L_n\|_F$, and preserves both $2^{-b_n}\Z$ and $2^{q_n}\Z$. Applying~\cite{atg} to the coalesced planar placement produces a summand whose wire dimensions $D_e \le 2^{c_e(n)}$ satisfy
+\[
+ \sum_{vw} \|f_i(v) - f_i(w)\|_2 \, c_{vw}(n) \ge n \sum_I \Delta(f_i(I)) \log_2 d_I - o(n).
+\]
+Because the same capacity vector $c_e(n)$ bounds every summand, multiplying by $\lambda_i$, summing over $i$, and using $\sum_i \lambda_i \|f_i(v) - f_i(w)\|_2 \le l_{vw}$ yields the claimed lower bound.
+
+To show equivalence with the cut-packing linear program, recall Cauchy's projection formula: for any compact convex polygon (or segment) $K \subset \R^2$, the half-perimeter $\Delta(K)$ equals $\frac{1}{2}\int_0^\pi w_\theta(K)\, d\theta$, where $w_\theta(K) = \max_{x \in K} \langle x, u_\theta \rangle - \min_{x \in K} \langle x, u_\theta \rangle$ is the projected width along the unit vector $u_\theta = (\cos\theta, \sin\theta)$ (indeed each edge of length $L$ contributes $\frac{1}{2} \int_0^\pi L |\cos(\theta - \alpha)|\, d\theta = L$ to the sum of projected widths, which covers the boundary twice). Writing $w_\theta(f_i(I)) = \int_{-\infty}^\infty \mathbf{1}_{\{I \text{ crosses } \{v : \langle f_i(v), u_\theta \rangle \le t\}\}} dt$, collecting the nonnegative measure $\frac{1}{2}\lambda_i\, d\theta\, dt$ over the finitely many vertex cuts $U$ induced by half-planes produces a feasible cut packing $z_U \ge 0$ of identical objective value (the same identity on each edge gives $\sum_{U : vw \text{ crosses } U} z_U = \sum_i \lambda_i \|f_i(v) - f_i(w)\|_2 \le l_{vw}$). Conversely, every cut $U$ is itself a $1$-dimensional placement into $\{0, 1\} \subset \R^2$.
+\end{proof}
+
+We do not invoke any operator-norm change-of-basis condition from the adelic comparison companion~\cite{adelic}.
+
+\begin{thm}[Three terminals in an arbitrary finite medium]\label{thm:rays}
+For a single shared index of size $d \ge 2$ at three terminals $A, B, C$ of a finite weighted graph with shortest-path metric $D$, the exact integral asymptotic cost per copy is at most
+\[
+ \frac{1}{2}\bigl(D_{AB} + D_{BC} + D_{CA}\bigr) \log_2 d,
+\]
+attained using a single summand. Assuming the planar two-error bound~\cite{atg}, this price is sharp even in the two-error approximation model of Proposition~\ref{prop:cuts}.
+\end{thm}
+\begin{proof}
+\emph{Lower bound.} Define the Gromov radii
+\[
+ r_A = \frac{D_{AB} + D_{AC} - D_{BC}}{2}, \qquad
+ r_B = \frac{D_{BA} + D_{BC} - D_{AC}}{2}, \qquad
+ r_C = \frac{D_{CA} + D_{CB} - D_{AB}}{2}.
+\]
+By the triangle inequality, $r_A, r_B, r_C \ge 0$ and $r_i + r_j = D_{ij}$ for $i \neq j$. Define three $1$-dimensional placements $f_i(v) = \max(0, r_i - D(i, v))$ ($i \in \{A, B, C\}$). At any vertex $v$, at most one $f_i(v)$ can be strictly positive: if $f_i(v) > 0$ and $f_j(v) > 0$ for $i \neq j$, then $D(i, v) + D(j, v) < r_i + r_j = D_{ij}$, contradicting the triangle inequality. We verify $\sum_{i \in \{A, B, C\}} |f_i(v) - f_i(w)| \le D(v, w) \le l_{vw}$ for all vertices $v, w$:
+\begin{itemize}
+\item If $v$ and $w$ lie in the same positive support (say $f_A(v), f_A(w) > 0$), then the sum equals $|(r_A - D(A,v)) - (r_A - D(A,w))| = |D(A,w) - D(A,v)| \le D(v,w)$.
+\item If $f_A(v) > 0$ and $f_B(w) > 0$, then $f_B(v) = f_C(v) = f_A(w) = f_C(w) = 0$, so the sum equals $(r_A - D(A,v)) + (r_B - D(B,w)) = D_{AB} - D(A,v) - D(B,w) \le D(v,w)$ by the triangle inequality $D(A,v) + D(v,w) + D(w,B) \ge D_{AB}$.
+\item If $f_A(v) > 0$ and all $f_i(w) = 0$, then $r_A \le D(A,w)$, so the sum equals $r_A - D(A,v) \le D(A,w) - D(A,v) \le D(v,w)$.
+\item If all $f_i(v) = f_i(w) = 0$, the sum is $0 \le D(v,w)$.
+\end{itemize}
+At the terminals, $f_A(A) = r_A$, while $f_A(B) = \max(0, r_A - D_{AB}) = \max(0, -r_B) = 0$ and $f_A(C) = 0$, so $\Delta(f_A(\{A,B,C\})) = r_A$, and cyclically. Applying Proposition~\ref{prop:cuts} with $\lambda_A = \lambda_B = \lambda_C = 1$ gives lower bound $(r_A + r_B + r_C)\log_2 d = \frac{1}{2}(D_{AB} + D_{BC} + D_{CA})\log_2 d$.
+
+\emph{Upper bound.} Send a wire of dimension $M$ along each of the three shortest pair paths $AB$, $BC$, and $CA$ (total cost $(D_{AB} + D_{BC} + D_{CA})\log_2 M$). Locally at $A, B, C$ this produces the triangle tensor with edge labels $(i, j)$ at $A$, $(j, k)$ at $B$, and $(i, k)$ at $C$ ($0 \le i, j, k < M$). Using Behrend's progression-free construction~\cite{behr}, choose $S \subset [1, \lfloor M/4 \rfloor]$ of size $M \exp(-O(\sqrt{\log M}))$ containing no nonconstant three-term arithmetic progression: take $h = \lfloor \sqrt{\log M} \rfloor$, base $2a$ with digits $\{0, \ldots, a - 1\}$ where $a$ is maximal with $(2a)^h \le M/4$, retain the most frequent squared Euclidean digit norm (at most $ha^2 + 1$ values), and shift by $1$; no carries occur in $x + z = 2y$, and on a sphere $\|x\|^2 = \|y\|^2 = \|z\|^2$ the midpoint identity $\|x - z\|^2 = 2\|x\|^2 + 2\|z\|^2 - 4\|y\|^2 = 0$ forces $x = y = z$.
+
+Project locally onto pairs satisfying $j - i \in S$ at $A$, $k - j \in S$ at $B$, and $(k - i)/2 \in S$ at $C$ (with $k - i$ even). Whenever a triple $(i, j, k)$ survives all three projections, the three elements $j - i$, $k - j$, and $(k - i)/2 = ((j - i) + (k - j))/2$ belong to $S$ and form a three-term arithmetic progression, forcing $j - i = k - j = (k - i)/2$. Thus any two of $(i, j, k)$ uniquely determine the third, so the surviving triples form an exact diagonal tensor of rank at least $\lfloor M/2 \rfloor |S| = M^2 \exp(-O(\sqrt{\log M}))$ using only zero-one local maps. Choosing $\log_2 M = \frac{n}{2} \log_2 d + O(\sqrt{n})$ yields at least $d^n$ diagonal labels; discarding surplus labels and dividing cost by $n$ attains $\frac{1}{2}(D_{AB} + D_{BC} + D_{CA})\log_2 d + o(1)$.
+\end{proof}
+
+\subsection*{An actual pane of glass}
+In two half-planes with unit-length price $a$ above $y = 0$ and $b \ge a$ below (charging the interface at price $a$), place $A = (-u, h)$, $B = (u, h)$, and $C = (0, -k)$ with $u, h, k > 0$. The top geodesic has cost $D_{AB} = 2au$, while each mixed geodesic $AC$ and $BC$ minimizes $a\sqrt{h^2 + (u - x)^2} + b\sqrt{k^2 + x^2}$ over $x \in [0, u]$. Because the derivative is negative at $x = 0$ and positive at $x = u$, the unique strictly convex minimum occurs at $x^* \in (0, u)$ satisfying Snell's law $a(u - x^*)/\sqrt{h^2 + (u - x^*)^2} = b x^* / \sqrt{k^2 + (x^*)^2}$. Thus the optimal three-terminal construction crosses the interface at two distinct points $\pm x^*$ and strictly beats every plan constrained to cross at one common interface point. Moreover, integrating the three threshold families of the intrinsic metric removes the fixed-graph assumption for a single shared index.
+
+\section{Breeding an optimal field multiplication}\label{sec:offspring}
+
+Represent the finite field $K = \F_2[z]/(z^3 + z + 1)$ in the power basis $\{1, z, z^2\}$, encoding a vector $(v_0, v_1, v_2) \in \F_2^3$ by the integer mask $v_0 + 2 v_1 + 4 v_2 \in \{0, \ldots, 7\}$. A bilinear rank-$1$ instruction $(a, b, c) \in \{1, \ldots, 7\}^3$ computes $(x, y) \mapsto c \langle a, x \rangle \langle b, y \rangle$, where $\langle \cdot, \cdot \rangle$ is the binary dot product. Consider two seven-product parent algorithms in fixed common coordinates:
+
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Slot & Parent $A$ & Parent $B$ \\ \midrule
+1 & $(1,1,7)$ & $(5,5,4)$ \\
+2 & $(2,2,5)$ & $(6,6,3)$ \\
+3 & $(4,4,1)$ & $(2,1,2)$ \\
+4 & $(3,3,2)$ & $(4,4,4)$ \\
+5 & $(3,6,3)$ & $(5,3,5)$ \\
+6 & $(5,3,3)$ & $(3,2,7)$ \\
+7 & $(5,5,7)$ & $(4,7,5)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thm}[A viable exchange with no single viable edit]\label{thm:child}
+Both Parent $A$ and Parent $B$ compute exact multiplication in $K = \F_8$. Taking the first four instructions of $A$ together with the first two instructions of $B$ yields an optimal six-product child $C$ with zero repair. Out of all $2^{14} = 16{,}384$ subsets of the pooled instructions $A \cup B$, precisely four subsets compute multiplication in $K$: namely $A$, $B$, $C$, and the eight-instruction complement $(A \cup B) \setminus C$. Furthermore, neither $A$ nor $B$ admits any two-for-one substitution, even allowing arbitrary new binary rank-$1$ instructions.
+\end{thm}
+\begin{proof}
+In mask notation, the multiplication table of $K = \F_2[z]/(z^3 + z + 1)$ on the basis $(1, z, z^2)$ is
+\[
+ \begin{pmatrix} 1 & 2 & 4 \\ 2 & 4 & 3 \\ 4 & 3 & 6 \end{pmatrix}.
+\]
+The six instructions of $C = \{(1,1,7), (2,2,5), (4,4,1), (3,3,2), (5,5,4), (6,6,3)\}$ correspond to the standard Karatsuba-type quadratic expansion: the three pair-sum terms $(3,3,2)$, $(5,5,4)$, and $(6,6,3)$ produce the off-diagonal entries $2$, $4$, and $3$ together with diagonal contributions, and the three diagonal terms $(1,1,7)$, $(2,2,5)$, and $(4,4,1)$ adjust the diagonal to $1 = 7 \oplus 2 \oplus 4$, $4 = 5 \oplus 2 \oplus 3$, and $6 = 1 \oplus 4 \oplus 3$. Direct XOR evaluation on the nine basis pairs verifies that the last three instructions of $A$ sum to the first two of $B$, and the last five instructions of $B$ sum to the first four of $A$; hence both $A$ and $B$ compute multiplication in $K$.
+
+Encoding each instruction $(a, b, c)$ as its $27$-bit tensor vector $(a_i b_j c_k) \in \F_2^{27}$ and performing Gaussian elimination over $\F_2$ in the order $A_1, \ldots, A_7, B_1, \ldots, B_7$ yields cumulative ranks
+\[
+ 1, 2, 3, 4, 5, 6, 7, \quad 8, 8, 9, 10, 11, 12, 12.
+\]
+Hence the $14$ pooled instructions span a $12$-dimensional subspace of $\F_2^{27}$, giving nullity $2$. The two supports $A \triangle C$ (size $5$) and $B \triangle C$ (size $9$) are linearly independent dependencies in the kernel, so the affine solution fibre $\{S \subseteq A \cup B : \sum_{t \in S} t = T\}$ has cardinality $2^2 = 4$, consisting precisely of $C$, $A = C \triangle (A \triangle C)$, $B = C \triangle (B \triangle C)$, and $(A \cup B) \setminus C = C \triangle (A \triangle C) \triangle (B \triangle C)$.
+
+To prove optimality of $6$ products, let $(a^{(1)}, b^{(1)}, c^{(1)}), \ldots, (a^{(r)}, b^{(r)}, c^{(r)})$ be any $r$-product bilinear formula for multiplication in $\F_8$. For every nonzero $x \in \F_8$, multiplication by $x$ has rank $3$, so at least $3$ of the linear forms $\langle a^{(m)}, x \rangle$ must be nonzero. Thus $x \mapsto (\langle a^{(m)}, x \rangle)_{m=1}^r$ embeds $\F_2^3$ as a binary linear code of dimension $3$ and minimum Hamming distance at least $3$. Disjoint Hamming balls of radius $1$ around the $8$ codewords require $8(1 + r) \le 2^r$, which fails for $r \le 5$ ($8 \cdot 6 = 48 > 32$) and first holds at $r = 6$ ($8 \cdot 7 = 56 \le 64$).
+
+Finally, suppose two distinct instructions $(a, b, c)$ and $(a', b', c')$ inside a parent summed to a single rank-$1$ pure tensor. Because the sum of two nonzero pure tensors $u \otimes v \otimes w + u' \otimes v' \otimes w'$ over $\F_2$ has tensor rank $1$ if and only if at least two of the three factor pairs agree (otherwise flattening along a differing factor produces a rank-$2$ matrix), the two instructions would have to agree in at least two of their three masks. Direct inspection of the table confirms that no two instructions in $A$ agree in two masks, and no two instructions in $B$ agree in two masks.
+\end{proof}
+
+\section{The fossil that becomes expensive at the next digit}\label{sec:fossil}
+
+An autonomous integral linear realization of dimension $d$ for an integer vector prefix $(y_0, \ldots, y_{N-1})$ ($y_i \in \Z^k$) consists of an integral $d \times d$ transition matrix $A$, an integral initial state $v \in \Z^d$, and an integral output matrix $U \in \Z^{k \times d}$ such that $y_i = U A^i v$ for $0 \le i < N$. Charging only the dimension $d$ without entry bounds makes the local-to-global principle exact.
+
+\begin{prop}[One recurrence at all places]\label{prop:history}
+For an integer vector prefix $(y_0, \ldots, y_{N-1})$ with $N \ge d \ge 1$, the following are equivalent:
+\begin{enumerate}
+\item $(y_0, \ldots, y_{N-1})$ admits an integral realization of dimension $d$;
+\item $(y_0, \ldots, y_{N-1})$ admits a realization of dimension $d$ modulo $p^m$ for every prime power $p^m$ (allowing unrelated machines at different moduli);
+\item the stacked integral linear system $Mc = w$, with block rows $M_i = [y_i \;\cdots\; y_{i+d-1}]$ and $w_i = y_{i+d}$ ($0 \le i < N - d$), has an integral solution $c \in \Z^d$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$(1) \Rightarrow (2)$ is reduction modulo $p^m$. For $(2) \Rightarrow (3)$, Cayley--Hamilton holds over every commutative ring $\Z/p^m\Z$, so any $d$-state realization modulo $p^m$ supplies coefficients $c \in (\Z/p^m\Z)^d$ solving $M c \equiv w \pmod{p^m}$. Put $M$ in Smith normal form $P M Q = S = \operatorname{diag}(s_1, \ldots, s_r, 0, \ldots, 0)$ with unimodular $P, Q$, and let $\tilde{w} = P w$. For each $i \le r$, solvability modulo every prime power dividing $s_i$ forces $s_i \mid \tilde{w}_i$; for each $i > r$, solvability modulo $2^m$ for all $m \ge 1$ forces $2^m \mid \tilde{w}_i$ for all $m$, hence $\tilde{w}_i = 0$. Therefore $S \tilde{c} = \tilde{w}$ has an integral solution $\tilde{c}$, giving $c = Q \tilde{c} \in \Z^d$ with $Mc = w$. For $(3) \Rightarrow (1)$, take the $d \times d$ companion matrix shifting $e_j \mapsto e_{j+1}$ ($j < d-1$) and $e_{d-1} \mapsto \sum_{j=0}^{d-1} c_j e_j$, initial vector $v = e_0$, and output matrix $U = [y_0 \;\cdots\; y_{d-1}]$.
+\end{proof}
+
+Now impose a uniform height bound on all entries of $A$, $v$, and $U$. Fix a prime $p \ge 5$, an integer $a \ge 1$, and set $h = p^a$. Supply three time steps and two readouts:
+\[
+ y_0 = \begin{pmatrix} h \\ h - 1 \end{pmatrix}, \qquad
+ y_1 = \begin{pmatrix} h + 1 \\ h \end{pmatrix}, \qquad
+ y_2 = \begin{pmatrix} h \\ -h \end{pmatrix}.
+\]
+Restrict all entries of $A, v, U$ to the box $[-h - 1, h + 1]$ (requiring $U A^i v \equiv y_i \pmod{p^j}$ for modular histories).
+
+\begin{thm}[A delayed failure at fixed dimension]\label{thm:delay}
+Each individual readout admits an exact two-state integral realization in the box $[-h - 1, h + 1]$. Jointly, the minimum realization dimension inside the box is $2$ modulo $p^j$ for every $1 \le j \le 2a$, and jumps to $3$ modulo $p^j$ for every $j \ge 2a + 1$ as well as over $\Z$. Moreover, every unrestricted exact two-state integral realization of $(y_0, y_1, y_2)$ has a diagonal transition entry of absolute value at least $h^2 - h/2$.
+\end{thm}
+\begin{proof}
+For the first readout $(h, h+1, h)$, the recurrence $c = (1, 0)$ (companion matrix $\left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$, $v = e_0$, $U = (h, h+1)$) is exact and lies in the box; for the second readout $(h-1, h, -h)$, the recurrence $c = (0, -1)$ (companion matrix $\left(\begin{smallmatrix} 0 & 0 \\ 1 & -1 \end{smallmatrix}\right)$, $v = e_0$, $U = (h-1, h)$) is exact and lies in the box.
+
+For the joint readout, the matrix $M = [y_0\ y_1] = \left(\begin{smallmatrix} h & h+1 \\ h-1 & h \end{smallmatrix}\right)$ has determinant $\det M = h^2 - (h^2 - 1) = 1$, hence is invertible over every commutative ring $R$ (in particular $\Z$ and $\Z/p^j\Z$), with inverse $M^{-1} = \left(\begin{smallmatrix} h & -(h+1) \\ -(h-1) & h \end{smallmatrix}\right)$. In particular, no $1$-state realization exists over any nontrivial ring (the columns of $M$ generate $R^2$). Over any commutative ring $R$, the unique solution $c = M^{-1} y_2$ to $c_0 y_0 + c_1 y_1 = y_2$ is
+\[
+ c_0 = 2h^2 + h, \qquad c_1 = -2h^2 + h.
+\]
+For $1 \le j \le 2a$, we have $p^j \mid h^2$, so $(c_0, c_1) \equiv (h, h) \pmod{p^j}$; the companion matrix $\left(\begin{smallmatrix} 0 & h \\ 1 & h \end{smallmatrix}\right)$ with $v = e_0$ and $U = M$ realizes $(y_0, y_1, y_2)$ modulo $p^j$ with all entries in $[-h - 1, h + 1]$.
+
+Now let $(U, A, v)$ be \emph{any} $2$-state realization of $(y_0, y_1, y_2)$ over $R = \Z/p^j\Z$ ($j \ge 2a + 1$) or $R = \Z$. By the $2 \times 2$ Cayley--Hamilton identity $A^2 = (\tr A) A - (\det A) I$, we have
+\[
+ y_2 = U A^2 v = (\tr A) U A v - (\det A) U v = (-\det A) y_0 + (\tr A) y_1.
+\]
+By uniqueness of $c = M^{-1} y_2$ over $R$, this forces $\tr A = c_1 = -2h^2 + h$ in $R$. Over $R = \Z/p^j\Z$ with $j \ge 2a + 1$, the modulus satisfies $p^j \ge p h^2 \ge 5 h^2$, while $0 < 2h^2 - h < 2h^2 < \frac{5}{2} h^2 \le p^j / 2$. Hence the unique integer representative of $\tr A$ of least absolute value has $|\tr A| \ge 2h^2 - h$. Yet for any $2 \times 2$ matrix with entries in $[-h - 1, h + 1]$, $|\tr A| = |A_{11} + A_{22}| \le 2(h + 1)$, contradicting
+\[
+ (2h^2 - h) - 2(h + 1) = 2h^2 - 3h - 2 = (2h + 1)(h - 2) > 0 \qquad (h = p^a \ge 5).
+\]
+Over $\Z$, $\tr A = -2h^2 + h$ gives $2 \max(|A_{11}|, |A_{22}|) \ge |A_{11} + A_{22}| = 2h^2 - h$, so $\max(|A_{11}|, |A_{22}|) \ge h^2 - h/2$. Finally, a $3$-state shift with $U = [y_0\ y_1\ y_2]$ and $v = e_0$ realizes $(y_0, y_1, y_2)$ exactly inside the box.
+\end{proof}
+
+\clearpage
+\section{If we lost the numbers and kept every operation}\label{sec:laws}
+
+Let $G$ be a finite group acting on a nonempty finite set $X$. For each positive arity $r \ge 1$, form the set of all $r$-ary operations on $X$ with the conjugation $G$-action:
+\[
+ \mathcal{L}_r(X) = \{f \colon X^r \to X\}, \qquad (g \cdot f)(x_1, \ldots, x_r) = g \, f(g^{-1} x_1, \ldots, g^{-1} x_r).
+\]
+We discard the names of the elements of $X$, evaluation of operations on elements, and composition of operations, retaining only the $G$-set structure (or invariant counts) of $\mathcal{L}_r(X)$. Can one recover $X$ as a $G$-set?
+
+\subsection*{How to lose a whole world}
+Let $G = C_p$ be cyclic of prime order $p$, and put $n = p^p$. Compare two $C_p$-sets of size $n$: a free $C_p$-set $X_1 = (n/p) C_p$ and a set $X_2 = p C_1 + ((n - p)/p) C_p$ with $p$ fixed points and the rest free. For every positive arity $r \ge 1$, both have $n^{n^r}$ total operations. For $X_1$, every orbit in $X_1^r$ is free (there are $n^r / p$ orbits), giving $|\mathcal{L}_r(X_1)^{C_p}| = n^{n^r / p}$. For $X_2$, the $p^r$ fixed tuples in $X_2^r$ must map into the $p$ fixed points ($p^{p^r}$ choices), while each of the $(n^r - p^r)/p$ free orbits chooses an arbitrary value in $X_2$, giving
+\[
+ |\mathcal{L}_r(X_2)^{C_p}| = p^{p^r} n^{(n^r - p^r)/p} = (p^p)^{p^r / p} n^{(n^r - p^r)/p} = n^{n^r / p} = |\mathcal{L}_r(X_1)^{C_p}|.
+\]
+Hence $\mathcal{L}_r(X_1) \simeq \mathcal{L}_r(X_2)$ as $C_p$-sets for \emph{every} positive arity $r \ge 1$! For $p = 2$, the two four-letter involutions are $X_1 = 2C_2$ (permutation $(1, 0, 3, 2)$) and $X_2 = 2C_1 + C_2$ (permutation $(0, 1, 3, 2)$). Here $X_1 = C_2 \times C_2$ has a Cartesian square root while $X_2$ does not (its fixed-point count $F_1(X_2) = 2$ is not a square). Both admit $65{,}536 = 4^8 = 2^4 \cdot 4^6$ invariant binary tables. Restricting to associative binary tables yields $48$ for $X_1$ and $132$ for $X_2$; restricting further to semilattices (associative, commutative, and idempotent) yields $0$ for $X_1$ and $6$ for $X_2$.
+
+\begin{thm}[Recognition from operations]\label{thm:laws}
+Let $G$ be any finite group and $X$ a nonempty finite $G$-set. For each subgroup $H \le G$, record only the three invariants
+\[
+ |\mathcal{L}_1(X)^H|, \qquad |\mathcal{L}_2(X)^H|, \qquad
+ \text{whether } X \text{ admits an } H\text{-invariant semilattice law}.
+\]
+These data determine $X$ up to $G$-equivariant bijection. (More generally, any two consecutive positive arities $r, r + 1$ suffice in place of $1, 2$.) Without the semilattice bit, even the full sequence of $G$-sets $\{\mathcal{L}_r(X)\}_{r \ge 1}$ cannot in general determine $X$.
+\end{thm}
+\begin{proof}
+First we prove that an $H$-invariant semilattice law $\star \colon X \times X \to X$ (associative, commutative, and idempotent) exists if and only if $X^H \neq \emptyset$. Given such a law $\star$, form the fold $m = \bigstar_{x \in X} x$ over all elements of the nonempty finite set $X$; associativity and commutativity make $m$ independent of the ordering of $X$. For every $h \in H$, equivariance and the fact that $h$ permutes $X$ bijectively give $h \cdot m = \bigstar_{x \in X} (h \cdot x) = \bigstar_{y \in X} y = m$, so $m \in X^H$. Conversely, if $o \in X^H$, define $x \star y = x$ when $x = y$ and $x \star y = o$ when $x \neq y$. This is the flat meet-semilattice with bottom element $o$ (associative, commutative, and idempotent) and is $H$-equivariant because $h \cdot o = o$ and $h$ is injective. Thus the semilattice bit detects precisely whether the mark $f_H := |X^H|$ is positive.
+
+We recover all marks $f_H$ by induction up the subgroup lattice of $G$. At $H = \{1\}$, $|\mathcal{L}_r(X)^{\{1\}}| = n^{n^r}$ strictly increases with $n = |X| \ge 1$, determining $f_{\{1\}} = n$. For a general subgroup $H \le G$, if the semilattice bit is $0$, then $f_H = 0$. Otherwise $f_H > 0$, so $f_K \ge f_H > 0$ for all $K \le H$, and all $f_K$ ($K < H$) are already known by induction. By M\"obius inversion on the subgroup lattice of $H$, the number of tuples in $X^r$ with stabilizer exactly $K$ in $H$ is
+\[
+ a_K(r) = \sum_{K \le J \le H} \mu(K, J) f_J^r.
+\]
+Each $H$-orbit in $X^r$ with stabilizer $K$ has size $|H|/|K|$ and admits exactly $f_K$ valid equivariant output values in $X^K$, so
+\[
+ \log |\mathcal{L}_r(X)^H| = \sum_{K \le H} \frac{|K|}{|H|} a_K(r) \log f_K.
+\]
+Separating out the known terms with $J < H$ leaves
+\[
+ R_r := \log |\mathcal{L}_r(X)^H| - \sum_{K \le J < H} \frac{|K|}{|H|} \mu(K, J) f_J^r \log f_K
+ = f_H^r (\log f_H + B_H),
+\]
+where $B_H = \sum_{K < H} \frac{|K|}{|H|} \mu(K, H) \log f_K$ is already known. If $R_r \neq 0$, then $R_{r+1} / R_r = f_H$ recovers $f_H$ directly; if $R_r = 0$, then since $f_H > 0$ we must have $\log f_H = -B_H$, uniquely determining $f_H = \exp(-B_H)$. (Clearing the common denominator $|H|$ turns every check into an exact equality test between positive integer powers, avoiding numerical approximations.)
+
+Finally, the table of marks $(f_H)_{H \le G}$ uniquely determines the finite $G$-set $X$ up to isomorphism by peeling off transitive orbits $G/H$ in descending order of $|H|$ (after removing larger stabilizers, $f_H$ equals the multiplicity of $G/H$ times $|N_G(H) : H|$). The prime-order family $X_1, X_2$ above establishes the negative assertion.
+\end{proof}
+
+Notice that when two fixed exterior truth values $\{0, 1\}$ are substituted for the codomain, the counts of invariant binary predicates $X^2 \to \{0, 1\}$ already recover a finite permutation $X$ with no extra bit: the base-$2$ logarithm of the count fixed by the $m$-th power is $b_m = \sum_{j \mid L} \gcd(j, m) c_j(X^2) = \sum_{e \mid \gcd(m, L)} \varphi(e) \sum_{e \mid j \mid L} c_j(X^2)$, which recovers $X^2$ by two M\"obius inversions and hence $X$ by Proposition~8.1.
+
+\section{Which arithmetic can count its own rules?}\label{sec:own}
+
+Work on finite permutations up to isomorphism, with disjoint union as addition and Cartesian product as multiplication. Call a map $\nu$ to $\Z_{\ge 0}$ a \emph{count} if it preserves $0$, $1$, disjoint union, and Cartesian product. Compare~\cite{dress}.
+
+\begin{prop}[Expository identification and a self-consistency test]\label{prop:count}
+Every count has the form
+\[
+ \nu(X) = \sum_{j \mid s} j c_j(X)
+\]
+for a unique supernatural number $s = \prod_p p^{e_p}$ ($e_p \in \{0, 1, \ldots, \infty\}$). Among all counts, ordinary cardinality ($e_p = \infty$ for all $p$) is the unique one obeying the self-consistency test
+\[
+ \nu(\mathcal{L}_1(C_j)) = \nu(C_j)^{\nu(C_j)} \qquad (j \ge 1),
+\]
+with $0^0 = 1$. Requiring $\nu(X) > 0$ for every nonempty $X$ likewise singles out ordinary cardinality.
+\end{prop}
+\begin{proof}
+Since $C_j \times C_j \simeq j C_j$, multiplicativity and additivity force $\nu(C_j)^2 = j \nu(C_j)$, so $\nu(C_j) \in \{0, j\}$ for every $j \ge 1$. From $C_i \times C_j \simeq \gcd(i, j) C_{\operatorname{lcm}(i, j)}$, the set $S = \{j \ge 1 : \nu(C_j) = j\}$ contains $1$, is closed downwards under division, and is closed under least common multiples. Setting $e_p = \sup\{v_p(j) : j \in S\} \in \{0, 1, \ldots, \infty\}$ identifies $S$ with the set of finite divisors of the supernatural number $s = \prod_p p^{e_p}$; conversely every supernatural number defines a count.
+
+If some $j > 1$ fails to divide $s$, then $\nu(C_j) = 0$ and the right-hand side of the self-consistency test is $0^0 = 1$. On the left-hand side, the $j$ translations $x \mapsto x + k \pmod j$ on $C_j$ are fixed points of the conjugation action on $\mathcal{L}_1(C_j)$, contributing $j$ copies of $C_1$ inside $\mathcal{L}_1(C_j)$; since $\nu(C_1) = 1$, we get $\nu(\mathcal{L}_1(C_j)) \ge j > 1$, failing the test. Ordinary cardinality satisfies $|\mathcal{L}_1(C_j)| = j^j$ directly.
+\end{proof}
+
+There is an internal version without fixing $\Z_{\ge 0}$ as the target: classify all semiring endomorphisms $T$ of finite permutations (preserving $0$, $1$, disjoint union, and Cartesian product) that commute with all clock changes $X \mapsto X^{[m]}$ ($m \ge 1$).
+
+\begin{thm}[The changes of clock that respect all products]\label{thm:clock}
+The semiring endomorphisms of finite permutations commuting with every power map $X \mapsto X^{[m]}$ are precisely the supernatural clock changes $T_s$ defined by
+\[
+ T_s(C_j) = \gcd(j, s) \, C_{j / \gcd(j, s)},
+\]
+where $\gcd(j, s) = \prod_p p^{\min(v_p(j), e_p)}$. They compose by multiplication of supernatural numbers ($T_s \circ T_t = T_{st}$) and preserve the full function-set construction $\mathcal{L}(X, Y) = \{f \colon X \to Y\}$ with its conjugation action. The only invertible rule is the identity ($s = 1$), and the only rule landing entirely in fixed-point systems is ordinary cardinality ($e_p = \infty$ for all $p$).
+\end{thm}
+\begin{proof}
+Given such an endomorphism $T$, the composite $\nu(X) := F_1(T(X))$ is a count in the sense of Proposition~\ref{prop:count}, so $\nu(X) = \sum_{j \mid s} j c_j(X)$ for a unique supernatural number $s$. Commutation with $X \mapsto X^{[m]}$ determines every fixed-point count of $T(X)$, since $F_m(T(X)) = F_1(T(X)^{[m]}) = F_1(T(X^{[m]})) = \nu(X^{[m]})$. On any finite collection of finite permutations, pick a positive integer $M$ whose $p$-adic valuation matches $\min(e_p, v_p(L))$ for all primes dividing the common period $L$; then $T(X)$ has the exact same fixed-point counts as $X^{[M]}$, hence $T(X) \simeq X^{[M]}$, which sends $C_j$ to $\gcd(j, s) C_{j / \gcd(j, s)}$. Because $X \mapsto X^{[M]}$ is a semiring endomorphism that commutes with composition and with the conjugation action on $\mathcal{L}(X, Y)$ (whose period divides $\operatorname{lcm}(\ord X, \ord Y)$), all claimed identities follow immediately by truncating $s$ at the finite period of the inputs. If any prime $p$ divides $s$, then $T_s(C_p) = p C_1 = T_s(p C_1)$, ruling out invertibility; landing entirely in fixed-point systems requires $j \mid s$ for every $j \ge 1$, i.e., $e_p = \infty$ for every prime $p$.
+\end{proof}
+
+\subsection*{A closing remark on the unit and anonymous tables}
+Taking literally the question of whether the collection of operations on a set can stand in for the set itself reveals a sharp structural threshold: unrestricted operation counts across every positive arity can still lose both the underlying action and even the existence of a Cartesian square root (Section~\ref{sec:laws}), whereas adding a single algebraic equation---existence of an invariant semilattice law, whose global product identifies a canonical invariant element without choosing one in advance---restores complete recognition. Yet Theorem~\ref{thm:laws} still supplies the acting group $G$ and its subgroup lattice in advance. Determining how much of a finite alphabet and its symmetries can be recovered from an anonymous collection of associative tables equipped only with pairwise agreement sizes (modulo the unavoidable symmetry of opposite multiplication) opens a further direction explored in the companion release noted in the Introduction.
+
+\appendix
+\section{Reproducibility and Formal Verification}\label{app:repro}
+
+The finite computations cited throughout Sections~1--24 are reproduced deterministically by the standalone Python~3.10+ standard-library script bundled in \texttt{scripts/check\_questions.py} with recorded output \texttt{scripts/checks.txt}, covering:
+\begin{itemize}
+\item multiquadratic basis indices (\S1) and full binary-code recovery from unordered prices for $31$ full-support codes (\S\ref{sec:inventory});
+\item $3{,}321$ two-prime first-contact tests (\S2) and $32$ complete Chinese-remainder periods (\S\ref{sec:meeting});
+\item exact integer-square-root digit arrays of $\sqrt{2}$ surviving all $1$-column deletions at length $48$ (\S3) and all $496$ two-column deletions on the $32 \times 32$ balanced cut (\S\ref{sec:digits}), plus exhaustive verification of binary coordinate shadows and octal digit sums through $16$ bits (\S\ref{sec:digits});
+\item all eight R\'edei slices after $(17, 89, 257)$, slice Walsh counts, and all $256$ Boolean periods (\S4, \S\ref{sec:questionnaire});
+\item $143$ mixed-radix collision spectra, braid verification through radix $6$ (\S5), and $21$ coprime inverse-collision kernels (\S\ref{sec:radix});
+\item Gaussian evaluation-lattice isomorphisms and split idempotent counts (\S\ref{sec:orders}, \S\ref{sec:handle});
+\item $729$ weighted three-ray networks and $72$ isolated Behrend triangle labels (\S\ref{sec:optics});
+\item Cartesian square-root tests through size $16$, $861$ erasing comparisons (\S8, \S11), and $267$ lifted fractional-root minimum multipliers (\S\ref{sec:fraction});
+\item exhaustive testing of all $16{,}384$ pooled subsets of the two $\F_8$ parent multipliers on all $64$ input pairs (\S\ref{sec:offspring});
+\item $18$ delayed height-obstruction fossil thresholds (\S\ref{sec:fossil}); and
+\item complete enumeration of the $65{,}536$ invariant binary tables, associative tables ($48$ versus $132$), and semilattice laws ($0$ versus $6$) for the two four-letter involutions (\S\ref{sec:laws}).
+\end{itemize}
+
+In addition, the companion Lean~4.36.0 + Mathlib~v4.36.0 library \texttt{StupidQuestionsExperiments} formally verifies the exact algebraic, combinatorial, coding, scattering, metric-cut, Galois-descent, and height-obstruction cores of Theorems~\ref{thm:A}--\ref{thm:F} with zero \texttt{sorry} and zero custom axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} only). A statement-by-statement map between this paper and the Lean declarations appears in \texttt{PROOF-AUDIT.md}.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ab}
+B.~Adamczewski and Y.~Bugeaud,
+\href{https://adamczewski.perso.math.cnrs.fr/ComplexityI.pdf}{On the complexity of algebraic numbers~I},
+Theorem~1, 2007.
+
+\bibitem{cheb}
+J.-H.~Ahn and S.-H.~Kwon,
+\href{https://doi.org/10.5802/aif.3274}{An explicit upper bound for the least prime ideal in the Chebotarev density theorem},
+2019, introduction on Lagarias--Odlyzko and Bach--Sorenson.
+
+\bibitem{behr}
+F.~A.~Behrend,
+\href{https://doi.org/10.1073/pnas.32.12.331}{On sets of integers which contain no three terms in arithmetical progression},
+\emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{32} (1946), 331--332.
+
+\bibitem{be}
+Y.~Bugeaud and J.-H.~Evertse,
+\href{https://arxiv.org/abs/0709.1560}{On two notions of complexity of algebraic numbers},
+Theorem~5.1.
+
+\bibitem{conrad}
+B.~Conrad and A.~Landesman,
+\href{https://math.stanford.edu/~conrad/154Page/handouts/undergraduate-number-theory.pdf}{Undergraduate Number Theory},
+coprime discriminants and composita.
+
+\bibitem{fds}
+F.~Dor\'e, K.~Perrot, A.~E.~Porreca, S.~Riva, and M.~Rolland,
+\href{https://arxiv.org/abs/2405.09236}{Roots in the semiring of finite deterministic dynamical systems}.
+
+\bibitem{dress}
+A.~Dress and C.~Siebeneicher,
+\href{https://www.sciencedirect.com/science/article/pii/0001870889900273}{The Burnside ring of the infinite cyclic group and its relations to the necklace algebra, $\lambda$-rings, and the universal ring of Witt vectors},
+\emph{Adv.\ Math.} \textbf{78} (1989), 1--41.
+
+\bibitem{st}
+J.-H.~Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{The $p$-adic Subspace Theorem},
+Theorem~1.1, 2011.
+
+\bibitem{gm}
+L.~Greni\'e and G.~Molteni,
+\href{https://doi.org/10.1016/j.jnt.2018.12.005}{An explicit Chebotarev density theorem under GRH},
+\emph{J.\ Number Theory} \textbf{200} (2019), 441--485.
+
+\bibitem{ikz}
+Y.~Ishida, A.~Kuramoto, and D.~Zheng,
+\href{https://arxiv.org/abs/2403.17957}{The Density of Borromean Primes}.
+
+\bibitem{km}
+D.~Kim and M.~Morishita,
+\href{https://doi.org/10.1007/s40993-025-00648-4}{Triple symbols in arithmetic},
+2025.
+
+\bibitem{kock}
+J.~Kock,
+\href{https://mat.uab.cat/~kock/TQFT.html}{Frobenius algebras and 2D topological quantum field theories},
+2003.
+
+\bibitem{lin}
+X.~Lin,
+\href{https://arxiv.org/abs/1701.08503}{$b$-ary expansions of algebraic numbers},
+especially~\S2.
+
+\bibitem{lov}
+L.~Lov\'asz,
+Operations with structures,
+\emph{Acta Math.\ Acad.\ Sci.\ Hungar.} \textbf{18} (1967), 321--328.
+
+\bibitem{adelic}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{Adelic comparison for tensors and Hodge filtrations},
+December~11, 2026 version.
+
+\bibitem{atg}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry},
+December~11, 2026 version.
+
+\bibitem{oai}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{The extended Riemann hypothesis for Dedekind zeta functions},
+December~11, 2026 version.
+
+\bibitem{simon}
+D.~Simon,
+\href{https://arxiv.org/abs/2405.19798}{Mixed radix numeration bases}.
+
+\bibitem{redei}
+P.~Stevenhagen,
+\href{https://doi.org/10.1017/S0305004121000335}{R\'edei reciprocity, governing fields and negative Pell},
+2022.
+
+\bibitem{vardy}
+A.~Vardy,
+\href{https://doi.org/10.1109/18.641542}{The intractability of computing the minimum distance of a code},
+\emph{IEEE Trans.\ Inform.\ Theory} \textbf{43} (1997), 1757--1766.
+
+\end{thebibliography}
+\end{document}

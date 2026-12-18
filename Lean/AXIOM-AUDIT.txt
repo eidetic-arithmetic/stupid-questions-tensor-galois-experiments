@@ -1,0 +1,63 @@
+'StupidQuestionsExperiments.mixed_associator_identity' depends on axioms: [propext]
+'StupidQuestionsExperiments.f8Mul_field_laws' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.parentA_computes_f8Mul' depends on axioms: [propext]
+'StupidQuestionsExperiments.parentB_computes_f8Mul' depends on axioms: [propext]
+'StupidQuestionsExperiments.childC_computes_f8Mul' depends on axioms: [propext]
+'StupidQuestionsExperiments.childComp_computes_f8Mul' depends on axioms: [propext]
+'StupidQuestionsExperiments.childC_size_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.pooled_valid_subsets_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.f8_hamming_lower_bound' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.two_pure_sum_not_pure' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.parents_no_two_for_one_fusion' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.semilattice_iff_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.prime_order_operation_count_collision' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.four_letter_both_65536_invariant_binary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StupidQuestionsExperiments.four_letter_square_root_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StupidQuestionsExperiments.four_letter_semilattice_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.four_letter_associative_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.burnside_count_self_consistency' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.octal_digit_sum_congr_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.parity_mask_diff_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.two_pow_two_pow_mod_seven' depends on axioms: [propext]
+'StupidQuestionsExperiments.octal_sum_separates_parity_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.log_prime_telescoping_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.binary_code_determined_by_circuits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StupidQuestionsExperiments.two_front_first_contact_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StupidQuestionsExperiments.first_contact_exponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.mixed_radix_braid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.coprime_collision_recovers_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StupidQuestionsExperiments.three_arm_plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.three_terminal_supports_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.three_terminal_lipschitz_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.three_terminal_value_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.behrend_progression_free_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.unital_isotopy_is_ring_iso' depends on axioms: [propext]
+'StupidQuestionsExperiments.frobenius_c1_c3_no_square_root' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.lcm_gcd_div_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.cycle_lift_minimal_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.galois_descent_evaluation_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.glued_orders_idempotent_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StupidQuestionsExperiments.fossil_individual_readouts_in_box' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.fossil_unique_joint_recurrence' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.fossil_modular_two_state_in_box' depends on axioms: [propext, Quot.sound]
+'StupidQuestionsExperiments.cayley_hamilton_two_by_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.fossil_delayed_trace_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.fossil_exact_entry_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.theorem_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.theorem_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StupidQuestionsExperiments.theorem_F' depends on axioms: [propext, Classical.choice, Quot.sound]

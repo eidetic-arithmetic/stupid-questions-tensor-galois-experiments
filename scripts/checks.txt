@@ -1,0 +1,21 @@
+quadratic factors (5, 13) unordered bases 3 maximal 1
+quadratic factors (5, 13, 17) unordered bases 28 maximal 1
+two-prime first-contact tests 3321
+sqrt(2) rows 2,4,8 plus ones, length 48, each one-column deletion passed
+Redei slices after (17, 89, 257) [('000', 4297), ('001', 2297), ('010', 3793), ('011', 769), ('100', 6673), ('101', 2801), ('110', 4441), ('111', 1913)]
+slice Walsh counts [11, -3, -5, 1, 3, 1, -1, 1] Boolean question indices [(1, 2), (2, 14), (4, 56), (8, 184)]
+collision spectra 143 radix pairs and braid through radix 6
+all square tests through size 16 on square sizes, erasing comparisons 861
+Gaussian lattice isomorphisms 8 minimum orbit 2
+split idempotent counts [4, 2]
+full-support codes reconstructed from prices 31
+minimum square-root multipliers by direct product 267
+complete first-contact periods checked for r = 1..32
+sqrt(2) balanced rank 32, first 8 plus ones survive all 496 two-column deletions
+one-dimensional inverse collision kernels 21
+three-ray networks 729 isolated triangle labels 72
+F8 valid inherited lengths [6, 7, 7, 8] of 16384 subsets on 64 inputs
+shared transition height jumps 18
+involution (1, 0, 3, 2) all, associative, semilattice (65536, 48, 0)
+involution (0, 1, 3, 2) all, associative, semilattice (65536, 132, 6)
+binary shadows and octal digit sums exhaustive through 16 bits
