@@ -1,0 +1,20 @@
+Torus winding, surface triangles, capped tetrahedra, join pairing
+-5 540 3060 -5
+-2 216 1224 -2
+-1 108 612 -1
+1 108 612 1
+2 216 1224 2
+3 324 1836 3
+6 648 3672 6
+(s,h,|I|,|J|), T, sign of ordered generators
+(1, 1, 2, 2) 210 -1
+(1, 6, 8, 4) 3138 -1
+(2, 3, 60, 60) 253088 -1
+(4, 10, 12, 20) 67980 -1
+(11, 50, 8, 10) 234908 -1
+405 pairs of independent two-component changes checked
+Modulus, (guard root, number of raw factorizations)
+2 [(1, 6)]
+3 [(2, 48)]
+4 [(3, 96)]
+5 [(2, 480), (3, 480)]

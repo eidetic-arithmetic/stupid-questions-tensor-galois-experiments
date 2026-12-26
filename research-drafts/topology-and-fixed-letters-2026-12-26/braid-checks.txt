@@ -1,0 +1,11 @@
+meridians 14 crossings before reduction 1088 affine direction [0, 0, 0, 0, 0]
+20 paired evaluations, every longitude agrees with the cup and fourfold formulas
+meridians 14 crossings before reduction 2672 affine direction [1, 0, -1, 2, 0]
+20 paired evaluations, every longitude agrees with the cup and fourfold formulas
+normalized z = -2 all but the last longitude vanish, last = 35
+normalized z = -1 all but the last longitude vanish, last = 12
+normalized z = 0 all but the last longitude vanish, last = 1
+normalized z = 1 all but the last longitude vanish, last = 2
+normalized z = 2 all but the last longitude vanish, last = 15
+normalized z = 3 all but the last longitude vanish, last = 40
+The check uses unreduced braid words. It does not build a hyperbolic triangulation.

@@ -1,0 +1,645 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.88in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One Homogeneous Polynomial and Every Enumerable Set},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\wt}{\widetilde}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\Mat}{\operatorname{Mat}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}One Homogeneous Polynomial\\and Every Enumerable Set\\[3pt]
+\large What two maps from a surface can put into a Milnor fiber}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the integral cohomology of one homogeneous Milnor fiber,
+draw a plane. Mark a lattice point if its class is the cup product
+of two classes of half the degree. The rows of this picture can
+be all the computably enumerable subsets of the natural numbers.
+The same picture records zero membership in ordinary fourfold
+Massey products on a plane of primitive inputs, all four inputs of
+the same degree. At every point the rational, local and finite-ring
+tests pass. The monodromy is trivial. We can also use a smooth
+closed moment-angle manifold. The construction starts by prescribing
+an arbitrary integral bilinear map as the restriction from a
+simplicial join. A surface handle writes one entry of its tensor.
+\end{abstract}
+
+\section{A plane in cohomology}
+
+Write $\N=\{0,1,\ldots\}$ and let $W_e$ be the set printed by
+program $e$ in a fixed effective enumeration. A program is allowed
+to run forever. For a space $Y$, set
+\[
+ \PP_R^j(Y)=\{x\smile y:x,y\in H^j(Y;R)\}\subset H^{2j}(Y;R).
+\]
+Only one product is allowed. An additive span would give a
+different question.
+
+\begin{thm}\label{t:main}
+For every $s\ge1$ there is a homogeneous polynomial
+\[
+           \Phi(z,u)=\sum_F u_F\prod_{i\notin F} z_i
+\]
+with distinct squarefree monomials of coefficient one, whose
+complex Milnor fiber $Y=\Phi^{-1}(1)$ has the following properties.
+It is exactly $2s$-connected, attains the Kato--Matsumoto bound
+and has trivial geometric monodromy. There is an even $T$ and
+there are integral classes
+\begin{align*}
+    a,b_0,b_1,b_2,c,d &\in H^{T+1}(Y;\Z),\\
+    v_0,v_1,v_2 &\in H^{4T+2}(Y;\Z)
+\end{align*}
+with the following property. Put $b(e,t)=b_0+e b_1+t b_2$ and
+$\xi(e,t)=v_0+e v_1+t v_2$. For $e,t\in\N$,
+\begin{equation}\label{e:plane}
+ t\in W_e
+ \quad\Longleftrightarrow\quad
+ \xi(e,t)\in\PP_{\Z}^{2T+1}(Y)
+ \quad\Longleftrightarrow\quad
+ 0\in\angles{a,b(e,t),c,d}_{\Z}.
+\end{equation}
+The classes in each displayed list belong to a free direct summand
+with those classes as basis. For the inputs this remains true
+modulo sums of products of positive-degree classes. The fourfold
+product always exists.
+Over $\Q$, $\R$, every $\Z_p$ and every finite commutative ring,
+both cohomological tests succeed at every pair of integers.
+The same conclusions about connectivity and cohomology hold on
+one smooth closed moment-angle manifold.
+\end{thm}
+
+In particular the polynomial can be fixed before the enumerable
+set is specified. There is no assertion about deciding a real or
+complex singularity from a finite jet. Here the singularity, the
+spaces and the classes defining the two planes are fixed.
+
+The proof identifies the entire ordinary product. If
+$\mu:\Z^m\times\Z^n\to\Z^h$ is any integral bilinear map, write
+\[
+  C_\mu(R)=
+   \{\mu_R(x,y)+\mu_R(x',y'): x,x'\in R^m,\ y,y'\in R^n\}.
+\]
+Equivalently take a matrix that factors through $R^2$ and apply
+the linear extension of $\mu_R$ to its entries. We use actual
+factorization over rings.
+\begin{thm}\label{t:real}
+For every such $\mu$ and every $s\ge1$ one can construct both
+kinds of space above and an even $T$ such that, over every
+commutative ring $R$ with unit,
+\[
+  H^{4T+2}(Y;R)=R^h,\qquad
+  \PP_R^{2T+1}(Y)=C_\mu(R).
+\]
+For classes $a,c,d$ of degree $T+1$ and a split linear inclusion
+$b:R^h\to H^{T+1}(Y;R)$, all obtained by extending integral
+classes, the full set of values is
+\begin{equation}\label{e:ordinary}
+        \angles{a,b(z),c,d}_R=-z+C_\mu(R)
+                         \qquad(z\in R^h).
+\end{equation}
+The three fixed classes and the image of $b$ together span a
+split copy of $R^{3+h}$ even in the quotient by sums of products
+of positive-degree classes.
+\end{thm}
+
+The proof has two independent parts. Two maps of a surface give
+$\mu$. Eight further vertices arrange for the set of single
+products to occur exactly as the indeterminacy of a fourfold
+operation. We give the arithmetic first.
+
+\section{Two units on the diagonal}\label{s:chart}
+
+\begin{lem}\label{l:chart}
+Given a finite system of integral polynomial equations in parameters
+and unknowns, there is a $\mu$ and an affine integral $v$ of the
+parameters such that solvability over any $R$ is equivalent to
+$v\in C_\mu(R)$. The constant and parameter columns of $v$ can
+be made part of an integral basis.
+\end{lem}
+\begin{proof}
+A condition $v\in C_\mu(R)$ prescribes linear equations on a
+matrix $M=XY$ with two internal columns of $X$, two internal
+rows of $Y$. Impose that the first two rows and columns of $M$
+meet in the identity. The corresponding two square blocks of $X,Y$
+are inverse, since $R$ is commutative. Changing the intermediate
+basis makes both the identity. The first two columns and rows
+of $M$ now display the factors themselves.
+
+Use a row and a column for each variable $u_i$ and require
+by linear equations that the displayed row is $(u_i,0)$ and
+column $(u_i,0)^{\mathsf t}$. Their first entries are required
+to agree. The entry in row $i$ and column $j$ of the remaining
+rectangle is then $u_i u_j$. Conversely any such list gives
+factors with the required block. In symbols, after the linear
+conditions, the entire matrix is
+\[
+ \left(\begin{array}{cc|c}
+  1&0&u^{\mathsf t}\\
+  0&1&0\\ \hline
+  u&0&uu^{\mathsf t}
+ \end{array}\right).
+\]
+Use extra variables for constants, parameters and the intermediate
+results of additions and multiplications. Every resulting condition
+is linear in $M$. Collect these linear forms into $\mu$, by
+evaluating them on rank-one matrices, and their prescribed values
+into $v$. One right side is one and one separate right side is
+each parameter, giving the basis assertion. The normalized
+matrices satisfying the equations even recover the original
+solution set, with intermediate variables uniquely determined.
+\end{proof}
+
+By the Davis--Putnam--Robinson--Matiyasevich theorem \cite{dprm},
+the computably enumerable set of pairs $(e,t)$ with $t\in W_e$ is
+represented on $\N^2$ by the existence of an integral solution to
+one integral equation $P(e,t,u)=0$. Four squares implement any
+nonnegative unknowns. Apply the lemma to
+\begin{equation}\label{e:guard}
+                (2w-1)(3w-1)P(e,t,u)=0.
+\end{equation}
+The first two factors cannot vanish over $\Z$. Take $w=1/2$ over
+$\Q$, $\R$ and $\Z_p$ for odd $p$, and $w=1/3$ over $\Z_2$.
+Use the Chinese remainder theorem modulo any positive integer
+and then the prime subring for a finite ring. This device also
+works in the smooth realization of \cite[\S2]{one}.
+Theorem~\ref{t:real} now implies Theorem~\ref{t:main}.
+
+\section{A surface in a join}\label{s:surface}
+
+Write $D[I]$ for the induced subcomplex on a set of vertices $I$.
+We need a simplicial complex with a very particular map, since
+multiplication will be restriction along that map.
+
+\begin{lem}\label{l:join}
+For any $\mu$ there is a finite flag complex $D$ of dimension
+at most four, with vertex set partitioned into two nonempty sets
+$I,J$ of even cardinalities, such that $D[I],D[J]$ have the
+homotopy types of bouquets of $m,n$ circles. In suitable bases
+the restriction
+\begin{equation}\label{e:join}
+ \wt H^1(D[I])\otimes\wt H^1(D[J])
+   \ \cong\ \wt H^3(D[I]*D[J])
+            \longrightarrow \wt H^3(D)
+\end{equation}
+is $\mu$ with target $R^h$, over every $R$. Also
+$H^k(D;R)=0$ for $k>3$.
+\end{lem}
+\begin{proof}
+Use graphs $A,B$ with the required bouquets. Form a bouquet $S$
+of $h$ closed oriented connected surfaces $S_\ell$. Choose based
+maps $f:S\to A$ and $g:S\to B$ as follows. On $S_\ell$ use a handle
+for each nonzero entry $c_{\ell ij}$ of $\mu$. Send the first
+loop of the handle to the $i$th loop of $A$ by $f$, and the
+second to the $j$th loop of $B$ with degree $c_{\ell ij}$ by $g$.
+Each map kills the other loop. This respects the surface relation.
+Use a sphere for an empty row. With oriented dual bases $p_i,q_j$
+one obtains
+\begin{equation}\label{e:pair}
+       \left\langle f^*p_i\smile g^*q_j,[S_\ell]\right\rangle
+                       =c_{\ell ij}.
+\end{equation}
+Take simultaneous simplicial approximations on a common subdivision.
+
+Here are details ensuring the endpoints really are induced.
+For a complex $L$ write $P(L)$ for its poset of nonempty faces.
+Take the order complex of $P(S)\sqcup P(A)$ with the additional
+relations $\sigma\le \tau$ for $\sigma$ on the surface side and
+$f(\sigma)\subseteq\tau$ on the graph side. This complex $A'$
+contains the barycentric subdivision $S'$ as an induced subcomplex.
+It retracts up to homotopy to the subdivision of $A$, by sending
+$\sigma$ to $f(\sigma)$ and fixing the graph side. The retraction
+followed by inclusion is pointwise above the identity in the poset,
+which gives a homotopy. Its restriction to $S'$ induces $f^*$ on
+cohomology. Construct $B'$ using $g$ in the same way. These order
+complexes have dimension at most four, since a chain has at most
+three surface faces and two graph faces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ink!8] (-5,-1.01) -- (-2,-1.01) -- (-2,1.01) -- (-5,1.01) -- cycle;
+ \fill[sea!9] (5,-1.01) -- (2,-1.01) -- (2,1.01) -- (5,1.01) -- cycle;
+ \draw[ink,line width=.85pt] (-5,0) ellipse (.40 and .78);
+ \draw[ink,line width=.85pt] (-4.2,0) ellipse (.40 and .78);
+ \draw[sea,line width=.85pt] (5,0) ellipse (.40 and .78);
+ \draw[sea,line width=.85pt] (4.2,0) ellipse (.40 and .78);
+ \foreach \j in {-2,2}{
+ \draw[ink,thick] (\j,-1.01) -- (\j,1.01);}
+ \foreach \h in {-1,0,1}{\draw[ink!60] (-2,\h)--(2,\h);}
+ \draw[ink!65] (-2,-1)--(2,0) (-2,0)--(2,1);
+ \node[ink] at (-3,0) {$f$};
+ \node[sea] at (3,0) {$g$};
+ \node[ink] at (-4.6,1.35) {$A$};
+ \node[sea] at (4.6,1.35) {$B$};
+ \node at (0,1.35) {$S'\times[0,1]$};
+ \node[ink] at (-2,-1.38) {$S'$};
+ \node[ink] at (2,-1.38) {$S'$};
+\end{tikzpicture}
+\caption{All left vertices have one color, all right vertices another.
+A triangle of the surface gives three tetrahedra in the middle.
+Only one has two vertices of each color.}
+\label{fig:strip}
+\end{figure}
+
+Connect the two copies of $S'$ by the prism $S'\times[0,1]$,
+triangulated by the order complex of $P(S)\times\{0<1\}$.
+The two endpoint complexes are full on their respective colors.
+Each piece is flag, and every mixed clique lies in the prism
+because its ends have to be on $S'$. If needed add one pendant
+edge to a side to make its number of vertices even. This gives
+$D$. The Mayer--Vietoris sequence, or cutting the prism at its
+middle, identifies $H^3(D;R)$ with $H^2(S;R)$ and gives the
+vanishing above degree three.
+
+To see the product including its coefficient, cap the two ends
+of $S'_\ell\times[0,1]$ by integral chains in the two endpoint
+complexes. This is possible since both have zero second homology.
+The resulting cycles are the basis dual to the connecting classes,
+up to a common sign. A join cochain from two one-cocycles
+vanishes on both caps. In the prism on an ordered triangle $012$
+only the simplex
+\[
+           (0,0), (1,0), (1,1), (2,1)
+\]
+has two vertices of each color. Its contribution is, up to the
+common orientation sign, the value of the first cocycle on $01$
+times that of the second on $12$. This is exactly the simplicial
+cup calculation in \eqref{e:pair}. Orient the basis cycles to
+absorb the sign. The argument works integrally and after extension
+to any $R$.
+\end{proof}
+
+\section{Choosing the degrees}\label{s:weights}
+
+We recall the cochain model to specify which choices the argument
+controls. For a simplicial complex $L$ and positive integer
+weights $w_v$, take the union over faces of products with a disk
+$D^{w_v+1}$ on that face and its boundary $S^{w_v}$ elsewhere.
+Denote the space by $\ZZ(L,w)$. There is a cochain algebra with
+letters $s_v,t_v=ds_v$ of degrees $w_v,w_v+1$, with zero products
+at one position, graded tensor signs between positions, and zero
+products of the $t$'s on nonfaces. The summand on exact support
+$E$ is the augmented simplicial cochain complex of $L[E]$ shifted
+so that
+\begin{equation}\label{e:hoch}
+       H^q_E=\wt H^{q-w(E)-1}(L[E];R),\qquad
+                   w(E)=\sum_{v\in E} w_v .
+\end{equation}
+The empty support gives the unit. In the ordered monomial with
+$t$ on a face $F$ and $s$ elsewhere in $E$, use the sign
+$(-1)^{\sum_{v\in F}\sum_{u\in E,\,u<v}w_u}$ and write $E_E(F)$
+for this basis element. In these signs $d$ is the simplicial
+coboundary. Overlapping supports multiply to zero. On consecutive
+disjoint blocks, multiplication is restriction from the join,
+with sign $(-1)^{w(E)|F'|}$ for the second face $F'$.
+
+This algebra computes ordinary Massey products, including the
+full indeterminacy, by the multiplicative chain comparison of
+\cite[\S2]{franz} detailed for varying weights in
+\cite[\S3]{switch}. At each coordinate the sphere simplex with
+boundary collapsed and a filling disk simplex with all but one
+face collapsed are primitive chains. Shuffling over coordinates
+and gluing over faces gives a coalgebra quasi-isomorphism. The
+free integral comparison cone is contractible, so dualization
+works over $R$. Quasi-isomorphisms preserve the full sets, by
+lifting systems along surjective quasi-isomorphisms and factoring
+through the interval path algebra in general.
+
+\paragraph{The two colors.}
+Take $D,I,J$ of Lemma~\ref{l:join}. Give $J$ a common odd weight
+$B>4s+7$ and $I$ a common odd weight $A>|J|B+7$. Put
+\[
+             U=w(I)+2,\qquad V=w(J)+2 .
+\]
+These are even. On $\ZZ(D,w)$, the cohomology in degrees
+$U,V,U+V$ consists exactly of the three groups in
+\eqref{e:join} on $I,J,I\cup J$ respectively. Indeed the shift
+beyond a nonempty support weight lies between one and five.
+Omitting even one $I$ vertex costs more than all of $J$ plus
+seven, and two different numbers of $J$ vertices differ in
+weight by more than seven. On the full support the shift is at
+most four. The cohomology is zero above $U+V$. Thus in the
+indicated bases the cup product in degrees $U,V$ is precisely
+$\mu_R$. In particular, arbitrary bilinear maps already occur as
+the entire multiplication in two specified degrees.
+
+\paragraph{Eight more vertices.}
+Use the complex $K$ with both rows $x_1,\ldots,x_4$ and
+$y_1,\ldots,y_4$ cliques, cross edges $x_i y_j$ for $i>j$ and
+one more edge $x_1y_4$, taking the flag complex. Define
+\[
+             p=2s-1,\qquad T=U+V+p+1.
+\]
+Use the following odd weights, ordered by the columns
+$x_1,y_1,\ldots,x_4,y_4$, followed by $I$ and then $J$.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+ $i$&1&2&3&4\\
+\midrule
+ $w(x_i)$ & $p$ & $p$ & $U+1$ & $p$\\
+ $w(y_i)$ & $T-p$ & $1$ & $V+p$ & $T-p$\\
+\midrule
+ $W_i=w(x_i)+w(y_i)$ & $T$ & $T-U-V$ & $T$ & $T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The working space is
+\[
+              X=\ZZ(K*D,w)=\ZZ(K,w)\times\ZZ(D,w).
+\]
+The algebra is the tensor product. Each nonempty induced
+subcomplex of $K$ is a union of two disjoint simplices, contractible
+or homotopy equivalent to a circle. To check this, omit the
+special edge first. If there is an ordinary cross edge, let $r$
+be the largest selected $x$ index. Dominate the selected $y_j$
+with $j\ge r$ by a selected $y$ of index $<r$. The remainder is a
+cone on $x_r$. With no cross edge the rows are separate.
+The special edge lies in no triangle. On the full support it closes
+a circle, with generator $\eta=[E_{V_K}(x_1 y_4)]$, where $V_K$
+is the vertex set of $K$. It pairs to one on the cycle
+$x_1,y_4,y_1,x_4,x_1$.
+
+The cochain summands from $K$ are split up to homotopy into
+free cohomology and contractible parts over $\Z$. We can therefore
+take their tensor products with the cochains from $D$ over any
+$R$ without a torsion correction. The greatest possible nonzero
+degree on $K$ is $\sum_i W_i+2=4T-U-V+2$, attained only on $V_K$.
+Thus
+\begin{equation}\label{e:top}
+       H^{4T+2}(X;R)=\eta\otimes H^{U+V}(\ZZ(D,w);R)
+                      \ \cong\ R^h .
+\end{equation}
+Only full support contributes.
+
+\begin{lem}\label{l:cup}
+In \eqref{e:top} the set of single products in equal degrees is
+exactly $C_\mu(R)$.
+\end{lem}
+\begin{proof}
+For a product of degree $2T+1$ classes, the $K$ parts must have
+disjoint complementary supports to contribute to \eqref{e:top}.
+Neither can be empty since $2T+1>U+V$. Their shifts in
+\eqref{e:hoch} have to add to two, so both are one. Both induced
+subcomplexes must be disconnected.
+
+There is just one such unordered partition:
+\[
+       P=\{x_1,y_1,y_2,y_3\},\qquad
+       Q=\{x_2,x_3,x_4,y_4\}.
+\]
+Indeed $x_1$ and $y_4$ are separated. The part containing $y_4$
+has to contain an $x$, necessarily with index greater than one.
+Thus $y_1$ is in the first part, forcing every other $x$ into
+the second, which forces $y_2,y_3$ into the first.
+The classes $l=[E_P(x_1)]$, $r=[E_Q(y_4)]$ multiply to $\pm\eta$.
+Choose the sign of $r$ to give $\eta$. Their degrees are
+$2T+1-U$ and $2T+1-V$. Consequently the only pieces that can
+contribute are
+\[
+             l\otimes R^m,\qquad r\otimes R^n .
+\]
+They square to zero within each piece. Two classes with components
+$(x,y),(x',y')$ give precisely
+$\mu_R(x,y')-\mu_R(x',y)$. The four vectors are independent.
+\end{proof}
+
+\section{Why every defining system is accounted for}\label{s:four}
+
+Put $P_i=\{x_i,y_i\}$, $P_{ij}=P_i\cup\cdots\cup P_j$.
+For the four pairs use the cochains $A_i=E_{P_i}(x_i)$.
+For $z\in R^h$ take a cocycle $Z$ representing it in degree
+$U+V$ on full $D$ support, as in \eqref{e:top}. Use the four
+cocycles
+\begin{equation}\label{e:inputs}
+           A_1,\qquad A_2 Z,\qquad A_3,\qquad A_4 .
+\end{equation}
+Their classes have the asserted splitting by \eqref{e:hoch}.
+All proper entries are odd and our defining equations are
+$dA_{ij}=\sum_{k=i}^{j-1} A_{ik}A_{k+1,j}$, with diagonal given
+by \eqref{e:inputs}. The value is the same sum at $[1,4]$.
+A particular defining system on every proper interval is
+\begin{equation}\label{e:std}
+ A^0_{ij}=(-1)^{j-i}E_{P_{ij}}(x_i)
+    \begin{cases} Z & i\le2\le j,\\ 1 & \text{otherwise}.\end{cases}
+\end{equation}
+Indeed the neighbors of $x_i$ in a proper interval are just the
+later $x$'s. Each cut of the interval supplies the corresponding
+edge of its coboundary. All $W_i$ and the degree of $Z$ are even.
+On the full interval the missing neighbor in that sum is $y_4$,
+so the value cocycle is
+\[
+                 -\big(d E_{V_K}(x_1)+E_{V_K}(x_1y_4)\big)Z.
+\]
+Its class is $-z$.
+
+\paragraph{An upper bound for all choices.}
+Take any defining system. At a fixed length one can change each
+entry by any coboundary while preserving shorter entries and the
+value class, adjusting longer entries. Indeed in the strictly
+upper triangular degree-odd array $C$ of entries, with corner
+set to zero, $dC-C^2$ is supported in that corner. Conjugate the
+curvature by using $(dG)G^{-1}+GCG^{-1}$ for the new array,
+where $G$ is the identity plus even primitives at the chosen
+length. The corner is unchanged until one sets the new corner
+to zero, which changes curvature only by an exact term. This is
+the even-$T$ case of \cite[Lemma 4.1]{switch}.
+
+Fix the diagonal as in \eqref{e:inputs}. All length-two
+differences $\Delta_{ij}=A_{ij}-A^0_{ij}$ are closed. The
+\emph{prescribed support} of $[i,j]$ is $P_{ij}$ and, if the
+interval contains two as an index, all of $D$. Each such summand
+for lengths two or three is acyclic, since the induced complex
+on $P_{ij}$ is contractible. Kill the length-two differences
+on their prescribed supports by the preceding change.
+Now each length-three difference on its prescribed support is
+closed. In fact, multiplying a length-two difference by an
+adjacent input can give that support only from the prescribed
+length-two support. Kill these length-three components too.
+
+Finally project the value to full support. Each term with one
+standard entry and one change is zero there by the same complement
+argument. The only extra term is
+\[
+                       [\Delta_{12}]\smile[\Delta_{34}].
+\]
+By Lemma~\ref{l:cup} and \eqref{e:top}, this accounts for every
+possible difference from $-z$.
+
+\paragraph{Every product is attained.}
+Independently add to $A^0_{12}$ and $A^0_{34}$ arbitrary
+cocycle representatives in the two pieces of Lemma~\ref{l:cup},
+using exactly $P$ or $Q$ on the first factor. Both supports
+meet $P_3$ and $P_2$, so the two triple equations are unchanged.
+Both also meet the opposite standard double block. The value
+changes by exactly the product of the additions. This proves
+\eqref{e:ordinary} on $X$. In particular, fixing one of the
+two changes at zero throughout would completely miss the effect.
+
+
+\section{All the inputs can be indecomposable}\label{s:indec}
+
+There is an issue with \eqref{e:inputs}. The second entry factors.
+We can keep the exact answer while giving each input an independent
+image in the quotient by sums of positive-degree products. This
+also illustrates why the arithmetic in the construction can survive
+a change of generators of the cohomology ring.
+
+In the construction above choose
+\[
+         r_0=2p+9,\qquad B>(h+1)r_0+7 .
+\]
+Change the first pair of weights to $r_0,T-r_0$. Everything above
+uses only their sum, their odd parity and the lower bound on
+missing pairs. Adjoin $h$ isolated vertices $v_j$ of weight $r_0$
+to $K*D$. For the $j$th basis vector in the second input add
+the cochain
+\[
+                         t_{v_j}s_{y_1}.
+\]
+This is closed. Its class restricts to a generator on a missing
+pair sphere. Restricting to these spheres and those of pairs
+$1,3,4$ gives the identity matrix up to signs and annihilates
+every sum of positive-degree products. This proves the splitting
+on indecomposables. In particular the extra summands have a
+specific role. The arithmetic is still carried by the old
+component of the second input.
+
+Restriction to the old vertices leaves the target unchanged.
+To check this, take a support using $k\ge1$ isolated vertices and
+omitting old vertices of total weight $M$. The old total weight
+is $4T-4$. In degree $4T+2$ the shift above the support weight
+would have to be
+\[
+                         6+M-k r_0.
+\]
+It lies between one and seven for nonzero cohomology, since $K$
+has shifts at most two, $D$ at most five, and disjoint isolated
+vertices add only reduced degree zero. Thus
+$kr_0-5\le M\le kr_0+1$. All large vertices are forced, including
+every vertex of $D$. The only possible omissions are now
+$x_1,x_2,y_2,x_4$, of weights $r_0,p,1,p$.
+The shift is at most six because $D$ is full. For $k\ge2$ the
+total available weight is less than $kr_0-5$. For $k=1$ the only
+possibility is omitting $x_1$ alone and using shift six. But
+without $x_1$ the first complex has no circle. This proves the
+target assertion.
+
+Any value restricts to an old value. Conversely old single products
+pull back, and all systems realizing \eqref{e:ordinary} in the
+previous section still work after the input change. Every product
+of the added cochains with an old entry is zero, since the latter
+contains a $t$ on an old vertex and $v_j$ is isolated. This proves
+both equalities without any enlargement of the target.
+
+\section{Keeping every choice on the two spaces}\label{s:complete}
+
+The weighted model above is an ordinary complex moment-angle space.
+Replace a vertex of odd weight $w_v$ by a block of $j_v=(w_v+1)/2$
+vertices. A set is a face when the original vertices whose whole
+blocks occur in it form a face. Grouping each product of $j_v$
+complex disks as a ball, with boundary where at least one circle
+occurs, identifies the spaces \cite[Theorem 7.5]{bbcg}.
+
+Complete the flag complex $K*D$ with the isolated vertices of
+Section~\ref{s:indec} in either of two ways, keeping
+it induced. Assign each new vertex an odd weight $>4T+2$. No
+cochain through the target degree in the small algebra involves
+a new vertex. Supports are preserved by $d$, so all value sets,
+cup products and the entire target persist. The least missing
+face after replacing vertices by blocks has size $s+1$, attained
+at $x_2 y_2$. The old missing pairs of $K$ have at least this
+block sum and every other missing pair has a large block. Thus
+the space is exactly $2s$-connected. In the product of all disks
+every omitted cell has dimension at least $2s+2$, using a point,
+a circle cell and a disk cell in each coordinate. Projection on
+a least missing face retracts to $S^{2s+1}$.
+
+For the closed manifold, take a cross-polytope boundary with one
+opposite pair per old vertex. Choose one end of each pair and
+stellar subdivide each edge corresponding to an old missing pair.
+On the chosen vertices this deletes precisely those edges and
+their cofaces, recovering the flag complex. These subdivisions
+are dual to truncations. The block operation preserves
+polytopality, hence gives a smooth closed moment-angle manifold
+\cite{bbcg,bp}.
+
+For the polynomial, enlarge every small facet to the maximum
+facet size by adjoining a private set of vertices and its join
+simplex with that facet. The result is pure and flag. Indeed
+a clique meeting a private set lies in its enlarged facet.
+After the block operation the complex $L$ is still pure, since
+a facet omits exactly one vertex in each block outside the
+original facet and no other vertices. Use
+\[
+                 \Phi(z,u)=\sum_{F\text{ facet of }L}
+                                     u_F\prod_{i\notin F} z_i .
+\]
+Purity gives homogeneity. By the construction in
+\cite[Theorem 2.4]{in} the fiber has the homotopy type of the
+moment-angle complex. Over the nonvanishing locus of the
+coefficient vector the $u$-fibers are affine hyperplanes with
+a section given by the normalized conjugate vector. This locus
+is the coordinate subspace arrangement complement of $L$.
+Scaling just $u$ trivializes the fibration over $\mathbb C^*$.
+
+The missing-edge graph of $K$ is bipartite. Any triangle in the
+missing-edge graph before the block operation has to use a vertex
+of $D$, an isolated vertex, or a new vertex. Its sum of block sizes is at least
+$2(s+1)$. The flag formula of Ishikawa and Nguyen
+\cite[Theorem 4.2]{in} gives critical codimension $2(s+1)$,
+so the Kato--Matsumoto bound is attained. This completes the
+realization and both theorems.
+
+\paragraph{What remains after the realization.}
+The freedom in this result comes at a price. The degrees were
+chosen \emph{after} choosing the arithmetic. Can one arrange
+the same phenomenon on degree-three inputs in the cohomology of
+a moment-angle manifold? Then there is no room to hide a
+positive-degree product inside a primitive class. In a different
+direction, which bilinear maps in
+Lemma~\ref{l:join} can be realized with the source complex a
+sphere or a closed manifold, before any extra vertices are added?
+
+\begin{thebibliography}{9}
+\bibitem{dprm} Y. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\bibitem{franz} M. Franz, \emph{Dga models for moment-angle complexes},
+\href{https://arxiv.org/abs/2006.01571v2}{arXiv:2006.01571v2}, \S2.
+\bibitem{switch} Research program of J. Gray, with OpenAI Codex,
+\emph{When a Massey Product Changes Its Mind},
+\href{https://github.com/Jason1649/Math/blob/64b3d9cedab8925c01520204cae10bfec75984cc/research/tensor-galois/stupid-questions/Massey.tex#L166}{\S\S3--4}, 2026.
+\bibitem{one} Research program of J. Gray, with OpenAI Codex,
+\emph{An Undecidable Question on One Smooth Manifold},
+\href{https://github.com/Jason1649/Math/blob/0fedf973b076654124ddc74e9f84a9771d27f8df/research/tensor-galois/stupid-questions/One-Manifold.tex#L115}{\S2}, 2026.
+\bibitem{bbcg} A. Bahri, M. Bendersky, F. R. Cohen and S. Gitler,
+\emph{Operations on polyhedral products and a new topological
+construction of infinite families of toric manifolds},
+Homology Homotopy Appl. \textbf{17} (2015), 137--160.
+\bibitem{bp} V. M. Buchstaber and T. E. Panov, \emph{Toric Topology},
+Math. Surveys Monogr. \textbf{204}, AMS, 2015, Chapter 6.
+\bibitem{in} M. Ishikawa and T.-T. Nguyen, \emph{Homogeneous Milnor fibers
+and Kato--Matsumoto bounds via simplicial multiwedges},
+\href{https://arxiv.org/abs/2609.11396v1}{arXiv:2609.11396v1},
+\S\S2, 4.
+\end{thebibliography}
+\end{document}

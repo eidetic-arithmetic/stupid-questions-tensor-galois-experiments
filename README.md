@@ -4,6 +4,10 @@ This release packages the paper *Stupid Questions: Eleven Arithmetic Experiments
 
 > **Companion release note.** The subsequent extensions of Sections 13, 23, and 24—the common-multiplier tower reaching rank $64{,}000$, alternating/sporadic/$\mathrm{PSL}_2(q)$ socle exclusion, nine-letter and nilpotent associative-table recovery, and quartic undecidability—are developed separately in the companion release `tensor-galois-rank64000-tower-and-quartic-undecidability`. This release digests the complete eleven-experiment manuscript (Sections 1–24).
 
+## New research drafts — 26 December 2026
+
+[Seven companion manuscripts on integral cup and Massey-product undecidability, mixed-radix topology, and recovery of finite group actions](research-drafts/topology-and-fixed-letters-2026-12-26/README.md). Exact PDFs, TeX, checkers and provenance; all seven finite transcripts freshly reproduced. These are independent research drafts without a new full written or Lean audit.
+
 ## Headline Results
 
 ### Unconditional Results (classical published mathematics only)

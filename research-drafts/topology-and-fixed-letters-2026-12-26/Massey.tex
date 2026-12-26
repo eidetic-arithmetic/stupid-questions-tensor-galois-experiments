@@ -1,0 +1,632 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={When a Massey Product Changes Its Mind},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathrm d}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\flag}{K}
+\newcommand{\E}{E}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}When a Massey Product Changes Its Mind\\[2pt]
+\large A sharp arithmetic transition in the cohomology of two cliques}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An $n$-fold Massey product on a standard family of moment-angle
+complexes has a defining system with value a generator of $\Z$.
+For $n\ge4$ it also has one with value zero. In fact every integer
+occurs. Replacing the two types of bounding circles by spheres of
+dimensions $a,b$ gives an exact dichotomy. The ordinary product
+is a singleton up to length $1+(a+b)/\gcd(a,b)$ and fills the
+target from the very next length on. The defining systems that
+respect the prescribed supports always give the same generator.
+We identify where restricting supports affects earlier statements,
+give an eight-vertex certificate, and construct strictly defined
+products of arbitrary length on highly connected manifolds. The
+same calculation distinguishes reading a number from its two ends.
+\end{abstract}
+
+\section{The extra choices}
+
+A higher Massey product asks for compatible choices of cochains
+whose coboundaries are prescribed.
+Imagine getting a primitive integral class for an answer, then
+getting zero using the very same input cocycles. This can happen
+even when every proper interval on the specified vertices has
+contractible topology. The first occurrence here takes four
+inputs. Two of the nullhomologies borrow each other's vertices.
+Each change in isolation leaves the answer untouched.
+
+Let $n\ge3$. Order $2n$ vertices $x_1,y_1,\ldots,x_n,y_n$.
+Make the $x$'s a clique and the $y$'s a clique. The cross edges are
+\begin{equation}\label{eq:graph}
+                   x_i y_j\quad(i>j),\qquad e=x_1y_n .
+\end{equation}
+Let $K_n$ be the clique complex. This is Limonchenko's $K(n)$
+\cite[Definition 3.5]{lim}, also the complex on the original
+vertices in \cite[Example 3.20]{gl}. The edge $e$ has no common
+neighbor at its ends. Removing it leaves a chain of simplices.
+
+For integers $a,b\ge1$ put $w(x_i)=a$, $w(y_i)=b$, $W=a+b$ and
+\[
+  Z_n(a,b)=\bigcup_{F\in K_n}\prod_v
+      \begin{cases} D^{w(v)+1} & v\in F,\\ S^{w(v)} & v\notin F.\end{cases}
+\]
+The case $a=b=1$ is the ordinary complex moment-angle complex.
+Write $P_i=\{x_i,y_i\}$ and $P_{ij}=\bigcup_{i\le k\le j}P_k$.
+Projection on $P_i$ maps to the boundary of the product of two
+disks, a sphere of dimension $W+1$. Let $\alpha_i$ be the pullback
+of its orientation class. We specify a sign in Section~\ref{s:model}.
+A product is \emph{strictly defined} if its set of values is a
+singleton. It is \emph{nontrivial} if it is defined and excludes zero.
+
+\begin{thm}\label{t:answer}
+Let $R$ be a nonzero commutative ring with identity, and put
+$L=(a+b)/\gcd(a,b)$. The group $H^{nW+2}(Z_n(a,b);R)$ is free of
+rank one over $R$. For a generator $\eta$ specified below, the
+ordinary Massey product is exactly
+\begin{equation}\label{eq:result}
+ \angles{\alpha_1,\ldots,\alpha_n}=
+ \begin{cases}
+  \{(-1)^{n-1}\eta\} & n\le L+1,\\
+  R\eta & n\ge L+2 .
+ \end{cases}
+\end{equation}
+If one requires the entry for $[i,j]$ to use only multidegree
+$P_{ij}$ in the squarefree cochain model, the first answer holds
+for every length.
+\end{thm}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=1.23cm,font=\small]
+\foreach \i in {1,...,4}{
+ \coordinate (x\i) at (\i,1);
+ \coordinate (y\i) at (\i,0);}
+\foreach \i in {2,3,4}{\pgfmathtruncatemacro{\jlast}{\i-1}
+ \foreach \j in {1,...,\jlast}{\draw[ink!55] (x\i) -- (y\j);}}
+\draw[rust,line width=1.25pt] (x1)--(y4);
+\foreach \i in {1,...,4}{
+ \node[draw=ink,fill=white,circle,inner sep=2.6pt] at (x\i) {$x_{\i}$};
+ \node[draw=ink,fill=white,circle,inner sep=2.6pt] at (y\i) {$y_{\i}$};}
+\node[anchor=west,align=left,text width=6.1cm] at (4.6,.5)
+ {Both rows are cliques. Only the cross edges are drawn. The
+ \textcolor{rust}{exceptional edge} closes a circuit.};
+\end{tikzpicture}
+\caption{Four inputs. The missing pairs are the vertical pairs and all
+upper-left to lower-right pairs except $x_1y_4$.}
+\label{fig:four}
+\end{figure}
+
+For the multiwedge with $s$ copies at every $x_i$ and one at
+every $y_i$, the weights are $2s-1,1$, so the last rigid length is
+$2s+1$. For $s=1$, the triple is rigid and the fourfold product
+already takes every value. We begin by exhibiting the cancellation
+in that case, then prove that the numerical boundary is sharp.
+
+\section{An eight-vertex certificate}\label{s:cert}
+
+Number the vertices of Figure~\ref{fig:four} from $1$ through $8$
+in the order above. Work over the integers. Use the standard
+graded-commutative cochain model with $s_i$ of degree one,
+$t_i=d s_i$ of degree two, all products of positive-degree
+letters at the same coordinate zero, and $t_i t_j=0$ on nonedges.
+The justification is recalled in Section~\ref{s:model}. Take
+the four inputs $t_1s_2,t_3s_4,t_5s_6,t_7s_8$. All defining entries
+are odd. In our sign convention their differentials are sums of
+products of shorter entries. One system has the following five
+further entries
+\[
+\begin{array}{ll}
+ A_{12}=-t_1s_2s_3s_4,& A_{13}= t_1s_2s_3s_4s_5s_6,\\
+ A_{23}=-t_3s_4s_5s_6,& A_{24}= t_3s_4s_5s_6s_7s_8,\\
+ A_{34}=-t_5s_6s_7s_8 .
+\end{array}
+\]
+Let $T_j$ be the monomial in increasing order with $t$ at $1,j$
+and $s$ at all other positions. The value cocycle
+$A_{11}A_{24}+A_{12}A_{34}+A_{13}A_{44}$ is $T_3+T_5+T_7$.
+Change just
+\begin{equation}\label{eq:change}
+  A_{12}\longmapsto A_{12}+t_1s_2s_4s_6,\qquad
+  A_{34}\longmapsto A_{34}+s_3s_5s_7t_8 .
+\end{equation}
+The two additions are closed. They annihilate the adjacent
+input in each triple equation by repeated coordinates. The
+mixed terms with the old opposite entry vanish for the same reason.
+The product of the two additions is $-T_8$ (three inversions).
+Consequently the new value is
+\[
+ T_3+T_5+T_7-T_8=-d(t_1s_2s_3s_4s_5s_6s_7s_8).
+\]
+The old value is nonzero by evaluation on the four-cycle
+$1,8,2,7,1$ with the signs in \eqref{eq:sign} below.
+Scaling either addition moves by an arbitrary multiple of its
+class. All four input representatives stayed fixed.
+
+\section{The model and the generator}\label{s:model}
+
+At each vertex $v$ take a unit and letters $s_v,t_v$ in degrees
+$w(v),w(v)+1$ with $d s_v=t_v$. Multiply using the graded tensor
+sign, kill all products of two letters at one coordinate, and kill
+products of $t$'s on nonfaces. Denote the resulting differential
+graded algebra by $B$. The summand of support $J$ has a basis
+indexed by faces $F\subseteq J$ of $K_n$, including the empty face.
+Use the following signs on the ordered monomials
+\begin{equation}\label{eq:sign}
+ E_J(F)=(-1)^{\sum_{v\in F}\sum_{u\in J,\ u<v} w(u)}
+    \prod_{v\in J}^{\longrightarrow}
+       \begin{cases}t_v & v\in F,\\ s_v & v\notin F.\end{cases}
+\end{equation}
+We abbreviate singleton and edge arguments by listing their vertices.
+Put $w(J)=\sum_{v\in J}w(v)$. The differential is the augmented
+simplicial coboundary. Indeed adding $v$ has sign
+$(-1)^{|\{u\in F:u<v\}|}$ after the change of signs.
+The degree is $w(J)+|F|$, hence
+\begin{equation}\label{eq:hoch}
+ H^q(B_J)=\HH^{q-w(J)-1}(K_n[J];R).
+\end{equation}
+Overlapping supports multiply to zero. On disjoint supports the
+product of basis elements is zero on a nonface and otherwise the
+union up to sign. When all of $J$ precedes all of $J'$ the sign is
+$(-1)^{w(J)|F'|}$.
+
+\paragraph{Why this computes ordinary products.}
+We recall the chain comparison of Franz
+\cite[Theorem 2.1 and Remark 2.5]{franz}, allowing the disk
+dimensions to differ. In normalized singular chains at one
+coordinate choose a basepoint, a fundamental $w$-simplex of the
+sphere with boundary collapsed there, and a $(w+1)$-simplex
+in the disk with that sphere simplex as its zeroth face and
+all other faces collapsed. The extension exists since the
+disk is contractible. Both simplices are primitive for the
+Alexander--Whitney diagonal, since every proper positive-dimensional
+front face of the disk simplex is degenerate. These chains model
+the disk and the sphere simultaneously. Take their tensor products,
+allowing disk simplices precisely on a face, and apply the singular
+shuffle map. This is a coalgebra map and a quasi-isomorphism on each
+product of disks and spheres. The short exact sequence of the
+small chain models for a union and its intersection, compared with
+Mayer--Vietoris, proves the same for the full union. Dualizing gives
+the multiplicative comparison with $B$. Over $\Z$ the complexes
+are free and the comparison cone is acyclic and contractible, so
+dualization with any $R$ is valid.
+
+A surjective quasi-isomorphism of cochain algebras
+lifts defining systems one entry at a time. A lifted equation
+has a closed error in the acyclic kernel, removed by changing the
+lift by a kernel element. This proves equality of sets of values
+under the cohomology isomorphism. For any quasi-isomorphism
+$f:A\to B$, use the algebra of pairs $(z,p)$ with
+$p\in B\otimes C^*(\Delta^1;R)$ and $p(0)=f(z)$, taking ordered
+simplicial interval cochains. The projections to $z$ and $p(1)$
+are surjective quasi-isomorphisms by the interval contraction
+and the homotopy of the endpoint evaluations.
+
+\paragraph{The target.}
+Every induced subcomplex with $e$ omitted is a disjoint union
+of contractible complexes. For a subcomplex meeting both rows,
+write $i$ for the largest selected $x$ index. If a cross edge
+exists, every selected $y_j$ with $j\ge i$ can first be deleted
+by domination by a selected $y$ of smaller index than $i$. Its
+closed neighborhood is contained in that of the latter vertex,
+so sliding to that vertex is a simplicial deformation retraction.
+Now $x_i$ is a cone vertex. With no cross edge one has just the
+two simplices. Restoring $e$ can add at most one circle, as
+it lies in no triangle. On the full vertex set $V$ it adds exactly
+one. By \eqref{eq:hoch} every support short of $V$ contributes zero
+in degree $nW+2$ and
+\[
+       \eta=[E_V(x_1 y_n)]
+\]
+generates the full target. Evaluate it on $x_1,y_n,y_1,x_n,x_1$
+in the augmented simplicial description. The value is one.
+
+\paragraph{One defining system.}
+Use entries $A_{ij}$ for $1\le i\le j\le n$, omitting $(1,n)$.
+Their degrees are $(j-i+1)W+1$. Write
+$\overline z=(-1)^{1+|z|}z$. The equations and value cocycle are
+\begin{equation}\label{eq:def}
+ dA_{ij}=\sum_{k=i}^{j-1}\overline{A}_{ik}A_{k+1,j},
+ \qquad \Omega(A)=\sum_{k=1}^{n-1}\overline{A}_{1k}A_{k+1,n}.
+\end{equation}
+The diagonal entries represent the given classes. Take
+\begin{equation}\label{eq:standard}
+            A^0_{ij}=(-1)^{j-i} E_{P_{ij}}(x_i),
+            \qquad \alpha_i=[A^0_{ii}].
+\end{equation}
+On a proper interval the only neighbors of $x_i$ there are
+$x_{i+1},\ldots,x_j$. The product sign on the separated supports
+cancels the bar sign, giving exactly the coboundary. On the full
+interval one neighbor is missing from this calculation. Thus
+\begin{equation}\label{eq:top}
+ \Omega(A^0)=(-1)^{n-1}\big(d E_V(x_1)+E_V(x_1y_n)\big).
+\end{equation}
+
+\section{When no other value is possible}\label{s:rigid}
+
+We will change an entry by a coboundary while preserving every
+earlier length and the final cohomology class. Here is the algebraic
+argument, including the signs for odd $W$.
+
+\begin{lem}\label{l:gauge}
+At any given length one may add arbitrary coboundaries to the
+entries of that length, keeping shorter entries unchanged and
+adjusting longer entries so the system and value class persist.
+When all entries and the chosen primitives have their prescribed
+interval supports, the change preserves those supports.
+\end{lem}
+\begin{proof}
+Tensor the cochain algebra with matrix units $e_{ij}$,
+$0\le i,j\le n$, of degree $(i-j)W$, using the graded tensor
+product. Make the strictly upper triangular degree-one matrix $C$
+whose coefficient at $(i,j)$, $m=j-i>0$, is
+$(-1)^{W\binom m2}A_{i+1,j}$, filling the omitted corner by zero.
+Then $dC-C^2$ is supported at $(0,n)$. Indeed splitting $m=u+v$
+gives a tensor sign $(-1)^{uW(vW+1)}$ which, with the three binomial
+signs, leaves the bar sign $(-1)^{uW}$.
+For $G=1+H$ with $H$ of degree zero on a single positive
+superdiagonal, replace $C$ by
+\[
+                   (dG)G^{-1}+GCG^{-1}.
+\]
+Its curvature $dC-C^2$ is conjugated by $G$ and is therefore
+unchanged. At the chosen length we have added $dH$. Resetting
+the corner to zero changes the value by a coboundary. All matrix
+products concatenate consecutive intervals, proving the last claim.
+\end{proof}
+
+For a system with the prescribed supports, proceed by increasing
+length and match \eqref{eq:standard}. At length one this follows
+from equality of the classes. Later differences are closed and
+vanish in cohomology because every proper interval of length at
+least two induces a connected complex and \eqref{eq:hoch} uses
+reduced degree zero. Apply Lemma~\ref{l:gauge}. This proves rigidity
+for prescribed supports.
+
+Now take an arbitrary defining system and normalize its diagonal.
+In an entry of length $m$, a monomial with just one $t$ has
+$w(J)=mW$. There are no terms with zero $t$'s. Indeed by induction
+the right side of \eqref{eq:def} has at least two $t$'s in every
+nonzero term, while the differential on the empty face of each
+nonempty support is injective. The changes below use primitives
+with zero $t$'s, and the same induction applies again.
+
+Give a support the integer
+\[
+             D(J)=\sum_{x_i\in J}i-\sum_{y_i\in J}i .
+\]
+It adds under every nonzero multiplication. Suppose $n\le L+1$.
+If $K_n[J]$ is disconnected, there are $r,s>0$ vertices in the
+two rows. Neither row is full because every vertex has a cross
+neighbor. Also every selected $x$ index is at most every selected
+$y$ index. For $w(J)=mW$ we have
+\[
+       a(r-m)+b(s-m)=0,\qquad L\mid r-s .
+\]
+Since $|r-s|\le n-2<L$, necessarily $r=s=m$. If $m\ge2$ this
+forces $D(J)<0$.
+
+Inductively put the one-$t$ part in all degrees $D\ge0$ equal
+to \eqref{eq:standard}. At each length $m\ge2$, the two-$t$ part
+of the right side in $D\ge0$ is already the standard one. A
+negative contribution would need a positive partner, and the
+standard entries all have $D=0$. Thus the one-$t$ differences on
+these supports are cocycles. The preceding paragraph and
+\eqref{eq:hoch} make them coboundaries. Lemma~\ref{l:gauge}
+removes them. Finally the only contributing support in the target
+is $V$ with $D(V)=0$, and only the two-$t$ part can occur there.
+It agrees with \eqref{eq:top}. This proves the first line of
+\eqref{eq:result}.
+
+\section{How to move the answer by one}\label{s:move}
+
+Put $g=\gcd(a,b)$ and
+\[
+          \ell=1+b/g,\qquad r=1+a/g,\qquad h=n-r.
+\]
+Then $n\ge L+2$ is exactly $\ell\le h$. Leave a middle interval
+$M=\{\ell+1,\ldots,h\}$, possibly empty, and put $O=[n]\setminus M$.
+Split the outside vertices into two sets
+\begin{align*}
+ P&=\{x_1\}\cup\{y_i:i\in O,\ i\ne n\},\\
+ Q&=\{y_n\}\cup\{x_i:i\in O,\ i\ne1\}.
+\end{align*}
+Since $|O|=L+2$, we have $w(P)=\ell W$ and $w(Q)=rW$.
+The vertices $x_1$ and $y_n$ are isolated in their respective
+induced complexes. Add to \eqref{eq:standard} the two cocycles
+\begin{equation}\label{eq:two}
+  B_\ell=E_P(x_1)\ \text{ at }[1,\ell],
+  \qquad c\,E_Q(y_n)\ \text{ at }[h+1,n],
+\end{equation}
+where $c\in R$ is free. Each of these intervals has length at
+least two.
+
+Only the first change needs propagation. For $\ell<j\le h$ add
+to $A_{1j}$ a signed copy $B_j$ of
+$E_{P\cup P_{\ell+1,j}}(x_1)$. To see that a sign always works,
+proceed in increasing $j$. The additional right side of the
+defining equation is
+\begin{equation}\label{eq:propagate}
+               \sum_{k=\ell}^{j-1}\overline{B}_k A^0_{k+1,j}.
+\end{equation}
+It is closed, by the shorter equations and associativity. Its terms
+are precisely one signed copy of each edge $x_1 x_i$ for
+$\ell<i\le j$, on the common support $P\cup P_{\ell+1,j}$.
+If $c_u$ is the coefficient at $x_1x_u$, the equation on
+$x_1x_ux_v$ reads $0-c_v+c_u=0$ for $\ell<u<v\le j$.
+These are exactly the edges at $x_1$ in that support,
+so the sum is $d B_j$. This works with just one edge too.
+
+Here is the check that the other equations are unchanged.
+A subsequent standard block running beyond $h$ meets $P$ at a
+$y$ vertex as long as it includes an outside index less than $n$.
+Such an index is present since $r\ge2$ and the preceding change ends
+no later than $h$. A standard block immediately before the changed
+suffix meets $Q$ if it starts at or before $\ell$, since $\ell\ge2$.
+If it starts in $M$, its distinguished $x$ vertex has no edge to
+$y_n$, so its product with the suffix change is zero as well.
+The two changes can multiply each other only in the final equation,
+where they contribute
+\[
+              \overline{B}_h\,c E_Q(y_n)=\pm c E_V(x_1 y_n).
+\]
+This proves the second line of \eqref{eq:result} and completes
+Theorem~\ref{t:answer}. The checks in \texttt{check\_massey.py}
+multiply the original ordered monomials, including the signs when
+$W$ is odd. They verify all proper equations and the final coboundary
+identity in 324 cases. The proof covers all lengths.
+
+\section{Scope of the correction}\label{s:scope}
+
+We state the precise comparison because the distinction between
+a homogeneous system and an ordinary system changes the conclusion.
+
+\paragraph{Limonchenko.}
+In \cite[v2, Definition 3.1 and Lemma 3.3]{lim}, strict
+definedness quantifies over all defining systems. Take $I_j=P_j$,
+$d(j)=0$ and $K=K_n$, with $a=b=1$. Every proper consecutive
+block of at least two pairs induces a contractible complex, by the
+argument in Section~\ref{s:model}. Thus both vanishing conditions
+(1) and (2b) of the lemma hold. The product is also defined, as
+in (2a). Section~\ref{s:cert} contradicts the singleton conclusion
+already for $n=4$. Reversing the bar convention in
+\eqref{eq:def} multiplies length-$m$ entries by $(-1)^{m-1}$
+up to the fixed convention for the final sign. This cannot affect
+the issue. In part I of the proof on page 13 the closed difference
+$b_s$ is placed in the summand on the consecutive block. The
+equations impose its total degree, but do not force that support.
+
+\paragraph{Grbi\'c and Linton.}
+In \cite[v3, Definition 2.3]{gl} a product is trivial if it
+contains zero. In Construction 3.5 take each complex to be two
+points, with cocycle the indicator of $x_i$. The paired set in
+(3.1) consists of $y_i$. The star deletions remove exactly the
+edges $x_i y_j$ for $i<j$ other than $(1,n)$ and their cofaces.
+This is \eqref{eq:graph}, also discussed in Example 3.20.
+For these inputs the ordinary nontriviality assertion of
+Proposition 3.16 fails for every $n\ge4$. The passage after
+Definition 2.4 identifies intermediate cochains with cochains
+on the consecutive supports. Section~\ref{s:cert} exhibits the
+additional summands. Even projecting the \emph{final} class to
+the correct support cannot repair the argument. The two extra
+summands have precisely that support when multiplied.
+
+\paragraph{Manifolds and fibers.}
+The complex $K_n$ occurs as the induced complex on the original
+vertices of the subdivided cross-polytope boundary in
+\cite[Definition 3.5]{lim}. With multiwedge multiplicities $s,1$
+on those two rows, the corresponding moment-angle retract is
+$Z_n(2s-1,1)$. When $n\ge2s+2$ the indicated product contains
+zero and a nonzero value already on this retract, and therefore
+also on the ambient space by pullback along the retraction.
+This applies to the distinguished classes in the proof of
+\cite[v2, Theorem 3.6]{lim} and to their use in
+\cite[v1, \S5.3]{in}. The latter transfers the product by a
+homotopy equivalence to a Milnor fiber. These observations concern
+the specified inputs. They do not rule out different classes or
+other constructions achieving an existence assertion. We make
+no claim about revisions beyond the versions cited.
+
+The ambient indeterminacy of triples is also emphasized by
+Buchstaber and Kornev \cite[\S8]{bk}. In the fourfold example
+the two separate variations have no effect at all. Their joint
+effect survives on the original eight vertices.
+
+\section{What survives, and a cheaper homogeneous polynomial}\label{s:positive}
+
+There are two ways to finish the construction. The first preserves
+a smooth closed manifold. The second reduces the degree of the
+homogeneous polynomial. Both give strict definedness, including
+all defining systems.
+
+\begin{thm}\label{t:positive}
+Let $n\ge3$, $s\ge1$, $n\le2s+1$. The following two spaces can be constructed. The first is a smooth closed
+moment-angle manifold. The second is the Milnor fiber of a homogeneous
+complex polynomial of degree $2n-1$ with trivial geometric monodromy.
+Both spaces are
+exactly $2s$-connected and have a strictly defined, nonzero ordinary
+$n$-fold Massey product in degree $2ns+2$ on classes of degree
+$2s+1$, integrally and over every field. The polynomial attains
+the Kato--Matsumoto bound.
+\end{thm}
+
+\begin{proof}
+For a complex $K$ containing $K_n$ as an induced subcomplex, use
+the disk pairs of Section~1 with weights $2s-1,1$ on the original
+vertices, and odd weights $2j_v-1>2ns+2$ on every new vertex.
+The coordinate projection to the old vertices admits a section
+by inserting fixed sphere points. More strongly, through degree
+$2ns+2$ the algebra $B$ uses only old vertices. The defining
+equations, every possible defining system and the entire target
+cohomology group in that degree are unchanged. For the latter,
+$d$ preserves supports. Apply Theorem~\ref{t:answer}.
+
+Equivalently this space is the ordinary complex moment-angle space
+of the multiwedge $K(J)$ with multiplicities $j_v=(w(v)+1)/2$.
+Replace each vertex by a block of $j_v$ vertices. A set is a face
+exactly when the vertices whose blocks are fully present form a
+face of $K$. The product of $j_v$ disks is a ball, and the union of
+its proper face products with at least one boundary circle is its
+boundary. Grouping the coordinates gives the homeomorphism
+\cite[Theorem 7.5]{bbcg}. The least size of a minimal nonface of
+$K(J)$ is $s+1$, since the old missing pairs have this weight in
+blocks and all new blocks are larger. The complex moment-angle
+space is exactly $2s$-connected. Indeed in the product of all disks
+every missing cell has dimension at least $2s+2$, using the
+one-vertex CW structure of the disk with one boundary edge and one
+two-cell. The projection for any least nonface retracts onto a
+$(2s+1)$-sphere.
+
+For the manifold start from the cross-polytope boundary with
+opposite pairs $P_i$. Stellar subdivide the edges $x_i y_j$
+for $i<j$ other than $(1,n)$, in any fixed order. On the old
+vertices each step deletes exactly the faces containing that edge.
+This gives the required induced complex. The subdivisions are dual
+to truncations of the simple cube. Simplicial wedges preserve
+polytopality, and the moment-angle space of the resulting polytopal
+sphere is a smooth closed manifold \cite{bbcg,bp}.
+
+For the polynomial start again with $K_n$. Adjoin $n-2$ vertices
+and only the simplex they span together with $e$, including its faces.
+Call the result $C_n$. This is a flag complex. Its facets are the new
+simplex and the $n+1$ simplices
+\[
+           \{y_1,\ldots,y_{i-1}, x_i,\ldots,x_n\},
+                        \qquad 1\le i\le n+1 .
+\]
+Indeed, apart from the special edge all selected $y$ indices must
+be smaller than all selected $x$ indices on a mixed face. The
+complex is pure with $3n-2$ vertices and $n$ vertices per facet.
+In a facet of $C_n(J)$ exactly one vertex is omitted from each
+block outside an original facet, and none from the other blocks.
+Thus every facet has complement of size $2n-2$.
+
+Use the polynomial of Fern\'andez de Bobadilla and Suciu in
+\cite[Theorem 2.4]{in}, with $K'=C_n(J)$,
+\begin{equation}\label{eq:poly}
+          \Phi(z,u)=\sum_{F\text{ facet of }K'}u_F\prod_{i\notin F}z_i .
+\end{equation}
+It is homogeneous of degree $2n-1$. The fiber over one has
+the homotopy type of the moment-angle complex of $K'$, and the
+monodromy is trivial. Indeed over the nonvanishing locus of the
+coefficient vector the fibers in $u$ are affine hyperplanes
+with a continuous section given by the normalized conjugate
+vector. The nonvanishing locus is the coordinate arrangement
+complement of $K'$. Scaling just $u$ trivializes the fibration
+over the punctured line.
+
+Finally the old missing-edge graph is bipartite. Each triangle in
+the new missing-edge graph uses a new vertex and hence has total
+block weight at least $2(s+1)$ (the new block alone has size
+at least $ns+2$). The flag formula of Ishikawa and Nguyen
+\cite[Theorem 4.2]{in} gives complex critical codimension
+$2(s+1)$. Subtracting two gives exactly the connectivity above.
+\end{proof}
+
+For comparison the polytopal completion in \cite[\S5]{in}
+has polynomial degree $n(n+1)/2$. Among pure complexes containing
+this very $K_n$ as an induced subcomplex, $2n-1$ is optimal for
+the facet construction, including multiwedges. A facet containing
+$e$ must omit all $2n-2$ other old vertices. This lower bound says
+nothing about another realization of the homotopy type.
+
+\section{Back to the two ends of a number}\label{s:digits}
+
+\begin{cor}\label{c:digits}
+For every $n\ge3$ there is a finite list of bases whose low link
+has an integral $n$-fold Massey product excluding zero. Every list
+of positive-degree classes of that length on the corresponding
+high link has a defining system giving zero. The two links are
+connected and their suspensions are homotopy equivalent.
+\end{cor}
+\begin{proof}
+Use $a=2s-1$, $b=1$ with $2s+1\ge n$. Replace each vertex of
+$K_n$ by a block of $w(v)+1$ vertices to obtain a complex $D$.
+Using intervals in the block construction above identifies
+$Z_n(a,b)$ with the real moment-angle complex of $D$. Assign a
+distinct prime to every vertex of $D$. For each facet take as
+a base the product of the primes outside that facet. Their gcd
+is one. By \cite[Theorem 4.1]{ends}, the low link, obtained by
+identifying simplex faces with equal residues modulo the associated
+subproducts, has $Z_n(a,b)$ as a homotopy retract.
+
+Pull back a defining system by the retraction. Any system with
+value zero on the link would restrict by the homotopy section to
+one with value zero on $Z_n(a,b)$, contradicting
+Theorem~\ref{t:answer}. This controls the entire indeterminacy
+needed to exclude zero. It does not assert that the product on
+the link is a singleton.
+
+The high link uses initial digit blocks instead of residues and
+is a wedge of suspensions by \cite[Proposition 2.1]{ends}. Use
+simplicial suspensions with a common lower pole. The union of
+the lower cones is contractible. Thus all positive-degree classes
+can be represented by cochains supported on faces containing
+an upper pole. Order all upper poles first. Any product of two
+such cochains is identically zero by the Alexander--Whitney formula.
+Take every longer entry zero. Restriction of singular cochains to
+ordered simplices gives the multiplicative comparison. The last
+claim follows from \cite[Corollary 3.2]{ends}.
+\end{proof}
+
+\paragraph{The remaining challenge.}
+Can one retain the same input degree for arbitrarily long
+nontrivial products? Theorem~\ref{t:answer} pinpoints the failure
+for one generator per input. An alternative is to take sums of
+generators. This would require the unwanted choices to cancel many
+values simultaneously.
+
+\begin{thebibliography}{9}
+\bibitem{lim}
+I. Limonchenko, \emph{Topology of polyhedral products over
+simplicial multiwedges}, \href{https://arxiv.org/abs/1711.00461v2}{arXiv:1711.00461v2},
+especially Definition 3.1, Lemma 3.3, Definition 3.5 and Theorem 3.6.
+\bibitem{gl}
+J. Grbi\'c and A. Linton, \emph{Non-trivial higher Massey products
+in moment-angle complexes}, \href{https://arxiv.org/abs/1911.07083v3}{arXiv:1911.07083v3},
+especially Definitions 2.3--2.4, Construction 3.5, Proposition 3.16
+and Example 3.20.
+\bibitem{franz}
+M. Franz, \emph{Dga models for moment-angle complexes},
+\href{https://arxiv.org/abs/2006.01571v2}{arXiv:2006.01571v2}, \S2.
+\bibitem{in}
+M. Ishikawa and T.-T. Nguyen, \emph{Homogeneous Milnor fibers
+and Kato--Matsumoto bounds via simplicial multiwedges},
+\href{https://arxiv.org/abs/2609.11396v1}{arXiv:2609.11396v1},
+\S\S2, 4, 5.
+\bibitem{bk}
+V. Buchstaber and M. Kornev, \emph{Hochschild polytopes and Massey
+products}, \href{https://arxiv.org/abs/2612.18847v1}{arXiv:2612.18847v1}, \S8.
+\bibitem{bbcg}
+A. Bahri, M. Bendersky, F. R. Cohen and S. Gitler,
+\emph{Operations on polyhedral products and a new topological
+construction of infinite families of toric manifolds},
+Homology Homotopy Appl. \textbf{17} (2015), 137--160.
+\bibitem{bp}
+V. M. Buchstaber and T. E. Panov, \emph{Toric Topology},
+Math. Surveys Monogr. \textbf{204}, AMS, 2015, Chapter 6.
+\bibitem{ends}
+Research program of J. Gray, with OpenAI Codex,
+\emph{The Two Ends of a Number},
+\href{https://github.com/Jason1649/Math/blob/e373af60563990ea553d0d01d2084c7fa02dd133/research/tensor-galois/stupid-questions/Two-Ends.tex#L272}{Theorem 4.1}, 26 December 2026.
+\end{thebibliography}
+\end{document}

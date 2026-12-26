@@ -16,7 +16,7 @@ d17aa0ad58d7a6f9e97f293d5fbb19a2c1c220a5ce351b97bf931bc15a0ef3de  ./Lean/StupidQ
 830ef17cbbd9bddcd3f7cdbd9ba32ea3fd0f51a526ce4f84bd74c25c123b5090  ./Lean/lake-manifest.json
 e00b34e16cf716514b499b58624e3ded01763c8dcf923d93b42a5e4fc9c291d7  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-57762f834500ba398caf1bf3deb30133118150f07a60056a065eea84e95ea93a  ./README.md
+c5540558262cd417854326f5d150d26a703df7bb7a19b1db5926d539c64fb7f8  ./README.md
 71b77928ca82c1b88d2a76f5595906fc238f6d0bed9d7442e22013daf47c239d  ./papers/stupid-questions-tensor-galois-experiments/PROOF-AUDIT.md
 8e3bcf149a4d150961b8a117bb7086ed3b641abddd7e12b35c1d5db19200ee0e  ./papers/stupid-questions-tensor-galois-experiments/Stupid-Questions-Eleven-Arithmetic-Experiments.pdf
 449ea608176348d3b1d47c126c4236288f19effc389f44e036215c8574e5d075  ./papers/stupid-questions-tensor-galois-experiments/Stupid-Questions-Eleven-Arithmetic-Experiments.tex

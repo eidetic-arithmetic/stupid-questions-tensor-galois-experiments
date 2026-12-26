@@ -1,0 +1,714 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.86in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Which Curves Are Intersections?},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\up}{\overline{\mathrm U}}
+\newcommand{\cupset}{\mathcal P}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Which Curves Are Intersections?\\[3pt]
+\large Undecidability on one closed hyperbolic three-manifold}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a closed oriented hyperbolic three-manifold and two integral
+one-dimensional homology classes. Given an integer $t$, can the
+first class plus $t$ times the second be represented by the
+oriented intersection of two connected embedded surfaces?
+For a suitable fixed manifold this is undecidable. In fact every
+computably enumerable subset of the natural numbers occurs as
+such a set of parameters. The classes can all be primitive.
+The very same question is zero membership in an ordinary fourfold
+Massey product on a line of primitive degree-one inputs. The product
+always exists. Its set of values is exactly a translate of the set of
+single cup products. The local, rational and finite-ring tests can
+be made to pass at every parameter.
+\end{abstract}
+
+\section{The question is about one intersection}
+
+Two closed oriented surfaces in an oriented three-manifold meet
+transversely in a union of oriented circles. Keep the total
+homology class of this union. Which classes can one obtain?
+Adding the answers for several pairs of surfaces is a different
+operation. A single pair is essential here.
+
+For a commutative ring $R$ with identity put
+\[
+       \cupset_R(Y)=\{x\smile y:x,y\in H^1(Y;R)\}
+                       \ \subseteq H^2(Y;R).
+\]
+We take the set itself, with no additive closure. Write $\PD$
+for Poincar\'e duality from cohomology to homology.
+
+\begin{thm}\label{t:main}
+For every computably enumerable $S\subseteq\N$ there is a closed
+connected oriented hyperbolic $3$-manifold $Y$ with torsion-free
+integral cohomology, classes $u,v\in H^2(Y;\Z)$ and members
+$a,a',b,c,d,e$ of a basis of $H^1(Y;\Z)$ with the following
+properties. Write $\xi(t)=u+tv$. For every $t\in\N$, $\xi(t)$
+is primitive and the following statements are equivalent:
+\begin{enumerate}
+ \item $t\in S$.
+ \item $\PD(\xi(t))$ is the total oriented intersection class of
+ two transverse, connected, smoothly embedded, closed oriented
+ surfaces in $Y$.
+ \item $\xi(t)\in\cupset_{\Z}(Y)$.
+ \item $0\in\angles{a+t a',b,c,d}$ over $\Z$.
+ \item $\angles{a+t a',b,c,d,e}$ is defined over $\Z$.
+\end{enumerate}
+More precisely, using images of the named classes, for all $R$
+and $t\in R$ the fourfold product is defined and
+\begin{equation}\label{eq:translate}
+           \angles{a+t a',b,c,d}=-\xi(t)+\cupset_R(Y).
+\end{equation}
+For every integer $t$, the right side contains zero over $\Q$,
+$\R$, every $\Z_p$ and every finite commutative ring.
+\end{thm}
+
+Take $S$ computably enumerable and complete. The manifold, its
+triangulation, the classes and the affine line can all be fixed
+before the integer is supplied. The proof gives an explicit
+surgery construction before applying a homology cobordism
+theorem. It does not require computing a hyperbolic metric.
+
+\begin{cor}\label{c:genus}
+For this choice of $S$ no total computable function of $t$ bounds
+the smaller of the two genera needed in a successful representation,
+even if required only when $t\in S$.
+\end{cor}
+\begin{proof}
+The Thurston seminorm on $H^1(Y;\R)$ is a norm for a closed
+hyperbolic three-manifold \cite{thurston}. Indeed spheres and
+tori represent zero there, so the rational polyhedral seminorm
+has no nonzero rational class in its kernel. A connected surface
+of genus $g$ has dual class of norm at most $\max(0,2g-2)$.
+In a fixed integral basis the coordinates are bounded by a
+fixed integer times that norm. Given the claimed computable
+bound, enumerate all possibilities for the smaller class.
+For each $x$ the test $x\smile y=\xi(t)$ is an integral linear
+system in $y$, decidable by Smith reduction. This would decide
+$S$, by the equivalence of the second and third statements.
+The coordinate constant can simply be hardwired.
+\end{proof}
+
+\section{The arithmetic to be realized}\label{s:arith}
+
+Here is the short algebraic input from \cite[\S2]{one}. For
+integers $b_0,c_0$ to be chosen, take a linear map
+\[
+       \lambda:\bigwedge^2\Z^{b_0}\longrightarrow\Z^{c_0}
+\]
+and a vector $v(t)=v_0+tv_1$ in the target. We will use this
+notation for the coordinate list of $\xi(t)$, writing $v_1$
+for the coordinates of the class $v$ in Theorem~\ref{t:main}.
+They can be chosen so that
+\begin{equation}\label{eq:arithmetic}
+ \exists x,y\in R^{b_0}\quad \lambda_R(x\wedge y)=v(t)
+\end{equation}
+expresses solvability of any prescribed finite system of integral
+polynomial equations with parameter $t$, over every $R$.
+
+Indeed write $p_{ij}=x_i y_j-x_j y_i$ and impose $p_{01}=1$.
+Multiplying the two-column matrix on the right by the inverse
+of its first two rows preserves all minors and fixes those rows
+to $(1,0),(0,1)$. For a variable $z_i$ impose two further rows
+$(z_i,0),(0,z_i)$ by linear conditions on the minors with rows
+$0,1$. A cross minor of two such pairs is $z_i z_j$. Use one
+variable for the parameter, fixed to $t$ by a linear equation,
+and intermediate variables for a straight-line evaluation of
+the polynomials. This gives \eqref{eq:arithmetic} and makes the
+first coordinate of $v(t)$ identically one.
+
+By the Davis--Putnam--Robinson--Matiyasevich theorem choose a
+fixed integral polynomial $P(t,z)$ whose solvability over $\Z$
+for $t\ge0$ represents $S$, using four squares for nonnegative
+unknowns. Apply the construction to
+\begin{equation}\label{eq:guard}
+                        (2w-1)(3w-1)P(t,z)=0
+\end{equation}
+with a new variable $w$. Over $\Z$ the first two factors cannot
+vanish. Over $\Q$, $\R$ and $\Z_p$ for odd $p$ take $w=1/2$,
+and over $\Z_2$ take $w=1/3$. Chinese remaindering gives a
+solution modulo every integer and hence in every finite ring
+by the map from its prime subring. This proves all the required
+arithmetic assertions before any topology is introduced.
+
+To understand the next step, think of one meridian for every
+variable row and one more for every equation. The equations
+will hold on their own meridians. They will also create relations
+on other meridians. The proof must take account of \emph{all}
+those other relations.
+
+\section{A short proof for cup products alone}\label{s:short}
+
+There is an independent way to get the intersection problem.
+We give it first so that this conclusion need not rest on a
+calculation of higher operations. Let $U$ have one basis vector
+for each of the $b_0$ rows and $E$ one for each of the $c_0$
+equations. On $U\oplus E$, viewed as integral degree-one
+cohomology, prescribe the alternating triple form
+\begin{equation}\label{eq:trilinear}
+          T=\sum_{s,\,i<j}\lambda_{sij}\, e_s^*
+                                  \wedge u_i^*\wedge u_j^*,
+ \qquad \lambda_{sij}=\lambda(u_i\wedge u_j)_s .
+\end{equation}
+Evaluation of $x\smile y$ against the $e_s$ gives
+$\lambda(x_U\wedge y_U)$. Conversely by choosing both $E$
+parts zero the evaluations against $U$ all vanish.
+Thus $v(t)$, extended by zero on $U$, is a single cup product
+if and only if \eqref{eq:arithmetic} holds.
+
+Here is a direct realization of the form, in the spirit of
+Sullivan's realization theorem \cite{sullivan}. Use an oriented
+connected sum of three-tori, one copy per signed unit of
+\eqref{eq:trilinear}, each mapping to the corresponding coordinate
+three-torus of the large torus $T^{b_0+c_0}$. Include one
+$S^1\times S^2$ per coordinate mapping to its circle. Compose
+with the pinch map of the connected sum. This realizes the
+specified fundamental-class image and is onto on $H_1$. Kill
+a basis of the kernel on $H_1$ by framed surgery on disjoint
+embedded loops. Their meridians vanish in the exterior homology
+because the kernel basis extends to an integral basis and there
+are dual two-cycles by Poincar\'e duality. Equivalently the
+intersection map to the relative $H_2$ of the removed solid
+tori is onto. Thus surgery takes precisely the quotient on $H_1$.
+The map to the torus extends over the surgery trace since the loops
+die in its abelian fundamental group. This preserves the fundamental
+class image and gives exactly \eqref{eq:trilinear}.
+
+Section~\ref{s:hyp} explains passage to hyperbolic manifolds and
+connected surfaces. To get the \emph{same} affine target as an
+ordinary fourfold product on the same manifold, we now build
+a more structured realization.
+
+\section{Reading a product on relators}\label{s:unip}
+
+Write $\U_j(R)$ for upper unitriangular matrices and $\U_j^k$
+for the subgroup with entries zero in superdiagonals
+$1,\ldots,k-1$. In particular
+$[\U_j^i,\U_j^k]\subseteq\U_j^{i+k}$. In $\U_j$ call the
+$(1,j)$ position the corner and write $\up_j$ for the quotient
+by the corner subgroup. Use $[g,h]=ghg^{-1}h^{-1}$.
+
+We recall the degree-one interpretation of Dwyer
+\cite{dwyer} in the form we use. In normalized singular cochains
+the entries of a defining system for $j-1$ degree-one inputs are
+all of degree one. Write them as an upper matrix $A$ with
+$dA=A^2$ off the corner. On each oriented edge put $B=1-A$.
+The triangle equations say precisely
+\[
+                         B_{02}=B_{01}B_{12}
+                       \qquad\text{in }\up_j.
+\]
+Thus on a connected space a system determines a representation
+of the fundamental group into $\up_j$ with the \emph{negatives}
+of the input characters on the first superdiagonal. Conversely,
+choose paths from a basepoint to the vertices and evaluate a
+representation on the resulting based edges. This gives a
+defining system. A full lift to $\U_j$ is equivalent to attaining
+zero for the inputs if one allows the representation to vary.
+The same proof works for any commutative coefficient ring.
+
+We will also keep track of the values. Choose lifts of edge
+labels through the corner, taking inverse labels in reverse.
+The defect $B_{01}B_{12}B_{02}^{-1}$ on a triangle is central.
+With zero corner chosen in the forward direction its corner entry
+is $(A^2)_{1j}$, and any other choices change this by a
+coboundary. Equivalently use ordered simplicial cochains after
+subdivision. Changes of basepoint paths act by vertex matrices
+whose lifts conjugate the defects trivially. Hence the class is
+the ordinary product value. On the oriented boundary of a
+relator disk, multiply lifts of the generator labels and their
+inverses in the given order. The resulting corner is the
+obstruction on that cell. Indeed, triangulating the disk and
+multiplying the defects cancels the interior edges since the
+defects are central. If the word has zero exponent sums, changing
+the central lifts of the generators leaves this number unchanged.
+
+For a chain-level description, subdivide each generator loop into
+ordered edges. Send the oriented triangles of a triangulated
+relator disk to singular simplices, with vertices ordered consistently
+on its boundary edges and signs given by orientation. Subdivide
+further if needed so every occurrence of a generator uses the
+same parametrized edges with the appropriate chain signs.
+The sum is a singular cycle since the exponent sums are zero.
+On this disk the edge labels modulo the corner are a coboundary
+of vertex labels by simple connectivity. Lift those vertex labels
+and change trivializations. Now all edge labels are central and
+the triangle sum is the ordinary telescoping boundary sum.
+Undoing the change conjugates the boundary product, which is
+central. This proves the evaluation claim on the indicated cycle.
+The same calculation for $j=3$ gives the ordinary cup product.
+
+\paragraph{The presentation from a braid.}
+Use a disk with marked points, a boundary basepoint and fixed
+paths giving free meridians. A pure braid gives an automorphism
+of the free group by following the punctured disk. Each meridian
+is conjugated by a longitude word, since the marked points
+return. Normalize each word to have zero exponent in its own
+meridian. This is the preferred parallel, with no self twist.
+Equivalently in the punctured cylinder follow a zero-framed
+parallel of a strand from one end to the other, closed up by
+the two chosen basing paths. Choose its direction so that the
+action on meridians is $m_i\mapsto L_i m_i L_i^{-1}$.
+Deleting a strand sets the corresponding meridian equal to one
+in the other longitude words, with the basing paths restricted
+to the remaining punctures.
+
+Close the braid and perform zero surgery on every component in
+$S^3$. Denote the resulting manifold by $Y_0$. It has presentation
+\begin{equation}\label{eq:pres}
+               \pi_1(Y_0)=\angles{m_i\mid L_i=1\text{ for all }i}.
+\end{equation}
+In fact identifying the two ends of the punctured cylinder
+gives the mapping torus presentation. Filling the braid axis
+kills its time generator and gives the relations
+$m_i=L_i m_i L_i^{-1}$. Zero surgery then kills the preferred
+longitudes themselves, making those earlier relations redundant.
+
+All our longitude words have zero exponent sums. Thus the
+meridians freely generate $H_1(Y_0;\Z)$. There is a basis for
+$H_2(Y_0;\Z)$ given by the relations, with independently chosen
+orientations as above. To see this, map a presentation complex to
+$Y_0$. Fill the $i$th word by its homotopy in the exterior to the
+preferred parallel followed by the disk in the $i$th filling
+solid torus. The presentation $2$-cell is a cellular cycle, and
+its image meets the corresponding core once and no other core.
+The cores represent the original meridians up to sign. This proves
+the basis claim by duality. In these coordinates the relator
+calculation above computes the entire degree-two class.
+
+\section{Move the strand that carries the equation}\label{s:braid}
+
+Use meridians with the following names:
+\[
+ \underbrace{F_0,F_1,G,H,D}_{\text{inputs}},\qquad
+ \underbrace{U_0,\ldots,U_{b_0-1}}_{\text{rows}},\qquad
+ \underbrace{E_1,\ldots,E_{c_0}}_{\text{equations}} .
+\]
+Keep an extra strand apart for the fifth input. In a single
+block of the braid, push just the point $E_s$ around a loop
+in the disk punctured at all the other points. The loop, based
+by the chosen path, is one of the words
+\begin{equation}\label{eq:blocks}
+       [U_i,U_j]\quad(i<j),\qquad
+       [[[F_k,G],H],D]\quad(k=0,1).
+\end{equation}
+Choose the direction so that deleting $E_s$ from its longitude
+leaves the indicated word. More explicitly, forget the moving
+puncture in the punctured cylinder. The moving parallel now traces
+the specified loop among stationary punctures, based by the
+given path, and a self twist disappears. This proves the assertion,
+with reversal of the loop if required by the conjugation convention.
+The loop can equally be built from individually based simple
+meridians, reversing the order of travel for left conjugation.
+Conjugating any one of the input meridians does not affect the
+leading commutators used below.
+
+In each block call the moving strand and the letters in its
+word active. Forgetting \emph{any} active strand makes the
+entire braid trivial. Indeed forgetting a stationary active
+strand makes one commutator input the identity, and the resulting
+point path contracts. Forgetting the moving strand leaves only
+straight strands. Thus we have the deletion property of a
+Brunnian braid on the active strands, with all other points
+still present \cite{stanford}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=.77cm,font=\small]
+ \node[anchor=west,text=sea] at (0,2.8) {\textbf{Two rows}};
+ \node[anchor=west,text=rust] at (6.6,2.8) {\textbf{Four inputs}};
+ \foreach \x/\lab in {0.8/{U_i},2.45/{U_j},4.1/{E_s}}{
+    \node[circle,draw=sea,minimum size=.86cm] at (\x,1.53) {$\lab$};
+    \node[text=sea] at (\x,.56) {$2$};}
+ \foreach \x/\lab in {7/{F_k},8.2/G,9.4/H,10.6/D,11.8/{E_s}}{
+    \node[circle,draw=rust,minimum size=.86cm] at (\x,1.53) {$\lab$};}
+ \foreach \x in {7,8.2,9.4,10.6} \node[text=rust] at (\x,.56) {$1$};
+ \node[text=rust] at (11.8,.56) {$2$};
+ \draw[sea] (0.8,2.16)--(4.1,2.16);
+ \draw[rust] (7,2.16)--(11.8,2.16);
+ \node at (2.45,-.23) {$2+2=4$};
+ \node at (9.4,-.23) {$1+1+1+1=4$};
+\end{tikzpicture}
+\caption{The numbers are minimum superdiagonals. To evaluate a
+longitude, count every other active strand. At an equation strand
+both types of block give weight four. At an input strand the other
+four strands already weigh five.}
+\label{fig:blocks}
+\end{figure}
+
+\begin{lem}[Deletion and weight]\label{l:weight}
+Give each meridian $z$ a matrix $1+X_z$ in $\U_j^{w_z}$,
+$w_z\ge1$. In the longitude of strand $z$ every surviving term
+has superdiagonal at least the sum of the weights of the other
+active strands, counting all active strands when $z$ is inactive.
+If this sum is $j-1$, the value is central and terms involving
+any additional letter vanish.
+\end{lem}
+\begin{proof}
+Expand inverses by the finite geometric series in strictly upper
+triangular matrices. The nonconstant part of the longitude
+vanishes when $X_i=0$ for any required strand $i$, by deletion.
+Apply the product of the commuting differences
+$1-(X_i\mapsto0)$ over all required strands. This does not change
+the answer and keeps only terms containing every required letter.
+Their weights add under multiplication. This argument takes place
+over the base ring, with no denominators.
+\end{proof}
+
+Take the following powers of blocks and stack them in any
+fixed order, using inverse braids for negative powers:
+\[
+\begin{array}{c|c|c}
+\text{moving strand}&\text{word}&\text{power}\\ \hline
+E_s &[U_i,U_j]&\lambda_{sij}\\
+E_s &[[[F_k,G],H],D]&-(v_k)_s .
+\end{array}
+\]
+The exponent sums of the preferred longitudes vanish. In each
+block a longitude vanishes after deleting any of at least two
+other active strands, so every linear term is zero. Stacking
+preserves this since pure braids act trivially on abelianization.
+
+\begin{prop}\label{p:calc}
+Let $a,a',b,c,d$ be dual to $F_0,F_1,G,H,D$ and $e$ dual to
+the spare strand. Put $\xi(t)$ equal to $v(t)$ on the equation
+coordinates of $H^2(Y_0;R)$ and zero elsewhere. On $Y_0$ one has
+\eqref{eq:translate}, and $\xi(t)\in\cupset_R(Y_0)$ is equivalent
+to \eqref{eq:arithmetic}.
+\end{prop}
+\begin{proof}
+First use $\U_3$ with any two negative characters $-x,-y$ on the
+first superdiagonal. Give every strand weight one. By
+Lemma~\ref{l:weight} each longitude of each block is central.
+The blocks on four inputs contribute nothing. In the other blocks,
+on $E_s$ we get the corner of $[U_i,U_j]$, namely
+\[
+                         x_i y_j-x_j y_i
+\]
+using row coordinates. These values add under stacking.
+Indeed, in general one must substitute conjugated meridians for
+the next braid. Every evaluated longitude here is central and so
+every meridian is unchanged by that substitution. It follows
+that the cup coordinates on $E$ are precisely
+$\lambda_R(x_U\wedge y_U)$. The input and spare coordinates
+vanish. If $x_E=y_E=0$ the row coordinates vanish too, since
+a term at a row must use the equation strand. This proves the
+cup assertion. It also shows that the input characters annihilate
+all degree-one classes by cup product.
+
+Now take $\U_5$ with the four prescribed negative characters
+on the first superdiagonal, and arbitrary higher entries on
+each meridian. Give the inputs weight one and all others weight
+two. In each block the sum of the active weights is six.
+Thus all longitudes are central or trivial, including on the
+stationary strands. Stacking again adds the corner coordinates.
+In particular \emph{every} such assignment gives a representation
+into $\up_5$ by \eqref{eq:pres}, and hence a defining system.
+
+In a four-input block the only possible contribution is at
+$E_s$. Forgetting $E_s$ there is legitimate by the weight
+bound. In the associated graded matrices a commutator takes
+the ordinary matrix bracket. Thus the corner of the nested
+word is $1$ for $F_0$ and $t$ for $F_1$. The four negative
+signs cancel. The powers of these blocks contribute $-\xi(t)$.
+
+In a two-row block every surviving term is bilinear in the
+second superdiagonals of the other two active meridians.
+For each meridian $m$ put $x(m)=B(m)_{13}$,
+$y(m)=B(m)_{35}$ using its assigned matrix $B(m)$. These
+are the values of two arbitrary characters on the meridian
+basis. In a product of two strictly upper matrices of weight
+two, the corner is just $X_{13}X'_{35}$. Consequently the
+longitude expansion gives \emph{the same} corner as in $\U_3$
+for the two negative characters $-x,-y$. This holds at the
+rows as well as at the equation strand. Entries in position
+$(2,4)$ do not occur. Summing gives the ordinary cup product
+$x\smile y$. All choices are possible and every defining system
+arises up to its value from an assignment of the indicated
+matrices. This proves the full equality.
+\end{proof}
+
+\section{Hyperbolic geometry and the two surfaces}\label{s:hyp}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By the homology cobordism theorem of Myers
+\cite[Theorem 5.1]{myers}, or Auckly, Kim, Melvin and Ruberman
+\cite[Theorem A, trivial action]{akmr}, $Y_0$ is integrally
+homology cobordant to a closed oriented hyperbolic $3$-manifold
+$Y$. The integral groups of $Y_0$ are free by the meridian
+calculation and duality.
+
+Both inclusions into the cobordism induce cohomology isomorphisms
+over every $R$. On singular cochains the two restriction maps
+are surjective quasi-isomorphisms of differential graded algebras.
+They transport \emph{all} values and definedness of ordinary
+Massey products. Indeed a system pulls back, and conversely it
+lifts in increasing length. An arbitrary lift of the next entry
+has a closed error in the acyclic kernel which is removed by a
+kernel primitive. This also works for the last equation when
+testing zero membership. Transport the named integral classes,
+and then change coefficients. Proposition~\ref{p:calc} and
+Section~\ref{s:arith} now prove \eqref{eq:translate}, the
+equivalences involving (1), (3), (4), and the coefficient claims.
+The extra coordinate fixed to one makes $\xi(t)$ primitive.
+
+For (5), any fivefold system fills the first fourfold corner.
+Conversely the spare strand can be placed in a separate disk
+and excluded from all the other paths. Its closure is a split
+unknot, so after zero surgery its meridian generates a free
+factor $\Z$. If zero occurs for the four inputs, use a full
+$\U_5$ representation on the other factor and include it as
+the leading block of $\U_6$. Send the spare meridian to
+$1-E_{56}$. This gives even a full lift for the five inputs on
+$Y_0$. Transfer it at the level of cochain systems as above.
+
+It remains to justify connectedness of the surfaces in (2).
+An oriented intersection gives a cup product by duality.
+Conversely, the two factors of an integral product equal to
+$\xi(t)$ must both be primitive, since $\xi(t)$ is primitive.
+Each primitive integral class of degree one is dual to a
+connected oriented embedded surface. For completeness, take
+a regular level of a map to the circle and minimize the number
+of components among embedded representatives. Make the directed
+dual graph of the complement using the coorientations. Two
+different edges leaving or entering the same vertex allow a tube
+joining the corresponding components from the same side.
+Take an embedded arc in that complementary region between the
+two sheets. The boundary of its thickening replaces two disks by
+the oriented tube, preserving homology and reducing the component
+count. Hence every vertex has indegree and outdegree at most
+one, counting a loop once each way. The connected graph is a
+path or a directed cycle. Along a path every edge separates, so
+each surface bounds a union of regions and represents zero. In a directed cycle all the surfaces
+are homologous with the indicated orientations, by taking
+boundaries of complementary regions. Primitivity forces a single
+edge. Finally make the two connected representatives transverse.
+The intersection itself may have several components.
+\end{proof}
+
+\begin{cor}[The first possible dimension]\label{c:low}
+Among closed manifolds, dimension three is the first possible
+dimension for undecidability of membership in the set of single
+products of two integral degree-one classes, and for zero
+membership in ordinary fourfold products of positive-degree
+integral classes.
+\end{cor}
+\begin{proof}
+In dimensions below two the targets vanish. On a closed connected
+surface the target for two degree-one factors is $\Z$, $\Z/2$ or
+zero. A bilinear form with cyclic target has as its set of single
+values the subgroup generated by its entries, by Smith reduction
+of an integer matrix of lifts. In particular this test is decidable.
+
+For four inputs use finite simplicial cochains. With fixed
+representatives, all proper equations are linear in the unknown
+entries, since in every product on their right at least one factor
+is an input. Decide solvability and parametrize all solutions by
+integer linear algebra. If the target degree exceeds two,
+definedness suffices. Otherwise all inputs have degree one. If
+either outer input vanishes, use a zero representative there and
+zero all entries meeting it to obtain zero whenever defined.
+For finite $H^2$, compute the final value on the solution lattice
+modulo the exponent, a finite test. For an oriented surface of
+positive genus, a nonzero first input $a$ has
+$a\smile H^1$ of finite index in $H^2=\Z$, by duality. Adding
+any degree-one cocycle to the last triple entry preserves all
+proper equations and shifts the final value by such a product.
+Thus it suffices to test the final quadratic expression modulo
+that index on the solution lattice. Genus zero has no nonzero
+input in degree one. Components can be treated separately.
+\end{proof}
+
+\paragraph{A second home for the same fourfold question.}
+There is also a fixed compact nilmanifold with the integral
+undecidability property for the fourfold question. Take
+$\pi=\pi_1(Y_0)$ and pass to the quotient by the fifth lower
+central subgroup, then by the finite torsion subgroup of the
+resulting finitely generated nilpotent group. All maps to
+$\U_5(\Z)$ and $\up_5(\Z)$ factor through this quotient, since
+both targets are torsion-free of class at most four. The same
+holds for the input characters. The quotient is the fundamental
+group of a compact nilmanifold by Mal'cev's theorem
+\cite{malcev}. The degree-one representation test suffices here.
+This argument concerns zero membership and definedness. It makes
+no identification of the full degree-two cohomology groups.
+
+\section{Six generators still allow a decision}\label{s:small}
+
+The dimension is sharp. There is also a restriction on the
+first Betti number. Here the torsion assumption is important.
+
+\begin{prop}\label{p:small}
+On closed connected oriented three-manifolds with torsion-free
+first homology of rank at most six, membership in $\cupset_\Z$
+is decidable uniformly from the integral triple form and the
+target coordinates.
+\end{prop}
+\begin{proof}
+Write $V=H^1(Y;\Z)$, with alternating triple form $T$.
+Duality identifies the target with a functional $z$ on $V$.
+The zero target is immediate. Otherwise write $z=d z_0$, where
+$d>0$ and $z_0$ is primitive. Any solution of $T(x,y,-)=z$
+has $x,y\in K=\ker z_0$, by alternation. Choose $h$ with
+$z_0(h)=1$. The equations become
+\[
+    \tau(x,y,-)=0,\qquad \omega(x,y)=d,\qquad
+    \tau=T|_K,\quad \omega=T(-,-,h)|_K .
+\]
+
+If $\dim K_\Q\le4$, any rational three-form is zero or decomposable.
+In the zero case use Smith reduction on $\omega$. In the
+decomposable case let $A$ be the integral radical of $\tau$.
+The images of $x,y$ in $K/A$ must be dependent, since the
+induced three-form is a volume form in dimension three.
+Their generated subgroup has rank at most one, so an integral
+determinant-one change of the pair makes $x\in A$.
+It now suffices to test $d$ against the gcd of
+$\omega(A,K)$ by Smith reduction.
+
+In dimension five identify a three-form with a bivector using
+a rational volume form. Ranks zero and two give the cases already
+treated. Rank four gives $\tau=\phi\wedge\sigma$ where $\phi$
+is a nonzero covector and $\sigma$ restricts to a symplectic
+form on $\ker\phi$. This follows by putting the bivector in two
+alternating blocks and taking the remaining coordinate covector.
+If $\phi(x)\ne0$, replace $y$ over $\Q$ by
+$y-\phi(y)x/\phi(x)$. It now lies in the hyperplane and pairs
+to zero under $\sigma$ with the entire hyperplane, forcing
+dependence and contradicting $d>0$. Likewise $\phi(y)=0$.
+
+In the rank-four lattice $K\cap\ker\phi$ the remaining requirements
+on $p=x\wedge y$ are the linear equations $\sigma(p)=0$,
+$\omega(p)=d$ and the single equation
+\[
+                p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0.
+\]
+An integral bivector satisfying it is an integral wedge. Its
+rational plane meets the lattice in a saturated rank-two
+sublattice, so in an extended lattice basis the bivector is
+an integer multiple of the wedge of its first two basis vectors.
+Parametrize the integral solutions of the linear equations and
+use the decision theorem for a single integral quadratic equation
+\cite{gs}. All basis operations are effective.
+\end{proof}
+
+\section{Checking every strand}\label{s:check}
+
+Use the small example of \cite[equation (3)]{one}. With four
+row meridians and five equations it imposes
+\[
+   p_{01}=1,\quad p_{02}=p_{31}=0,\quad p_{21}=p_{03},\quad
+               6p_{23}-5p_{21}+p_{01}=0 .
+\]
+After normalization the last equation reads $(2z-1)(3z-1)=0$.
+This has the local and rational points above but no integral
+solution. The unused parameter meridian is retained, giving
+fourteen strands before adding the optional spare.
+
+The script \texttt{check\_braid.py} expands a push about point
+$i$ by point $j$ ($i<j$, numbered from one) with the pure
+braid word
+\[
+     \sigma_{j-1}\cdots\sigma_{i+1}\sigma_i^2
+                             \sigma_{i+1}^{-1}\cdots\sigma_{j-1}^{-1}.
+\]
+It updates the actual meridian and longitude matrices at each
+crossing. At a positive crossing the ordered meridians $(A,B)$
+become $(ABA^{-1},A)$, with the understrand longitude multiplied
+on the left by $A$. The negative rule is the inverse. No strand
+crosses itself. The script checks both the return of every
+meridian and centrality of every longitude, then compares the
+$\U_3$ and $\U_5$ results coordinate by coordinate.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Equation vector & Crossings before reduction & Paired evaluations\\
+\midrule
+Constant & $1\,088$ & 20\\
+Direction $(1,0,-1,2,0)$ & $2\,672$ & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the constant example with normalized rows, the last longitude
+gives $35,12,1,2,15,40$ for $z=-2,-1,0,1,2,3$. All others vanish.
+These checks concern finite braid words. The existence of the
+hyperbolic manifold uses the cobordism theorem.
+
+\paragraph{Related decision problems.}
+The remark on page 12 of \cite{fkw} concerns an integral cup
+square of an extension cochain with prescribed restriction in
+a relative obstruction problem. Here the ambient space and its
+ordinary cup pairing stay fixed. The varying datum is the desired
+output of a single product of two degree-one classes.
+
+\paragraph{Further questions.}
+What is the least first Betti number supporting an undecidable
+intersection problem? Which affine lines of single products
+force integral solutions from local ones? Can the two surfaces
+also be required to minimize the Thurston norm in their individual
+classes while remaining connected?
+
+\begin{thebibliography}{10}
+\bibitem{one}
+Research program of J. Gray, with OpenAI Codex,
+\emph{An Undecidable Question on One Smooth Manifold},
+\href{https://github.com/Jason1649/Math/blob/0fedf973b076654124ddc74e9f84a9771d27f8df/research/tensor-galois/stupid-questions/One-Manifold.tex#L115}{\S2}, 26 December 2026.
+\bibitem{dwyer}
+W. G. Dwyer, \emph{Homology, Massey products and maps between
+groups}, J. Pure Appl. Algebra \textbf{6} (1975), 177--190.
+\bibitem{sullivan}
+D. Sullivan, \emph{On the intersection ring of compact three
+manifolds}, Topology \textbf{14} (1975), 275--277.
+\bibitem{stanford}
+T. Stanford, \emph{Brunnian braids and some of their generalizations},
+\href{https://arxiv.org/abs/math/9907072}{arXiv:math/9907072}, \S1.
+\bibitem{myers}
+R. Myers, \emph{Homology cobordisms, link concordances, and
+hyperbolic 3-manifolds}, Trans. Amer. Math. Soc. \textbf{278}
+(1983), 271--288.
+\bibitem{akmr}
+D. Auckly, H. J. Kim, P. Melvin and D. Ruberman,
+\emph{Equivariant hyperbolization of 3-manifolds via homology
+cobordisms}, \href{https://arxiv.org/abs/1804.03777v2}{arXiv:1804.03777v2},
+Theorem A.
+\bibitem{thurston}
+W. P. Thurston, \emph{A norm for the homology of 3-manifolds},
+Mem. Amer. Math. Soc. \textbf{59} (1986), no. 339, 99--130.
+\bibitem{malcev}
+A. I. Mal'cev, \emph{On a class of homogeneous spaces},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{13} (1949), 9--32.
+\bibitem{gs}
+F. Grunewald and D. Segal, \emph{How to solve a quadratic
+equation in integers}, Math. Proc. Cambridge Philos. Soc.
+\textbf{89} (1981), 1--5.
+\bibitem{fkw}
+P. Franek, M. Kr\v{c}\'al and H. Wagner, \emph{Solving equations
+and optimization problems with uncertainty},
+\href{https://arxiv.org/abs/1607.06344v3}{arXiv:1607.06344v3}, p.~12.
+\end{thebibliography}
+\end{document}

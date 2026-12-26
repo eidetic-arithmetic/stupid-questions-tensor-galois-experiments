@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Two Ends of a Number},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hh}{\widetilde H}
+\newcommand{\lo}{L_{\mathrm{low}}}
+\newcommand{\hi}{L_{\mathrm{high}}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\Delta}
+\newcommand{\K}{\mathcal K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\RZ}{\mathcal Z^{\mathbb R}}
+\newcommand{\sk}{\operatorname{sk}}
+\newcommand{\phiE}{\varphi}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}The Two Ends of a Number\\[3pt]
+\large How many digits does it take to make a torus?}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take a mixed-radix expansion in every order and glue together the
+partial readings that agree. Starting at the low end or the high end
+gives spaces with the same integral homology. One suspension makes
+them homotopy equivalent. Before suspension the low end contains
+every real moment-angle complex as a homotopy retract as the bases
+vary. The high end is a wedge of suspensions on each component.
+We determine the smallest product of the bases allowing a $k$-torus
+as a homotopy retract for every $k\ge2$, and classify equality.
+For a two-dimensional torus the answer is $44\,100$. This is also
+the first product admitting any nonzero cup product of two
+positive-degree classes. Through five factors, allowing arbitrary
+positive degrees never lowers the minimum product of the bases.
+\end{abstract}
+
+\section{Start at whichever end you please}\label{sec:start}
+
+In base ten, the last two digits of $1729$ are $29$ and the first
+two are $17$. Now permit several different bases. Take any collection
+of positions and move them to one end, performing the exact changes
+of digits needed to leave the integer alone. Keep only the block at
+that end. Do all such readings, glued together along their common
+restrictions, remember which end we chose?
+
+Let $b_1,\ldots,b_r\ge2$, with positions distinguished even for equal
+bases. Write $[r]=\{1,\ldots,r\}$, $M_S=\prod_{i\in S}b_i$,
+$N=M_{[r]}$ and $g=\gcd_i b_i$. Use all $0\le n<N$, padded with
+zeros. The two readings at the nonempty subset $S$ are
+\begin{equation}\label{eq:read}
+        n\bmod M_S,\qquad \left\lfloor\frac{n M_S}{N}\right\rfloor .
+\end{equation}
+We retain the value in the block. Its internal ordering can always
+be changed again. Make one copy of the $(r-1)$-simplex $\D$ for
+each $n$. Identify the faces on the same vertex set $S$ by the
+identity in barycentric coordinates whenever their readings are
+equal. The first prescription makes $\lo$, the second $\hi$.
+The restrictions compose. Each space has $M_S$ faces of type $S$.
+Parallel edges and higher simplices with identical vertex lists
+are retained.
+
+For example, at bases $2,3$ the low graph is $K_{2,3}$ by the
+Chinese remainder theorem. At the high end the six edges, in order,
+are
+\[
+ (0,0),(0,0),(0,1),(1,1),(1,2),(1,2).
+\]
+Both graphs are homotopy equivalent to two circles joined at a point.
+The first surprise is how far that agreement goes. The second is
+how completely it can fail.
+
+\begin{thm}\label{th:overview}
+The two spaces each have $g$ mutually isomorphic components.
+Corresponding components have the same integral homology and become
+homotopy equivalent after one suspension. All products of classes
+of positive degree vanish on $\hi$. For varying radices, $\lo$
+has every real moment-angle complex of a finite simplicial complex
+as a homotopy retract. In particular its cup length is unbounded.
+\end{thm}
+
+\begin{thm}\label{th:price}
+Let $k\ge2$ and let $p_i$ be the $i$th prime. If $k$ classes of
+degree one on $\lo$ have nonzero product over a commutative ring,
+then
+\begin{equation}\label{eq:bounds}
+ r\ge 2^k,\qquad
+ N\ge \left(\prod_{j=1}^{2k}p_j\right)^{2^{k-1}},\qquad
+ \sum_i b_i\ge\prod_{j=1}^k(p_{2j-1}+p_{2j}),\qquad
+ \max_i b_i\ge\prod_{j=1}^k p_{2j}.
+\end{equation}
+All four bounds are sharp simultaneously, even if one requires a
+homotopy retract $\T^k=(S^1)^k$. Equality in the product bound
+holds exactly for the following lists, up to order. Pair the first
+$2k$ primes arbitrarily. Use the $2^k$ products obtained by choosing
+one prime from each pair.
+\end{thm}
+
+So $10,14,15,21$ simultaneously minimize all four quantities for
+$k=2$. The list $35,14,6,15$ minimizes the product too, and gives
+the more symmetric cyclic display in Figure~\ref{fig:torus} below.
+The qualification $k\ge2$ matters. The two bases $2,2$ already give
+a circle in each of two components.
+
+\paragraph{The arithmetic source.}
+The exchange $a+b_i c=d+b_j e$ between digits is the commuting
+square of Li and Yang \cite[Example 4.4]{ly}. See also Simon
+\cite[Theorem 4.3]{simon} for the Yang--Baxter identity and
+\cite[\S\S5,19]{sq} for two earlier experiments.
+In the cubical realization of the associated one-vertex higher-rank
+graph \cite[Definition 3.2 and Lemma 3.3]{kkqs}, our spaces are
+the two links obtained by using only initial or only terminal
+corners. For a cube with directions $S$ and label $n<M_S$, deleting
+$i$ at its initial corner gives $n\bmod M_{S\setminus\{i\}}$.
+Deleting it at the terminal corner gives $\lfloor n/b_i\rfloor$.
+These formulas also give a direct definition independent of the
+graph terminology.
+
+\section{The high end splits before suspension}\label{sec:high}
+
+Keep $g$ fixed. On the low side first fix $n\bmod g$ and write
+$n=c+g x$. On the high side first fix $\lfloor gn/N\rfloor$ and
+write $n=cN/g+x$. Different $c$ cannot meet even at a vertex.
+For each $c$ the gluing rules on $0\le x<B=N/g$ become
+\[
+  x\bmod a_S,\qquad \lfloor x a_S/B\rfloor,
+       \qquad a_S=M_S/g\quad(S\ne\varnothing).
+\]
+We write $L_0,L_1$ for one such low and high piece. For $d\mid B$
+let $K_d$ be the subcomplex of $\D$ with nonempty faces
+\[
+                 S\in K_d \quad\Longleftrightarrow\quad d\nmid a_S.
+\]
+Thus $K_1$ has empty realization. For $d>1$ the complex has at
+least one vertex since $\gcd_i a_{\{i\}}=1$. Its full face is absent.
+We use ordinary relative cohomology for the pair $(\D,K_d)$.
+For $d>1$ let $Q_d=\D/|K_d|$, with collapsed point as basepoint.
+It is homotopy equivalent to the suspension of $|K_d|$ since the
+inclusion is a cofibration into a contractible complex.
+
+\begin{prop}\label{p:high}
+There is a homotopy equivalence
+\[
+ L_1\simeq\bigvee_{\substack{d\mid B\\d>1}}
+                    \bigvee^{\phiE(d)} Q_d .
+\]
+In particular $L_1$ is connected, including the case of an empty wedge.
+\end{prop}
+\begin{proof}
+Install the simplices in increasing order of $x$. At the boundary
+$x/B$ for $x>0$, let $d$ be its reduced denominator. A face $S$
+has appeared earlier precisely when it appeared at $x-1$, by
+monotonicity of the high reading. It changes there exactly when
+$x a_S/B$ is integral. Thus the gluing locus is $K_d$, and its
+entire image lies in the \emph{single} preceding simplex. Its
+attaching map into the preceding union is nullhomotopic. Gluing
+a simplex along this nonempty subcomplex therefore adds $Q_d$
+as a wedge summand, by the homotopy pushout description. The
+first simplex is contractible. There are $\phiE(d)$ such boundaries
+of denominator $d$.
+\end{proof}
+
+This proves the vanishing of positive-degree products at the high
+end over every commutative coefficient ring. No assumption of
+squarefree or pairwise coprime bases was used.
+
+\section{The low end retains products}\label{sec:low}
+
+For every prime $p\mid B$ use digit slots $(p,j)$,
+$1\le j\le v_p(B)$, numbered from the low end. The Chinese
+remainder theorem gives a bijection between labels $x<B$ and
+all independent choices of these digits. A face $S$ reads
+exactly the slots with $j\le v_p(a_S)$.
+
+A label $\sigma$ in this section means a choice of a subset of
+slots, with one value in $\{1,\ldots,p-1\}$ at every chosen
+$(p,j)$. The other digits are unspecified. Put
+\[
+ d(\sigma)=\prod_p p^{\max(\{j:(p,j)\text{ chosen}\}\cup\{0\})}.
+\]
+The empty label has $d=1$. Exactly $\phiE(d)$ labels have
+$d(\sigma)=d$. At a prime with maximum $j>0$ the last digit has
+$p-1$ choices and the earlier digits have $p$ choices each,
+including omission.
+
+\begin{prop}\label{p:ring}
+Over any commutative ring $R$, the cochains of $L_0$ split as
+\begin{equation}\label{eq:cochains}
+ C^*(L_0;R)=\bigoplus_\sigma C^*(\D,K_{d(\sigma)};R).
+\end{equation}
+If two labels disagree on a shared slot their product is zero.
+Otherwise the product lies in the summand of their union and
+is the relative cup product there.
+\end{prop}
+\begin{proof}
+Use oriented faces ordered by their directions. A cochain on faces
+of type $S$ is a function of the visible digits. For each slot a
+basis consists of $1$ and the indicators of its nonzero values.
+This is a basis integrally, by subtracting the value at zero.
+Tensoring these bases gives products of indicators indexed exactly
+by labels with $d(\sigma)\mid a_S$. Pullback to a larger face
+keeps the very same product. This proves \eqref{eq:cochains}
+including the differential.
+
+The Alexander--Whitney product evaluates the factors on the
+first and last faces with one common vertex. The indicator factors
+therefore multiply on the larger face. Disagreeing prescriptions
+give zero and compatible ones give their union. For the latter,
+$K_{d(\sigma\cup\tau)}=K_{d(\sigma)}\cup K_{d(\tau)}$.
+This is precisely the relative product. These face cochains compute
+the ordinary product on the realization, by the simplicial diagonal
+approximation on the ordered simplices with their specified face maps.
+\end{proof}
+
+\begin{cor}\label{c:stable}
+For each piece there is a homotopy equivalence
+\[
+             \Sigma L_0 \simeq \bigvee_{\sigma\ne\varnothing}
+                 \Sigma Q_{d(\sigma)} \simeq \Sigma L_1 .
+\]
+\end{cor}
+\begin{proof}
+Only the empty label contributes to $H^0$, so $L_0$ is connected.
+For a nonempty label define $f_\sigma:L_0\to Q_{d(\sigma)}$
+on each full simplex by the quotient map if its digits match,
+and by the basepoint otherwise. The maps agree on identified
+faces. On any face missing a required slot the quotient map is
+constant as well. Choose a basepoint on the all-zero simplex.
+Pinch the suspension into one copy per nonempty label and apply
+the suspended maps to the respective copies. On reduced integral
+cochains before suspension the individual pullbacks are exactly
+the nonempty summands in \eqref{eq:cochains}, with the empty
+summand contractible after augmentation. Consequently the map
+induces an integral homology isomorphism, by duality of finite
+free cellular complexes. The suspensions are simply connected,
+so the homology form of Whitehead's theorem applies.
+\end{proof}
+
+Proposition~\ref{p:high} and Corollary~\ref{c:stable} prove the
+component and stability claims in Theorem~\ref{th:overview}.
+The splitting is related to the suspended decompositions of
+polyhedral products \cite{bbcg}. Here a slot may first appear on
+a face of any dimension. The proof works directly with those
+thresholds and specifies the unsuspended multiplication.
+
+\section{Put a prescribed complex into the digits}\label{sec:real}
+
+Let $\K$ be a finite simplicial complex on vertices $1,\ldots,l$
+with facets $F_1,\ldots,F_r$. Its real moment-angle complex is
+the following union of cubes in $[-1,1]^l$,
+\[
+ \RZ_{\K}=\bigcup_i\left\{z:\ z_j\in\{-1,1\}
+                                      \text{ for every }j\notin F_i\right\}.
+\]
+The full simplex gives a contractible space, so assume all facets
+are proper. Choose distinct primes $q_1,\ldots,q_l$ and use the bases
+\begin{equation}\label{eq:bases}
+                         b_i=\prod_{j\notin F_i}q_j .
+\end{equation}
+The gcd is one since each vertex occurs in some facet.
+
+\begin{thm}\label{th:retract}
+For \eqref{eq:bases}, $\RZ_\K$ is a homotopy retract of $\lo$.
+If $\K$ has no cone vertex, then $\hi$ has at least
+$\prod_j(q_j-1)$ wedge summands of type $\Sigma|\K|$.
+\end{thm}
+\begin{proof}
+At each prime keep only the first digit, and let it take two values.
+Send all values other than $1$ to $0$, and set all higher digits
+to zero. These idempotents respect every low restriction, so they
+give a retraction onto a subcomplex. In that subcomplex a vertex
+of type $i$ assigns signs to the coordinates outside $F_i$. A family
+of vertices spans a unique simplex precisely when these assignments
+are compatible. This is exactly the nerve of the cover of
+$\RZ_\K$ by the individual closed cubes obtained by fixing those
+signs. Intersections are empty or cubes. The nerve lemma for
+finite subcomplex covers proves the first assertion.
+
+If there is no cone vertex, $d=\prod_j q_j$ divides $N$.
+A collection of facets has nonempty intersection exactly when
+some prime is absent from their subproduct. Thus $K_d$ is the
+nerve of the cover of $\K$ by its facets. Apply the nerve lemma
+again and Proposition~\ref{p:high}.
+\end{proof}
+
+\paragraph{Torsion of choice.}
+Every finite abelian group occurs as a direct summand of $H_2$ at
+both ends for suitable bases. Take a finite simplicial model with
+that first homology, for example a wedge of mapping cones of degree
+maps of circles, using simplicial mapping cylinders. A nonzero
+first homology group precludes a cone point. Apply the theorem
+and the equality of homology. The trivial group requires no construction.
+
+For a small description of a large example use six vertices
+$0,\ldots,5$ and the ten facets
+\[
+ \mathtt{012,\ 013,\ 024,\ 035,\ 045,\ 125,\ 134,\ 145,\ 234,\ 235}.
+\]
+Every edge occurs twice and the vertex links are circles. This is
+the six-vertex projective plane. Projecting the oriented triangle
+boundaries onto the ten edges outside the tree centered at $0$
+gives determinant of absolute value two. With the first six primes
+the bases in order are
+\[
+ 1001,\ 715,\ 273,\ 165,\ 105,\ 154,\ 130,\ 70,\ 78,\ 66 .
+\]
+Already the single divisor $30\,030$ contributes
+$5\,760$ direct copies of $\Z/2$ to $H_2$ on each side.
+
+\paragraph{The torus.}
+Use $2k$ vertices in pairs and let a face choose at most one vertex
+from each pair. A point of $\RZ_\K$ has at least one coordinate at
+an endpoint in each pair. This is a product of $k$ square boundaries.
+Taking the complement of a facet makes one choice from each pair,
+so \eqref{eq:bases} gives precisely the lists in the equality
+claim of Theorem~\ref{th:price}. In particular the low link has
+unbounded cup length. This completes Theorem~\ref{th:overview}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.89cm,y=.89cm,font=\small]
+ \foreach \i/\label in {0/{2_0},1/{5_0},2/{2_1},3/{5_1},4/{2_0}}
+    \node[text=sea] at (\i,-.43) {$\label$};
+ \foreach \j/\label in {0/{3_0},1/{7_0},2/{3_1},3/{7_1},4/{3_0}}
+    \node[text=rust] at (-.47,\j) {$\label$};
+ \foreach \i in {0,...,3} \foreach \j in {0,...,3}{
+   \draw[ink!25] (\i,\j) -- ++(1,1);
+   \fill[ink!5,fill opacity=.4] (\i,\j) rectangle ++(1,1);
+ }
+ \foreach \i in {0,...,4}{
+   \draw[sea,line width=.85pt] (0,\i) -- (4,\i);
+   \draw[rust,line width=.85pt] (\i,0) -- (\i,4);
+ }
+ \foreach \i in {0,...,4} \foreach \j in {0,...,4}{
+   \fill[ink] (\i,\j) circle(1.3pt);
+ }
+ \draw[sea,line width=2pt,-{Stealth[length=2mm]}] (2,0) -- (3,0);
+ \draw[rust,line width=2pt,-{Stealth[length=2mm]}] (0,2) -- (0,3);
+ \node[anchor=west,text=ink] at (5.1,3.6) {\textbf{Which direction?}};
+ \node[anchor=west] at (5.1,2.22) {$
+   \begin{array}{c|cc}
+     &\color{sea}2&\color{sea}5\\\hline
+     \color{rust}3&6&15\\
+     \color{rust}7&14&35
+   \end{array}$};
+ \node[anchor=west,text width=6.4cm,align=left] at (5.1,.55)
+ {The subscript is the chosen digit.\\
+ Opposite sides carry identical labels.};
+\end{tikzpicture}
+\caption{A cycle on four directions. Each grid vertex selects two
+primes and a bit at each. Its direction is their product. Each
+square admits one simultaneous digit assignment, so its two
+triangles are present in the low link.}
+\label{fig:torus}
+\end{figure}
+
+\section{How a nonzero product forces every corner}\label{sec:price}
+
+The upper construction might appear wasteful. It uses one direction
+for every binary word. We prove that all those words are forced, even
+if the only requirement is a nonzero product in cohomology.
+
+\begin{lem}[Relative corners]\label{l:corner}
+Let $A_1,\ldots,A_k$ be subcomplexes of the same simplex $\D$.
+Suppose $\alpha_i\in H^1(\D,A_i;R)$ have nonzero relative product
+in $H^k(\D,\bigcup_i A_i;R)$, with $k\ge2$.
+There is a choice of one connected component $P_i$ of each $A_i$
+such that all $2^k$ intersections obtained by choosing either $P_i$
+or $|A_i|\setminus P_i$ for each $i$ contain vertices.
+Moreover each $A_i$ has a second component $P'_i\ne P_i$ with
+at least $2^{k-1}$ vertices.
+\end{lem}
+\begin{proof}
+The classes are connecting images of functions constant on components,
+modulo global constants. By multilinearity choose one component
+indicator per factor with product still nonzero. Call these components
+$P_i$. Extend each indicator to a piecewise affine function $f_i$
+on $\D$, with value $1/2$ on vertices outside $A_i$. On $|A_i|$
+it is exactly the indicator. The map
+\[
+  f=(f_1,\ldots,f_k):(\D,\textstyle\bigcup_i |A_i|)
+                   \longrightarrow ([0,1]^k,\partial[0,1]^k)
+\]
+pulls the relative orientation class back to the selected product,
+by naturality of the interval connecting class and the external
+product. If the boundary image missed a corner, this map would
+factor through the pair with that corner removed from the boundary
+subspace. Its relative degree-$k$ cohomology is zero. Each corner
+is therefore reached. A convex combination of points in a cube
+can be a corner only if every point of positive weight is that
+corner. Thus each is reached at a vertex, which must belong to
+the specified side for every $i$.
+
+For fixed $i$ the sum of all its component indicators is constant,
+so the sum of their connecting images is zero. Some other component
+also gives a nonzero product with the remaining choices fixed.
+Repeat the corner argument with just this indicator changed.
+This gives the claimed size of $P'_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:price}]
+Choose a component and a tuple of label summands in
+Proposition~\ref{p:ring} giving a nonzero product. Their labels are
+compatible. On $\D$ write $A_i=K_{d_i}$ for the respective supports
+of the relative conditions. Each $A_i$ is a union of threshold
+complexes, one for each prime power $p^a$ exactly dividing $d_i$,
+with nonempty faces
+\begin{equation}\label{eq:threshold}
+  S\in K_{p^a}
+       \quad\Longleftrightarrow\quad
+  \sum_{j\in S} v_p(b_j)<a+v_p(g).
+\end{equation}
+For each prime keep just a largest threshold, in just one factor
+in case of ties, and drop that prime from the other factors.
+The union over all factors is unchanged. The relative classes
+restrict to the smaller $A_i$, and their relative product in the
+unchanged target stays the same. Thus the prime lists can now be
+taken disjoint.
+
+Use the components in Lemma~\ref{l:corner}. Each of $P_i,P'_i$
+contains an edge, since each is connected and has at least two
+vertices. Choose for each such edge one prime whose threshold
+contains it. Here is the reason a single prime cannot serve both.
+Put $e=\min_j v_p(b_j)=v_p(g)$. Whenever the threshold contains
+any edge, $a+e>2e$. A vertex of minimum weight belongs to the
+component of every edge in that threshold, since replacing one
+endpoint by it cannot increase the weight. Every vertex outside
+this component of $A_i$ has weight at least $a>e$, or else it would
+join the minimum vertex. In particular $p$ divides $b_j/g$ at
+every such outside vertex.
+
+Thus we have $k$ disjoint pairs of primes. On the side $P_i$
+the prime contributed by $P'_i$ is compulsory, and on the other
+side the prime of $P_i$ is compulsory. Choose one distinct vertex
+for each of the $2^k$ corners. The corresponding $b_j/g$ are
+divisible, respectively, by all transversals of the prime pairs.
+This proves the count bound. Each of the $2k$ primes occurs at
+least $2^{k-1}$ times, proving the product bound. Equality forces
+$g=1$, no additional vertices since $b_j\ge2$, the first $2k$
+primes, and no extra factors on any chosen vertex.
+
+The sum of all transversals is the product of the pair sums.
+Minimize it on the first $2k$ primes by pairing adjacent ones.
+Indeed for $a<b<c<d$, $(a+b)(c+d)$ is smaller than either other
+pairing, so one can first pair the two smallest and proceed by
+induction. The largest transversal multiplies the larger member
+of each pair. In increasing order those larger members are at
+least $p_2,p_4,\ldots,p_{2k}$. The adjacent pairing attains both
+bounds. Section~\ref{sec:real} supplies a torus retract, and its
+orientation product pulls back nontrivially over $\Z$.
+\end{proof}
+
+\section{What if the factors have higher degrees?}\label{sec:any}
+
+A useful fact about relative products needs no arithmetic. Write
+$\D_W$ for the face on a subset $W$ of the vertices $V$ of $\D$.
+Restriction of a relative class always uses the induced pair.
+
+\begin{lem}[Deletion]\label{l:erase}
+Suppose $\alpha_i\in H^{s_i}(\D,A_i;R)$ have nonzero relative
+product, with $s_i>0$ for every $i$. If $\alpha_i$ restricts to
+zero on $\D_W$, the product of the other factors restricts
+nontrivially to $\D_{V\setminus W}$. If $u$ of the degrees are one
+and $h$ are higher, then
+\[
+                     |V|\ \ge\ 2^u(1+h(h+1)).
+\]
+\end{lem}
+\begin{proof}
+For the first claim, if both restrictions vanished, take relative
+cocycles for the two classes vanishing respectively on $\D_W$ and
+$\D_{V\setminus W}$. This is possible by extending a relative
+primitive by zero and subtracting its coboundary. Put the singled-out
+factor first and order $W$ before its complement. Either the front
+face lies in $W$ or the back face lies in the complement. The product
+cochain vanishes. For a single factor use the unit as the empty
+product, with zero restriction to the empty space.
+
+For degree one select a component indicator as in
+Lemma~\ref{l:corner}. Its connecting class vanishes on the vertex
+set of that component and also on the complement. Both sides must
+therefore support the remaining product. Repeat to obtain $2^u$
+disjoint nonempty sets, each carrying the higher-degree product.
+
+If only $h>0$ higher degrees remain, let $s$ be their sum.
+Since $H^s(\D,\bigcup A_i;R)\ne0$, the union has a face with
+$s\ge 2h$ vertices. This face belongs to some $A_i$, so deleting
+it preserves a product of $h-1$ factors on the complement. Iterate.
+At least $1+2+4+\cdots+2h=1+h(h+1)$ vertices are necessary.
+\end{proof}
+
+\begin{thm}\label{p:any}
+For a nonzero product of $k\ge2$ classes of arbitrary positive
+degrees on $\lo$, at least $2k$ distinct primes are needed.
+Each of these primes divides at least
+\[
+        m(k-1)=\min_{0\le h\le k-1} 2^{k-1-h}(1+h(h+1))
+\]
+different bases. In particular for $2\le k\le5$ the sharp lower
+bound on $N$ and the complete equality list in
+Theorem~\ref{th:price} still hold. In those cases equality forces
+all the degrees to be one.
+\end{thm}
+\begin{proof}
+As before pass to relative classes and assign each prime to just
+one factor. We first show that a single threshold as in
+\eqref{eq:threshold} cannot supply a factor. Let $K$ be that
+threshold and $v$ a vertex of least weight. Empty $K$ gives no
+positive relative classes. Otherwise $v\in K$. The closed star
+of $v$ is contractible, and each face $F$ of $K$ outside this star
+is maximal. Indeed $F\cup\{v\}$ is too heavy, so adjoining any
+other vertex is too heavy as well. Thus $\hh^*(K;R)$ is generated
+by cochains on individual such nonempty faces, by taking cohomology
+relative to the closed star. This includes reduced degree zero.
+
+By the connecting map each positive relative class of $(\D,K)$
+is therefore a sum of coboundaries of individual face indicators
+extended by zero to $\D$. Every term in such a coboundary contains
+a prescribed vertex of that face. Ordering that vertex last kills
+its product with another positive-degree factor, by putting the
+coboundary first in the Alexander--Whitney formula. We may use a
+different order for each summand since the cohomology product is
+independent of the order. Thus every factor needs at least two
+primes.
+
+Take any of the primes assigned to a factor. The vertices where
+$p\nmid b_j$ span a face of its threshold if the set is nonempty.
+By Lemma~\ref{l:erase} the remaining product lives on the vertices
+where $p\mid b_j$. This also holds if every base is divisible by
+$p$. Hence each prime occurs at least $m(k-1)$ times.
+
+For $0\le h\le4$, $1+h(h+1)\ge2^h$. This gives the asserted
+price for $k\le5$. At equality there are just two primes per
+factor, each appearing to the first power in exactly $2^{k-1}$
+bases. The absolute threshold $a+v_p(g)$ must equal one. Otherwise
+one more vertex could be deleted along with all the vertices where
+$p\nmid b_j$, contradicting the same bound on the remaining product.
+Each factor now comes from a union of two simplices, which has
+reduced cohomology only possibly in degree zero. Theorem~\ref{th:price}
+supplies the equality classification and the examples.
+\end{proof}
+
+\section{An integral check on the smallest torus}\label{sec:check}
+
+For $35,14,6,15$ there are respectively $70,1609,14700,44100$
+cells in dimensions zero through three on either side. With
+$\mathbb F_2$ coefficients, direct elimination of the two face
+matrices in each degree and independent evaluation of the divisor
+formula give the same Betti numbers
+\[
+                        (1,\ 16,\ 1836,\ 32760).
+\]
+Here is an integer calculation that does distinguish the two ends.
+For either prime pair $(p,q)=(2,5),(3,7)$, put $h(i)=\one_{q\mid b_i}$.
+On an oriented low edge from $i$ to $j$ with label $n$ put
+\[
+   \alpha_{p,q}(i,j,n)=(h(j)-h(i))\one_{n\bmod p=n\bmod q=1}.
+\]
+The factor vanishes unless both prime readings are available.
+These are pullbacks of the cochains dual to the edges from $p_1$
+to $q_1$ on the two oriented four-cycles of Figure~\ref{fig:torus}.
+Each square can be filled by its two indicated triangles. To lift
+them set all digits beyond the first at each prime to zero. The
+resulting 32 oriented triangles have integral boundary zero.
+Evaluation of the ordered cup products of the two displayed cocycles
+on this chain gives
+\[
+                          \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The companion \texttt{check\_ends.py} checks every edge-coboundary
+and product-coboundary equation for these classes, the cycle, this
+matrix, and the projective-plane determinant. The existence and
+minimality theorems are independent of those checks.
+
+\paragraph{Next questions.}
+For $k\ge6$, can higher-degree factors beat the minimum product
+of the bases for $k$ degree-one classes? Which low links with
+trivial products fail to split before suspension? The real
+moment-angle retract suggests looking for a nonzero higher
+Massey product. It would be important to control its indeterminacy
+on the whole link. Finally, a local link can contain a torus and
+yet its cycles might all die in the full complex of exchanges.
+Which of these classes can travel around the digit loops?
+
+\begin{thebibliography}{9}
+\bibitem{sq}
+J. Gray, assisted by OpenAI Astra, \emph{Stupid Questions},
+December 2026, \href{https://github.com/Jason1649/Math/blob/7ef1ae773c82273cb614827e316739b9d6aa8917/research/tensor-galois/stupid-questions/Stupid-Questions.tex#L396}{\S5} and \href{https://github.com/Jason1649/Math/blob/7ef1ae773c82273cb614827e316739b9d6aa8917/research/tensor-galois/stupid-questions/Stupid-Questions.tex#L1605}{\S19}.
+\bibitem{ly}
+H. Li and D. Yang, \emph{Boundary quotient $C^*$-algebras of products
+of odometers}, \href{https://arxiv.org/abs/1702.05814}{arXiv:1702.05814},
+Example 4.4 and Proposition 4.7.
+\bibitem{simon}
+D. Simon, \emph{Mixed radix numeration bases, Horner's rule,
+Yang--Baxter equation and Furstenberg's conjecture},
+\href{https://arxiv.org/abs/2405.19798}{arXiv:2405.19798}, Theorem 4.3.
+\bibitem{kkqs}
+S. Kaliszewski, A. Kumjian, J. Quigg and A. Sims,
+\emph{Topological realizations and fundamental groups of higher-rank
+graphs}, \href{https://arxiv.org/abs/1205.2858}{arXiv:1205.2858}, \S3.
+\bibitem{bbcg}
+A. Bahri, M. Bendersky, F. R. Cohen and S. Gitler,
+\emph{The polyhedral product functor}, \href{https://arxiv.org/abs/0711.4689}{arXiv:0711.4689},
+especially the suspension splitting in \S2.
+\end{thebibliography}
+\end{document}

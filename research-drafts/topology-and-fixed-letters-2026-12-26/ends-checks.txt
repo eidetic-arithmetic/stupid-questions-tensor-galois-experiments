@@ -1,0 +1,13 @@
+Bases (2, 2) cells [4, 4] both mod-2 Betti lists [2, 2]
+Bases (2, 3) cells [5, 6] both mod-2 Betti lists [1, 2]
+Bases (2, 3, 5) cells [10, 31, 30] both mod-2 Betti lists [1, 0, 8]
+Bases (4, 6, 9) cells [19, 114, 216] both mod-2 Betti lists [1, 12, 132]
+Bases (6, 10, 15) cells [31, 300, 900] both mod-2 Betti lists [1, 30, 660]
+Bases (2, 2, 6) cells [10, 28, 24] both mod-2 Betti lists [2, 8, 12]
+Bases (35, 14, 6, 15) cells [70, 1609, 14700, 44100] both mod-2 Betti lists [1, 16, 1836, 32760]
+32 oriented triangles, integral boundary zero, cup matrix [0, 1, -1, 0]
+Projective plane, off-tree determinant 2, radices 1001 715 273 165 105 154 130 70 78 66
+Divisor 30030 supplies 5760 copies of Z/2 in reduced H_2
+T^2: 4 bases, minimum product 44100, minimum sum 60, minimum largest 21
+T^3: 8 bases, minimum product 813244863240810000, minimum sum 1440, minimum largest 273
+T^4: 16 bases, minimum product 78354300210436852307898467208663359164858967744100000000, minimum sum 51840, minimum largest 5187

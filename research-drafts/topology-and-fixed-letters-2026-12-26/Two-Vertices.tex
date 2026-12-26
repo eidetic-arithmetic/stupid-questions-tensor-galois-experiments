@@ -1,0 +1,783 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two Isolated Vertices},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\wt}{\widetilde}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\SL}{\operatorname{SL}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Two Isolated Vertices\\[2pt]
+\large The first undecidable cup products of a moment-angle complex}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deciding whether an integral cohomology class of a complex
+moment-angle space is the product of two classes of degree three
+is NP-complete and admits an explicit bound on the factors.
+In every other pair of factor degrees at least three the question
+is undecidable on a fixed space. The same is true for a single
+square in every positive even factor degree from four on.
+Triangle-free graphs suffice.
+In fact, for a suitable graph, adding just two isolated vertices
+and retaining the same list of squares changes a problem about
+integer determinants into one capable of expressing every
+polynomial system. We prove a height bound for partial determinant
+data, give equations for the exact sets over commutative rings,
+and obtain examples on smooth closed flag moment-angle manifolds
+and homogeneous Milnor fibers.
+\end{abstract}
+
+\section{Keep all the squares}
+
+Take a finite simplicial complex $K$ on its actual vertices
+(no ghost vertices). Its complex moment-angle space $\ZZ_K$
+is the union inside a product of complex disks of the products
+having disks on a face and boundary circles elsewhere. For any
+commutative ring with unit write
+\[
+ \PP^j_R(K)=\{x\smile y:x,y\in H^j(\ZZ_K;R)\}.
+\]
+Our question about the cup product takes one class as input.
+It asks for a factorization, allowing no sum of products.
+
+\begin{thm}\label{t:main}
+For integral coefficients the first undecidable equal factor
+degree is four.
+\begin{enumerate}
+\item For every finite $K$, membership in $\PP^3_{\Z}(K)$
+is decidable. With variable $K$ the problem is NP-complete.
+Here $K$ can be given by its faces through dimension five or,
+for flag complexes, by the graph. Use binary coefficients in
+the support decomposition below.
+\item For each $j\ge4$ there is a fixed triangle-free graph $K$
+and three members $a,b,c$ of a basis of $H^{2j}(\ZZ_K;\Z)$ such
+that, for $e,t\in\N$,
+\begin{equation}\label{e:main}
+            a+eb+tc\in\PP^j_{\Z}(K)
+                           \quad\Longleftrightarrow\quad t\in W_e .
+\end{equation}
+Here $\N$ contains zero and $W_e$ is the set enumerated by
+program $e$. Over $\Q$, $\R$, all $\Z_p$ and all finite
+commutative rings the membership holds for every $e,t$.
+The conclusion persists on a smooth closed moment-angle manifold
+of a flag polytopal sphere and on a homogeneous Milnor fiber with
+trivial geometric monodromy.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{t:all}
+For every pair of degrees $i,j\ge3$ other than $(3,3)$, the second
+conclusion holds with target in degree $i+j$ and the two factors
+of degrees $i,j$. For every even $j\ge4$ it also holds for the
+question whether $2(a+eb+tc)$ is a square of a degree-$j$ class.
+All squares in odd degree vanish over every $R$.
+\end{thm}
+
+Degrees one and two vanish. In degree four we can do the entire
+construction on a graph made from squares and two isolated
+vertices. The role of the isolated vertices is easy to overlook.
+Every relevant circuit was already present before we added them.
+They double the number of independent ways that a product can be
+read on a circuit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.93cm,font=\small]
+ \foreach \z/\lab in {0/{degree three},6.8/{degree four}}{
+ \begin{scope}[xshift=\z cm]
+ \draw[ink,thick] (-1.25,0)--(0,1)--(1.25,0)--(0,-1)--cycle;
+ \foreach \x/\y in {-1.25/0,1.25/0}{\filldraw[sea] (\x,\y) circle (3.1pt);}
+ \foreach \x/\y in {0/1,0/-1}{\filldraw[rust] (\x,\y) circle (3.1pt);}
+ \node[ink,above] at (0,1.13) {\lab};
+ \end{scope}}
+ \node[anchor=east,sea] at (-1.45,0) {$P$};
+ \node[rust,anchor=west] at (.17,.99) {$Q$};
+ \draw[ink!55,-{Stealth}] (2.25,0)--(4.96,0)
+    node[midway,above,ink] {adjoin $u,v$};
+ \foreach \h/\l in {.57/u,-.57/v}{
+    \filldraw[ink] (9.25,\h) circle (2.65pt);
+    \node[anchor=west] at (9.39,\h) {$\l$};}
+ \node at (0,-1.57) {$P\mid Q$};
+ \node at (7.36,-1.57) {$Pu\mid Qv\qquad Pv\mid Qu$};
+\end{tikzpicture}
+\caption{Each partition is available in both orders. Its two
+factors read the differences across the two diagonals.}
+\end{figure}
+
+\section{Which products the squares see}\label{s:read}
+
+We use the squarefree cochain model \cite[\S2]{franz}. For the
+details and signs see also \cite[\S3]{switch}. A monomial has
+letters $s_v$ or $t_v=ds_v$ in degrees one and two on some
+support $E$, with $t$-positions a face. Products with a repeated
+position vanish and the signs are graded tensor signs. In terms
+of the augmented cochains of the induced subcomplex this gives
+\begin{equation}\label{e:support}
+             H^q_E(\ZZ_K;R)=
+                         \wt H^{q-|E|-1}(K[E];R).
+\end{equation}
+On disjoint supports multiply by restricting the simplicial join
+of the two cochains to their union, up to the sign of the ordered
+supports and degrees. In particular, a vertex cochain on $K[E]$
+assigns one value to each connected component, modulo constants,
+when it represents a reduced degree-zero class. A direct sign
+convention is to multiply the ordered monomial for a face $F$
+by $(-1)^{\sum_{v\in F}|\{u\in E:u<v\}|}$. Then its differential
+is the simplicial coboundary. This works over all $R$.
+
+\paragraph{Degree three.}
+Only missing pairs give $H^3$. Choose a generator for each,
+represented by the indicator of its first vertex. Two different
+generators can multiply nontrivially only if the pairs are
+disjoint and span a square. Indeed the two pairs are missing,
+so the induced complex is a subgraph of a four-cycle. On the
+whole square the product evaluates to a unit, since the indicated
+vertices select just one edge of the cycle. This square has a
+unique partition into missing pairs.
+
+Make a graph on the missing pairs, with one edge for every such
+square. Give each edge an orientation $i\to j$ and orient its
+cohomology generator by the product in that order. For
+$x=\sum x_i u_i$ and $y=\sum y_i u_i$ the answer on that square is
+\begin{equation}\label{e:det}
+              x_i y_j-y_i x_j=\det(v_i,v_j),
+                   \qquad v_i=(x_i,y_i).
+\end{equation}
+All other components of the answer are zero. In degree six the
+support groups have bounded-size presentations, so testing these
+other components costs polynomial time. This also follows by
+enumerating supports of size at most six in \eqref{e:support}.
+
+\paragraph{Reading any graph.}
+Conversely start from any simple graph $G$ with an orientation
+on its edges. Replace each vertex $i$ by two points $P_i$ without
+an edge. For each edge of $G$ join all four pairs across its two
+blocks. Take the flag complex on this graph and call it $B(G)$.
+Every edge gives a specified square. Prescribe a target on the
+specified squares and zero elsewhere. Any factorization produces
+\eqref{e:det} on these edges. Any vectors solving those equations
+give a factorization by taking only the generators on the $P_i$.
+Other missing pairs, even when they occur in other squares,
+cannot affect the specified ones.
+
+\section{A finite bound from integral shears}\label{s:shear}
+
+\begin{thm}\label{t:height}
+Let a graph on $N\ge1$ vertices have one prescribed integral
+determinant $c_{ij}$ per oriented edge, with $|c_{ij}|\le C$,
+$C\ge1$. If \eqref{e:det} has an integral solution then it has
+one with all Euclidean lengths bounded by
+\[
+              C\big[C((N+1)C+1)\big]^{N-1}.
+\]
+In particular, partial rectangular matrices admitting a factorization
+over $\Z$ through $\Z^2$ have such a bound for their row and column
+vectors, with $N$ the total number of rows and columns.
+\end{thm}
+\begin{proof}
+Set vertices incident only to zero labels to the zero vector.
+After deleting them each remaining vertex has a nonzero incident
+label and the gcd of its two coordinates lies in $[1,C]$. Work
+in one connected component. Use a common integral determinant-one
+transformation to make a root vector $(g,0)$ with $1\le g\le C$.
+Among solutions with this root fixed choose one minimizing the
+sum of the squared lengths.
+
+At any vertex take the primitive vector $p$ in its direction.
+Delete \emph{all} vectors parallel to $p$ temporarily. At each
+remaining vector $z$ put
+\[
+        \tau(z)=\frac{z\cdot p}{\|p\|^2\det(p,z)} .
+\]
+On an edge between two such vectors,
+\[
+          |\tau(z)-\tau(w)|
+                  =\frac{|\det(z,w)|}{|\det(p,z)\det(p,w)|}
+                  \le C .
+\]
+Thus on a component of what remains the spread is at most
+$(N-1)C$. If the root belongs to that component, its own
+$|\tau|$ is at most $C$ by Cauchy--Schwarz.
+
+Otherwise, simultaneously shear just that component by
+\[
+                   z\longmapsto z+k\det(p,z)p,\qquad k\in\Z.
+\]
+This unimodular map fixes all the deleted vectors and leaves
+the root fixed. There are no edges to the other components.
+It translates every $\tau$ there by $k$. The varying part of
+the sum of squared lengths is
+$\|p\|^2\sum_z\det(p,z)^2(\tau(z)+k)^2$. Minimality forces the
+weighted mean of $\tau$ into $[-1/2,1/2]$. In either case
+$|\tau|\le (N+1)C$ throughout the component.
+
+Now if $v$ is the vector we started from and $z$ a nonparallel
+neighbor, then $|\det(p,z)|\le C$. Its parallel and perpendicular
+components give
+\[
+ \|z\|\le C\big((N+1)C\|p\|+\|p\|^{-1}\big)
+          \le C((N+1)C+1)\|v\|.
+\]
+For a parallel neighbor the ratio is at most $C$ by the gcd
+bounds. Follow a path from the root. For a rectangular matrix,
+take the bipartite graph of specified entries and rotate all
+column vectors by a quarter turn to convert dot products into
+determinants.
+\end{proof}
+
+This proves the algorithm and the polynomial bit bound for the
+witnesses in degree three. Here is a further interpretation.
+An integral matrix of rank at most two over $\Q$ always factors
+through $\Z^2$, by taking a basis of its column lattice. So the
+bound decides ordinary integral rank-at-most-two completion with
+any pattern of holes.
+
+\begin{prop}\label{p:hard}
+The determinant question is NP-complete even with edge labels
+in $\{0,1\}$. The degree-three claim in Theorem~\ref{t:main} holds
+already for flag complexes specified by their graphs.
+\end{prop}
+\begin{proof}
+Reduce graph three-colorability \cite{gjs}. For each original vertex $i$ add
+a leaf with outgoing determinant one from $i$. For each original
+edge $ij$ use a fresh vertex $w$ and impose just
+$\det(v_i,w)=0$, $\det(w,v_j)=1$ in place of that edge.
+Modulo two each $v_i$ is nonzero. The vector $w$ is nonzero and
+must equal $v_i$ modulo two. Thus the three nonzero binary vectors
+give a proper coloring. Conversely use $(1,0),(0,1),(1,1)$ for
+the colors. Choose the sign of $w=\pm v_i$ to give the required
+one, and choose the leaves using primitivity. The graph of
+constraints is bipartite, so $B(G)$ is even a triangle-free
+graph. Apply Section~\ref{s:read} and Theorem~\ref{t:height}.
+\end{proof}
+
+In particular integral rank-at-most-two completion is NP-complete.
+Orient the bipartite edges from rows to columns. Each auxiliary
+column has only one nonzero specification, so changing its sign
+if necessary leaves only zero and one as specified entries.
+One can check the reduction on the integers or just on the three
+colors of the binary plane.
+
+\section{The other side of the bound}\label{s:mat}
+
+For a bipartite graph $G$ write $F_r(G;R)$ for the edge lists
+\[
+       (X_i Y_j)_{ij\in G},\qquad
+                X_i\in R^{1\times r},\quad Y_j\in R^{r\times1}.
+\]
+Unspecified positions are free. Over rings this notation always
+requires actual factors.
+
+\begin{lem}\label{l:rank}
+Let $r\ge3$. Any finite system of integral polynomial equations
+with parameters is equivalent, over every commutative ring with
+unit, to membership in $F_r(G;R)$ of one list whose entries are
+constants or individual parameters. The same $G$ and list work
+over every ring.
+\end{lem}
+\begin{proof}
+Prescribe an $r$-by-$r$ identity on an initial set of rows and
+columns. The corresponding factors are inverse over $R$. Change
+the internal basis so both are the identity. Now any coordinate
+can be fixed by prescribing an entry against one of these initial
+vectors. Use only the first three coordinates by setting all
+remaining coordinates to zero.
+
+Use points $(u,v,1)$ as rows and lines $(a,b,c)^{\mathsf t}$ as
+columns. An incidence prescribes one zero. Here is the complete
+list of operations, so no division by a computed quantity or
+generic-position requirement is needed.
+\begin{itemize}
+\item A variable $x$ starts as the row $(x,0,1)$. Pin its first
+coordinate too if it represents a constant or a parameter.
+Through it put a column $(1,0,*)^{\mathsf t}$. Its last coordinate
+is forced to be $-x$.
+\item A point on this line and on the fixed line $(1,-1,0)$,
+with last coordinate one, is $(x,x,1)$. Through this point
+put $(0,1,*)^{\mathsf t}$, obtaining the horizontal line
+of height $x$. Thus $(x,y,1)$ can be made for any two variables
+using their vertical and horizontal lines.
+\item To require $z=x+y$, put a line $(1,-1,*)^{\mathsf t}$
+through $(0,y,1)$ and $(x,z,1)$. Its last coordinate is $y$.
+\item To require $z=xy$, put a line $(*,-1,0)^{\mathsf t}$
+through $(1,x,1)$ and $(y,z,1)$. Its first coordinate is $x$.
+\end{itemize}
+Use fresh points for separate occurrences, copying their two
+coordinates by the lines above. This keeps all specifications
+compatible even when variables coincide. Use a variable for every
+intermediate operation and pin the outputs to zero. All displayed
+choices are forced after the initial normalization, and conversely
+a solution supplies all the displayed factors.
+\end{proof}
+
+Thus over $\Z$ the transition from two to three is already exact
+for partial matrix completion. As in \cite[\S2]{list}, choose by
+the Davis--Putnam--Robinson--Matiyasevich theorem \cite{dprm}
+an integral polynomial $P$ such that $P(e,t,z)=0$ has an integral
+solution in $z$ exactly for $t\in W_e$ on $\N^2$. Apply
+Lemma~\ref{l:rank} to
+\begin{equation}\label{e:guard}
+                   (2w-1)(3w-1)P(e,t,z)=0.
+\end{equation}
+Over the integers the two new factors cannot vanish. Over $\Q$,
+$\R$ and $\Z_p$ for odd $p$ take $w=1/2$, and over $\Z_2$ take
+$w=1/3$. The Chinese remainder theorem gives a solution modulo
+any positive integer, hence in any finite ring by its prime
+subring. Include one specified position for each parameter.
+The three vectors giving the constant part, the coefficient of
+$e$ and that of $t$ then occur with an identity block in their
+list of coordinates, since some fixed entry is one.
+
+\section{Doubling the number of readings}\label{s:add}
+
+Start with $B(G)$ for a bipartite graph $G$, putting the row blocks
+before the column blocks. Adjoin $2k$ isolated vertices $D$,
+ordered last. Call the resulting graph $K_k$. For each edge $ij$
+the induced complex on
+\[
+                      P_i\cup P_j\cup D
+\]
+is a square and $2k$ points. Its reduced first cohomology gives
+a coordinate in $H^{2k+6}(\ZZ_{K_k};R)$ by \eqref{e:support}.
+Let $L_R$ be the free direct summand given by these coordinates.
+The coordinates are evaluated on the square with a fixed
+orientation from the row to the column.
+
+\begin{thm}\label{t:matrix}
+Put $j_0=k+3$ and $q=\binom{2k}{k}$. In the indicated coordinates,
+over every $R$,
+\begin{align}
+ L_R\cap\PP_R^{j_0}(K_k)&=F_{2q}(G;R),\label{e:rank}\\
+ L_R\cap\{x^2:x\in H^{j_0}(\ZZ_{K_k};R)\}
+  &=\begin{cases}
+        \{0\} & j_0\text{ odd},\\
+        2F_q(G;R) & j_0\text{ even}.
+     \end{cases}\label{e:square}
+\end{align}
+In each formula even projecting the entire set to $L_R$ gives
+the same answer.
+\end{thm}
+\begin{proof}
+To contribute to one coordinate the two supports have to
+partition its vertices. Each nonempty support uses at least one
+degree above its size in \eqref{e:support}, and the sum of these
+two excesses is two. Both cochains therefore represent reduced
+degree-zero classes, with $k+2$ vertices on each side.
+
+On the square the supports must take opposite pairs. Indeed if
+the vertices of one color in the square form a nonempty connected
+set, that factor is constant on them. Subtract a constant so its
+values there are zero. The join cochain now vanishes on the
+circuit. A missing color also gives zero. This leaves precisely the
+partitions
+\[
+                 (P_i\cup S)\ \mid\ (P_j\cup(D\setminus S)),
+                       \qquad |S|=k,
+\]
+in either order. The value from a partition is the product of
+the two differences on the pairs, up to sign. Subtract constants
+to leave only the first vertex of each pair on the circuit. Then
+just their joining edge contributes.
+
+For $x$ denote the difference on $P_i$ in support $P_i\cup S$ by
+$x_{i,S}$, and use the same notation for other blocks and $y$.
+These are independent coefficients. Put $\bar S=D\setminus S$.
+The answer on edge $ij$ is
+\begin{equation}\label{e:read}
+ \sum_{|S|=k}\epsilon_S
+    \left(x_{i,S} y_{j,\bar S}+
+                       (-1)^{j_0} y_{i,S} x_{j,\bar S}\right).
+\end{equation}
+The signs $\epsilon_S\in\{\pm1\}$ depend only on $S$ by the
+block order. The second sign is graded commutativity. This is a
+pairing of two lists of $2q$ independent entries with a signed
+permutation between them. Absorb that permutation in the column
+lists. If $y=x$ the expression vanishes in odd degree and is
+twice the pairing of $q$ entries in even degree.
+
+Conversely take just these component differences, represented by
+the indicator of the first vertex in each pair and zero on the
+isolated points. Distinct factors can multiply only on complementary
+$S,\bar S$, since each uses half of $D$ and overlapping supports
+multiply to zero. Repeated blocks meet as well, and blocks with no
+edge between them give no circuit. All other answer coordinates
+therefore vanish. This proves both formulas including the assertions
+about projection.
+\end{proof}
+
+\paragraph{The first change.}
+At $k=0$ the matrix size in \eqref{e:rank} is two. At $k=1$ it is
+four. On each block the two isolated vertices allow two independent
+differences per input. Once a four-by-four identity has been pinned,
+the points and lines in Section~\ref{s:mat} can operate. The graph
+$G$ can be fixed once at this latter size and the same list of edge
+functions used in both tests. In fact that list can have a unit
+four-by-four minor, so the old test always fails. The modified
+test expresses \eqref{e:guard}. For larger $k$ use $r=2q$ in
+Lemma~\ref{l:rank}. These applications establish \eqref{e:main}.
+No lower bound on the rank of an arbitrary missing-entry matrix
+has been assumed.
+
+\begin{cor}\label{c:square}
+In every even degree $j_0\ge6$, deciding whether an integral
+class is the square of a class of degree $j_0$ is undecidable
+on some fixed $\ZZ_{K_k}$. In the displayed family of targets
+the degree-four square test is decidable.
+\end{cor}
+\begin{proof}
+For the first assertion $q\ge3$. Use the same construction for
+$r=q$ with target twice the list of specified entries. Equality
+allows cancellation of two on the free integral summand. For
+$j_0=4$, check evenness and apply Theorem~\ref{t:height} to the
+halved list. This last argument concerns targets in $L_{\Z}$.
+\end{proof}
+
+\paragraph{Two different degrees at least four.}
+For factors of degrees $i,j\ge4$ use $i+j-6$ isolated points
+instead. The first factor uses $i-3$ and the second $j-3$ in
+each contribution. In \eqref{e:read} the first term is summed
+over subsets of size $i-3$, and the second over those of size
+$j-3$, with the respective shuffle signs. They are still independent
+lists with a signed permutation between the row and column sides.
+The same proof gives $F_r(G;R)$ for
+$r=2\binom{i+j-6}{i-3}\ge4$. Finally all odd squares vanish since
+they vanish on each positive support and the mixed terms cancel.
+
+\section{The first mixed product and the first square}\label{s:cycle}
+
+Two restrictions remain. With only one degree-three factor,
+the construction with isolated points still gives rank two. For
+a degree-four square the two factors are equal, again leaving
+rank two. We settle both cases by replacing the four-cycle.
+
+\begin{thm}\label{t:short}
+The conclusion \eqref{e:main}, including the assertions over the
+other coefficient rings, holds for a product of degrees $3,j$
+for every $j\ge4$. It also holds for a square of degree four
+with the target $2(a+eb+tc)$. Each example uses a fixed
+triangle-free graph. For the square, the classes $a,b,c$ before
+doubling can be members of a basis.
+\end{thm}
+
+\paragraph{A common construction.}
+Let $G$ be a bipartite graph with row vertices $a_i$ and column
+vertices $b_j$. Keep its edges. Add a path of $l$ new vertices
+$1,\ldots,l$ in that order, joining every $a_i$ to $1$ and every
+$b_j$ to $l$. Use $l=3$ or $4$. On the support
+\[
+                    a_i,1,\ldots,l,b_j
+\]
+there is now a circuit if and only if $ij$ is specified. When
+present, it is the whole induced graph on that support. Order
+the vertices consistently in all copies. We will also use a
+set $D$ of isolated vertices in the mixed case.
+
+The circuit has some unwanted terms whose factors do not
+separate the row from the column. Here are six more vertices
+to control them. Write $P=\{1,l\}$. Take pairs $Q=\{q,q'\}$,
+$R_0=\{r,r'\}$, and vertices $d,f$. Put in every edge between
+successive sets of the following list, and no other edges
+involving the new vertices other than the two at $f$ below.
+\[
+                 P,\quad Q,\quad R_0,\quad \{d\},\quad P .
+\]
+Also join $f$ to both members of $Q$. Thus $P,Q$ and $Q,R_0$
+each span squares. The triples $P d$, $R_0d$, $Qf$ are connected,
+while $Qd$ and $R_0 f$ each consist of three points.
+The full graph is triangle-free.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+ \foreach \i in {1,2,3,4}{\coordinate (v\i) at (1.28*\i,0);}
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (6.4,0);
+ \draw[ink,thick] (a)--(b);
+ \draw[rust,thick] (a) to[bend right=24] (b);
+ \foreach \i/\s in {a/a_i,v1/1,v2/2,v3/3,v4/4,b/b_j}{
+   \node[fill=white,inner sep=1.8pt,draw=ink,circle] at (\i) {$\s$};}
+ \node[rust,below] at (3.2,-.76) {specified entry};
+ \foreach \i/\x/\y in {q/2.16/1.49,qq/4.24/1.49,r/2.16/2.96,rr/4.24/2.96,d/6.83/2.2,f/-.7/2.2}
+   {\coordinate (\i) at (\x,\y);}
+ \foreach \i in {q,qq}{
+  \foreach \j in {v1,v4,r,rr,f}{\draw[sea!80] (\i)--(\j);}}
+ \foreach \j in {v1,v4,r,rr}{\draw[sea!80] (d)--(\j);}
+ \foreach \i/\s in {q/q,qq/q',r/r,rr/r',d/d,f/f}{
+   \node[draw=sea,fill=white,circle,inner sep=2pt] at (\i) {$\s$};}
+ \foreach \i/\s in {v1/1,v4/4}{
+   \node[fill=white,inner sep=1.8pt,draw=ink,circle] at (\i) {$\s$};}
+\end{tikzpicture}
+\caption{One six-cycle and the six extra vertices shared by all
+entries. The edges crossing in the drawing acquire no vertices.
+For the five-cycle delete one interior vertex of the path and
+join its two neighbors.}
+\label{f:cycle}
+\end{figure}
+
+We use a consequence of the square evaluation in
+Section~\ref{s:add}. On a larger support containing a square,
+one may evaluate just on that oriented circuit. A term contributes
+only if the square vertices split into the opposite pairs, whatever
+the other edges of the support. The value is the signed product
+of the differences across those pairs. In particular a path
+connecting a pair \emph{within its assigned support} forces its
+difference to be zero. We denote a difference for the pair $Q$
+on $Q\cup E$ by $x_{Q;E}$ and abbreviate a singleton $E$ by
+its vertex. Orient consistently. A prescribed difference of one
+on a support of isolated vertices will be represented by the
+indicator of the first member of its pair.
+
+\subsection*{Five vertices for a mixed product}
+
+Take $l=3$ and $|D|=j-4$. Let $x,y$ have degrees $3,j$.
+On a support of size $j+1$ a contribution to the required
+reduced first cohomology uses a missing pair and a disconnected
+$(j-1)$-set, by the same degree count as before.
+Use the generators $x^0$ on $R_0$ and $y^0$ on $Qd\cup D$ with
+their indicated differences one. On $R_0\cup Qd\cup D$ prescribe
+the entire class $x^0 y^0$. On each circuit support
+$a_i123 b_j\cup D$ prescribe the desired entry of a partial matrix.
+Set all other components to zero.
+
+Evaluation on the $R_0,Q$ square gives, with compatible signs,
+\[
+                         x_{R_0}\,y_{Q;d\cup D}=1 .
+\]
+Here and below $d\cup D$ means $\{d\}\cup D$. The reverse
+assignment has zero difference across $R_0$ because $R_0d$
+is connected. Evaluation on the $P,Q$ square in $P\cup Qd\cup D$
+likewise forces $x_P=0$, since $Pd$ is connected and
+$y_{Q;d\cup D}$ is a unit.
+
+On the five-cycle the degree-three pair has to be a diagonal.
+It cannot use an isolated vertex, since it must have a nonzero
+difference on the circuit. The only diagonal containing neither
+$a_i$ nor $b_j$ is $P$, now excluded. The remaining four choices
+and their complements on the circuit are
+\[
+ \begin{array}{c|cc|cc}
+   \text{pair}& a_i2 & a_i3 & 1b_j & 2b_j\\
+   \text{complement}&13b_j &12b_j&a_i23&a_i13 .
+ \end{array}
+\]
+Include all of $D$ on each complement. Each pair and complementary
+triple gives one independent difference on each side, with product
+a unit times the corresponding coordinate product. Indeed the
+complementary triple is an isolated vertex and an edge. The
+isolated vertex lies between the two diagonal vertices on the
+circuit, so the indicator on it times the indicator on one of
+them reads a single edge. Thus evaluation is a unimodular pairing
+of four entries per row with four entries per column.
+Rescale and order the coordinates to make it the ordinary dot
+product. All signs are independent of the row and column indices.
+
+Conversely use just these representatives and $x^0,y^0$. Two
+supports using the same private vertex meet. Two different row
+vertices together with the path, or two different column vertices,
+give a forest. An unspecified row and column also give a forest.
+A pair of supports using a prescribed row and column must use
+complementary path subsets or meet. Products with the extra
+representatives vanish outside the prescribed component. The
+support of $x^0$ has no edges to the path or the private vertices.
+For $y^0$ a contributing pair from the table meets at most one
+of $1,3$, so their union has no circuit. This proves exact
+equivalence to $F_4(G;R)$, including all off-list coordinates.
+
+\subsection*{Six vertices for a square}
+
+Use $l=4$, $D=\varnothing$. In degree four the group is the
+direct sum of reduced degree-zero groups on triples. Indeed
+the only other possibility on a smaller support would require
+a circle on at most two vertices. For $x=\sum x_E$ in these
+summands write
+\[
+                   x^{[2]}=\sum_{\{E,F\},\ E\ne F} x_E x_F
+                \quad\text{so that}\quad x^2=2x^{[2]}.
+\]
+The unordered sum makes sense over every ring, with no division.
+Take the two generator representatives $u$ on $Qd$ and $v$ on
+$R_0f$ with differences one. For $x^{[2]}$ prescribe $uv$ on
+their union, the partial matrix entries on the six-cycles, and
+zero on every other support.
+
+On the square $Q,R_0$ the two assignments of $d,f$ give
+\[
+                          x_{Q;d}\,x_{R_0;f}=1
+\]
+because $Qf$ is connected. In particular $x_{Q;d}$ is a unit.
+For $z=2,3$ or any row or column vertex, the prescribed zero
+on $P\cup Q\cup\{d,z\}$ evaluated on the $P,Q$ square forces
+\begin{equation}\label{e:zero}
+                        x_{P;z}=0.
+\end{equation}
+The other term uses $Pd$, which is connected.
+
+On a main six-cycle the only triples supported on the four path
+vertices that can contribute are $124$ and $134$. Their respective
+differences are exactly the two killed in \eqref{e:zero} for
+$z=2,3$. This rules out all partitions with both private vertices
+on the same side. The triples $a_i14$ and $14b_j$ are eliminated
+by the other instances of \eqref{e:zero}. Each of these triples
+has two components, so one difference suffices. Write $a=a_i$,
+$b=b_j$. The surviving partitions and ranks are
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+row support & column support & rank of pairing\\
+\midrule
+ $a13$ & $24b$ & 1\\
+ $a24$ & $13b$ & 2\\
+ $a34$ & $12b$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The omitted choice $a12$ is connected. In the first and last
+lines use indicators at the isolated vertices on both sides.
+These read respectively the edges $32$ and $ab$. In the middle
+line both triples are independent sets. Use indicators at $2,4$
+on the row side and $1,3$ on the column side. The pairing has
+diagonal entries $\pm1$ and lower left entry zero. The whole
+pairing is therefore unimodular of rank four. This proves
+necessity of the rank-four factorization.
+
+For sufficiency use the table entries with the indicated basis
+changes together with $u,v$. As before, two different private
+vertices from the same part or an unspecified pair yield a forest.
+Every triple used in the table contains at most one of $1,4$.
+Consequently it has no nonzero product with $u$ or $v$. This
+gives exactly the prescribed full class for $x^{[2]}$.
+
+Apply Lemma~\ref{l:rank} with $r=4$ and \eqref{e:guard} in both
+constructions. The extra fixed class uses its own support, and
+the three columns still have an identity block. In the second
+construction double the whole target to test $x^2$. Over $\Z$
+this is equivalent because the cohomology of a graph's
+moment-angle space is free by \eqref{e:support}. Over the other
+rings we only need the forward construction of solutions to
+$x^{[2]}$ before doubling. This proves Theorem~\ref{t:short}.
+
+\section{Geometric versions and limits}\label{s:geometric}
+
+If one of our graphs is induced on a set of vertices in another complex, the
+coordinate projection of moment-angle spaces has a section obtained
+by inserting fixed points of the circles. The desired target pulls
+back. A factorization pulls back with it, and any factorization
+upstairs restricts to one downstairs. This works over every ring,
+including for squares. The pullback is split on cohomology.
+Consequently the three classes in Theorem~\ref{t:main} span a
+free direct summand upstairs too.
+
+For a flag polytopal sphere take a cross-polytope boundary with
+one opposite pair per vertex. On one chosen end of each pair
+subdivide every edge corresponding to a missing edge of the graph,
+by stellar subdivision. Each step deletes exactly the old faces
+containing that edge. Flagness persists since the new vertex is
+joined to the two endpoints and their common neighbors, with
+the edge between the endpoints deleted. The subdivisions are dual
+to face truncations, so the sphere is polytopal. Its complex
+moment-angle space is a smooth closed manifold \cite{bp}.
+One may even arrange torsion-free integral cohomology in the
+specific target degree by a different completion, as in
+\cite[\S7]{list} with very large new blocks. The latter need
+not be flag.
+
+For the homogeneous version attach a private leaf to each
+isolated vertex. The resulting triangle-free graph $H$ is pure
+of dimension one. Use the homogeneous polynomial of degree
+$|V(H)|-1$
+\[
+                 \Phi(z,u)=\sum_{ab\in E(H)}
+                                   u_{ab}\prod_{i\ne a,b} z_i .
+\]
+Its fiber over one has the homotopy type of $\ZZ_H$ by
+\cite[Theorem 2.4]{in}. Indeed the coefficient vector in $z$ has
+to be nonzero, and there the affine hyperplane fibers in $u$
+have a section by the normalized conjugate vector. Scaling $u$
+alone trivializes the fibration away from zero. The integral
+cohomology of this example is torsion-free in all degrees by
+\eqref{e:support}, since every induced subcomplex is a graph.
+
+This completes Theorems~\ref{t:main} and~\ref{t:all}. It shows in particular that the
+two extra vertices need not remain isolated in an ambient
+example. For clarity, the matrix obstruction of Section~\ref{s:shear}
+uses integer determinants with \emph{individual} edge values fixed.
+Prescribing arbitrary linear combinations of these values instead
+already admits all polynomial systems \cite[\S2]{one}.
+
+\paragraph{A small consequence of the mixed case.}
+Seven is also the first total degree with an undecidable
+factorization question when the two positive degrees may be
+chosen freely. In total degree seven only $3+4$ and $4+3$ can
+contribute. In lower degrees only $3+3$ can contribute. On the
+graph with the five-cycles the undecidable classes can be chosen
+primitive. They cannot be outputs of products of three positive
+degree classes.
+
+\paragraph{Integer checks.}
+The program \texttt{check\_vertices.py} works in the ordered
+monomial signs of Section~\ref{s:read}. It tests every support
+partition on the two control squares and the main circuits,
+then solves the vertex coboundary equations on the unwanted
+unions of the chosen representatives. For example on the
+six-cycle, in the order of the table, it obtains the pairing
+\[
+                 \begin{pmatrix}
+                   -1&0&0&0\\0&-1&1&0\\
+                    0&0&-1&0\\0&0&0&1
+                 \end{pmatrix}
+\]
+with determinant $-1$. The examples use a two-by-two rectangle
+with one unspecified entry. The proofs above apply to arbitrary
+patterns.
+
+\paragraph{A remaining question.}
+What is the first undecidable input degree for zero in an
+ordinary fourfold Massey product on moment-angle spaces? In
+degree three a cup product only sees a determinant. A fourfold
+operation has room to impose relations among many such
+determinants through its choices of cochains.
+
+\begin{thebibliography}{9}
+\bibitem{franz} M. Franz, \emph{Dga models for moment-angle complexes},
+\href{https://arxiv.org/abs/2006.01571v2}{arXiv:2006.01571v2}, \S2.
+\bibitem{switch} Research program of J. Gray, with OpenAI Codex,
+\emph{When a Massey Product Changes Its Mind},
+\href{https://github.com/Jason1649/Math/blob/64b3d9cedab8925c01520204cae10bfec75984cc/research/tensor-galois/stupid-questions/Massey.tex#L166}{\S3}, 2026.
+\bibitem{gjs} M. R. Garey, D. S. Johnson and L. Stockmeyer,
+\emph{Some simplified NP-complete graph problems},
+Theoret. Comput. Sci. \textbf{1} (1976), 237--267.
+\bibitem{dprm} Y. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\bibitem{list} Research program of J. Gray, with OpenAI Codex,
+\emph{One Homogeneous Polynomial and Every Enumerable Set},
+\href{https://github.com/Jason1649/Math/blob/1ed657c8bb39dbeb1aec28a989412c539ca497ab/research/tensor-galois/stupid-questions/Every-List.tex#L129}{\S2}, 2026.
+\bibitem{one} Research program of J. Gray, with OpenAI Codex,
+\emph{An Undecidable Question on One Smooth Manifold},
+\href{https://github.com/Jason1649/Math/blob/0fedf973b076654124ddc74e9f84a9771d27f8df/research/tensor-galois/stupid-questions/One-Manifold.tex#L115}{\S2}, 2026.
+\bibitem{bp} V. M. Buchstaber and T. E. Panov, \emph{Toric Topology},
+Math. Surveys Monogr. \textbf{204}, AMS, 2015, Chapter 6.
+\bibitem{in} M. Ishikawa and T.-T. Nguyen, \emph{Homogeneous Milnor fibers
+and Kato--Matsumoto bounds via simplicial multiwedges},
+\href{https://arxiv.org/abs/2609.11396v1}{arXiv:2609.11396v1},
+Theorem 2.4.
+\end{thebibliography}
+\end{document}

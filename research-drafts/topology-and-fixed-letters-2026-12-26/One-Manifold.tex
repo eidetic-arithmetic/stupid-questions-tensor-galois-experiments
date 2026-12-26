@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={An Undecidable Question on One Smooth Manifold},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ii}{\iota}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\wt}{\widetilde}
+\DeclareMathOperator{\im}{im}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}An Undecidable Question\\on One Smooth Manifold\\[3pt]
+\large Fourfold Massey products and integral points of a Grassmannian}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a closed smooth $2$-connected $20$-manifold with torsion-free
+integral cohomology and four classes of degree three. Allow one class
+to move on a fixed affine integral line. The ordinary fourfold Massey
+product is always defined. Deciding whether it contains zero is
+undecidable, even though it contains zero over $\Q$, over every
+$\Z_p$ and modulo every integer, at every parameter.
+In general the set of answers in our construction is a translate
+of a linear image of the decomposable bivectors. A single determinant
+fixed to one makes the remaining coordinates perform arbitrary
+polynomial arithmetic over any commutative ring. We also obtain
+sharp arity thresholds for zero membership and for definedness.
+\end{abstract}
+
+\section{Keep the manifold fixed}
+
+Start with four degree-three classes. Their consecutive cup products
+vanish, so there are three choices of primitives. Suppose the two
+triple products vanish too, with no indeterminacy. What can happen
+if we make the first and third choices at the same time?
+
+In an eight-vertex calculation \cite[\S2]{switch}, changing either
+choice separately left the final answer unchanged. Changing both
+could move it by any integer. The extra term was an ordinary
+product of the two changes. We ask what that one term can express.
+
+\begin{thm}\label{t:main}
+For every computably enumerable set $S\subseteq\N$ there exist a
+closed smooth oriented $2$-connected $20$-manifold $M$ with
+torsion-free integral cohomology and fixed members
+$a,a',b,c,d,e$ of a basis of $H^3(M;\Z)$ with the following
+properties. For each $t\in\N$ the ordinary product
+\[
+                 \M(t)=\angles{a+t a',b,c,d}\subset H^{10}(M;\Z)
+\]
+is defined, and
+\begin{equation}\label{eq:main}
+               0\in\M(t) \quad\Longleftrightarrow\quad t\in S .
+\end{equation}
+For every $t$ the product of the images contains zero over $\Q$,
+over $\R$, over all rings of $p$-adic integers and over every
+finite commutative ring. On the same manifold the fivefold product
+$\angles{a+t a',b,c,d,e}$ is defined over $\Z$ exactly for $t\in S$.
+All pair products of degree-three classes vanish and all triples of
+such classes have the single value zero.
+\end{thm}
+
+Take $S$ to be the halting set. The only varying datum is the
+integer $t$. All the integral input classes remain primitive.
+We use ordinary defining systems over the stated coefficient ring,
+with fresh choices allowed after changing coefficients. The theorem
+does not claim that an integral zero value can be assembled from
+compatible choices already made over other rings.
+
+The geometric step is an exact formula.
+Use $R$ for any commutative ring with unit. If
+$\lambda:\bigwedge^2\Z^b\to\Z^c$ is linear, write
+$\lambda_R$ for its extension to $R$.
+
+\begin{thm}[Realization]\label{t:real}
+Given $\lambda$ and any affine map $v:\Z^k\to\Z^c$, one can
+construct a finite $2$-connected complex $X$ of dimension at most
+ten, with positive cells only in dimensions $3,5,10$, and classes
+$\alpha_0,\ldots,\alpha_k,\beta,\gamma,\delta$ from a basis in
+degree three. In a fixed identification $H^{10}(X;R)=R^c$,
+for all $t\in R^k$,
+\begin{equation}\label{eq:real}
+ \left\langle \alpha_0+\sum_{i=1}^k t_i\alpha_i,\beta,\gamma,\delta
+       \right\rangle
+       =-v(t)+\{\lambda_R(x\wedge y):x,y\in R^b\}.
+\end{equation}
+The same equality holds in a split copy of $R^c$ in degree ten on
+a closed smooth $2$-connected $20$-manifold. There are no additional
+values on the manifold. The constructions work over all $R$
+simultaneously.
+\end{thm}
+
+Here $x\wedge y$ means an actual wedge of two vectors. Over rings
+we will only use the part where a specified $2$-row minor is one.
+The next section explains the arithmetic first. Sections~\ref{s:hopf}--\ref{s:handles}
+prove the realization.
+
+\section{One unit minor is enough}\label{s:chart}
+
+For vectors $x,y\in R^b$ let $p_{ij}=x_i y_j-x_j y_i$,
+indexing rows from zero. The equations $p_{ij}$ are the
+coordinates of $x\wedge y$. Fix $p_{01}=1$. Right multiplication
+of the two-column matrix by the inverse of its first two rows
+has determinant one and preserves every minor. The first two
+rows can therefore be taken to be $(1,0),(0,1)$ over \emph{every}
+$R$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=.63cm,font=\small]
+ \node[anchor=east,text=ink] at (-.48,3.5) {row};
+ \node[text=ink] at (.5,3.5) {$x$};
+ \node[text=ink] at (1.62,3.5) {$y$};
+ \foreach \y/\lab/\a/\b in {2.5/0/1/0,1.5/1/0/1,.5/{X_i}/{z_i}/0,-.5/{Y_i}/0/{z_i}}{
+   \node[anchor=east] at (-.48,\y) {$\lab$};
+   \node at (.5,\y) {$\a$};
+   \node at (1.62,\y) {$\b$};}
+ \draw[ink,thick] (.13,3)--(-.05,3)--(-.05,-1)--(.13,-1);
+ \draw[ink,thick] (2,3)--(2.18,3)--(2.18,-1)--(2,-1);
+ \draw[sea,rounded corners] (.08,.97) rectangle (2.04,.03);
+ \draw[rust,rounded corners] (.08,-.03) rectangle (2.04,-.97);
+ \node[anchor=west,text=ink] at (3.05,2.45) {$p_{01}=1$};
+ \node[anchor=west] at (3.05,1.4) {$p_{0 X_i}=p_{Y_i 1}=0$};
+ \node[anchor=west] at (3.05,.35) {$p_{X_i 1}=p_{0 Y_i}=z_i$};
+ \node[anchor=west] at (3.05,-.7) {$p_{\textcolor{sea}{X_i}\textcolor{rust}{Y_j}}=z_i z_j$};
+\end{tikzpicture}
+\caption{Each unknown uses two rows. The same linear equations that
+constrain the rows leave a minor equal to the product of any two
+unknowns.}
+\label{fig:chart}
+\end{figure}
+
+\begin{lem}\label{l:universal}
+For any finite list of integral polynomials $f_i(t,z)$ one can
+choose $\lambda,v$ as in Theorem~\ref{t:real} so that, for every
+$R$ and every parameter $t$,
+\[
+   v(t)=\lambda_R(x\wedge y)\ \text{for some }x,y
+   \quad\Longleftrightarrow\quad
+   f_i(t,z)=0\ \text{for every }i\ \text{for some }z .
+\]
+\end{lem}
+\begin{proof}
+Use a variable for each input parameter with equation $z_j=t_j$,
+and introduce temporary variables to evaluate the polynomials by
+additions, constants and multiplications. Impose the equations of
+Figure~\ref{fig:chart} for each variable, including each temporary
+one. They force the two rows shown after normalization. Addition
+and fixing parameters are linear in the minors. A multiplication
+$z_i z_j=z_\ell$ is the linear equation
+$p_{X_i Y_j}-p_{X_\ell 1}=0$. Collect the left sides into
+$\lambda$ and the right sides into $v$. This proves necessity by
+normalization and sufficiency by writing down the rows. In fact
+the normalized equations recover the solution functor itself,
+since all temporary variables are uniquely determined.
+\end{proof}
+
+\paragraph{A small failure of integral reconstruction.}
+Use just four rows and the five equations
+\begin{equation}\label{eq:tiny}
+ p_{01}=1,\quad p_{02}=p_{31}=0,\quad p_{21}=p_{03},\quad
+                   6p_{23}-5p_{21}+p_{01}=0 .
+\end{equation}
+The last equation becomes $(2z-1)(3z-1)=0$. There is no integral
+point. There is one over $\Q$ and each $\Z_p$, using $1/2$ for
+odd primes and $1/3$ at two. The Chinese remainder theorem gives
+one modulo every positive integer. Theorem~\ref{t:real} turns this
+into a single fourfold product on a complex with four $3$-cells,
+four $5$-cells and five $10$-cells besides its vertex.
+
+\paragraph{Even the rational question can be local everywhere.}
+Apply Lemma~\ref{l:universal} to
+$(z^2-13)(z^2-17)(z^2-221)=0$. No factor has a rational root.
+There are real roots. The number $17$ is a square in $\Z_2$
+and a nonzero square modulo $13$, and $13$ is a nonzero square
+modulo $17$. At any other odd prime either one of $13,17$ is a
+square modulo that prime or their product is. Hensel lifting gives
+roots in every $\Z_p$. Thus another product contains zero over
+every completion of $\Q$ and excludes it over $\Q$.
+
+\section{Evaluating on an attaching map}\label{s:hopf}
+
+We give the cochain argument so that the coefficient ring and
+the full set of choices are visible. Work with normalized singular
+cochains and the associative cup product. Our four inputs have
+degree three. Use strictly upper triangular $5$-by-$5$ matrices,
+with the entry in position $(i,j)$ of degree $2(j-i)+1$.
+Call $j-i$ its length. All entries are odd. A defining system
+satisfies
+\begin{equation}\label{eq:def}
+             d A_{ij}=\sum_{i<k<j} A_{ik} A_{kj}
+                 \qquad ((i,j)\ne(1,5)).
+\end{equation}
+The first superdiagonal represents the inputs. Put the missing
+corner equal to zero. The class of $(A^2)_{15}$ is the value of
+this system. We use the convention of \cite[Definition 2.3]{gl}.
+Reversing the sign convention for higher products only changes
+orientation choices below. A system that includes the corner and
+satisfies $dA=A^2$ everywhere will be called flat.
+
+\paragraph{Changes of representatives.}
+For an upper unitriangular $G$ with entries of degree $2(j-i)$,
+the change
+\begin{equation}\label{eq:gauge}
+              A\longmapsto (dG)G^{-1}+GAG^{-1}
+\end{equation}
+conjugates $dA-A^2$ by $G$, by the Leibniz rule. If the only
+off-diagonal entries of $G$ have length $m$, this adds their
+coboundaries at that length and preserves all shorter entries.
+For a defining system the curvature $dA-A^2$ is confined to the
+corner, so this change preserves it. Resetting the corner then
+alters the value by a coboundary. In particular one can always
+prescribe representatives for the four input classes.
+
+\paragraph{A spherical measurement.}
+Let $A$ be flat on $Y$. For $f:S^{2m+1}\to Y$, $1\le m\le4$,
+pull back the matrix and use \eqref{eq:gauge} to make every
+length less than $m$ zero. At each step the entries have become
+closed and the required cohomology of the sphere vanishes.
+Evaluate each resulting length-$m$ cocycle on the oriented sphere.
+Write $h_A(f)$ for the matrix with those values on the $m$th
+superdiagonal and zero elsewhere.
+
+The measurement is well defined. If two normalized matrices
+are related by $A'G=dG+GA$, then at length $m$ their difference
+is exact. The same normalization on the cylinder of a homotopy
+shows homotopy invariance. On a wedge of two spheres of the same
+dimension normalize before pulling back by the pinch map. This
+proves additivity on the homotopy group. In particular no choice
+of a cochain nullhomotopy or a sphere representative is part of
+the answer.
+
+\begin{lem}[The attaching cell]\label{l:cell}
+Attach cells of dimension $2m+2$ to $Y$ by maps $f_j$ and
+write $T$ for the result. A flat system on $Y$ through length
+$m$ extends to cochains on $T$ through that length, flat below
+$m$. The relative class of $(dA-A^2)_m$ on the new cells has
+values $h_A(f_j)$, where the subscript denotes a superdiagonal.
+\end{lem}
+\begin{proof}
+Cochains extend degreewise by choosing values on the remaining
+singular simplices. Induct on length $u<m$. The error at length
+$u$ is a relative cocycle by associativity and flatness below
+$u$. It is removed by a relative primitive since
+$H^{2u+2}(T,Y;R)=0$. At length $m$ just extend the cochains.
+Pull back to one characteristic disk and normalize through
+length $m-1$ there. This is possible by contractibility and does
+not change the length-$m$ curvature. It is now $dA_m$. Evaluation
+on the relative fundamental chain gives the evaluation of $A_m$
+on its boundary, exactly the spherical measurement. We orient
+each attaching sphere as the boundary of its disk.
+\end{proof}
+
+\begin{lem}[The bracket]\label{l:bracket}
+Let $f:S^{2p+1}\to Y$ and $g:S^{2q+1}\to Y$ be based maps,
+$p+q=m\le4$, $p,q\ge1$. Take $[f,g]$ with the orientation from
+the top cell of the ordered product of the spheres. Then
+\begin{equation}\label{eq:bracket}
+      h_A([f,g])=-\big(h_A(f)h_A(g)-h_A(g)h_A(f)\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+Pull $A$ back to the wedge by $f\vee g$. Attach the top cell
+of the product. By Lemma~\ref{l:cell} we have to compute a
+relative curvature on this cell. We can compute it in ordered
+simplicial cochains. Triangulate the product by the ordered
+product triangulation with both poles vertices, so both
+projections are simplicial. Restricting singular cochains to
+ordered simplices is multiplicative and induces the ordinary
+cohomology isomorphisms on the spaces and the pair.
+
+Here are details of why this restriction permits the following
+choices. Start with the singular extension of Lemma~\ref{l:cell}
+and restrict it. A change \eqref{eq:gauge} on the wedge extends
+to such a change on the product by extending its entries.
+Two extensions agreeing on the wedge and flat below length $m$
+can be matched below length $m$ by changes trivial on the wedge.
+At the first different length $u<m$ the difference is a relative
+cocycle of degree $2u+1$ and the relative group is zero. At the
+last length the two curvatures then differ by a relative
+coboundary.
+
+On the wedge choose fundamental cocycles for the two spheres
+supported on their respective summands, denoted by $u,v$.
+All their pair products vanish as simplicial cochains, by
+dimension on each summand. By \eqref{eq:gauge} in increasing
+length the entire system through length $m$ can therefore be
+put in the form
+\[
+                          u h_A(f)+v h_A(g).
+\]
+Indeed the next entries are closed, and their coefficients on
+each sphere are exactly the measurements, by restriction to
+that sphere. This works also for $p=q$. Extend by the two
+projections. Same-factor products still vanish, and cross products
+occur only at length $m$. Evaluating the negative square gives
+\eqref{eq:bracket} because $uv$ pairs to one and $vu$ to minus
+one. Relative and absolute top cohomology agree here.
+\end{proof}
+
+\section{Prescribe the whole set of values}\label{s:build}
+
+Write $v(t)=v_0+\sum_{i=1}^k t_i v_i$ and
+$\lambda(e_i\wedge e_j)=\lambda_{ij}$ for $i<j$ in the chosen
+basis of $\Z^b$. Begin with a wedge $Y$ of $3$-spheres with
+inclusions
+\[
+                     f_0,\ldots,f_k,\ g,h,l
+\]
+and $5$-spheres with inclusions $u_1,\ldots,u_b$. A further
+$3$-sphere will be added when a fifth input is desired.
+Denote the four types of dual degree-three classes by
+$\alpha_i,\beta,\gamma,\delta$. For each $1\le s\le c$ attach
+a ten-cell along the following element of $\pi_9(Y)$:
+\begin{equation}\label{eq:attach}
+ \rho_s=
+ -\sum_{i=0}^k (v_i)_s\, [[[f_i,g],h],l]
+ +\sum_{i<j}(\lambda_{ij})_s [u_i,u_j].
+\end{equation}
+This specifies $X$ without any choice of a diagonal on its cells.
+
+Take a flat system on $Y$ for the stated inputs. There is one
+since all obstruction degrees $6,8,10$ have zero cohomology.
+For $t_0=1$, the first measurements are
+\[
+    h_A(f_i)=t_i E_{12},\quad h_A(g)=E_{23},\quad
+    h_A(h)=E_{34},\quad h_A(l)=E_{45},
+\]
+where $E_{ij}$ is a matrix unit. At the $5$-spheres write
+\[
+                 h_A(u_i)=x_i E_{13}+z_i E_{24}+y_i E_{35}.
+\]
+These three lists are arbitrary. Adding a length-two cocycle on
+$Y$ changes the corresponding measurement by its evaluation,
+as can be seen by normalizing the first superdiagonal on each
+$5$-sphere with the same change before and after the addition.
+The three sets of choices are independent, and all subsequent
+equations can still be filled on $Y$.
+
+Apply Lemma~\ref{l:bracket} three times to the first kind of
+attaching term and once to the second. At the corner we obtain
+\begin{align*}
+        h_A([[[f_i,g],h],l])_{15}&=-t_i,\\
+        h_A([u_i,u_j])_{15}&=-(x_i y_j-x_j y_i).
+\end{align*}
+The middle list $z$ has dropped out. By Lemma~\ref{l:cell} the
+value of the resulting defining system on $X$ is the
+\emph{negative} of the curvature class, since $dA_{15}$ is
+absolutely exact. The relative top class identifies with the
+absolute class because $Y$ has dimension five. Thus the value on
+the $s$th cell is
+\[
+              -v(t)_s+\sum_{i<j}(\lambda_{ij})_s
+                                            (x_i y_j-x_j y_i).
+\]
+Conversely any defining system on $X$ restricts to one on $Y$,
+where its corner can be filled. Extend this corner arbitrarily
+over $X$, retaining the original lower entries. The same
+calculation applies. This proves both inclusions in
+\eqref{eq:real}.
+
+\paragraph{A useful reading of the formula.}
+At fixed $t$ the product is a translate of the set of ordinary
+cup products $H^5(X;R)\times H^5(X;R)\to H^{10}(X;R)$.
+The cup formula follows from the same attaching calculation with
+two degree-five inputs, or directly from the product of two
+$5$-spheres. Each of the three length-two choices can vary freely.
+The essential variation is bilinear in the first and third choices.
+Replacing its image by the subgroup it generates would erase
+the quadratic equations.
+
+\section{A smooth manifold with the same answers}\label{s:handles}
+
+We include the thickening argument to keep control of indeterminacy
+after passage to a closed manifold. Start with a smooth oriented
+$21$-dimensional handlebody $N_0$ consisting of a ball with one
+trivially attached handle per sphere in $Y$, in the corresponding
+index. Equivalently take the boundary connected sum of copies of
+$S^3\times D^{18}$ and $S^5\times D^{16}$. It retracts up to
+homotopy to $Y$, and its tangent bundle is stably trivial. Indeed
+the products are stably parallelizable and their stable framings
+can be matched across the connecting handles on disks.
+
+The relative handles of $(N_0,\partial N_0)$ have indices at
+least $16$, by reversing the handle decomposition. Thus all
+attaching classes \eqref{eq:attach} can be represented on the
+boundary. By smooth general position finitely many such maps of
+$S^9$ into the $20$-dimensional boundary can be taken to be
+pairwise disjoint embeddings, since $2\cdot9<20$. Their normal
+bundles have rank $11$ and are stably trivial from the tangent
+bundle formula. They are trivial, since the rank exceeds the
+dimension of the sphere. One can also see the last assertion from
+stability of $\pi_8(SO(11))$ under the inclusions, using the
+sphere quotients.
+
+Choose framings and attach ten-handles to obtain $N\simeq X$.
+Let $M=\partial N$, a smooth closed oriented $20$-manifold.
+The dual relative handles now have indices at least $11$. Thus
+$M$ is connected and $2$-connected, and restriction
+\[
+              H^i(N;R)\longrightarrow H^i(M;R)
+\]
+is an isomorphism up to $i=9$ and injective at $i=10$.
+Poincar\'e--Lefschetz duality and the exact sequence of the pair
+give
+\[
+ 0\longrightarrow H^{10}(N;\Z)\longrightarrow H^{10}(M;\Z)
+        \longrightarrow H_{10}(N;\Z)\longrightarrow 0 .
+\]
+This splits over $\Z$, since the right group is free. The other
+integral cohomology groups are free too, by the same sequence
+and the cellular groups of $X$. Base change therefore preserves
+the split inclusion for every $R$.
+
+Naturality gives all the values in \eqref{eq:real} on $M$.
+For the converse, take a system on $M$ and match its input
+cocycles to restrictions of chosen representatives on $N$ by
+\eqref{eq:gauge}. Solve for length two on $N$, possible since
+$H^6(N;R)=0$. The differences on $M$ are closed. Lift their
+classes by surjectivity in degree five and alter the chosen
+solutions on $N$ by the lifted cocycles. Now the remaining
+differences are exact and can be removed by a length-two change
+on $M$. Repeat for length three, using $H^8(N;R)=0$ and
+surjectivity in degree seven. The system on $M$ now has the same
+value as a restricted one. This completes Theorem~\ref{t:real}.
+
+\section{Undecidability and the first possible arities}\label{s:decide}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By the Davis--Putnam--Robinson--Matiyasevich theorem
+\cite{dpr,mat}, choose a fixed polynomial $P(t,z)$ with
+integer coefficients such that $t\in S$ precisely when
+$P(t,z)=0$ for some integer tuple $z$. Use four squares for each
+unknown restricted to be nonnegative. The use of a fixed
+representation with only the input numeral varying also appears
+in \cite{orb}. Introduce a fresh variable $w$ and use instead
+\begin{equation}\label{eq:camouflage}
+                    (2w-1)(3w-1)P(t,z)=0 .
+\end{equation}
+Over the integers this has exactly the original existence
+condition. Over the other rings in the statement the first two
+factors alone suffice, as in \eqref{eq:tiny}. For a finite ring
+apply the map from $\Z$ modulo its characteristic.
+
+Apply Lemma~\ref{l:universal} and Theorem~\ref{t:real} with
+$k=1$, including one unused $3$-sphere for $e$. All the spaces
+and maps were fixed before $t$ was chosen. This gives
+\eqref{eq:main}. The pair and triple claims follow from
+$H^6=H^8=0$.
+
+A fivefold defining system necessarily fills the corner for the
+first four inputs, giving the forward implication about
+definedness. Conversely suppose zero occurs. The formula gives
+a system with zero value on the complex before the extra sphere
+is added. Fill its corner. The enlarged complex is the wedge
+with $S^3$. On a triangulated wedge take the cochains of the
+filled system from the first summand, and a cocycle representing
+$e$ from the second. All products across the summands are zero
+as positive-degree simplicial cochains. Thus all longer entries
+ending at the fifth input can be taken zero. Here one may use a
+finite simplicial model up to homotopy. Restriction from singular
+to ordered simplicial cochains is a surjective multiplicative
+quasi-isomorphism. Along such a map a system lifts successively,
+since the error for a lifted entry is closed in the acyclic kernel.
+The wedge construction therefore gives a singular defining
+system, which pulls back along $M\to N\simeq X$. This proves
+the converse.
+\end{proof}
+
+\begin{cor}\label{c:threshold}
+For finite simplicial complexes with integral cocycle inputs,
+zero membership is decidable up to arity three, and definedness
+is decidable up to arity four. The next arity in each case is
+undecidable even on one fixed closed smooth manifold with all
+input degrees equal to three.
+\end{cor}
+\begin{proof}
+Fix the input cocycles. This loses no choices of values by
+invariance under changes of representatives. For arbitrary degrees
+one can use the usual signed version of \eqref{eq:gauge}. To see
+this, give the matrix units $E_{ij}$ degree $-\sum_{i\le h<j}
+(|a_h|-1)$ in the graded tensor product and multiply the entry
+at $(i,j)$ by
+\[
+       (-1)^{\sum_{i\le h<l<j}(|a_h|-1)(|a_l|-1)} .
+\]
+Then every term of the matrix has degree one and the tensor
+sign gives the convention $\overline z=(-1)^{1+|z|}z$ in the
+entry equations.
+
+In finite simplicial cochains the equations for length two are
+linear. Those for length three remain linear jointly with them,
+since each product contains a fixed input. Integral solvability
+is decided by Smith reduction. This includes filling the corner
+for a triple and every proper equation for a fourfold product.
+The singular comparison in the preceding proof applies.
+For the other direction take a computably enumerable complete
+set in Theorem~\ref{t:main} and fix a triangulation and cocycle
+representatives of the basis classes once. The varying cocycle
+is then given by one integral linear combination.
+\end{proof}
+
+\paragraph{How large can the necessary choices be?}
+For an undecidable instance on a fixed triangulation there is
+no total computable upper bound, as a function of $t$, on the
+least possible maximum absolute coefficient in a filled system
+for the positive cases. Such a bound would give a decision by
+finite enumeration. This remains true when the pair and triple
+equations are solvable for every input.
+
+\paragraph{A rational boundary.}
+Over $\Q$, the general zero-membership problem for four inputs
+on finite complexes is equivalent in decidability to the
+existence of rational solutions of polynomial equations. One
+direction is the finite system of cochain equations. For the
+other, Lemma~\ref{l:universal} and \eqref{eq:attach} are effective.
+Use pinch maps for sums, the attaching map of a product of spheres
+for the brackets and simplicial approximation and mapping
+cylinders to get a finite complex. This equivalence gives no
+undecidability assertion over $\Q$.
+
+\section{Reproducing the finite part}\label{s:check}
+
+The file \texttt{check\_manifold.py} takes a list of affine
+equations in $1,z_i,z_i z_j$ to signed ten-cell coefficients.
+One example uses a single varying parameter, five $3$-spheres,
+twelve $5$-spheres and twenty ten-cells. Its integral zero set is
+the squares. It implements the three equations
+\[
+ u=6w^2-5w+1,\qquad v=z^2-t,\qquad uv=0 .
+\]
+For each of 315 assignments with the first two equations imposed,
+the code evaluates the actual matrix brackets in \eqref{eq:attach}.
+It also sums the two cup pairings over all product-simplex
+shuffles in the dimensions of Lemma~\ref{l:bracket} and checks
+the five equations \eqref{eq:tiny} before normalizing any rows.
+
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Modulus & Allowed $z$ & Raw solutions & $|\mathrm{SL}_2(\Z/m)|$\\
+\midrule
+$2$ & $1$ & $6$ & $6$\\
+$3$ & $2$ & $24$ & $24$\\
+$4$ & $3$ & $48$ & $48$\\
+$5$ & $2,3$ & $240$ & $120$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The raw counts enumerate all pairs of four-vectors. Each
+normalized solution has exactly one free orbit of determinant-one
+basis changes. These finite checks concern the signs and the
+equation construction. Undecidability follows from the uniform
+reduction in Section~\ref{s:decide}.
+
+\paragraph{Two questions.}
+How small can a closed manifold with the fixed-input-line
+phenomenon be? Can integral undecidability persist when the
+ambient space is formal over $\Q$? The present construction uses
+specific fourth-order attaching terms alongside ordinary cup
+products. The local tests in Theorem~\ref{t:main} concern one
+line of inputs only.
+
+\begin{thebibliography}{9}
+\bibitem{switch}
+Research program of J. Gray, with OpenAI Codex,
+\emph{When a Massey Product Changes Its Mind},
+\href{https://github.com/Jason1649/Math/blob/64b3d9cedab8925c01520204cae10bfec75984cc/research/tensor-galois/stupid-questions/Massey.tex#L125}{\S2}, 26 December 2026.
+\bibitem{gl}
+J. Grbi\'c and A. Linton, \emph{Non-trivial higher Massey products
+in moment-angle complexes},
+\href{https://arxiv.org/abs/1911.07083v3}{arXiv:1911.07083v3},
+Definition 2.3.
+\bibitem{dpr}
+M. Davis, H. Putnam and J. Robinson, \emph{The decision problem
+for exponential Diophantine equations}, Ann. of Math. (2)
+\textbf{74} (1961), 425--436.
+\bibitem{mat}
+Yu. V. Matiyasevich, \emph{Enumerable sets are Diophantine},
+Soviet Math. Dokl. \textbf{11} (1970), 354--358.
+\bibitem{orb}
+\emph{Exponential orbits and logical complexity}, research archive,
+\href{https://github.com/Jason1649/Math/blob/64b3d9cedab8925c01520204cae10bfec75984cc/research/exponential-orbits/vanishing.tex#L630}{final reduction in \texttt{vanishing.tex}}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+S^3 x S^3, shuffles and two cup evaluations (20, 1, -1)
+S^3 x S^5, shuffles and two cup evaluations (56, 1, -1)
+S^5 x S^3, shuffles and two cup evaluations (56, 1, -1)
+S^3 x S^7, shuffles and two cup evaluations (120, 1, -1)
+S^7 x S^3, shuffles and two cup evaluations (120, 1, -1)
+S^5 x S^5, shuffles and two cup evaluations (252, 1, -1)
+Raw pairs, modulus 2 normalized root counts [(1, 6)]
+Raw pairs, modulus 3 normalized root counts [(2, 24)]
+Raw pairs, modulus 4 normalized root counts [(3, 48)]
+Raw pairs, modulus 5 normalized root counts [(2, 120), (3, 120)]
+Both arithmetic examples have a solution modulo every m from 2 to 256
+6561 pairs of vectors, each with two different middle choices, agree integrally
+Square-parameter family: 5 spheres of dimension 3, 12 of dimension 5, 20 ten-cells
+315 evaluations of a compiled family recover (2w-1)(3w-1)(z^2-t)

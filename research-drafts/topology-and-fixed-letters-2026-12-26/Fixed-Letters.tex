@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Fixed Letters of an Unknown Alphabet},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.5em}
+\title{The Fixed Letters of an Unknown Alphabet\\[4pt]
+\large Counting semigroups meets invariable generation}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite group acts on an alphabet. We may adjoin any known alphabet
+with an action of the same group and ask how many associative binary
+tables are equivariant. The answers determine the number of fixed
+letters. Asking also after subgroup restriction recovers every finite
+action up to isomorphism. This extends the nilpotent case in
+\emph{The Arithmetic of Arithmetics}. In the proof an alternating
+sum of asymptotic counts selects exactly those pair orbits whose
+stabilizers meet specified conjugacy classes. For a nontrivial group the minimum number of independent
+changes of scale that isolate the fixed letters by this formula equals
+the invariable generating number of the group.
+\end{abstract}
+
+\section{Erase the alphabet}\label{sec:result}
+
+Someone has kept only the number of ways of multiplying the letters.
+The products must be associative and every element of a specified
+group must act by automorphisms. We may put in letters of our own,
+with a known action, and ask for the count again. The new letters
+can occur anywhere in the table, including as answers to questions
+about two old letters.
+
+For a finite group $H$ and finite $H$-set $X$, let $s_H(X)$ count
+the equivariant associative maps $X\times X\to X$. These are actual
+tables. We receive only the integer, without names or agreements.
+Write $m_J(X)=|X^J|$ and $+$ for disjoint union.
+\begin{theorem}\label{th:result}
+If $s_H(X+W)=s_H(Y+W)$ for all finite $H$-sets $W$, then
+$m_H(X)=m_H(Y)$. No restriction on $H$ or agreement on its proper
+subgroups is required. In fact if the two fixed counts differ, there
+is $c>0$ such that for all sufficiently large $n$,
+\[
+ \max_{|W|\le n}
+ \big|\log s_H(X+W)-\log s_H(Y+W)\big|\ \ge c n .
+\]
+\end{theorem}
+\begin{corollary}\label{cor:all}
+For any finite group $G$, the data
+$s_H(\operatorname{Res}^G_H X+W)$ for all $H\le G$ and finite
+$H$-sets $W$ determine the finite $G$-set $X$ up to isomorphism.
+\end{corollary}
+Indeed the theorem recovers all marks. The matrix
+$m_J(G/L)$ on subgroup conjugacy classes is triangular under
+subgroup inclusion up to conjugacy, with diagonal $[N_G(J):J]$.
+This also gives a terminating reconstruction. Determine size at
+the trivial subgroup after adding one point. The table count
+strictly increases on positive sizes by adjoining an absorbing zero,
+which misses a projection. Enumerate the finitely many actions of
+that size, and enumerate additions until only one candidate remains.
+
+The earlier normal subgroup test \cite[\S30]{arith} sufficed for
+nilpotent groups. Its coefficient can vanish for every proper normal
+subgroup. We will use several cyclic subgroups at once. The proof
+distinguishes two experiments. An explicit formula uses counts on
+replicated alphabets. A replacement argument then proves
+Theorem~\ref{th:result} with a \emph{single} unknown alphabet.
+The question with no additions anywhere remains open.
+
+\section{The part of the count that sees stabilizers}\label{sec:entropy}
+
+All subgroup indices hereafter run over conjugacy classes in $H$.
+Write $J\preceq L$ when a conjugate of $J$ lies in $L$. Let $b_J(Z)$
+count orbits of type $H/J$ in $Z^2$ and $B(Z)=\sum_J b_J(Z)$.
+Let $\C$ consist of the cyclic classes, including the trivial one.
+For a nonnegative real combination $d$ of transitive $H$-sets
+extend marks linearly. Write
+\[
+ C_Z(d)=\frac1{|H|}\sum_{h\in H}m_{\langle h\rangle}(Z)
+               m_{\langle h\rangle}(d)
+       =\sum_{C\in\C}\gamma_C m_C(Z)m_C(d),
+ \qquad \gamma_C=\frac{\varphi(|C|)}{|N_H(C)|}.
+\]
+We use full support, meaning that $Z$ contains every orbit type,
+including a fixed letter. In this case \cite[Theorem 28.1]{arith}
+gives
+\begin{align}
+ P(Z)&=\lim_{k\to\infty}\left\{
+       k^{-2}\log s_H(kZ)-B(Z)(\log k-\log\log k)\right\}\notag\\
+ &=\max_{d\ge0}\left\{\sum_J b_J(Z)\log m_J(d)-2C_Z(d)\right\}.
+ \label{eq:pressure}
+\end{align}
+Here $kZ$ denotes $k$ disjoint copies. The counts alone determine
+$B(Z)$ first by division by $k^2\log k$. Every $b_J(Z)>0$, by
+pairing each orbit with a fixed letter. A zero mark gives value
+$-\infty$. The maximum exists because the identity term bounds
+the linear cost below by $2|Z||d|/|H|$ and logs grow sublinearly.
+
+The critical feature is the disparity in \eqref{eq:pressure}.
+The outputs are priced only by cyclic marks. Their value in the
+logarithm sees every pair stabilizer. Our problem is to vary the
+prices so that a prescribed intersection of stabilizer conditions
+survives. The proof of \eqref{eq:pressure} is recalled in
+Section~\ref{sec:input}.
+
+\section{Force the sizes of all possible outputs}\label{sec:scale}
+
+Choose positive integer weights $w_C$ such that $w_C>w_D$ whenever
+$C\prec D$ are distinct cyclic classes. Extend them to all subgroups
+by
+\[
+ w_J=\min_{C\in\C,\ C\preceq J} w_C .
+\]
+With a fixed full-support $Z$ and positive integer $T$, form
+\[
+ Z_T=Z+\sum_{C\in\C}T^{w_C}\,H/C .
+\]
+Set $b_J=b_J(Z_T)$ and $x_C=m_C(Z_T)$. The functions $b_J$ and $x_C$
+are polynomials in $T$. For noncyclic $J$ the integer $b_J$ is
+constant, because a pair touching a new letter has cyclic stabilizer.
+For cyclic $C$, $x_C\asymp T^{w_C}$ by strict decrease along inclusions.
+Also $b_C\asymp T^{2w_C}$. For the lower bound take corresponding
+cosets in each ordered pair of copies of $H/C$. The upper bound
+follows from $b_C\le x_C^2$ by taking a $C$-fixed pair in each orbit.
+
+\begin{lemma}\label{lem:scale}
+With $z_C=b_C/(2\gamma_C x_C)$, as $T\to\infty$,
+\begin{equation}\label{eq:expansion}
+ P(Z_T)=\sum_{C\in\C} b_C(\log z_C-1)
+       +\sum_{J\notin\C}b_J w_J\log T+O(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each cyclic variable considered separately has optimum $z_C$,
+of order $T^{w_C}$. First we realize \emph{all} of these optima
+simultaneously, with room for the other marks. Put coefficient
+$\eta T^{w_J}$ at each noncyclic $H/J$ for a sufficiently small
+fixed $\eta>0$. For each $C$, their contribution to the $C$-mark
+is $O(\eta T^{w_C})$ since $C\preceq J$ implies $w_J\le w_C$.
+Choose $\eta$ so that at least half of each prescribed $z_C$ remains.
+Now fill the cyclic coordinates by descending subgroup size.
+Previously installed cyclic orbits contributing at $C$ have total
+contribution $o(T^{w_C})$ by strict decrease, since their coefficients
+are at most their prescribed marks. Divide the positive remainder
+by the diagonal entry of the mark matrix. This yields a genuine
+point of the real cone. Each noncyclic mark is at least a constant
+times $T^{w_J}$ by its own orbit. This proves the lower bound.
+
+For an arbitrary competing $d$ with all marks positive put
+$r=\max(0,\max_{C\in\C}\log(m_C(d)/z_C))$.
+The cyclic loss from the separate optima is
+\[
+ \sum_C b_C\big(q_C-1-\log q_C\big)
+ \ \ge e^r-1-r,\qquad q_C=m_C(d)/z_C.
+\]
+This holds also at $r=0$. For noncyclic $J$,
+$m_J(d)\le m_C(d)$ for every $C\preceq J$. Hence
+$\log m_J(d)\le w_J\log T+r+O(1)$.
+The sum of the noncyclic coefficients is fixed. Their possible gain
+is bounded after subtracting $e^r-1-r$. This proves the upper bound.
+\end{proof}
+
+\paragraph{Extract just one logarithm.}
+Write $M=\max_C w_C$ and $(Ef)(T)=f(2T)$. For the given weights define
+\begin{equation}\label{eq:filter}
+ L_Z(w)=\lim_{T\to\infty}\frac1{\log T}
+ \left[\prod_{a=1}^{2M}
+          \left(\frac{E-2^a}{1-2^a}\right)^2\right]P(Z_T).
+\end{equation}
+Here $E$ acts on the whole function of $T$. We claim
+\begin{equation}\label{eq:linear}
+             L_Z(w)=\sum_J b_J(Z)w_J .
+\end{equation}
+Indeed $\log z_C=w_C\log T+g_C(1/T)$ with $g_C$ analytic at zero,
+since $z_C$ is a ratio of polynomials with positive leading coefficients.
+In \eqref{eq:expansion} expand $g_C$ through degree $2M$.
+The result is a sum of $T^a\log T$ and $T^a$ for $0\le a\le2M$
+plus bounded error. The squared factors kill both kinds of terms
+with $a>0$. They preserve the coefficient of $\log T$ at $a=0$
+and send a bounded error to a bounded error. The constant term of
+each polynomial $b_J(Z_T)$ is $b_J(Z)$, proving \eqref{eq:linear}.
+Thus the two limits are in a specified order. We use the replication
+limit for each fixed alphabet first.
+
+\section{Make the letters generate the group}\label{sec:switch}
+
+Take a nonempty family $\F$ of distinct conjugacy classes of maximal
+cyclic subgroups. Let $h(C)$ be the largest number of strict inclusions
+in a chain of cyclic subgroups starting at $C$. For each $S\subseteq\F$
+use
+\[
+ w_C(S)=2+h(C)-\one_{C\in S}.
+\]
+These weights meet the hypotheses of Lemma~\ref{lem:scale}. They are
+extended to all $J$ by the same minimum as before.
+
+\begin{theorem}[Mixed difference]\label{th:mixed}
+For every full-support $Z$,
+\begin{equation}\label{eq:contrast}
+ \sum_{S\subseteq\F}(-1)^{|S|}L_Z(w(S))
+   = \sum_{\substack{J\\ C\preceq J\ \text{for all }C\in\F}} b_J(Z).
+\end{equation}
+This equals $m_H(Z)^2$ for every such $Z$ if and only if no proper
+subgroup of $H$ contains a conjugate from each class of $\F$.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:linear}, if $J$ misses even one class, changing its bit
+does nothing and the summand cancels. If $J$ meets every class, the
+minimum is $2$ for the empty subset and $1$ for every nonempty subset.
+Its alternating sum is $1$. The term at $H$ counts precisely the
+ordered pairs of fixed letters. All other terms, when present, are
+strictly positive.
+\end{proof}
+
+Such a family always exists. Take all maximal cyclic classes.
+A proper subgroup meeting all of them would have conjugates covering
+$H$. Then every element would fix a coset in the transitive action
+on its cosets. The identity fixes more than one. The average number
+of fixed cosets is exactly one, a contradiction.
+
+For nontrivial $H$, the smallest size of a family that works in
+Theorem~\ref{th:mixed} is exactly $d_I(H)$, the least number of
+elements generating $H$ under arbitrary independent conjugations.
+In one direction take generators of the chosen cyclic groups.
+In the other, enlarge the cyclic groups of an invariably generating
+tuple to maximal cyclic groups, then discard repeated conjugacy
+classes. A proper subgroup meeting all the enlarged classes would
+give conjugates of all the original elements inside it.
+This minimality concerns the displayed family of mixed differences.
+
+\begin{proof}[Proof of Theorem~\ref{th:result}]
+Let $U_0$ be one copy of each orbit. For $Z=X+U_0$ the contrast
+is $(m_H(X)+1)^2$, and likewise for $Y$. If these values differ,
+some choice of $S$ and some fixed integer $T$ give different values
+of $P(X+U)$ and $P(Y+U)$ with the same known addition
+\[
+ U=U_0+\sum_{C\in\C}T^{w_C(S)} H/C .
+\]
+This follows by contraposition from \eqref{eq:filter}.
+Write $A=X+U$, $A'=Y+U$. By \eqref{eq:pressure}, for all large $k$,
+\[
+ \big|\log s_H(kA)-\log s_H(kA')\big|\ge c_0 k^2
+\]
+for some $c_0>0$. If $B(A)\ne B(A')$ the larger leading term already
+suffices. Replace the $k$ copies one at a time. At least one adjacent
+difference in logs has magnitude $\ge c_0 k$. This comparison is
+exactly between $X+W$ and $Y+W$ with
+$W=kU+iX+(k-1-i)Y$ for some $0\le i<k$.
+Take $k=\lfloor n/(|U|+\max(|X|,|Y|))\rfloor$.
+The alphabet $W$ is admissible. In a search between two candidate
+actions, both $X,Y$ here are known candidates. There is no need to
+request extra copies of the unknown action.
+\end{proof}
+
+\section{Where the old coefficient vanishes}\label{sec:example}
+
+Take $H=\mathrm{GL}_3(\mathbb F_2)$ of order $168$. Use $[l]$ for
+a transitive orbit whose point stabilizer has order $l$. In the
+following list that order specifies a unique class except for the
+two classes at $24$, denoted by primes. Put
+\[
+ X=[3]+[6]+[8]+[168],\qquad
+ Y=[2]+[21]+[24]'+[24]'' .
+\]
+Both have 106 letters. The proper marks agree, and $m_H(X)=1$,
+$m_H(Y)=0$. The normal subgroup coefficient from \cite[\S30]{arith}
+is zero for every proper normal subgroup. In contrast, no proper
+subgroup contains cyclic groups of both orders $4$ and $7$.
+These two classes suffice. With the stated $U_0$, the four-term
+contrasts read $4$ and $1$.
+
+Here are finite verification details. On the eight three-bit vectors
+use cyclic rotation of the bits and the operation adding the first
+bit to the second. These permutations generate a group of order
+$168=(8-1)(8-2)(8-4)$ and act linearly. Enumerate subgroups from
+the trivial subgroup by adjoining one element at a time, keeping
+one representative per conjugacy class for the next step. This is
+exhaustive by conjugating a generating sequence at each step.
+There are fifteen classes. In increasing order of stabilizer size,
+putting the cyclic group last at size four, the common proper marks
+are as follows.
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+ |J|&1&2&3&4&4&4&6&7&8&12&12&21&24&24\\\hline
+ m_J&106&10&4&4&4&2&2&1&2&1&1&1&1&1
+\end{array}
+\]
+Indeed each mark is obtained by multiplying the index of the stabilizer
+by the fraction of conjugates of $J$ inside it. The full list of
+subgroups has just the trivial proper normal subgroup, and the
+recursion $\mu(J,H)=-\sum_{J<L\le H}\mu(L,H)$ for $J<H$ gives
+$\mu(1,H)=0$. The order list also excludes a proper subgroup of
+order divisible by $28$. These small enumerations are reproduced
+in \texttt{check\_mark\_contrast.py}. The proof of the general
+theorem requires no group enumeration.
+
+\paragraph{A numerical check with a closed optimizer.}
+For $H=S_3$ use $X=[1]+2[6]$ and $Y=2[2]+[3]$.
+Let $n,m,l,f$ be the four marks of $Z_T$ at orders $1,2,3,6$.
+The pair-orbit counts in reverse order are
+\[
+ b_6=f^2,\quad b_3=(l^2-b_6)/2,\quad b_2=m^2-b_6,\quad
+ b_1=(n^2-3b_2-2b_3-b_6)/6.
+\]
+For output marks $z,y_2,y_3,q$ we have
+$q\le\min(y_2,y_3)$ and $z\ge3y_2+y_3-3q$. Together with
+nonnegativity these are sufficient by mark inversion.
+Bound $b_6\log q$ by $b_6\log y_i$ in turn for $i=2,3$.
+Maximizing the resulting three separate terms gives
+\[
+ z=3b_1/n,\qquad y_2=(b_2+\one_{i=2}b_6)/m,\qquad
+ y_3=3(b_3+\one_{i=3}b_6)/(2l).
+\]
+When $q=y_i$ is feasible the bound is attained. The checker uses
+these branches for the two maximal cyclic classes and includes
+the same one-of-each $U_0$. Values after the finite difference and
+the filter, before the outer limit, are
+\[
+\begin{array}{c|rrr|r}
+ &T=10^4&10^{12}&10^{36}&\text{limit}\\\hline
+ X&5.874361&7.958472&8.652824&9\\
+ Y&0.143139&0.714447&0.904816&1
+\end{array}
+\]
+The slow convergence is consistent with the bounded remainder
+divided by $\log T$. The computation evaluates the variational formula directly.
+
+\section{Why the entropy formula holds}\label{sec:input}
+
+For completeness we give the argument of \cite[\S28]{arith}
+in the case used here. Fix $Z$ with full support and write $L=\log k$.
+All constants in this section may depend on $Z,H$.
+
+For the lower bound round down the orbit coefficients of $kd/L$ for
+an optimizer in \eqref{eq:pressure}, including a fixed letter $0$
+if needed. The resulting $D$ fits inside $kZ$ for large $k$.
+Make any product touching $D$ equal to $0$. For each pair orbit
+outside these rows and columns choose its output equivariantly
+in $D$. Every triple product is $0$. The remaining orbit counts
+$N_J$ satisfy
+\[
+ N_J=k^2 b_J(Z)+O(k^2/L),\qquad
+ \sum_J N_J=k^2 B(Z)-2k C_Z(D)+C_D(D).
+\]
+Use $\log m_J(D)=L-\log L+\log m_J(d)+o(1)$.
+The loss from the common term after division by $k^2$ tends
+to $2C_Z(d)$, giving the lower bound.
+
+For the upper bound, for each output consider a maximal matching
+of pairs giving it, with disjoint endpoint sets and loops allowed.
+If the matching has at least $k^{3/4}$ pairs, a random sample of
+letters of density $k^{-1/4}$ contains both ends of some pair
+except with probability at most $\exp(-k^{1/4})$. By a union bound
+and Markov's inequality one sample of size $O(k^{3/4})$ works for
+all such outputs. Close the sample under $H$ to obtain $R$.
+Record $R$ and its rows and columns. Now $D=RR$ and all its rows
+and columns are determined by $(ab)y=a(by)$ and $y(ab)=(ya)b$
+for $a,b\in R$. For each output outside $D$, record the endpoints
+of its small matching. They meet every pair giving that output.
+All records together cost $O(k^{7/4}L)$ bits.
+
+For each remaining pair $(u,v)$ let $a_{uv}$ count the outside
+outputs whose recorded endpoints meet it. Then
+$\sum_{u,v}a_{uv}=O(k^{11/4})$. On one representative of each
+remaining orbit there are at most $m_J(D)+a_{uv}$ choices.
+Put $d=LD/k$ and $e=d+k^{-1/8}Z$. Using $m_J(e)\ge k^{-1/8}$
+and $\log(1+x)\le x$, the log count for this record is at most
+\[
+ \left(\sum_J N_J\right)(L-\log L)+\sum_J N_J\log m_J(e)
+       +O(k^{15/8}L).
+\]
+Here the same exact total-orbit formula applies.
+Since $D\subseteq kZ$, the total is at most $k^2 B(Z)-k C_Z(D)$.
+Thus unbounded $|d|$ along a maximizing subsequence would give
+normalized excess bounded above by
+$B(Z)\log(|d|+|Z|)-C_Z(d)(1-\log L/L)+o(1)$, tending to
+$-\infty$. On a bounded subsequence take $d\to d_*$.
+Then $N_J/k^2\to b_J(Z)$ and the common-term loss tends to
+$2C_Z(d_*)$. A zero mark gives $-\infty$, and otherwise the
+limiting excess is at most the objective at $d_*$. The number
+of records contributes $o(k^2)$ to the logarithm. This proves
+\eqref{eq:pressure}.
+
+\paragraph{Next question.}
+The mixed difference identifies a subgroup from its intersection
+with conjugacy classes. Applying it to the group itself works because
+every proper subgroup misses a class. A smaller subgroup may meet
+exactly the same ambient classes as one of its proper subgroups.
+Does the entire function $W\mapsto s_H(X+W)$ determine $X$ even
+without any subgroup restrictions? And can two actions still collide
+at every subgroup when $W$ must always be empty?
+
+\begin{thebibliography}{9}
+\bibitem{arith}
+J. Gray, assisted by OpenAI Astra,
+\emph{The Arithmetic of Arithmetics}, December 2026,
+\href{https://github.com/Jason1649/Math/blob/3558f955d128a93b6162ebc25bcd47d766370228/research/tensor-galois/stupid-questions/Arithmetic-of-Arithmetics.tex#L2865}{\S\S28--30}.
+\end{thebibliography}
+\end{document}
