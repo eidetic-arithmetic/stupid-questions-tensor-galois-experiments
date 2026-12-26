@@ -1,0 +1,17 @@
+(2,3) only identity and simultaneous reversal
+(3,4) only identity and simultaneous reversal
+(2,6) only identity and simultaneous reversal
+(4,6) only identity and simultaneous reversal
+(3,3) power case, 6 symmetries, 9 double strings
+(2,4) power case, 2 symmetries, 16 double strings
+(4,8) power case, 2 symmetries, 4096 double strings
+(12,18) extreme factors 3,2, 2916 bridges, max scaling exponent 4
+(6,10) extreme factors 1,1, 2916 bridges, max scaling exponent 6
+(12,72) extreme factors 3,8, 2916 bridges, max scaling exponent 28
+(36,54) extreme factors 9,2, 2916 bridges, max scaling exponent 6
+(24,54) extreme factors 3,2, 2916 bridges, max scaling exponent 2
+(144,2160) extreme factors 1,16, 2916 bridges, max scaling exponent 12
+(2, 3, 5, 7) both squared boundaries and the difference identity, 576 cubes
+(2, 3, 6) both squared boundaries and the difference identity, 84 cubes
+(4, 8, 3) both squared boundaries and the difference identity, 180 cubes
+(12, 18, 6) both squared boundaries and the difference identity, 1729 cubes

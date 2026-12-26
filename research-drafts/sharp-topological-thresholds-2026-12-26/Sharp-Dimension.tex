@@ -1,0 +1,551 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=.96in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The First Dimension for an Undecidable Massey Product},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}The First Dimension for an\\ Undecidable Massey Product}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $p\ge2$ the least dimension of a closed $(p-1)$-connected
+manifold on which zero membership for ordinary integral fourfold
+Massey products can be undecidable is $5p-2$. The same bound holds
+for fivefold definedness. In dimension eight one can already
+take a fixed simply connected smooth manifold with torsion-free
+cohomology and vary one degree-two input along a line.
+The lower bound allows torsion and unequal positive degrees.
+The construction uses surgery on spheres of dimension $2p-1$
+to preserve the entire set of values over every coefficient ring.
+\end{abstract}
+
+\section{Where can an equation live?}\label{s:main}
+
+Four classes of degree $p$ give an answer in degree $4p-2$.
+On a closed $(p-1)$-connected manifold, the first possible dual
+classes are the unit and classes of degree $p$. The unit can
+read only one integer. A family of degree-$p$ classes can read
+an arbitrary list of integers. We show that this difference
+accounts for the exact dimension threshold.
+
+\begin{thm}\label{t:main}
+Fix $p\ge2$. On finite triangulations of closed $(p-1)$-connected
+manifolds of dimension less than $5p-2$, there are algorithms
+deciding whether an ordinary integral fourfold Massey product
+contains zero and whether an ordinary integral fivefold Massey
+product is defined. Inputs are cocycles of arbitrary positive degrees.
+
+For every computably enumerable set $S\subseteq\N$ there is a
+closed smooth oriented $(p-1)$-connected manifold $M$ of dimension
+$5p-2$ with free integral cohomology and members
+$a,a',b,c,d,e$ of a basis of $H^p(M;\Z)$ such that for every
+$t\in\N$ the fourfold product below is defined and
+\begin{equation}\label{eq:decision}
+  0\in\angles{a+ta',b,c,d}
+   \quad\Longleftrightarrow\quad t\in S
+   \quad\Longleftrightarrow\quad
+   \angles{a+ta',b,c,d,e}\text{ is defined}.
+\end{equation}
+Over $\Q$, $\R$, every ring of $\ell$-adic integers and every
+finite commutative ring, both product tests succeed for every $t$.
+\end{thm}
+
+In particular one can fix a triangulation, integral representatives
+and an undecidable set before varying $t$. The dimensions for $p=2,3,4$
+are $8,13,18$. For $p=3$ a thickening in \cite{one} gave dimension
+twenty. We use its arithmetic and replace its nested attaching
+maps with brackets of two brackets. Each half then fits on one
+factor of the same product of spheres. This lets us do surgery
+on the two factors separately.
+
+Write
+\[
+ q=2p-1,\qquad D=2q+p=5p-2.
+\]
+All rings $R$ are commutative with unit. For an integral map
+$\lambda:\bigwedge^2\Z^m\to\Z^r$, write $\lambda_R$ for its
+extension of scalars.
+
+\begin{thm}[Realization]\label{t:real}
+Given $\lambda$ and an integral affine map $v:\Z^k\to\Z^r$,
+one can choose $M$ as above and basis members
+$\alpha_0,\ldots,\alpha_k,\beta,\gamma,\delta,\eta$ in degree $p$
+so that for every $R$ and $t\in R^k$ one has
+\begin{equation}\label{eq:real}
+ \left\langle \alpha_0+\sum_{i=1}^k t_i\alpha_i,
+                       \beta,\gamma,\delta\right\rangle
+     =-v(t)+\{\lambda_R(x\wedge y):x,y\in R^m\}
+\end{equation}
+inside a fixed split copy of $R^r$ in $H^{2q}(M;R)$.
+Appending $\eta$ gives a defined fivefold product precisely when
+the displayed set contains zero. The only possible nonzero
+intermediate Betti numbers are
+\[
+ b_p=b_{2q}=k+5+r,\qquad b_q=b_{D-q}=m.
+\]
+All pairs of degree-$p$ classes multiply to zero. Every triple
+from the span of the displayed inputs has the single value zero.
+\end{thm}
+
+The distinction about the span matters. If two degree-$q$ classes
+have nonzero integral product, some degree-$p$ class pairs
+nontrivially with it. That class times a degree-$q$ class is
+then nonzero, and can contribute to the indeterminacy of a triple.
+
+\section{The decision below the bound}\label{s:lower}
+
+\paragraph{Conventions.}
+Use associative cochains with their ordinary cup product.
+For inputs $a_i$ of degrees $n_i$ write $A_{ij}$ for an entry
+of length $j-i$ and degree $1+s_{ij}$, where
+$s_{ij}=\sum_{i\le h<j}(n_h-1)$. A system is flat through a
+given length if, to that length,
+\begin{equation}\label{eq:flat}
+ dA_{ij}=\sum_{i<h<j}(-1)^{s_{ih}} A_{ih}A_{hj}.
+\end{equation}
+The length-one entries represent the inputs. The ordinary product
+uses all systems flat short of the final corner, taking the class
+of the right side there. It contains zero just when the corner
+can also be filled.
+
+Here are two facts about these conventions used throughout.
+Give the matrix unit $E_{ij}$ degree $-s_{ij}$ and put
+\[
+ B=\sum_{i<j}(-1)^{\sum_{i\le h<l<j}(n_h-1)(n_l-1)}A_{ij}\otimes E_{ij}
+\]
+in the graded tensor product. The sign from multiplying two
+entries, after undoing the displayed weights, is
+$(-1)^{s_{ih}(1+s_{hj})+s_{ih}s_{hj}}=(-1)^{s_{ih}}$.
+Thus \eqref{eq:flat} says $dB=B^2$. For a degree-zero upper
+unitriangular matrix $G$, the substitution
+\begin{equation}\label{eq:gauge}
+ B\longmapsto (dG)G^{-1}+GBG^{-1}
+\end{equation}
+conjugates $dB-B^2$ by $G$. With off-diagonal terms only at
+length $j$, it adds arbitrary coboundaries there and leaves
+shorter entries fixed. Curvature at the first unfilled length
+is unchanged, and resetting entries there to zero changes only
+coboundaries. This permits fixing all input representatives.
+It also shows that the error at the next length is closed,
+by $d(dB-B^2)=B(dB-B^2)-(dB-B^2)B$.
+
+Second, the restriction from normalized singular cochains to
+ordered simplicial cochains of a triangulation is a surjective
+multiplicative quasi-isomorphism. Its kernel is acyclic. One
+lifts systems successively through this map by taking an arbitrary
+lift at the next length and removing the closed error in the
+kernel. This also lifts their values, under the cohomology
+identification. These observations work over every $R$.
+
+\paragraph{Two possible equations.}
+A zero input splits the problem. Use the zero representative
+and put zero on every interval containing that slot. The other
+two blocks must each have a filled system, by restriction, and
+these fillings suffice. For fivefold definedness a block of
+length four can occur here, requiring fourfold zero membership.
+All shorter fillings are linear problems. We can therefore
+assume all inputs nonzero, so every $n_i\ge p$.
+
+Fix the input cocycles on a finite triangulation. All equations
+through length three are jointly linear, since each term uses
+at least one fixed cocycle. Smith reduction either finds no
+integral system or writes all of them as an affine lattice with
+free integral parameters. Each length-four obstruction now has
+coordinates of degree at most two in these parameters. Its
+cohomological degree $h$ is the sum of four input degrees minus
+two, hence at least $4p-2$. Write $N$ for the manifold dimension.
+When $N<5p-2$ the target vanishes unless $h=N$, since
+$0<N-h<p$ implies $H^{h}\cong H_{N-h}=0$. The manifolds
+are orientable by simple connectivity. In top degree, evaluation
+on the fundamental class gives one integral quadratic polynomial
+whose vanishing is equivalent to a filling.
+
+One such equation is decidable, including linear and constant
+terms, by the algorithm for a single integral quadratic equation
+\cite{gs}. This proves the fourfold lower bound. For fivefold
+definedness there are two length-four intervals, with no
+equation at length five. If at most one target is in top degree
+we are done as well.
+
+\paragraph{Two top degrees.}
+Write the inputs as $a,b,c,d,e$. Adding closed cochains to the
+three length-three entries changes the two top integers by
+a subgroup $L\subseteq\Z^2$. Up to the individual signs of
+\eqref{eq:flat}, the changes are the evaluations of
+\begin{equation}\label{eq:shifts}
+   (U d,0),\qquad (a V,V e),\qquad (0,b W)
+\end{equation}
+for arbitrary classes $U,V,W$ in the three entry degrees.
+Compute $L$ by integral linear algebra. The desired condition
+is membership of the two integers in $L$, since any such change
+is available at any solution of the shorter equations.
+If $L$ has positive rank, Smith reduction leaves congruences
+and at most one exact quadratic equation. Enumerate residues
+of the free parameters modulo a common multiple of the moduli,
+substitute each admissible residue plus arbitrary multiples,
+and use \cite{gs} on the remaining equation if present.
+
+For equal input degrees $p$, $H^p$ is torsion-free by universal
+coefficients. Nonzero $b,d$ already give rank two by duality.
+Likewise for four inputs of degree $p$ the last input alone
+gives a nonzero subgroup of changes. Thus finite congruence
+tests suffice in these cases after the linear equations.
+
+\paragraph{When all four outside classes are torsion.}
+It remains to treat $L=0$. By rational Poincar\'e duality in
+\eqref{eq:shifts}, each of $a,b,d,e$ vanishes over $\Q$.
+Choose a fixed rational change \eqref{eq:gauge} at length one
+making all four representatives zero, keeping $c$ fixed.
+This gives an affine bijection of the rational solutions through
+length three with the new ones, preserving both top evaluations.
+Indeed \eqref{eq:gauge} is affine for fixed $G$, invertible by
+$G^{-1}$, and preserves the two curvature classes at length four.
+
+The four length-two entries are now closed. Denote their
+rational classes in order by $X,Y,Z,T$. The only constraints
+for length three are
+\[
+                    Xc=0,\qquad cT=0.
+\]
+They suffice because the three primitives can be chosen
+independently when their right sides are exact. The two top
+equations become, up to sign,
+\[
+                       XZ=0,\qquad YT=0.
+\]
+In particular the rational space of attainable length-two
+classes is a product $P\times Q$ in the two groups of variables
+$(X,Z)$ and $(Y,T)$, each with its own linear constraint.
+
+The original integral systems map to a translate of a full
+lattice in $P\times Q$. Indeed an integral solution was already
+found, the integral kernel spans the rational kernel of the
+linear equations, and the rational affine map just described
+is onto. In rational bases the image lattice is finitely generated
+with bounded denominators. By clearing denominators and Smith
+reduction one can find a positive integer $m_0$ such that this
+lattice contains
+$m_0\Z^{\dim P}\times m_0\Z^{\dim Q}$ with finite index.
+Enumerate the finitely many translated cosets of this product
+lattice. On each, the two quadratic equations have disjoint sets
+of integral variables. Test each separately by \cite{gs}.
+This accounts for the integral restrictions lost in changing
+representatives over $\Q$ and proves the lower bound.
+
+\section{A bracket on each factor}\label{s:brackets}
+
+All inputs now have degree $p$. Set $d_j=1+j(p-1)$ and
+$\eps_j=(-1)^{j(p-1)}$, so that $d_1=p$, $d_2=q$ and
+$d_4+1=2q$. We spell out the signed attaching calculation
+of \cite{one} for these degrees.
+
+For a flat system $A$ on a space $Y$ and a map
+$f:S^{d_j}\to Y$, pull back and use \eqref{eq:gauge}
+to set all entries of shorter length to zero in succession.
+They are closed at each step and the relevant cohomology of
+the sphere vanishes. Write $h_A(f)$ for the matrix of evaluations
+of the resulting length-$j$ entries $A_{il}$ on the oriented
+sphere, with all other entries zero. These are the entries in
+\eqref{eq:flat}, without the tensor weights. Two normalizations
+give the same numbers, since at length $j$ the relation
+$B'G=dG+GB$ now gives only a coboundary. Normalizing on a
+cylinder proves homotopy invariance and normalizing on a wedge
+before pulling back by the pinch proves additivity.
+
+\begin{lem}\label{l:cell}
+If $(d_j+1)$-cells are attached to $Y$ along maps $f_s$, a
+system flat through length $j$ on $Y$ extends to cochains flat
+through length $j-1$. At length $j$ the relative class of the
+left side minus the right side of \eqref{eq:flat} has coordinates
+$h_A(f_s)$ in the basis of the new cells.
+\end{lem}
+\begin{proof}
+Extend cochains freely and remove the relative errors at lengths
+$i<j$ in order, since they are cocycles in degrees
+$d_i+1<d_j+1$. At length $j$ extend freely again.
+On a characteristic disk normalize through length $j-1$ by
+contractibility. The curvature at length $j$ is unchanged and
+is now the differential of that entry. Its relative evaluation
+is the evaluation on the boundary sphere with its boundary
+orientation, as claimed.
+\end{proof}
+
+\begin{lem}\label{l:bracket}
+For two maps $f,g:S^{d_j}\to Y$ and $2j\le4$ use the
+Whitehead bracket oriented by the top cell of the ordered
+product. Then
+\begin{equation}\label{eq:bracket}
+ h_A([f,g])=-\eps_j
+ \left(h_A(f)h_A(g)+(-1)^{d_j}h_A(g)h_A(f)\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+Pull the system back by $f\vee g$ and attach the top cell of
+$S^{d_j}\times S^{d_j}$. Its attaching sphere has dimension
+$d_{2j}=2d_j-1$. By Lemma~\ref{l:cell} we need the curvature
+on that cell. Pass to ordered simplicial cochains on a product
+triangulation with simplicial projections and both axes subcomplexes.
+This preserves the relative class. Normalize on the wedge.
+Through length $2j$ the only remaining entries are
+$u h_A(f)+w h_A(g)$ at length $j$, for fundamental cocycles
+$u,w$ on the two summands. This follows by dimension above
+length $j$ and a change by exact cochains at length $j$.
+
+These changes extend to the product by extending the entries
+of $G$. We may compute with any extension flat below $2j$.
+Indeed two such extensions agreeing on the wedge can be matched
+successively below $2j$ by changes trivial on the wedge, since
+the relative groups in those entry degrees vanish. The final
+errors then differ by a relative coboundary.
+Use the two projections to extend $u,w$, taking the other
+entries zero. Same-factor products vanish, and the mixed products
+evaluate to $1$ and $(-1)^{d_j}$ in the given order. The
+coefficient in the error is $-\eps_j$.
+\end{proof}
+
+\paragraph{The complex.}
+Write $v(t)=\sum_{i=0}^k t_i v_i$ with $t_0=1$,
+and $\lambda_{ij}=\lambda(e_i\wedge e_j)$ for $i<j$.
+Let $Y$ be a wedge of spheres whose inclusions are
+\[
+  f_0,\ldots,f_k,g,h,l,w\quad\text{in dimension }p,
+  \qquad u_1,\ldots,u_m\quad\text{in dimension }q.
+\]
+Use the dual classes $\alpha_i,\beta,\gamma,\delta,\eta$
+in dimension $p$. Attach $r$ cells of dimension $2q$ to
+$Y$ to obtain $X$, using the maps
+\begin{equation}\label{eq:rho}
+ \rho_s=-\sum_{i=0}^k (v_i)_s [[f_i,g],[h,l]]
+          +\sum_{i<j}(\lambda_{ij})_s [u_i,u_j].
+\end{equation}
+Choose maps missing the $w$ summand, so $X=X_0\vee S^p$.
+
+For the four inputs of \eqref{eq:real}, flat systems on $Y$
+exist because the obstruction degrees $2p,3p-1,2q$ are all
+above $q$. The first measurements on $f_i,g,h,l$ are
+$t_i E_{12},E_{23},E_{34},E_{45}$ respectively. Write
+\[
+           h_A(u_i)=x_i E_{13}+z_i E_{24}+y_i E_{35}.
+\]
+The lists $x,z,y$ are arbitrary and independent. Keeping the
+length-one entries fixed, add length-two cocycles realizing
+any prescribed increments on the $q$-spheres, then refill the
+higher entries. Normalizing length one by the same change before
+and after the addition shows the claimed increments.
+
+The inner brackets of \eqref{eq:rho} have measurements
+$-\eps_1 t_i E_{13}$ and $-\eps_1 E_{35}$. Since $q$ is
+odd and $\eps_2=1$, Lemma~\ref{l:bracket} gives
+\[
+ h_A([[f_i,g],[h,l]])=-t_i E_{15},\qquad
+ h_A([u_i,u_j])=-(x_i y_j-x_j y_i)E_{15}.
+\]
+The two inner signs cancel even for even $p$. The length-four
+value on $X$ is the negative of the error in Lemma~\ref{l:cell},
+since the differential of the last entry is absolutely exact
+and $H^{2q}(X,Y;R)\to H^{2q}(X;R)$ is an isomorphism.
+This proves \eqref{eq:real} on $X$. It includes every defining
+system, since any one restricts to $Y$, where its corner can be
+filled and then extended as a cochain over $X$ while retaining
+the given shorter entries.
+
+\section{Surgery on the factors}\label{s:surgery}
+
+The purpose of the balanced brackets in \eqref{eq:rho} is
+geometric. We can write each $\rho_s$ as a sum of brackets
+$[F_{sj},G_{sj}]$ of maps from $S^q$ to $Y$. Absorb each
+integer coefficient into one map by bilinearity and use a pair
+of constant maps for an empty sum. Let
+\[
+                 B_s=\mathop{\#}_{j}(S^q\times S^q).
+\]
+It has one pair of $q$-spheres per summand and a top cell
+attached by the sum of their brackets. Indeed the punctured
+products retract to their two axes, with boundary map the
+attaching bracket. Boundary connecting the punctured products
+adds these boundary maps by a pinch, and capping gives $B_s$.
+Consequently there is a map $B_s\to X$ taking the axes to
+$F_{sj},G_{sj}$ and the fundamental class to the $s$th cellular
+generator of $H_{2q}(X;\Z)$. Use a homotopy of the boundary
+map to $\rho_s$, followed by the characteristic disk.
+
+Form a closed oriented $D$-manifold $P$ by taking the connected
+sum of
+\begin{itemize}
+\item one $S^p\times S^{2q}$ for each $p$-sphere in $Y$,
+\item one $S^q\times S^{D-q}$ for each $q$-sphere in $Y$,
+\item one $B_s\times S^p$ for each equation.
+\end{itemize}
+Pinch to the summands and project each to its first factor,
+using the indicated maps into $X$. Call the composite
+$F:P\to X$. Below the top, the positive homology groups of
+$P$ are free and supported in degrees $p,q,D-q,2q$.
+The map on $H_p$ is split onto, and the maps $B_s\to X$
+show that the same holds on $H_{2q}$. In both statements the
+splitting follows from the direct sum description in these
+degrees for a connected sum.
+
+\paragraph{Remove exactly the unwanted choices.}
+On $H_q(P;\Z)$ there are the $m$ generators of the second
+family and all the axes from the third. For each axis $A$
+corresponding to a map $K:S^q\to Y$, lift $K$ to a map into
+$P$ using the sphere factors in the first two families. More
+precisely, choose a map $j:Y\to P$ on these spheres so that
+$Fj$ is homotopic to the inclusion of $Y$ in $X$. Take the
+sphere factors away from the summing disks and join basepoints
+by paths. The axes in the third family likewise give spherical
+classes with their prescribed composites. There is no ambiguity
+from basepoint paths since the spaces are simply connected.
+Use the homotopy class
+\begin{equation}\label{eq:kill}
+                     A-jK\quad\text{in }\pi_q(P).
+\end{equation}
+It maps to zero in $\pi_q(X)$, even when $K$ is a homologically
+invisible Whitehead bracket. Its homology class has coefficient
+one on its own axis and zero on the other axes. These differences
+are a basis of the kernel on $H_q$ and extend to a basis by
+the $m$ generators of the second family.
+
+As $2q<D$, smooth general position represents this finite list
+by disjoint embedded $q$-spheres. They have trivial normal
+bundles. Indeed products of spheres are stably parallelizable,
+as are their connected sums and products. For the sum, bound
+the connected sum by the trace of attaching connecting
+one-handles to the cylinders on the summands, extending stable
+framings across the handles by matching them on disks.
+Thus the normal bundles are stably trivial and have rank
+$D-q>q$, in the stable range for bundles over $S^q$.
+
+Do framed surgery on these spheres and let $W$ be the trace
+from $P$ to $M$. The map to $X$ extends across $W$ by
+\eqref{eq:kill}, since each handle is attached along a
+nullhomotopic composite. Write $f:M\to X$ for the restriction.
+
+\paragraph{Count both sides of the trace.}
+The pair $(W,P)$ has only $(q+1)$-handles. The boundary map
+of their free relative group is the primitive injection just
+computed, so $H_*(W;\Z)$ is $H_*(P;\Z)$ with that kernel
+removed in degree $q$. The reverse handles have index $D-q$.
+The map
+\[
+           H_{D-q}(W;\Z)\longrightarrow H_{D-q}(W,M;\Z)
+\]
+is onto. Under Poincar\'e--Lefschetz duality for the trace it is
+the map $H^{q+1}(W,\partial W)\to H^{q+1}(W,P)$.
+The composite from $H^q(P)$ by the boundary homomorphism
+(using zero on $M$) is evaluation on the attaching classes,
+which is onto by primitivity. The exact sequence for $(W,M)$
+therefore changes only $H_{D-q}$ on passage from $W$ to $M$,
+removing the same number of generators. In particular all
+homology stays free and the Betti numbers are as in
+Theorem~\ref{t:real}. We have
+\begin{equation}\label{eq:coho}
+ H^{2p}(M;R)=H^{3p-2}(M;R)=0,\qquad
+ f^*:H^q(X;R)\xrightarrow{\ \cong\ } H^q(M;R).
+\end{equation}
+This includes $p=2$, when the two vanishing degrees coincide.
+Both handle indices exceed $p$, and $P$ is $(p-1)$-connected,
+so $M$ is $(p-1)$-connected. In degrees $p$ and $2q$ the
+maps from $P$ and $M$ into $W$ are homology isomorphisms.
+Hence $f^*$ in both degrees is a split injection over $\Z$,
+and these splittings work over every $R$ by freeness.
+
+\paragraph{All defining systems.}
+Naturality gives the displayed values on $M$. Conversely, fix
+the input representatives of a system on $M$ to be pulled back
+from $X$, using \eqref{eq:gauge}. Solve for the length-two
+entries on $X$ since $H^{2p}(X;R)=0$. Their pullbacks differ
+from the given entries by cocycles. By \eqref{eq:coho} add
+cocycles on $X$ to match their classes, and remove the remaining
+exact differences by \eqref{eq:gauge} on $M$. Next solve at
+length three on $X$ since $H^{3p-1}(X;R)=0$. The new differences
+are exact by \eqref{eq:coho}. This matches the system without
+changing its value. The same argument through length two gives
+the triple assertion for the indicated span, and $H^{2p}(M;R)=0$
+gives the pair assertion.
+
+A fivefold system fills the first length-four corner. Conversely
+a zero value on $M$ gives a zero value on $X$ by the equality
+just proved and split injectivity. Restrict a filled system to
+$X_0$ in $X=X_0\vee S^p$. Use a finite simplicial model for
+$X_0$ up to homotopy, with a simplicial sphere wedged at a vertex.
+Pull the filled system from the first summand and a representative
+of $\eta$ from the second. Products across summands of these
+positive-degree simplicial cochains vanish identically, so set
+all longer entries ending in $\eta$ to zero. Lift to singular
+cochains as in Section~\ref{s:lower} and pull back to $M$.
+This proves Theorem~\ref{t:real}.
+
+\section{From one minor to an arbitrary enumerable set}\label{s:arith}
+
+Following \cite{one}, put $P_{ij}=x_i y_j-x_j y_i$ for the minors of a two-column
+matrix, with rows indexed from zero. Impose $P_{01}=1$.
+Right multiplication by the inverse of the first two rows
+preserves every minor and makes those rows $(1,0),(0,1)$
+over any $R$. For each unknown $z_i$ introduce rows $U_i,V_i$
+and impose
+\[
+       P_{0U_i}=P_{V_i1}=0,\qquad P_{U_i1}=P_{0V_i}.
+\]
+In normalized coordinates these rows are exactly $(z_i,0)$
+and $(0,z_i)$, so $P_{U_iV_j}=z_i z_j$. Thus an addition
+is a linear equation on minors, and a multiplication
+$z_i z_j=z_l$ is $P_{U_iV_j}=P_{U_l1}$. Constants and input
+parameters go on the right. Introducing a variable for every
+intermediate result expresses any finite system of polynomial
+equations as
+\[
+                      \lambda_R(x\wedge y)=v(t)
+\]
+with exactly the same existence condition over every $R$.
+
+By the Davis--Putnam--Robinson--Matiyasevich theorem
+\cite{dpr,mat} and four squares, choose an integral polynomial
+$P(t,z)$ with $t\in S$ equivalent to an integral zero in $z$.
+Introduce a fresh variable $w$ and use the equation
+\[
+                   (2w-1)(3w-1)P(t,z)=0.
+\]
+Over $\Z$ the first two factors cannot vanish. Over $\Q$,
+$\R$ and $\Z_\ell$ for every odd prime $\ell$, take $w=1/2$.
+Over $\Z_2$ take $w=1/3$. The Chinese
+remainder theorem supplies a root modulo every positive integer,
+hence in every finite commutative ring by the map from the
+integers modulo its characteristic. Apply Theorem~\ref{t:real}
+with $k=1$ to finish Theorem~\ref{t:main}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{one}
+Research program of J. Gray, with OpenAI Codex,
+\emph{An Undecidable Question on One Smooth Manifold},
+\href{https://github.com/Jason1649/Math/blob/0fedf973b076654124ddc74e9f84a9771d27f8df/research/tensor-galois/stupid-questions/One-Manifold.tex}{\S\S2--6},
+26 December 2026.
+\bibitem{gs}
+F. J. Grunewald and D. Segal,
+\href{https://doi.org/10.1017/S030500410005787X}{How to solve
+a quadratic equation in integers},
+Math. Proc. Cambridge Philos. Soc. \textbf{89} (1981), 1--5.
+\bibitem{dpr}
+M. Davis, H. Putnam and J. Robinson,
+The decision problem for exponential Diophantine equations,
+Ann. of Math. (2) \textbf{74} (1961), 425--436.
+\bibitem{mat}
+Yu. V. Matiyasevich, Enumerable sets are Diophantine,
+Soviet Math. Dokl. \textbf{11} (1970), 354--358.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+the 84 recorded cubic entries agree with 90 signed summands
+120 signed pairs give the prescribed square and product measurements
+the integral witness survives both signs of the square anchor and a change of product basis
+modulus 4 gives a square witness for which the undoubled polynomial equation fails
+both tests pass for four parameter pairs modulo every integer from 2 through 129
+all finite checks passed

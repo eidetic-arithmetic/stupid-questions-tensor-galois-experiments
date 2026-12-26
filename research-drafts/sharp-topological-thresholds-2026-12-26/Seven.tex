@@ -1,0 +1,618 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Seven Generators Still Allow a Decision},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\SL}{\operatorname{SL}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Seven Generators Still Allow a Decision\\[3pt]
+\large The first local failure for a single integral cup product}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a closed connected oriented three-manifold of first Betti number
+at most seven we decide whether a given integral class is the cup
+product of two degree-one classes. First homology may have torsion.
+With torsion-free first homology, seven is exactly the first rank at
+which integral membership can fail despite success over the rationals,
+the reals, every ring of $p$-adic integers and every finite ring.
+For a target of infinite order, a six-variable three-form leads to
+a determinant over a quadratic algebra. In the field case a short
+element bounds the list of lattices one must try. When the algebra
+has nilpotents, an apparent cubic equation becomes a divisibility
+test. A target of finite order leaves a different problem on a
+quadric in seven variables.
+\end{abstract}
+
+\section{The two parts of the target}
+
+\begin{thm}\label{t:seven}
+Let $V$ be free abelian of rank at most seven, $T$ an integral
+alternating three-form on $V$, and
+$B\colon\bigwedge^2V\to F$ a homomorphism to a finite abelian
+group. There is a uniform algorithm deciding, on input of these
+data and $(z,b)\in V^*\oplus F$, whether
+\begin{equation}\label{e:target}
+              T(x,y,-)=z,\qquad B(x\wedge y)=b
+              \qquad(x,y\in V).
+\end{equation}
+\end{thm}
+
+\begin{cor}\label{c:three}
+On closed connected oriented three-manifolds of first Betti number
+at most seven, membership in the set of single integral products
+of two degree-one classes is uniformly decidable from the cup
+pairing. In particular an undecidable example as in
+\cite{intersections} needs first Betti number at least eight.
+\end{cor}
+\begin{proof}
+Take $V=H^1(Y;\Z)$. Evaluation on degree one identifies
+$H^2(Y;\Z)$ modulo torsion with $V^*$ by duality. Split off
+the finite torsion subgroup $F$ and project the product to it to
+obtain $B$. Every integral one-class comes from the circle and has
+square zero even in the presence of $2$-torsion. Thus $B$ is
+alternating. The free coordinate comes from the triple form. All
+the data can also be computed from a finite triangulation.
+\end{proof}
+
+Extend both forms by zero on extra coordinates to arrange
+$\rk V=7$, extending $z$ in the same way. Projection takes
+solutions back. A change of the pair by $\SL_2(\Z)$ preserves
+all the conditions. Write $M$ for the exponent of $F$, taking
+$M=1$ for the trivial group. The finite condition is a condition
+on residues modulo $M$. In particular, after any rational change
+of coordinates we can keep all the integral information. Multiply
+the coordinate map by a common denominator to put the lattice
+inside a standard integral lattice $L$ of the same rank. If the
+image is $\Gamma$, choose $N$ with $NL\subseteq M\Gamma$.
+Membership in $\Gamma$ and the original residues on $\Gamma$
+can both be read modulo $N$.
+
+First take $z=d z_0\ne0$, $d>0$ and $z_0$ primitive. Both
+columns lie in $K=\ker z_0$ by alternation. Choose $h$ with
+$z_0(h)=1$ and set $\tau=T|_K$, $\omega=T(-,-,h)|_K$.
+The free equations are
+\begin{equation}\label{e:kernel}
+            \tau(x,y,-)=0,\qquad \omega(x,y)=d.
+\end{equation}
+They force independence. We use the decision theorem of
+Grunewald and Segal \cite{gs} for one arbitrary quadratic
+equation in integers. Fixed congruences on the variables can be
+imposed by affine substitution after a finite residue enumeration.
+
+\section{A determinant on three columns}\label{s:det}
+
+Work over $\Q$ on $K_\Q$. The contraction $\iota_e\tau$
+has rank at most four since $e$ lies in its kernel. Its maximum
+rank is found by polynomial identities in $e$, and a maximizing
+rational vector by search.
+
+If the maximum is at most two then $\tau$ is zero or decomposable.
+Indeed in the nonzero case write
+$\tau=a\wedge u\wedge v+\beta$ with $a(e)=1$,
+$u,v,\beta$ on a complement to $e$ and $u,v$ independent.
+The coefficient of $t$ in $(\iota_{e+tw}\tau)^2=0$ gives
+$u\wedge v\wedge\iota_w\beta=0$ for every complementary
+$w$. In a basis beginning with $u,v$ this kills every term of
+$\beta$ missing at least one of them. Absorb the remaining terms
+into $a$. For a decomposable form the images of $x,y$ modulo its
+radical are dependent. The subgroup they generate in the free
+quotient is cyclic. A determinant-one change makes $x$ lie in the
+integral radical. This also works for the zero form. With $x$
+in that lattice and $y$ arbitrary only one quadratic equation and
+residue tests remain.
+
+For maximum rank four choose $e$ attaining it and a second vector
+$f$ in the kernel of $\iota_e\tau$, independent of $e$. On a
+complement $W$ of their span we obtain
+\[
+       \tau=a\wedge\sigma+c\wedge\rho+\beta
+\]
+where $a,c$ are the two coordinate covectors, $\sigma$ is
+symplectic on $W$ and $\beta\in\bigwedge^3W^*$. Wedge with
+$\sigma$ identifies $W^*$ with $\bigwedge^3W^*$, so changing
+$a$ absorbs $\beta$. Adding a multiple of $c$ to $a$ then makes
+$\rho\wedge\sigma=0$. Use the new coordinates throughout.
+
+Suppose first that $\rho\ne0$. Define $A$ by
+$\rho(u,v)=\sigma(Au,v)$. It is self-adjoint for $\sigma$
+and $A^2=qI$. Indeed in a symplectic basis with the two halves
+paired by the identity,
+\[
+ A=\begin{pmatrix}P&rJ\\sJ&P^t\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \operatorname{tr}P=0.
+\]
+The trace condition is precisely $\rho\wedge\sigma=0$ and
+$q=-\det P-rs$. By scaling $\rho$ and inversely scaling $c$,
+arrange $q\in\Z$.
+
+\begin{lem}\label{l:algebra}
+Put $E=\Q[u]/(u^2-q)$ and let $\ell$ extract the coefficient
+of $u$. There is a rational identification $K_\Q=E^3$ in
+which $\tau(x,y,w)=\ell(\det_E(x,y,w))$. In particular the
+first equation of \eqref{e:kernel} says exactly that all the
+two-row minors of $(x,y)$ vanish over $E$.
+\end{lem}
+\begin{proof}
+Choose $v$ with $v,Av$ independent, possible since $A$ is
+nonscalar, and $w$ with $\sigma(v,w)=0$, $\sigma(Av,w)=1$.
+Each of $\langle v,Av\rangle$ and $\langle w,Aw\rangle$
+is isotropic, and their cross pairing has matrix
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+Thus $W=E v\oplus E w$ with $u$ acting by $A$, and $\sigma$
+and $\rho$ on $W$ read the determinant by $\ell$ and
+$\ell(u\,\cdot)$ respectively. Use $a+uc$ for the first
+coordinate of $E^3$ and expand the determinant. Testing the last
+column against each coordinate vector and its $u$-multiple reads
+both coefficients of each minor.
+\end{proof}
+
+\section{An integral line over a quadratic algebra}\label{s:line}
+
+Assume $q\ne0$. The algebra $E$ is a quadratic field or
+$\Q\times\Q$. In the field take $R=\Z[u]$, and in the product
+take $R=\Z\times\Z$. Put $\Gamma\subset R^3$ as in Section~1.
+After clearing denominators in the transformed $\omega$ write
+the scalar equation as $\Omega(x,y)=D\ne0$ with $\Omega$
+integral on $R^3$.
+
+\begin{lem}\label{l:short}
+There is a computable finite list of rank-two lattices $J\subset E$
+such that any independent integral pair with vanishing $E$-minors
+can be written
+\[
+          x=\alpha v,\qquad y=\beta v,\qquad
+          \alpha,\beta\in J,\qquad Jv\subset R^3
+\]
+for some $J$ on the list and $v\in E^3$.
+\end{lem}
+\begin{proof}
+In the product, project to both factors. Each projected pair lies
+on a rational line. Use a primitive integral generator in each
+factor, choosing any such generator if the projected pair is
+zero. These generators form $v$ and one takes $J=R$.
+
+In the field write the common line as $Ew$ and put
+$I=\{t\in E:tw\in R^3\}$. This is an $R$-stable lattice.
+It contains a nonzero integral multiple of $R$ and lies inside
+$w_i^{-1}R$ for a nonzero coordinate. Take a shortest nonzero
+element $a$ in the Euclidean coordinates $(1,u)$ on $E$.
+It is primitive in $I$. Extend to a basis and reduce the projection
+of the other vector along $a$ to length at most $|a|/2$. The
+other vector has length at least $|a|$, whence
+$\operatorname{covol}(I)\ge\sqrt3\,|a|^2/2$. It follows that
+\[
+ [I:aR]=\frac{|\operatorname{Norm}(a)|}
+                   {\operatorname{covol}(I)}
+       \le 2\max(1,|q|)=H.
+\]
+Take $v=aw$ and $J=a^{-1}I$. One may simply list all lattices
+between $R$ and $(H!)^{-1}R$. No choice of a principal generator
+for $I$ is needed.
+\end{proof}
+
+Fix a listed $J$ with basis $j_1,j_2$. Use integral coordinates
+on the computable lattice of $v$ such that $j_1v,j_2v\in R^3$.
+If the columns $(\alpha,\beta)$ have coefficient matrix $C$
+in this basis, then
+\begin{equation}\label{e:factor}
+       D=\det(C)\,\Omega(j_1v,j_2v).
+\end{equation}
+The signed determinant divides $D$. For each value there are
+only finitely many matrices up to right multiplication by
+$\SL_2(\Z)$, by column Hermite reduction with the determinant
+sign retained. Such changes preserve the original lattice and
+finite target conditions on the pair. For each representative
+we are left with one quadratic equation in $v$ and congruences.
+Conversely every successful test gives an integral pair and its
+$E$-minors vanish identically. This proves the decision in both
+separable cases.
+
+\section{A nilpotent direction}\label{s:nil}
+
+Now $q=0$ in Lemma~\ref{l:algebra}. Use $R=\Z[u]/(u^2)$ and
+the same conventions for $\Gamma,\Omega,D$. Write the two
+vectors as $a+ub,c+ue$ with integral triples. Vanishing of the
+minors says
+\[
+                  a\wedge c=0,\qquad
+                  a\wedge e+b\wedge c=0.
+\]
+A determinant-one change can make $c=0$. Necessarily $e\ne0$
+since $D\ne0$. The second equation now gives $a=mv$, $e=nv$
+for integral $m,n$ and an integral triple $v$, by taking a
+primitive generator of the line through $e$. In the search
+$v$ can be arbitrary, since these formulas always give vanishing
+minors. The scalar equation becomes
+\begin{equation}\label{e:cubic}
+     n\bigl(m Q(v)+b^t C v\bigr)=D,\qquad
+     Q(v)=\Omega(v,uv),\quad b^t C v=\Omega(ub,uv).
+\end{equation}
+Here $C$ is alternating. Enumerate the signed divisors $n$ of
+$D$ and set $h=D/n$. If $C=0$, enumerate $m\mid h$ with
+either sign and solve a single quadratic with the residue tests.
+
+Otherwise a unimodular change on triples puts $Cv$ in the form
+$(Lv_2,-Lv_1,0)^t$ for a positive integer $L$. Fix allowed
+residues of $t=(m,b)$ and $v$ modulo $N$, writing $t_0$ for a
+lift of the first. With $P(v)=(Q(v),Cv)$ and $g(v)$ the gcd of
+its entries, the exact test for a fixed $v$ is
+\begin{equation}\label{e:gcd}
+     g(v)>0,\qquad h-P(v)\cdot t_0\in N g(v)\Z.
+\end{equation}
+Indeed the values after varying $t$ in its residue class differ
+by exactly that subgroup. In particular $g(v)\mid h$.
+
+Here is a finite test despite the unbounded $v$. For each
+$p\mid NLh$ enumerate the residues of $v$ to precision
+$p^{1+v_p(N)+v_p(h)}$. Reject if all entries of $P(v)$ vanish
+modulo $p^{1+v_p(h)}$, and otherwise check \eqref{e:gcd} at
+$p$ using the known minimum valuation. Combine successful
+residues by the Chinese remainder theorem. Lift $v_1$ to a
+nonzero integer. At its finitely many prime divisors outside
+$NLh$, prescribe $v_2\equiv1\pmod p$ in addition to its
+existing residues. No other prime outside $NLh$ can divide
+$g(v)$, since it would divide both $v_1$ and $v_2$. This proves
+sufficiency, and necessity follows from \eqref{e:gcd}.
+The factor $m$ in the cubic expression was a free linear
+variable all along.
+
+\section{Two alternating forms}\label{s:pencil}
+
+One case of Section~\ref{s:det} remains, namely
+$\tau=a\wedge\sigma$ with $\sigma$ symplectic on $W$ and
+extended by zero on the two other directions. If the projections
+of $x,y$ modulo the one-dimensional radical of $\tau$ are
+dependent, change the pair to put $x$ in that radical and use
+one quadratic equation as before. Otherwise both columns lie
+in $\ker a$. Indeed if $a(x)\ne0$, subtract a rational multiple
+of $x$ from $y$ to kill $a(y)$. Testing the triple form on $W$
+forces the adjusted $W$ component of $y$ to vanish. This gives
+the excluded dependence. The same argument applies to $a(y)$.
+
+We need the following elementary avoidance fact.
+\begin{lem}\label{l:avoid}
+Let integral polynomials $f_1,\ldots,f_s$ on affine space have
+common zero set of codimension at least two over $\overline\Q$.
+There is a finite set $S_0$ of primes such that for any finite
+$S\supseteq S_0$ and any prescribed residues at prime powers
+over $S$, one can find an integral point in those residues where
+no prime outside $S$ divides every $f_i$.
+\end{lem}
+\begin{proof}
+Take two coprime integral linear combinations $f,g$ of the list.
+Indeed take any nonzero $f$ in the list, then avoid the finitely
+many proper subspaces of combinations divisible by one of its
+irreducible factors. A nonzero constant settles the assertion
+directly. By a unimodular change of variables make $f$ have
+nonzero constant leading coefficient as a polynomial in the last
+variable, using a primitive direction where its top homogeneous
+part is nonzero. Exclude the prime divisors of that coefficient
+and the primes at most $\deg f$. Choose the other coordinates
+in their residues where the nonzero resultant in the last
+variable does not vanish. This is possible since every full
+residue lattice is Zariski dense. Outside $S$ only primes dividing
+that resultant value can now cause a common zero. For each of
+them choose the last coordinate avoiding the roots of $f$.
+The Chinese remainder theorem finishes the lift.
+\end{proof}
+
+\begin{prop}\label{p:pencil}
+On a free lattice of rank four or five let $s,w$ be integral alternating
+forms with $\rk s=4$. For $d\ne0$ the equations
+\[
+                 s(x,y)=0,\qquad w(x,y)=d
+\]
+together with $B(x\wedge y)=b$ have an integral solution if
+and only if they have a solution over every $\Z_p$, with the
+finite condition projected to the $p$-primary part.
+\end{prop}
+\begin{proof}
+Proportional forms give no solutions. Otherwise put
+$A(x)=(s(x,-),w(x,-))^t$, a two-row matrix. Write $r$ for the lattice rank. The zero set of
+its maximal minors is the union of the radicals of the pencil
+$\lambda s+\mu w$ indexed by $[\lambda:\mu]$. Over
+$\overline\Q$ the generic rank is four, giving a family of
+radicals of total dimension at most $r-4+1$. The finitely many
+exceptional members have rank at least two, so their radicals
+have dimension at most $r-2$. Apply Lemma~\ref{l:avoid} to
+the minors, taking $S$ also to include all primes dividing $M$.
+
+For $p\in S$ choose a local solution $x_p,y_p$. The columns
+are independent over $\Q_p$, and the radical of $s$ has dimension
+at most one. Interchange the columns and negate one if necessary so
+$s(x_p,-)\ne0$. Then $A(x_p)$ has rank two since the second
+row is nonzero on $y_p$ and the first vanishes there. For $x$
+sufficiently close to $x_p$, the exact two equations can still
+be solved with $y$ as close to $y_p$ as required. Fix the
+other $r-2$ coordinates of $y$ and solve using a nonzero minor
+over $\Q_p$. Continuity keeps $y$ integral and preserves the
+finite condition.
+
+Choose one integral $x$ meeting all these neighborhoods and
+avoiding common prime divisors of the minors outside $S$. At
+every other prime $A(x)$ is surjective over $\Z_p$. The
+equations for $y$ with $x$ fixed, including the finite condition,
+are now an integral linear system soluble everywhere locally.
+Smith reduction gives an integral solution.
+\end{proof}
+
+Apply the proposition to $K\cap\ker a$, clearing denominators
+in $\sigma$. For a decision, run searches for integral solutions
+and for insolubility modulo prime powers in parallel. Compactness
+and the proposition show that one search terminates. This proves
+Theorem~\ref{t:seven} for every target of infinite order.
+
+\section{What if the entire target is torsion?}\label{s:torsion}
+
+If $z=b=0$ use the zero pair. Suppose $z=0$, $b\ne0$. The
+congruence does not by itself force $T(x,y,-)=0$. We will
+parametrize enough pairs satisfying this last equation over
+$\Q$, then impose integrality only at primes dividing $M$.
+
+\begin{lem}\label{l:charts}
+Suppose finitely many rational maps over $\Q$, each defined
+on a Zariski open subset of some affine space, give pairs with
+$T(x,y,-)=0$. One can decide whether any of their rational
+values can be multiplied by a common integer to yield an
+integral pair with $B(x\wedge y)=b$ and with the multiplier
+congruent to one modulo $M$.
+\end{lem}
+\begin{proof}
+For each map require at each $p\mid M$ a parameter over $\Q_p$
+in its domain giving $p$-integral columns and the prescribed
+$p$-part of the finite target. This is a first-order test in the
+$p$-adic field with its valuation ring, decidable by the
+$p$-adic decision theorem \cite{padic}. One can write the
+finite condition as a finite list of allowed residues. These
+local conditions are open in the parameters, so weak approximation
+gives a single rational parameter satisfying them all. Explicitly,
+clear local denominators in parameter space and use the Chinese
+remainder theorem to approximate to sufficient precision. The
+output denominators are coprime to $M$. Clear them by an integer
+congruent to one modulo $M$. The homogeneous equation and all the
+required residues survive. Necessity follows since any such
+multiplier is a unit congruent to one at the prescribed precision.
+\end{proof}
+
+For $x$ in a rationally parametrized set on which
+$A_x=\iota_x T$ has constant rank, one can add $y$ with
+$A_xy=0$ by rational maps. On each open set with a specified
+maximal minor nonzero, choose the other coordinates of $y$
+freely and solve for the pivot coordinates. It will therefore
+suffice to provide charts for the first column. We may always
+include $x\in\rad T$ with arbitrary $y$. A successful pair
+must be independent over $\Q$, since otherwise its integral
+wedge is zero.
+
+\subsection{Contractions of rank four}
+
+In dimension seven there is a homogeneous quadratic polynomial
+$Q_T$ with
+\begin{equation}\label{e:pfaffian}
+          (\iota_x T)^3= Q_T(x)\,\iota_x\mathrm{vol}
+\end{equation}
+for a fixed volume form. Indeed the vector of signed coefficients
+on the left is proportional to $x$ since contraction by $x$
+kills it. The polynomial identities $x_i P_j=x_j P_i$ on its
+cubic coordinates give $P_i=x_i Q_T$ by coprimality. An
+independent pair satisfying $A_xy=0$ forces $\rk A_x\le4$,
+since the kernel contains both columns. If its plane contains
+any rank-four contraction we may arrange rank four on the first
+column by replacing $x$ by $x+ny$ with $n\in\Z$. A nonzero
+minor on the plane cannot vanish identically on that affine line
+by homogeneity.
+
+The rank-four locus is open in $Q_T=0$, obtained by requiring
+a nonzero order-four minor. The radical of the quadratic form is
+a linear space and can be treated separately, including the
+case $Q_T=0$ identically. On a rational complement to that radical,
+test for a nonzero rational isotropic vector. Clear denominators
+and require at least one odd coordinate of an integral vector,
+a finite list of single quadratic tests equivalent by primitive
+scaling. If one exists, find it by search and split off a
+hyperbolic plane, writing the form as
+\[
+                        st+Q'(w).
+\]
+The charts $s\ne0$ and $t\ne0$ are immediate. To cover the
+whole nonsingular locus take the finitely many charts obtained
+by using isotropic vectors spanning the complement as the first
+member of the hyperbolic pair. Such a spanning list consists of
+the two coordinate vectors and $(1,-Q'(w_i),w_i)$ for a basis
+$w_i$ of the remaining space. A nonsingular point pairs nontrivially
+with some member. The radical coordinates stay free. These
+charts and Lemma~\ref{l:charts} handle every rank-four case.
+
+\subsection{Planes of contractions of rank at most two}
+
+We are left with a plane on which every contraction has rank
+at most two. If $A_x,A_y$ are dependent, a determinant-one
+integral change puts a column in $\rad T$, already handled.
+The following small classification concerns only the existence
+of the remaining kind of plane.
+
+\begin{lem}\label{l:smallrank}
+Over an algebraically closed field of characteristic zero suppose
+$T(x,y,-)=0$, $A_x,A_y$ are independent and all contractions
+on their plane have rank at most two. In suitable coordinate
+covectors $a,b,c,d,e,f,g$, with juxtaposition denoting wedge,
+\begin{equation}\label{e:normal}
+      T=abd+ace+k\,afg+\delta,\qquad
+      \delta\in\{0,def,dfg\}.
+\end{equation}
+For a vector with coordinates named by the same letters, the
+locus $\rk A_x\le2$ is given by the following table.
+\[
+\begin{array}{cl}
+\hline
+\delta & \mathrm{conditions}\\
+\hline
+0     & a=0\\
+def   & a=d=e=0,\quad kf=0\\
+dfg   & a=d=0,\quad (c=e=0\ \mathrm{or}\ f=g=0)\\
+\hline
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+The two rank-two forms are decomposable and their wedge is zero
+by squaring their sum. Their two supporting covector planes meet
+in a line. All the covectors in these planes annihilate $x,y$
+by $T(x,y,-)=0$. Choose a common factor $a$ and other factors
+$d,e$, taking signs so the part meeting the two dual coordinates
+$b,c$ is $abd+ace$. Complete $a,d,e$ by $f,g$ in the annihilator.
+The remaining terms are $a$ times a two-form on $d,e,f,g$ and a
+three-form $\delta$ on that four-space. Add combinations of
+$d,e,f,g$ to $b,c$ to absorb all the former terms except $kafg$.
+If $\delta\ne0$ its support is a three-space meeting
+$\langle d,e\rangle$ in dimension two or one. Choose the
+adapted basis of the four-space first, compensating the change
+of $d,e$ by the dual change of $b,c$, and absorb terms as above.
+This gives $def$ or $dfg$, including normalization of its
+coefficient.
+
+For the table, the Pfaffian on $bcde$ is $-a^2$. Once $a=0$,
+the first row follows at once. For $def$ the Pfaffians on
+$abef,acdf,adeg$ are $d^2,-e^2,-kf^2$. Once these vanish
+the contraction is supported on the three covectors $a,d,e$ if
+$k=0$, and is divisible by $a$ if $k\ne0$. In either case it
+has rank at most two. For $dfg$,
+the Pfaffian on $abfg$ now gives $d^2$. Setting $a=d=0$
+leaves the four products $cf,cg,ef,eg$ as the remaining
+conditions, by squaring the contraction.
+\end{proof}
+
+To use the lemma, test the existence of the indicated plane
+over $\overline\Q$ by polynomial equations. Require the
+coefficients of $(sA_x+tA_y)^2$ to vanish and some two-row
+minor of the two vectors of coefficients of $A_x,A_y$ to be
+nonzero, as well as $T(x,y,-)=0$. Nonvanishing can be imposed
+with an inverse variable. The Nullstellensatz and Gr\"obner
+basis computation decide this finite list of tests. If the answer
+is negative no remaining rational plane can occur. Otherwise
+one can find a basis as in \eqref{e:normal} over a number field,
+even by enumerating algebraic coefficients and checking the
+identities. Each linear space in the table gives a rational
+linear space of rational vectors by expanding its equations in
+a basis of that number field over $\Q$. This procedure retains
+rational points on intersections of conjugate components.
+
+Use these rational spaces for $x$, restricting to rank two by
+a nonzero minor, and solve the linear equations for $y$ on
+charts as before. It is immaterial whether a pair found in this
+last test spans a whole plane of rank-two contractions. Every
+accepted pair satisfies the two original conditions, and the
+preceding cases show that none is missed. This completes the
+proof of Theorem~\ref{t:seven}.
+
+\section{The first failure of the local test}\label{s:first}
+
+Decidability leaves room for a second boundary. At how few
+generators can all the usual local tests give the wrong answer?
+
+\begin{thm}\label{t:first}
+For closed connected oriented three-manifolds with torsion-free
+first homology of rank at most six, an integral degree-two class is
+a single cup product if it is one over every $\Z_p$. At rank
+seven there is a primitive counterexample, even on a closed
+hyperbolic three-manifold. It is a single product over $\Q$,
+$\mathbb R$, every $\Z_p$ and every finite commutative ring.
+\end{thm}
+\begin{proof}
+In the lower ranks take a nonzero target and make the reduction
+\eqref{e:kernel}. It holds over $\Z_p$ even at $p\mid d$, since
+multiplication by $d$ is injective there. Pad to $\rk K=5$.
+When the maximum contraction rank is at most two, the argument
+of Section~\ref{s:det} applies over $\Q$ and over each $\Q_p$.
+An integral determinant-one change over $\Z_p$ puts the first
+column in the radical, since the projected columns generate a
+cyclic $\Z_p$-module. The integral radical commutes with this
+base change by Smith reduction. The values of $\omega$ on
+$\rad\tau\times K$ form the ideal generated by its entries
+there, again by Smith reduction. Local divisibility at every prime
+implies integral divisibility. For maximum contraction rank four,
+the same splitting as in Section~\ref{s:det} now has only one
+distinguished covector, so $\tau=a\wedge\sigma$ with $\sigma$
+symplectic on $\ker a$. Independence forces both columns into this
+hyperplane over every $\Q_p$. Its integral lattice also commutes
+with base change, and Proposition~\ref{p:pencil} applies in rank
+four.
+
+For the counterexample take
+$V=K\oplus\Z h$, $K=\Z[i]^3$, $i^2=-1$, and let $h^*$ vanish
+on $K$ and take value one on $h$. Extend the forms on $K$ by
+zero on $h$ and set
+\[
+ \begin{split}
+ \tau(x,y,z)&=\operatorname{Im}\det_{\Z[i]}(x,y,z),\\
+ \omega(x,y)&=\operatorname{Im}
+            (2\overline{x}_1y_1+3\overline{x}_2y_2),\\
+ T&=\tau+h^*\wedge\omega .
+ \end{split}
+\]
+The target is $h^*$. Vanishing of $\tau(x,y,-)$ means that
+all Gaussian minors vanish. A nonzero integral pair then has the
+form $x=\alpha v$, $y=\beta v$ with $v\in\Z[i]^3$ and
+$\alpha,\beta\in\Z[i]$. Indeed divide a nonzero column by
+its Gaussian gcd. The resulting primitive column has a Gaussian
+linear combination of its entries equal to one, so the other
+column is its integral Gaussian multiple. Consequently
+\[
+      \omega(x,y)=\operatorname{Im}(\overline\alpha\beta)
+                       (2|v_1|^2+3|v_2|^2)
+\]
+cannot be one.
+
+On the other hand take $x=v$, $y=iv$. Over $\Q$ and all
+$\Z_p$ for odd $p$ use $v=((1+i)/2,0,0)$. Over $\Z_2$ use
+\[
+                 v=(1,2+it,0),\qquad t^2=-13/3.
+\]
+Such $t$ exists since $-13/3\equiv1\pmod8$, and
+$2+3(4-13/3)=1$. Here $i$ just denotes the generator of the
+quadratic algebra after base change. Reduction and the Chinese
+remainder theorem give solutions modulo every integer, hence
+over every finite ring by its prime subring. The realization of
+integral alternating triple forms in \cite[\S3]{intersections}
+and the integral homology cobordism in \cite[\S6]{intersections}
+give the asserted closed hyperbolic manifold with the same
+pairing. Torsion freeness identifies the base changes with the
+cup pairings over the stated rings.
+\end{proof}
+
+\paragraph{Finite checks.}
+The script \texttt{check\_seven.py} checks the rank-two
+loci of Lemma~\ref{l:smallrank} by all order-four Pfaffians
+over small fields. It also tests the determinant identity over
+three quadratic algebras and the seven coordinates of the local
+example above at prime powers and mixed moduli. No finite list
+of moduli decides the global obstruction in this example.
+
+\begin{thebibliography}{9}
+\bibitem{intersections}
+Research program of J. Gray, with OpenAI Codex,
+\emph{Which Curves Are Intersections?}, 26 December 2026,
+\S7.
+\bibitem{gs}
+F. J. Grunewald and D. Segal,
+\emph{How to solve a quadratic equation in integers},
+Math. Proc. Cambridge Philos. Soc. \textbf{89} (1981), 1--5.
+\bibitem{padic}
+D. P. Dubhashi, \emph{Quantifier elimination in $p$-adic fields},
+Comput. J. \textbf{36} (1993), 419--426.
+\end{thebibliography}
+\end{document}

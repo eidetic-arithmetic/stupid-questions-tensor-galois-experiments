@@ -1,0 +1,684 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A New Base Suspends the Universe},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\St}{\mathfrak S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\G}{\Gamma}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\F}{\mathsf F}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Qb}{\mathcal Q}
+\newcommand{\X}{\widetilde X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\Cf}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\color{ink}A New Base Suspends the Universe\\[2pt]
+\large The homotopy types inside ordinary digit exchange}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take a multiplication table of mixed radices and put in the cubes
+for simultaneous exchanges of digits. Adding a new radix coprime
+to the old ones replaces the universal cover by a countable
+wedge of suspensions of itself, provided some two old radices
+have no equal positive powers. For
+\emph{every} such list the cover itself is a wedge of double
+suspensions of explicit subcomplexes of the integer grid. The proof realizes
+a basis from the universal ordinary distribution by maps of
+spaces. For every finite complex $L$, squarefree radices with
+independent valuation vectors suffice to exhibit $\Sigma^3 L$
+as a wedge summand of the universal cover itself. In particular
+every finite abelian group occurs as a direct summand of the
+fourth homotopy group of a digit exchange complex.
+\end{abstract}
+
+\section{Can a change of base be a topological operation?}
+
+Here is a way to suspend a space. Write another number at the end
+of a list.
+
+For a list of radices $\bb=(b_1,\ldots,b_r)$, $b_i\ge2$, put
+$M_S=\prod_{i\in S}b_i$ and $N=M_{[r]}$. The exchange space
+$X(\bb)$ has a cube $[S,n]$ in the directions $S\subseteq[r]$
+for each $0\le n<M_S$. Its two faces deleting $i$ have labels
+\[
+                 n\bmod M_{S-i},\qquad \lfloor n/b_i\rfloor
+\]
+in that order. Write $S-i=S\setminus\{i\}$. There is one vertex.
+Each square says that two adjacent digits of different species can
+exchange places provided their numerical reading is kept. For
+the higher-rank graph and these conventions see \cite{exchange}.
+The universal cover is denoted by $\X(\bb)$.
+
+We assume throughout that \textbf{some two radices have no equal
+positive powers}. This is a rank condition. Write $\pr$ for the
+set of primes dividing $N$, $v$ for the vector of their valuations,
+$\beta_i=v(b_i)$, and $V$ for the matrix with these columns.
+Our condition is $\operatorname{rank} V\ge 2$.
+
+\begin{thm}\label{t:fresh}
+For $a\ge2$ relatively prime to $N$ there is a homotopy equivalence
+\begin{equation}\label{e:fresh}
+                 \X(\bb,a)\ \simeq\
+                   \bigvee_{\mathbb N}\Sigma\X(\bb).
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{t:univ}
+Let $L$ be a nonempty finite simplicial complex. There is a list
+$\bb$ of squarefree radices with linearly independent valuation
+vectors such that
+\[
+       \X(\bb)\ \simeq\
+          \left(\bigvee_{\mathbb N}\Sigma^3 |L|\right)\vee W
+\]
+for a space $W$. One may use $r$ radices if $L$ is on a ground
+set of size $r\ge3$ and each facet misses at least two positions.
+Unused positions are allowed. The list may be chosen odd. Adding the prime two then gives
+copies of $\Sigma^4 |L|$ in a cover with gcd one.
+\end{thm}
+
+Suspensions of nonempty spaces can use any vertex as basepoint.
+All equivalences of spaces here forget the deck action. The
+countable multiplicities matter, even for a finite list.
+
+\begin{cor}\label{c:tors}
+For every finite abelian group $A$ and every $j\ge4$, some list of
+squarefree radices with independent valuation vectors has
+$\bigoplus_{\mathbb N} A$ as a direct summand of both
+$H_j(\X;\Z)$ and $\pi_j(X)$. For $j\ge5$ we may also require
+the list to have gcd one.
+\end{cor}
+
+\begin{proof}
+Use a connected finite $L$ with $H_1(L;\Z)=A$, for instance a
+simplicial model of a wedge of mapping cones of degree maps of
+circles. Apply Theorem~\ref{t:univ} and adjoin $j-4$ fresh primes
+in succession. The wedge of copies of $\Sigma^{j-1}|L|$ is
+$(j-1)$-connected. Apply Hurewicz to this wedge, include and
+retract it, and use invariance of higher homotopy groups under
+covering. The rest of the space need not be $(j-1)$-connected.
+\end{proof}
+
+The construction also keeps stable cohomology operations.
+For instance choose a finite triangulation of $\mathbb{CP}^m$.
+For $1\le i$, $2i\le m$, the class $x^i$ in the mod-two
+cohomology of projective space has
+$\mathrm{Sq}^{2i}(x^i)=x^{2i}$. The corresponding operation
+in degree $2i+3$ on an unsuspended universal cover is nonzero
+by naturality and stability. Thus no uniform upper bound on the
+degrees of nonzero Steenrod squares is possible even for the
+squarefree lists of the theorem.
+
+\section{The arithmetic that survives a cut}\label{s:cut}
+
+We recall two facts from \cite[Theorem 1.1 and Lemma 5.2]{exchange}.
+Set $R=\Z[1/N]$ and $a_h=\prod_i b_i^{h_i}$ for $h\in\Z^r$.
+Vertices of $\X$ are pairs $(z,h)\in R\times\Z^r$. A lifted
+cube $e(z,h,S,n)$ starts there and ends at
+\[
+           (y,h+\one_S),\qquad y=z+a_h n .
+\]
+Its lower face at $i$ starts at $(z,h)$ and has final first
+coordinate $y$ reduced to $[z,z+a_h M_{S-i})$ modulo
+$a_h M_{S-i}\Z$. Its upper face starts at
+$(z+a_h(n\bmod b_i),h+e_i)$ and keeps final first coordinate $y$.
+Here $\one_S$ is the indicator and $e_i$ a coordinate vector.
+
+The second fact is that the differences
+\begin{equation}\label{e:diff}
+ d(z,h,S,n)=e(z,h,S,n)-
+          e(z+a_h,h,S,n-1\bmod M_S)
+\end{equation}
+freely generate a subcomplex $D$ computing the reduced integral
+homology of $\X$. More precisely $D$ sits in the augmented cellular
+chains, its augmentation is zero and the inclusion is a
+quasi-isomorphism. In particular this works in degree zero.
+In the differential the lower face of $d$ keeps $z$ and reduces
+$n$. The upper face is zero unless $b_i\mid n$, in which case
+it keeps $z$, raises $h$ by $e_i$ and divides $n$ by $b_i$.
+Consequently
+\[
+                        D=\bigoplus_{z\in R}D_z .
+\]
+This direct sum will also be useful in the proof of
+Theorem~\ref{t:fresh}.
+
+
+\subsection*{The two possible answers at a cut}
+
+For a complex of chains to split is one thing. We want an
+actual splitting before suspension. The order on $R$ supplies it.
+
+Recall the contractible cubical complex $B$ of
+\cite[Lemma 5.2]{exchange}. At height $h$ its vertices are
+residue classes modulo $a_h\Z$ in $R$. A cube in directions
+$S$ at $h$ is specified by a residue $y$ modulo $a_h M_S\Z$.
+The upper face keeps this residue and the lower one reduces it.
+The projection $\X\to B$ keeps the height and takes the final
+first coordinate of a cube modulo $a_h M_S\Z$.
+
+For $\lambda\in R$ let $E_\lambda$ be the full subcomplex of $B$
+on the vertices whose classes do not contain $\lambda$.
+A cube belongs to $E_\lambda$ exactly when its initial vertex
+does, since every other vertex class is contained in that
+initial class.
+
+\begin{prop}\label{p:double}
+There is a homotopy equivalence
+\[
+                \X\simeq\bigvee_{\lambda\in R}B/E_\lambda,
+             \qquad B/E_\lambda\simeq\Sigma E_\lambda .
+\]
+Each $E_\lambda$ is nonempty and connected.
+\end{prop}
+\begin{proof}
+Construct two sections of $\X\to B$. At a vertex take the
+least representative at least $\lambda$, respectively strictly
+greater than $\lambda$. For a cube choose that starting point
+$z$ and the unique final point in $[z,z+a_h M_S)$ in the
+prescribed residue class. This gives the whole lifted cube.
+Lower faces preserve the chosen start. The new start of an
+upper face is the least point of its sublattice at least $z$,
+which makes exactly the same choice for the original cut.
+These are therefore cellular sections.
+
+Their images coincide on $E_\lambda$ and have distinct lifts
+over every other open cell. Their union $P_\lambda$ is the
+double $B\cup_{E_\lambda}B$. The subcomplex $E_\lambda$ is
+nonempty, as a residue other than the class of $\lambda$ exists
+already at height zero. Collapsing the strict section shows
+$P_\lambda\simeq B/E_\lambda\simeq\Sigma E_\lambda$, using the
+contractibility of $B$ twice.
+
+On reduced chains a lift of the relative complex of this
+collapse is given by the first section minus the second.
+The result on a cube outside $E_\lambda$ is precisely
+$d(\lambda,h,S,n)$ for the label $n$ read from the first
+section. As $y$ varies over the residues in this starting
+class, every such $n$ occurs once. Hence the inclusions
+$P_\lambda\to\X$ give the direct summands $H_*(D_\lambda)$
+on reduced homology. In particular $H_1(P_\lambda)=0$ by simple
+connectivity of $\X$, so $E_\lambda$ is connected and $P_\lambda$
+is simply connected.
+
+Wedge the inclusions, moving their basepoints by paths using
+homotopy extension. This gives a homology equivalence by
+\eqref{e:diff} and its quasi-isomorphism assertion. Both spaces
+are simply connected CW complexes, so it is a homotopy equivalence.
+\end{proof}
+
+\subsection*{The integral basis}
+
+For the next splitting we need a simultaneous basis. For $M\ge1$ write
+$C_M=\frac1M\Z/\Z$. On the free abelian group on $\Q/\Z$ put
+\[
+                T_k[\theta]=\sum_{kx=\theta}[x].
+\]
+
+\begin{lem}[Anderson's basis]\label{l:anderson}
+There are sets $\A_d\subset\Q/\Z$ of elements of exact order $d$
+such that
+\[
+        T_k[\theta],\qquad dk\mid M,\quad\theta\in\A_d ,
+\]
+form a basis of $\Z[C_M]$ simultaneously for all $M$. Their
+multiplicities are
+\begin{equation}\label{e:mult}
+        \mu(d)=|\A_d|=\prod_{p^j\parallel d}
+                    \big(\varphi(p^j)-\varphi(p^{j-1})\big).
+\end{equation}
+In particular $\mu(1)=1$, $\A_1=\{0\}$.
+\end{lem}
+
+\begin{proof}
+See Anderson's appendix to Ouyang \cite[Appendix A.2.1,
+Theorem 1(2)]{anderson}. We give a choice adapted to exact orders.
+On the units modulo $p^j$, extend a basis pulled back from level
+$j-1$ by taking one point indicator for every child except one
+in each reduction fiber. At level zero the set is a singleton.
+This gives an integral basis since the sum of the indicators in
+each fiber is the pulled-back point indicator. For each $d$, take
+the product of the \emph{new} point choices at its prime powers
+using the Chinese remainder theorem. A unit $c\bmod d$ denotes
+the point $c/d$ of order $d$. These are our $\A_d$.
+
+For $e=dk$ the restriction of $T_k[c/d]$ to exact order $e$
+is precisely the pullback of the unit indicator along reduction
+modulo $d$. The above construction, tensored over the primes of
+$e$, makes these restrictions for $d\mid e$ a basis on that
+order. All other terms have order properly dividing $e$.
+Triangularity proves the statement.
+\end{proof}
+
+
+\section{A splitting by maps of spaces}\label{s:split}
+
+Give $\R^r$ its unit cubical grid. For $t\in\Z^\pr$ and $d\mid N$
+write $\delta=v(d)$. All inequalities between vectors are
+coordinatewise. Define the following full subcomplexes by their
+vertex tests on $h\in\Z^r$.
+\[
+ \begin{array}{c|l}
+   \LL & Vh\not\ge t+\delta\\
+   \U  & Vh\not\le t\\
+   J(t,d)=\LL\cap\U & Vh\not\ge t+\delta,\quad Vh\not\le t .
+ \end{array}
+\]
+Thus one row is too low and one too high. They can be the same row.
+Set $\Qb(t,d)=\R^r/(\LL\cup\U)$ with the collapsed union as basepoint.
+The surviving open cubes $[h,S]$, with bottom $h$ and top
+$h+\one_S$, are exactly those with
+\begin{equation}\label{e:span}
+                  Vh\le t,\qquad V(h+\one_S)\ge t+\delta.
+\end{equation}
+In particular $\delta\le v(M_S)$ for any such cube.
+
+\begin{thm}\label{t:split}
+For every list of valuation rank at least two there is a homotopy
+equivalence
+\begin{equation}\label{e:split}
+ \X(\bb)\ \simeq\
+ \bigvee_{\substack{\lambda\in R,\ d\mid N\\
+                     \theta\in\A_d,\ t\in\Z^\pr}}
+                  \Qb(t,d),\qquad
+             \Qb(t,d)\simeq \Sigma^2 J(t,d).
+\end{equation}
+Contractible terms can be omitted. Translating $t$ by $V\Z^r$
+preserves the type. Only finitely many such cosets have surviving
+cubes for each $d$.
+\end{thm}
+
+\begin{proof}
+The lower ideal $\LL$ and the upper ideal $\U$ are both contractible.
+Indeed any compact set in the former can be contracted to a
+common sufficiently low integer point by straight interpolation,
+and likewise upward for the latter. The full cubical realizations
+retain the order-ideal property by rounding up or down. Also
+$J(t,d)$ is nonempty. Two nonproportional rows
+of $V$ admit an integer direction which one reads positively
+and the other negatively. Take a large multiple. Thus $\LL\cup\U$
+is a homotopy pushout of two contractible spaces over $J$,
+and taking the cofiber in $\R^r$ proves the second equivalence.
+By \eqref{e:span}, $t-Vh$ ranges in a finite box, giving finiteness.
+
+\medskip
+\noindent\textbf{Maps out of one double.}
+Fix $\lambda$, $d$, $\theta$, $t$ as in \eqref{e:split}.
+We construct a based map
+\[
+              f_{d,\theta,t}\colon B/E_\lambda\longrightarrow\Qb(t,d).
+\]
+Put $c=\prod_{p\in\pr}p^{t_p+\delta_p}$.
+On a cube in $B$ given by $h,S,y$, first require
+\eqref{e:span} and then require
+\begin{equation}\label{e:cut}
+                  (y-\lambda)/c=\theta\pmod{\Z}.
+\end{equation}
+If both tests hold, project the cube in its given coordinates
+to $[h,S]$ in the quotient. Otherwise send it to the basepoint.
+
+The congruence is well defined since $a_h M_S/c$ is an integer.
+Moreover it implies $y-\lambda\in(c/d)\Z\subseteq a_h\Z$,
+so cubes of $E_\lambda$ are indeed collapsed. A collapsed
+grid cube has only collapsed grid faces. For a surviving lower
+face the possible change of $y$ is a multiple of $c$ because
+$a_h M_{S-i}/c$ is an integer. For a surviving upper face the
+residue $y$ is unchanged, and $V(h+e_i)\le t$ gives
+\[
+                   y-\lambda\in (c/d)\Z
+                                  \ \subseteq\ a_h b_i\Z
+\]
+whenever \eqref{e:cut} holds. This proves the gluing.
+On each closed cube only finitely many maps are nonconstant,
+by the bounds for $t$ in \eqref{e:span}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.75cm,font=\small]
+ \draw[ink,-{Stealth}] (-.6,0)--(12,0);
+ \foreach \i in {0,...,11}{\draw[ink] (\i,.09)--(\i,-.09);}
+ \foreach \i in {2,6,10}{
+   \fill[sea] (\i,0) circle (2.4pt);
+   \draw[sea,densely dotted] (\i,0)--(\i,1.1);}
+ \draw[rust,very thick] (0,.34)--(2,.34);
+ \draw[rust,fill=rust] (0,.34) circle(2pt);
+ \draw[rust,fill=white] (2,.34) circle(2pt);
+ \node[below] at (0,-.1) {$z$};
+ \node[below] at (2,-.1) {$z'$};
+ \node[below] at (6,-.1) {$z'+4a_h$};
+ \node[below] at (10,-.1) {$y$};
+ \node[sea] at (6,1.4) {possible cuts $\lambda$ on a surviving upper face};
+\end{tikzpicture}
+\caption{For $b_i=4$ and $n=10$ the starting point moves by
+two steps. Every admissible cut lies on the coarser lattice.}
+\end{figure}
+
+
+\noindent\textbf{What a consecutive difference sees.}
+Combine these maps on reduced cellular chains by taking their
+direct sum. Fix $h,S$ and write the surviving cells of
+$B/E_\lambda$ there as
+$y=\lambda+a_h n\bmod a_h M_S\Z$, $0\le n<M_S$.
+For a surviving grid cube let $k=a_h M_S/c$.
+As $t$ varies under \eqref{e:span}, $k$ runs once over
+$\{k:dk\mid M_S\}$. The resulting matrix, with columns
+$n$ and rows $(d,\theta,k)$, is
+\begin{equation}\label{e:matrix}
+                     \one_{\{k(n/M_S)=\theta\bmod\Z\}} .
+\end{equation}
+These are exactly the rows of Lemma~\ref{l:anderson}. Thus
+we have an isomorphism of chain complexes
+\[
+          \widetilde C_*(B/E_\lambda;\Z)\ \xrightarrow{\ \sim\ }\
+                  \bigoplus_{d,\theta,t}\widetilde C_*(\Qb(t,d);\Z).
+\]
+
+\noindent\textbf{Using the suspension we already have.}
+Choose a based homotopy equivalence
+$\Sigma E_\lambda\to B/E_\lambda$ from
+Proposition~\ref{p:double}. Precompose each $f_{d,\theta,t}$
+with it. Choose disjoint closed subintervals of the suspension
+parameter, one for each index, and on each use the corresponding
+map rescaled to that interval. Send the remaining points to
+the basepoint. On the suspension of a closed cell of $E_\lambda$
+only finitely many maps are active, because its image under
+the equivalence is compact and lies in a finite subcomplex.
+Thus this is continuous also at accumulation points, by the
+CW weak topology. Each projection to one summand induces
+the prescribed homology map, since pinching to one interval
+is homotopic to the identity. We have an integral homology
+equivalence onto the wedge. Both spaces are simply connected.
+Apply Whitehead and then Proposition~\ref{p:double} over all
+$\lambda$ to obtain \eqref{e:split}.
+\end{proof}
+
+\paragraph{What this proves about products.}
+Every universal cover in the theorem is a double suspension up
+to homotopy, so its positive-degree cup products vanish over
+every coefficient ring. The Steenrod squares in Section~1 are
+one way to see the difference from a wedge of spheres.
+
+\begin{cor}\label{c:smash}
+If two lists $\bb,\bb'$ have disjoint prime supports and each has
+valuation rank at least two, then
+\[
+                \X(\bb,\bb')\simeq \X(\bb)\wedge\X(\bb').
+\]
+Appending just a single fresh radix gives Theorem~\ref{t:fresh}.
+\end{cor}
+\begin{proof}
+The grid quotient for the union is the smash product of the
+two grid quotients. Indeed, condition \eqref{e:span} must hold
+on each factor, so the collapsed part of the product is the union
+of the products with either collapsed subcomplex. Use CW products
+and quotients here. The divisor splits uniquely and $\mu$ is
+multiplicative. Each list already supplies countably many copies
+of every summand. Distribute the smash over wedges.
+
+In one fresh direction the quotient of the line collapses
+the union of a left and a right ray to one basepoint. This
+gives a point or a circle. A circle occurs for $t=0,d=1$
+in that factor. Thus we obtain a countable wedge of suspensions.
+No rank-one instance of Theorem~\ref{t:split} is needed.
+\end{proof}
+
+
+\section{Choosing the space before the numbers}\label{s:choose}
+
+\begin{proof}[Proof of Theorem~\ref{t:univ}]
+Choose $r$ as in the statement and give $L$ ground set $[r]$.
+For each facet $\sigma$ let $F=[r]\setminus\sigma$ and collect
+these complements in $\mathcal F$. Allocate distinct odd primes
+by the following rule.
+\begin{itemize}
+ \item $p_i$ for each position $i$,
+ \item $q_F$ for each $F\in\mathcal F$,
+ \item $p_*$ shared by all positions.
+\end{itemize}
+Use
+\begin{equation}\label{e:recipe}
+ b_i=p_i p_*\!\!\prod_{\substack{F\in\mathcal F\\i\in F}}\!\!q_F,
+ \qquad d=p_*\prod_{F\in\mathcal F}q_F,\qquad
+ t=-\sum_{F\in\mathcal F}e_{q_F}.
+\end{equation}
+Here $e_p$ is the unit vector of the prime row $p$.
+The private primes give independence, and $\mu(d)>0$.
+We will prove
+\begin{equation}\label{e:J}
+                     J(t,d)\simeq S^{r-2}\vee\Sigma|L|.
+\end{equation}
+
+Consider a grid vertex $h$ with negative support
+$D(h)=\{i:h_i<0\}$. A vertex with both signs lies in $J$ by
+the private rows. A nonnegative nonzero vertex is excluded by
+$Vh\ge t+\delta=e_{p_*}$. A nonpositive vertex is included
+precisely if some $F$ misses $D(h)$, equivalently $D(h)\in L$.
+This includes zero. Coordinatewise clamping to $[-1,1]$
+gives a deformation retraction. During interpolation a coordinate
+outside this interval retains its sign and absolute value at
+least one, so all traversed cubes have the same vertex tests.
+
+In the clamped model write $x^+,x^-$ for the positive and negative
+parts of $x$, both nonnegative. One subcomplex is
+\[
+       A=\{x:\|x^+\|_\infty=\|x^-\|_\infty=1\}.
+\]
+It is a sphere of dimension $r-2$. Normalize each part separately
+to have sum one. The difference is then the boundary of an
+$\ell^1$ ball in the hyperplane $\sum x_i=0$, and normalizing
+back by maxima is the inverse. The other subcomplex $B$ consists
+of the cone
+\[
+       \{x:x^+=0,\ \supp x^-\in L\}
+\]
+together with the cubes where $\|x^-\|_\infty=1$ and
+$\supp x^-\in L$, allowing a positive part. It contracts by
+first removing the positive part and then the negative part.
+These two subcomplexes exhaust the clamped model. Indeed any
+cube without a fixed $+1$ has a nonpositive vertex with the
+largest negative support of that cube. A cube allowing positive
+coordinates must have a fixed $-1$ or it has a forbidden
+nonnegative nonzero vertex.
+
+Their intersection, after the same normalizations as for $A$,
+is the space of pairs
+\[
+           (\sigma,\tau)\in |L|\times|\Delta^{r-1}|,
+                     \qquad \supp\sigma\cap\supp\tau=\varnothing .
+\]
+The projection to $|L|$ is a homotopy equivalence. For clarity,
+use the face poset of the products of simplices on nonempty
+disjoint supports $(D,P)$, $D\in L$. Over the upper interval
+$D\supseteq D_0$ the order map $(D,P)\mapsto(D_0,P)$ is
+pointwise below the identity and its values have common upper
+bound $(D_0,[r]\setminus D_0)$. This proves contractibility of
+the upper fibers, giving the equivalence by the poset fiber
+lemma. Since $\dim L\le r-3$, the map into $A$ is nullhomotopic.
+The pushout over the intersection is a homotopy pushout, proving
+\eqref{e:J}. Theorem~\ref{t:split} now gives the required wedge,
+with infinitely many copies already from $\lambda$. Use
+Theorem~\ref{t:fresh} for the final assertion.
+\end{proof}
+
+\paragraph{An example in six directions.}
+Use the ten facets of the projective plane, numbered from zero,
+\[
+ \mathtt{012,\ 013,\ 024,\ 035,\ 045,\ 125,\ 134,\ 145,\ 234,\ 235}.
+\]
+In \eqref{e:J} this gives $S^4\vee\Sigma\mathbb{RP}^2$.
+There is already a summand $\Sigma^3\mathbb{RP}^2$ in six
+directions. After adding the prime two, the resulting seven directions
+give a wedge summand $\Sigma^4\mathbb{RP}^2$, the Moore space
+with a bottom five-cell and an attaching map of degree two.
+The number of digits can be large. The proof works entirely
+with their prime incidences.
+
+\section{A tree whose branches are telescopes}\label{s:tree}
+
+The following second proof of Theorem~\ref{t:fresh} makes
+visible the operation of suspension on the exchange cubes.
+It uses no basis of a distribution group.
+
+\begin{proof}
+Let $R'=\Z[1/(Na)]$. At each integer level $m$ consider the
+cosets
+\[
+                  C\in R'/a^m R .
+\]
+A vertex $C$ has $a$ children, the cosets at level $m+1$
+contained in it, since $R/aR\cong\Z/a$. Every pair of vertices
+has a common ancestor by clearing powers of $a$. The resulting
+graph is a tree $T$.
+
+\smallskip
+\noindent\textbf{Spaces over the tree.}
+At integral last height $m$ the horizontal subcomplex of the
+new cover splits into copies of $\X(\bb)$, one for each $C$.
+Indeed for a representative $c$ of $C$, use
+$z\mapsto c+a^m z$ on the first coordinate, keeping the old
+height $h$. This identifies every horizontal cube.
+
+Between $C$ and a child $C'$ we have a mapping cylinder. Its
+bottom is the entire copy at $C$. To see this, put a new
+digit first in a vertical edge from $(x,h,m)$, $x\in C$.
+There is exactly one $0\le j<a$ with
+\[
+                 x+a^m a_h j\in C',
+\]
+because $a_h$ is a unit modulo $a$ in $R$. For a horizontal
+cube of label $n$ the unique prism over it going to $C'$ has
+label $n+M_S l$ for the unique $0\le l<a$ with
+$n+M_S l\equiv j\bmod a$. Here $M_S$ is also a unit.
+Its horizontal side faces are the unique corresponding prisms
+over their bottom faces, by the cube identities and the fact
+that all vertices of its top lie in $C'$. Thus the top defines
+a cellular map from the parent copy to the child. These
+cylinders with their vertex spaces give the whole new cover.
+
+\smallskip
+\noindent\textbf{Only one child can inherit a difference.}
+Index the summands $D_z$ of Section~\ref{s:cut} in this copy by
+the actual first coordinate $x=c+a^m z$. On the two lifts in
+\eqref{e:diff} the starting points are $x$ and $x+a^m a_h$.
+If $j>0$, the two prism labels differ by one, the second being
+the first minus one. Their top cubes agree, since their
+starts agree and division by $a$ gives the same quotient.
+If $j=0$, the second label is the first minus one cyclically
+modulo $aM_S$. The tops form the very same kind of consecutive
+difference at $x$ in the child. Thus the top map sends the
+summand at $x$ to zero unless $x\in C'$, and in this last case
+it keeps the index $x$. This is a chain computation on the
+subcomplex computing all reduced homology.
+
+\smallskip
+\noindent\textbf{Choosing the paths.}
+Select one outgoing edge from every vertex so that on every
+infinite selected path the nested cosets have empty intersection
+in $R'$. Here is a deterministic choice. Enumerate the countable
+set $R'$ once, and at each vertex select a child avoiding the
+first point of its coset in this enumeration. The minimum
+index strictly increases on every such path. Each component of
+the selected edges is a directed ray or a doubly infinite path.
+Its space is a mapping telescope. Every finite subpath retracts
+to its last copy. A homology class there involves only finitely
+many $x$ in the difference complex. The chosen path eventually
+loses all of them. Hence the telescope has zero reduced homology.
+It is simply connected by the same finite-subpath argument.
+Thus every one of these subspaces is contractible.
+
+\smallskip
+\noindent\textbf{The unselected edges.}
+Collapse each selected component with its space to a point.
+This is a homotopy equivalence by the CW gluing lemma, since
+their disjoint union is a subcomplex and each component is
+contractible. Each unselected cylinder becomes an unreduced
+suspension of $\X(\bb)$ between its two new endpoints. Choose
+a basepoint segment in each. Together they form a tree,
+the result of contracting the selected subtrees of $T$.
+Collapsing it gives a wedge of reduced suspensions. There are
+countably infinitely many unselected edges, as $a\ge2$.
+This proves \eqref{e:fresh}.
+\end{proof}
+
+
+\section{An integer check in six directions}
+
+The companion \texttt{check\_suspension.py} uses the first
+seventeen odd primes, in the order of the private primes,
+the ten complements in the order above and the common prime.
+The clamped grid for the projective plane has cell counts and
+integral boundary ranks
+\[
+\begin{array}{c|rrrrrr}
+ \text{degree}&0&1&2&3&4&5\\ \hline
+ \text{cells}&634&2346&3435&2420&765&66\\
+ \operatorname{rank}\partial&0&633&1713&1722&698&66 .
+\end{array}
+\]
+After integral unit pivots the third boundary has one remaining
+column with twelve entries of absolute value two. Its gcd gives
+the $\Z/2$ in $H_2(J)$, as the image of the second boundary is
+free. The fourth homology of $J$ is infinite cyclic. Thus this direct
+test sees both pieces of \eqref{e:J}. No digit table of size
+$\prod b_i$ is needed.
+
+The same script checks the integral basis matrices at 105
+levels, both surviving face formulas, the equality of the
+two section rules on sublattices and the behavior of pairs of
+prism labels in the second proof. None of the existence
+arguments depend on enumeration.
+
+\subsection*{A boundary between two questions}
+
+Pairwise coprime lists of length $r\ge2$ give wedges of
+$r$-spheres by \cite[Theorem 5.1]{exchange}. Lists with gcd
+one and independent valuation vectors already support the
+operations above. The difference is whether primes can
+be shared by proper subsets of the positions.
+
+The double suspension result leaves an unstable question.
+Can every such cover be written as a triple suspension up to
+a wedge of two-spheres? For instance, can a nonzero cup
+product on one of the $J(t,d)$ be detected by a stable
+operation after two suspensions? Corollary~\ref{c:tors}
+also leaves a small target. How early can arbitrary torsion occur in the
+homology of the cover, and how early in its homotopy?
+
+\begin{thebibliography}{9}
+\bibitem{exchange}
+J. Gray and OpenAI Codex,
+\emph{Who Taught the Digits to Count?}, December 2026,
+\href{https://github.com/Jason1649/Math/blob/9b6148fc64342995bf0056e5dfe31c765dbecc12/research/tensor-galois/stupid-questions/Exchange.tex#L73}{the group}
+and \href{https://github.com/Jason1649/Math/blob/9b6148fc64342995bf0056e5dfe31c765dbecc12/research/tensor-galois/stupid-questions/Exchange.tex#L409}{the difference complex}.
+\bibitem{anderson}
+G. W. Anderson, \emph{A resolution of the universal ordinary
+distribution}, Appendix A to Y. Ouyang, \emph{Group cohomology
+of the universal ordinary distribution},
+\href{https://arxiv.org/abs/math/9911032}{arXiv:math/9911032}.
+\end{thebibliography}
+\end{document}

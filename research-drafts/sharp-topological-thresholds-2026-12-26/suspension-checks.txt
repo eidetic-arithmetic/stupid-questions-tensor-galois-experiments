@@ -1,0 +1,8 @@
+105 integral basis matrices, 906842 surviving grid face tests
+800640 section and cut checks
+690944 prism label pairs
+projective plane radices [47416461501, 31724087305, 22765932427, 26360737579, 25986763049, 29950392379]
+d = 229747470880897477 multiplicity = 120741354474925275
+clamped J cells [634, 2346, 3435, 2420, 765, 66, 0]
+boundary ranks [633, 1713, 1722, 698, 66, 0]
+ordinary Betti [1, 0, 0, 0, 1, 0, 0] torsion orders by degree [[], [], [2], [], [], []]

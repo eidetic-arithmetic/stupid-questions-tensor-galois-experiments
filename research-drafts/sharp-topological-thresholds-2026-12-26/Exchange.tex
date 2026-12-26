@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Who Taught the Digits to Count?},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\St}{\mathfrak S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\G}{\Gamma}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\F}{\mathsf F}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Who Taught the Digits to Count?\\[2pt]
+\large Mixed radix exchanges with values in an arbitrary group}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Give each digit of each alphabet an element of an arbitrary group.
+Require that exchanging two adjacent digits of different species
+preserve their ordered product. If some two radices have no equal
+positive powers, every digit step is one common translation.
+This holds without coprimality. The universal group is
+$\Z[1/N]\rtimes\Z^r$. If all radices are powers of one base $b$,
+chosen with relatively prime exponents, the answer changes to
+a free group on $b$ letters times $\Z^{r-1}$. We recover the
+alphabet symmetries and all positive real place-value readings.
+For pairwise coprime radices we also compute the universal cover
+of the exchange complex, including its first nonzero higher
+homotopy group as a module over the fundamental group.
+\end{abstract}
+
+\section{Forget that a digit is a number}
+
+One of the questions in \cite[\S\S5,19]{sq} was whether
+the collisions of digits could invent place value. A positive
+answer for two coprime bases used an equation in real numbers
+and compared neighboring integers. Try a more severe experiment.
+Forget addition, order and scale. Let each letter do something
+reversible. Ask only that the composite action survive an exchange.
+
+Let $\bb=(b_1,\ldots,b_r)$, $r\ge1$, $b_i\ge2$, $N=\prod b_i$.
+There is one letter $x_{i,a}$ for $0\le a<b_i$. Even equal
+radices at different positions in the list give distinct species.
+Allow the exchanges
+\begin{equation}\label{e:swap}
+   x_{i,a}\,x_{j,c}=x_{j,d}\,x_{i,e},
+   \qquad a+b_i c=d+b_j e,\qquad i\ne j .
+\end{equation}
+Write $M(\bb)$ for the presented monoid and $\G(\bb)$ for the
+group with the same generators and relations. The low place
+is written first. The monoid is the one-vertex higher-rank graph
+of Li and Yang \cite[Example 4.4, equation (6)]{ly}. For the
+Yang--Baxter identity see Simon \cite[Theorem 4.3]{simon}.
+A choice of elements in any group satisfying \eqref{e:swap} is
+exactly a homomorphism from $\G(\bb)$.
+
+\begin{thm}\label{t:group}
+Exactly one of the following cases occurs.
+\begin{enumerate}
+\item Some two radices are multiplicatively independent, meaning
+that no positive power of one is a positive power of the other.
+Then
+\[
+       \G(\bb)\ \cong\ \Z[1/N]\rtimes\Z^r,\qquad
+    (z,h)(z',h')=(z+B(h)z',h+h'),\quad B(h)=\prod_i b_i^{h_i}.
+\]
+The letter $x_{i,a}$ maps to $(a,e_i)$, with $e_i$ the $i$th
+unit vector. In particular the monoid embeds. In \emph{any}
+solution there are commuting $u_i$ and an element $t$ such that
+\begin{equation}\label{e:affine}
+        x_{i,a}=t^a u_i,\qquad u_i t u_i^{-1}=t^{b_i}.
+\end{equation}
+These conditions also suffice.
+\item There are $b\ge2$ and $k_i\ge1$ with
+$b_i=b^{k_i}$ and $\gcd_i k_i=1$. Write $k\cdot h=\sum k_i h_i$.
+Choose $v\in\Z^r$ with $k\cdot v=1$. Then
+\[
+                 \G(\bb)\cong \F_b\times\ker k ,
+\]
+where $\F_b$ is free on $y_0,\ldots,y_{b-1}$. The letter
+$x_{i,a}$ maps to the word of length $k_i$ spelling $a$ in these
+letters, including high zeros, together with $e_i-k_i v$.
+Again the monoid embeds.
+\end{enumerate}
+\end{thm}
+
+The second case includes the one-species problem. The alternatives
+follow by taking prime valuation vectors. If they span a line
+over $\Q$, they are positive integral multiples of the same
+primitive vector. Absorb the gcd of the multipliers into the
+base. Full independence of all $r$ vectors is unnecessary in
+the first case. For instance $12,18,216$ have a multiplicative
+relation and all three share prime factors. They still force
+a single translation.
+
+\section{A common increment without commutation}\label{s:crt}
+
+Work in the presented group. Put $u_i=x_{i,0}$. They commute
+by the exchange of two zeros. A species word $w$ has place
+product $P(w)$ and zero word $U_w=\prod_{i\in w}u_i$ with
+multiplicities. For $0\le n<P(w)$ let $X_w(n)$ be the word of
+digits for $n$ in that order. Exchanging adjacent species
+preserves $n$, and the digits in a given order are unique.
+Hence $X_w(n)$ depends only on the multiplicities and $n$.
+In the monoid these are complete invariants, since the
+relations preserve both and one can sort by adjacent exchanges.
+
+The element
+\[
+                        F(n)=X_w(n) U_w^{-1}
+\]
+is independent even of the multiplicities, provided $P(w)>n$.
+Pad any two words with high zero digits to common multiplicities.
+The added letters cancel on the right, and sorting proves equality.
+Thus $F(0)=1$ and for $P=P(w)$ we have
+\begin{equation}\label{e:fund}
+         F(a+Pn)=F(a) U_w F(n) U_w^{-1},\qquad 0\le a<P .
+\end{equation}
+
+\begin{lem}\label{l:step}
+If two radices $p,q$ are multiplicatively independent then
+$D(n)=F(n)F(n-1)^{-1}$ is independent of $n\ge1$.
+\end{lem}
+\begin{proof}
+There are two exact rules. On a nonzero residue class modulo
+$p^j$ the function $D$ is constant, by cancellation of the
+high part in \eqref{e:fund}. At a wrap one has instead
+\begin{equation}\label{e:wrap}
+      D(p^j n)=u_p^j D(n)u_p^{-j} F(p^j-1)^{-1},
+\end{equation}
+where $u_p$ is the zero letter of the chosen species. The right
+side is a bijective function of $D(n)$ for fixed $j$. Both rules
+hold with $q$ as well.
+
+For every prime $\ell$ dividing $pq$ write
+$A_\ell=v_\ell(p)$, $C_\ell=v_\ell(q)$ and form the ratios
+$A_\ell/C_\ell$, allowing $+\infty$. Let $I$ be the set attaining
+the minimum $\rho$, and $J$ the set attaining the maximum.
+They are disjoint. For a possibly composite $p$ write
+$\nu_p(n)=\max\{j:p^j\mid n\}$. We claim that for fixed $n$,
+\begin{equation}\label{e:claim}
+       n'\equiv n\pmod{\prod_{\ell\in I}
+                  \ell^{A_\ell(\nu_p(n)+1)}}
+               \quad\Longrightarrow\quad D(n')=D(n)
+                \qquad(n'\ge1).
+\end{equation}
+The modulus can be one.
+
+For a large integer $K$, take the class of $p^K n$ modulo
+$p^{K+\nu_p(n)+1}$, and the class of $p^K n'$ modulo
+$q^{\nu_q(p^K n')+1}$. Both are nonzero classes. They meet.
+Indeed the exponent of $\ell$ in the gcd of the moduli is at most
+$A_\ell(K+\nu_p(n)+1)$, enough at the primes in $I$ by
+\eqref{e:claim}'s congruence. At any other prime it is at most
+$K A_\ell$ for sufficiently large $K$. This follows from
+\[
+         \nu_q(p^K n')\le K\rho+O_{n',p,q}(1)
+\]
+by using a prime attaining the minimum, and
+$C_\ell\rho<A_\ell$ outside $I$. Hence at every prime the
+residues agree modulo the gcd. Use the Chinese remainder theorem
+and the nonzero-residue rule to obtain $D(p^K n)=D(p^K n')$.
+Cancel the same bijection in \eqref{e:wrap}. This proves the claim.
+
+Interchanging $p,q$ gives the corresponding assertion supported
+on $J$. For arbitrary $n,n'$ choose a positive integer agreeing
+with $n$ in the first congruence and $n'$ in the interchanged
+one. The two moduli are coprime. Apply the two assertions to
+this integer to conclude.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.85cm,font=\small]
+ \draw[ink!30,step=1] (0,0) grid (3.3,2.6);
+ \draw[ink,-{Stealth}] (0,0)--(3.8,0) node[right] {$v_2$};
+ \draw[ink,-{Stealth}] (0,0)--(0,2.85) node[above] {$v_3$};
+ \draw[sea,line width=1.45pt,-{Stealth}] (0,0)--(2,1)
+       node[anchor=north west] {$12$};
+ \draw[rust,line width=1.45pt,-{Stealth}] (0,0)--(1,2)
+       node[anchor=south west] {$18$};
+ \node[anchor=west,text width=6.8cm,align=left] at (4.8,1.4)
+  {Scaling by powers of $12$ leaves only the constraint
+  at $3$. Scaling by powers of $18$ leaves only the
+  constraint at $2$.};
+\end{tikzpicture}
+\caption{The two original moduli have the same prime support.
+Their extreme valuation ratios separate the increments.}
+\end{figure}
+
+Put $t=D(1)$. Now $F(n)=t^n$. Applying \eqref{e:fund} to
+each single species and setting $a=0,n=1$ proves
+\eqref{e:affine}. Conversely \eqref{e:affine} gives the exchanges
+by multiplication. For completeness the indicated semidirect
+product has no missing relations. For $h\in\N^r$ write
+$U^h=\prod u_i^{h_i}$ and set
+\[
+        T(m/B(h))=(U^h)^{-1}t^m U^h .
+\]
+Taking a common coordinatewise larger denominator proves that
+this definition is well defined and additive in the argument.
+Conjugation by $u_i$ multiplies that argument by $b_i$. Thus
+$(z,h)\mapsto T(z)U^h$ inverts the map in Theorem~\ref{t:group}.
+The monoid invariants are visibly retained.
+
+\section{When the translation does not follow}\label{s:free}
+
+Suppose $b_i=b^{k_i}$ as in the second alternative. If two
+nonnegative multiplicity vectors give the same $k$-sum, their
+zero words act identically on all $F(n)$ by \eqref{e:fund}
+at $a=0$. Thus $U^h$ is central for $k\cdot h=0$, by writing
+$h=h^+-h^-$ and using commutation with all the zero words.
+The $F(n)$ and zero words generate the group.
+
+Put $w=U^v$. Even if no one-digit base-$b$ alphabet was supplied,
+\begin{equation}\label{e:base}
+          F(a+bn)=F(a)w F(n)w^{-1},\qquad 0\le a<b.
+\end{equation}
+Indeed write $v=v^+-v^-$, $K=k\cdot v^-$. Evaluate
+$F(b^K(a+bn))$ using the zero word of $v^-$, and again with
+low part $b^K a$ using that of $v^+$. The two evaluations give
+\eqref{e:base} after conjugating back. This includes $K=0$
+using the empty word.
+
+Define $y_a=F(a)w$ for $a<b$. Iteration of \eqref{e:base}
+spells $F(n)w^j$ as the base-$b$ word for $n$ padded to length
+$j$, whenever $n<b^j$. It follows that the free group on
+the $y_a$, together with the
+commuting central copy $h\mapsto U^h$ of $\ker k$, maps onto
+$\G(\bb)$ by the prescription of Theorem~\ref{t:group}.
+Conversely the stated word-and-vector assignment respects all
+exchanges, as both sides spell the same integer in the same
+total length. In that model the image of $U^v$ is $(y_0,0)$,
+the image of $F(a)$ is $(y_a y_0^{-1},0)$ for $a<b$, and
+$U^h$ for $h\in\ker k$ maps to $(1,h)$. The two maps are
+inverse. The free word retains the integer and its total length
+$j$. The central coordinate plus $jv$ recovers the multiplicity
+vector. This finishes Theorem~\ref{t:group}.
+
+
+\section{What the unnumbered table determines}\label{s:read}
+
+\begin{cor}\label{c:read}
+Suppose $f_i$ are real functions on the alphabets, zero at the
+origins, and $\lambda_i>0$ satisfy
+\[
+      f_i(a)+\lambda_i f_j(c)=f_j(d)+\lambda_j f_i(e)
+                        \quad\text{in every exchange.}
+\]
+Assume at least one function is nonzero. In the first case
+of Theorem~\ref{t:group} the only answers are
+$f_i(a)=sa$, $\lambda_i=b_i$, $s\ne0$. In the second case
+choose any $\lambda>0$ and any nonzero function $h$ on
+$0,\ldots,b-1$ vanishing at zero. All answers are given by
+\[
+       \lambda_i=\lambda^{k_i},\qquad
+       f_i(a)=\sum_{\ell=0}^{k_i-1}\lambda^\ell h(a_\ell),
+                       \quad a=\sum_{\ell=0}^{k_i-1}b^\ell a_\ell .
+\]
+\end{cor}
+\begin{proof}
+Use the group of orientation-preserving affine maps of the real
+line, assigning $x_{i,a}$ the map $z\mapsto f_i(a)+\lambda_i z$.
+Every $F(n)$ is a translation. In the first case $t$ translates
+by some $s\ne0$, so conjugation in \eqref{e:affine} gives
+$\lambda_i s=b_i s$. In the second case every $U^h$ in the
+central subgroup is a pure dilation commuting with a nonzero
+translation, hence the identity. The image of $w$ is a dilation
+with some multiplier $\lambda>0$, and the image of $y_a$ is
+that dilation followed by translation by $h(a)$. Read the word
+of Theorem~\ref{t:group}. The converse follows by concatenation.
+\end{proof}
+
+Without chosen origins, in the first case $f_i(a)=sa+c_i$
+with $s\ne0$ whenever some $f_i$ is nonconstant. The constants
+satisfy $(1-b_j)c_i=(1-b_i)c_j$. This follows directly from
+the same affine representation. In particular the arithmetic
+progression of each real alphabet is recoverable from the
+table up to simultaneous reversal and normalization. The
+following answer uses no embedding into a line at all.
+
+\begin{thm}\label{t:auto}
+Write $m_d=\#\{i:b_i=d\}$. The abstract monoid remembers its
+alphabet partition. Its full automorphism group is
+\[
+       \Aut M(\bb)\cong
+          \begin{cases}
+             C_2\times\prod_d\St_{m_d},&\text{first case},\\
+             \St_b\times\prod_d\St_{m_d},&\text{second case}.
+          \end{cases}
+\]
+The first factor in the first case reverses every alphabet.
+In the second case one permutation acts on every underlying
+base-$b$ digit in every block.
+\end{thm}
+\begin{proof}
+The letters are exactly the indecomposable nonidentity elements,
+because word length is additive. Two letters come from the same
+species if and only if their product has just one factorization
+into two letters. This follows from the complete monoid
+invariants. After permuting equal-sized species it suffices to
+consider permutations within each alphabet.
+
+In the first case such a permutation $\pi$ extends to the group.
+It sends the common step $t=x_{i,a+1}x_{i,a}^{-1}$ to
+$t^{\pi_i(a+1)-\pi_i(a)}$ for every $i,a$. As $t$ has infinite
+order, all increments agree. A permutation of an interval with
+constant increment has step one or minus one. Both choices work.
+
+In the second case each alphabet is a set of words of some length
+$k_i$ on $b$ letters. For any attainable length $m$ the resulting
+permutation $P_m$ of length-$m$ words is independent of the
+chosen factorization into blocks. To see this, take two species words
+$A,B$ of weighted length $m$, possibly of different multiplicities,
+inducing permutations $U,V$. Use a fixed base-$b$ string of length
+$2m$ to write a word in order $AB$ and one in order $BA$.
+These two longer words have the same integer and the same
+multiplicities, hence are equal by Section~\\ref{s:crt}. This
+uses no swap of like species. Their images still have equal
+integers. Reading the two halves gives $U\\times V=V\\times U$
+on all strings of length $2m$, so $U=V$. It follows that
+$P_{m+n}=P_m\times P_n$.
+
+All sufficiently large lengths are attainable, since the $k_i$
+have gcd one. For example nonnegative sums represent every residue
+modulo $k_1$, after which one can add copies of $k_1$.
+A cut at any $0<h<m$ in a block can thus be made into a genuine
+block boundary by padding with long lengths $s,t$. Compare
+$P_s\times P_m\times P_t$ with $P_{s+h}\times P_{m-h+t}$.
+It follows that neither side of the cut in $P_m$ depends on
+input letters on the other side. Thus $P_m$ acts separately on
+every position. By varying the two long paddings, any chosen
+positions in any two block lengths can be made to occupy the
+same place in one longer word. Their permutations must agree.
+Conversely every such common digit permutation respects all
+exchanges. Both internal actions commute with the permutations
+of equal-sized species.
+\end{proof}
+
+\paragraph{Remembering the radices from the group alone.}
+In the affine case the derived subgroup is
+$g\Z[1/N]$, $g=\gcd_i(b_i-1)$, in the translation subgroup.
+Indeed these multiples come from the commutators with $u_i$
+and their quotient is abelian. Its isolator, the set of elements
+with some positive power in the derived subgroup, is exactly
+$\Z[1/N]$. Thus it is characteristic. Conjugation on its
+one-dimensional rationalization recovers the subgroup
+$\langle b_i\rangle\subset\Q_{>0}^\times$ intrinsically.
+For pairwise coprime radices the positive integers in this
+subgroup are exactly the products of the $b_i$ with nonnegative
+exponents. Thus if the promised list is pairwise coprime and
+has at least two members, even the abstract group recovers the
+list up to permutation.
+
+\section{Put a cube around every exchange}\label{s:cube}
+
+The exchange complex $X=X(\bb)$ has one vertex and an oriented
+cube $[S,n]$ for every subset $S\subseteq[r]$ and
+$0\le n<M_S=\prod_{i\in S}b_i$. Order the coordinates by
+increasing $i$. In direction $i\in S$ the lower and upper faces
+are
+\begin{equation}\label{e:faces}
+    [S-i,n\bmod M_{S-i}],\qquad [S-i,\lfloor n/b_i\rfloor].
+\end{equation}
+Here $S-i=S\setminus\{i\}$. Deleting two lower faces or two
+upper faces commutes, and deleting a low digit commutes with
+forgetting the high one. These are the cube identities. This is
+the topological realization in \cite[Definition 3.2]{kkqs}.
+The two links using just lower or just upper corners were
+studied in \cite{ends}. Now take the entire space.
+
+The squares give exactly \eqref{e:swap}. Thus $\pi_1 X=\G(\bb)$
+by the cellular presentation, also a direct instance of
+\cite[Theorem 5.4]{kpw}. We write $\Z\G$ for the group ring.
+
+\begin{thm}\label{t:cover}
+Suppose $r\ge2$ and the radices are pairwise coprime. Put
+$P=\prod_{i=1}^r (b_i-1)$. Then
+\[
+    \widetilde X\simeq \bigvee_{\G\times [P]} S^r,\qquad
+    \pi_r(X)\cong (\Z\G)^P
+       \quad\text{as a module over }\Z\G .
+\]
+In particular attaching $P$ cells of dimension $r+1$ to $X$
+suffices to make a classifying space for $\G$, and this number
+is minimal if only cells of that dimension are used.
+\end{thm}
+
+The calculation that makes the radices separate is a difference
+of \emph{neighboring} cube labels. The simpler complex left by
+this operation continues to work when the radices overlap.
+
+\begin{lem}\label{l:difference}
+In the affine case of Theorem~\ref{t:group} let $D$ be the
+complex of free left $\Z\G$ modules with bases $d_{S,n}$ indexed
+by the cubes of $X$. Use the alternating sum in the ordered
+coordinates of the maps
+\begin{equation}\label{e:small}
+ \partial_i d_{S,n}
+ =\one_{b_i\mid n}\, u_i d_{S-i,n/b_i}
+                    -d_{S-i,n\bmod M_{S-i}}.
+\end{equation}
+Then $H_j(D)\cong H_j(\widetilde X;\Z)$ as $\Z\G$ modules
+for all $j>0$, and $H_0(D)=0$.
+\end{lem}
+\begin{proof}
+Lift each cube at its initial vertex. In the cellular chains
+$C$ of the universal cover the corresponding differential is
+\[
+ \partial_i e_{S,n}=t^{n\bmod b_i}u_i e_{S-i,\lfloor n/b_i\rfloor}
+                           -e_{S-i,n\bmod M_{S-i}} .
+\]
+Send
+\begin{equation}\label{e:diff}
+              d_{S,n}\longmapsto
+                      e_{S,n}-t e_{S,n-1\bmod M_S}.
+\end{equation}
+For the upper faces consecutive contributions cancel unless
+$b_i\mid n$. Then $t^{b_i}u_i=u_i t$ gives the difference at
+$n/b_i$. The lower faces give the cyclic difference directly.
+This includes the empty face, on which the map uses $1-t$.
+The map is injective. Vanishing around a cycle of $M_S$ labels
+would require a finite group ring coefficient invariant under
+right multiplication by $t^{M_S}$, impossible for a nonzero
+coefficient since $t$ has infinite order. This also proves
+that \eqref{e:small} squares to zero.
+
+In the cokernel each $e_{S,n}$ becomes $t^n e_{S,0}$ with the
+one relation $t^{M_S}e_{S,0}=e_{S,0}$. Thus the summand is a
+permutation module on the cosets $\G/\langle t^{M_S}\rangle$.
+There is a useful geometric description of its underlying
+cubical complex $B$. At height $h\in\Z^r$ put one vertex for
+each residue $z\in\Z[1/N]/B(h)\Z$. At height $h$ a cube
+in the directions $S$ has a residue modulo
+$B(h+\one_S)\Z$, where $\one_S$ is the indicator vector of $S$.
+Its faces keep this residue, reducing it when necessary. These
+are exactly the cosets and their boundary maps. For example
+the upper face at $i$ has height $h+e_i$, corresponding to
+right multiplication by $u_i$.
+
+The space $B$ is contractible. Order its vertices by increasing
+coordinatewise height with compatibility of residues under
+reduction. Below a fixed vertex there is a unique vertex at
+each lower height. The cubical interval between comparable
+vertices is therefore an ordinary rectangular grid. Every finite
+collection of vertices has a common lower vertex, since lowering
+all coordinates sufficiently clears the denominators of all
+differences of representatives in the required residue relation.
+A finite set of cubes lies in the union of the intervals from
+this common lower vertex to their upper corners. Contract each
+grid linearly in height toward the common lower vertex. These
+contractions agree on overlaps. The entire lower interval of
+any common vertex is unique. The same holds for a common face
+by using its upper corner. Thus every map from a sphere into
+$B$ contracts, and the CW criterion gives the claim.
+
+Consequently $C\to C_*(B)$ is an isomorphism in homology in
+degree zero and the cokernel has no positive homology. The long
+exact sequence proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cover}]
+By the Chinese remainder theorem, a label is a tuple of
+residues, one for each $i\in S$. Filter $D$ increasingly by
+the number of zero entries in this tuple. In \eqref{e:small}
+the second term deletes a coordinate. The first applies only
+at a zero coordinate and preserves zero status elsewhere, since
+$b_i$ is a unit at all other coordinates. In the associated graded,
+fix a set $Z$ of zero coordinates. Only the negative deletion
+of a nonzero coordinate survives. Up to the ordering signs this
+gives $\Z\G$ tensored over $\Z$ with
+\[
+          \bigotimes_{i\notin Z}
+              [\,\Z^{b_i-1}\xrightarrow{\ \mathrm{sum}\ }\Z\,],
+\]
+shifted by $|Z|$, with the left terms in degree one.
+Each factor splits as a contractible pair and its free kernel of
+rank $b_i-2$ in degree one. Thus all homology is in degree $r$.
+The filtration extensions there split over $\Z\G$, since the
+quotients are free. The total rank is
+\[
+               \sum_{Z\subseteq[r]}\prod_{i\notin Z}(b_i-2)
+                         =\prod_i(b_i-1).
+\]
+The universal cover is simply connected. Hurewicz in increasing
+degrees gives $(r-1)$-connectivity and identifies $\pi_r$ with
+the module just computed. Maps representing an integral homology
+basis give a homology equivalence from the indicated wedge and
+hence a homotopy equivalence. Attach one cell per module generator
+using spherical representatives. Their translates kill all top
+homology freely, leaving a simply connected acyclic universal
+cover. Minimality follows from the Euler characteristic, since
+$\chi(X)=(-1)^r P$ and the classifying space just constructed
+has Euler characteristic zero.
+\end{proof}
+
+
+\paragraph{A question at the boundary.}
+What replaces the wedge of spheres if one prime occurs twice?
+The difference in Lemma~\ref{l:difference} is still exact.
+The Chinese remainder argument is the part that breaks.
+The arithmetic of overlapping primes can therefore enter
+through the small complex \eqref{e:small} alone.
+
+\begin{thebibliography}{9}
+\bibitem{sq}
+J. Gray, assisted by OpenAI Astra, \emph{Stupid Questions},
+December 2026, \href{https://github.com/Jason1649/Math/blob/7ef1ae773c82273cb614827e316739b9d6aa8917/research/tensor-galois/stupid-questions/Stupid-Questions.tex#L396}{\S5} and \href{https://github.com/Jason1649/Math/blob/7ef1ae773c82273cb614827e316739b9d6aa8917/research/tensor-galois/stupid-questions/Stupid-Questions.tex#L1605}{\S19}.
+\bibitem{ly}
+H. Li and D. Yang, \emph{Boundary quotient $C^*$-algebras of products
+of odometers}, \href{https://arxiv.org/abs/1702.05814}{arXiv:1702.05814},
+Example 4.4 and Proposition 4.7.
+\bibitem{simon}
+D. Simon, \emph{Mixed radix numeration bases, Horner's rule,
+Yang--Baxter equation and Furstenberg's conjecture},
+\href{https://arxiv.org/abs/2405.19798}{arXiv:2405.19798}, Theorem 4.3.
+\bibitem{kkqs}
+S. Kaliszewski, A. Kumjian, J. Quigg and A. Sims,
+\emph{Topological realizations and fundamental groups of higher-rank
+graphs}, \href{https://arxiv.org/abs/1205.2858}{arXiv:1205.2858}, \S3.
+\bibitem{kpw}
+S. Kang, D. Pask and S. B. G. Webster, \emph{Computing the fundamental
+group of a higher-rank graph},
+\href{https://arxiv.org/abs/1310.7651v3}{arXiv:1310.7651v3}, Theorem 5.4.
+\bibitem{ends}
+J. Gray and OpenAI Codex, \emph{The Two Ends of a Number},
+December 2026, \href{https://github.com/Jason1649/Math/blob/e373af60563990ea553d0d01d2084c7fa02dd133/research/tensor-galois/stupid-questions/Two-Ends.tex#L117}{the two links}.
+\end{thebibliography}
+\end{document}

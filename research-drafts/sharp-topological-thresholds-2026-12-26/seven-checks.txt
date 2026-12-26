@@ -1,0 +1,6 @@
+u^2 = -1   determinant coordinates on basis triples = 216
+u^2 =  0   determinant coordinates on basis triples = 216
+u^2 =  1   determinant coordinates on basis triples = 216
+p = 2       contractions classified by Pfaffians = 768
+p = 3       contractions classified by Pfaffians = 19683
+Gaussian example   moduli = 66   coordinates = 462
