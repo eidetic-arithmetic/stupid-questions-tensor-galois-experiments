@@ -82,3 +82,5 @@ Assisted by OpenAI Astra and Anthropic Claude.
 ---
 
 Part of the `eidetic-arithmetic` release series.
+
+- [Can a Massey product cancel an identity matrix? — 26 December 2026](research-drafts/massey-identity-matrix-2026-12-26/README.md): exact original sources, checker materials and scope notes.

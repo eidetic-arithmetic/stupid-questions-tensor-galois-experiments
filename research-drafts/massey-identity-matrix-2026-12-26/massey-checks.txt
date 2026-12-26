@@ -1,0 +1,24 @@
+n  a  b  first flexible n  standard  sign to cancel  prefix signs
+ 3  1  1             4          1 -                []
+ 4  1  1             4         -1              -1  [1]
+ 5  1  1             4          1              -1  [1, -1]
+ 6  1  1             4         -1              -1  [1, -1, 1]
+ 8  1  1             4         -1              -1  [1, -1, 1, -1, 1]
+ 5  3  1             6          1 -                []
+ 6  3  1             6         -1               1  [1]
+ 7  3  1             6          1               1  [1, -1]
+10  3  1             6         -1               1  [1, -1, 1, -1, 1]
+ 6  2  3             7         -1 -                []
+ 7  2  3             7          1              -1  [1]
+ 8  2  3             7         -1              -1  [1, -1]
+10  2  3             7         -1              -1  [1, -1, 1, -1]
+ 9  6  4             7          1              -1  [1, -1, 1]
+13  4  7            13          1              -1  [1]
+All defining equations and the full-support identity, 1<=a,b<=6 and 3<=n<=11
+148 standard cases below threshold; 176 also with adjusted values 0, 1, -3, 7
+Disconnected supports in proper primitive degrees, and those with defect >= 0
+weights (1,1), n = 3..8: [(0, 0), (6, 2), (27, 9), (85, 29), (230, 80), (574, 197)]
+weights (3,1), n = 3..8: [(0, 0), (2, 0), (9, 0), (31, 2), (94, 13), (258, 51)]
+weights (2,1), n = 3..8: [(0, 0), (2, 0), (13, 2), (49, 11), (144, 38), (372, 108)]
+weights (2,3), n = 3..8: [(0, 0), (2, 0), (9, 0), (27, 0), (72, 2), (186, 15)]
+weights (3,5), n = 3..8: [(0, 0), (2, 0), (9, 0), (27, 0), (68, 0), (156, 0)]

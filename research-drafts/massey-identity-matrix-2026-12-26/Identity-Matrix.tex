@@ -1,0 +1,728 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.9in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Can a Massey Product Cancel an Identity Matrix?},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\B}{\mathcal B}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Can a Massey Product Cancel\\an Identity Matrix?\\[3pt]
+\large Ordinary products of every length on classes of degree three}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a standard two-clique complex the indicated higher Massey
+product of missing pairs can take every integer from length four
+onward. We replace the internal pairs by sums of matched pairs.
+The answer now has a matrix of coordinates. At the first length
+where the original product can vanish, the full projected set is
+a signed identity matrix plus all sums of two outer products.
+At arbitrary length we find a subspace on which all the changes
+in a given defining system vanish simultaneously. A dimension
+estimate for overlapping tensor factors proves nontriviality
+using a polynomial number of vertices. We obtain ordinary products
+of unbounded length at fixed input degree on smooth closed
+moment-angle manifolds and on homogeneous Milnor fibers attaining
+the Kato--Matsumoto bound. Every nonzero coefficient ring works.
+\end{abstract}
+
+\section{The sum that cannot vanish}
+
+Consider a fourfold Massey product on four classes of degree
+three. A particular choice of the intermediate cochains produces
+a primitive integral class. In a familiar family two changes
+of cochains on the same eight vertices can erase the answer
+\cite[\S2]{switch}. One can remove the opportunity by raising
+the input degree with the length. Here we keep the degree fixed.
+We ask the two changes to erase an entire identity matrix.
+
+\begin{thm}\label{t:geometry}
+Let $n\ge3$ and $s\ge1$ be arbitrary. There is a smooth closed
+moment-angle manifold and there is a homogeneous complex polynomial
+with Milnor fiber, both spaces exactly $2s$-connected, on which
+some integral classes of degree $2s+1$ have an ordinary $n$-fold
+Massey product in degree $2ns+2$ that is defined and excludes zero.
+The same is true of their images over every nonzero commutative
+ring with unit. The monodromy of the polynomial is trivial and
+the Kato--Matsumoto bound is attained. For fixed $s$ the degree
+of the polynomial is $O_s(n^{2+1/(2s)})$. For $s=1$ the manifold
+can come from a flag polytopal sphere.
+\end{thm}
+
+When $n\ge 2s+2$ the products constructed below really do take
+more than one value. Nontriviality means that none of them is
+zero. We address ordinary defining systems throughout.
+
+\paragraph{The graph.}
+Start with $2n$ positions $x_1,y_1,\ldots,x_n,y_n$. Make the
+two rows cliques and insert just the following cross edges:
+\begin{equation}\label{e:graph}
+                 x_i y_j\quad (i>j),\qquad x_1y_n.
+\end{equation}
+Write $K$ for the flag complex. This is the family in
+\cite[Definition 3.5]{lim} and \cite[Example 3.20]{gl}.
+See \cite[\S6]{switch} for the distinction between restricting
+intermediate supports and allowing all defining systems on this
+family.
+
+Give both positions of pair $i$ a set of $d_i$ labels. Use
+$d_1=d_n=1$ and, unless otherwise specified, $d_i=d$ for
+$1<i<n$. Replace each position by a simplex on its labels,
+joining two such simplices fully when their positions were
+adjacent. Take the flag complex $\widehat K$.
+Give every $x$ vertex weight $a$ and every $y$ vertex weight $b$,
+for positive integers $a,b$. Put
+\[
+ W=a+b,\qquad g=\gcd(a,b),\qquad L=W/g,\qquad
+ D=\prod_{i=1}^n d_i .
+\]
+Our space $\widehat Z$ is the union over faces of $\widehat K$
+of products with $D^{w+1}$ at a vertex of weight $w$ on the face
+and $S^w$ elsewhere.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.3cm,font=\small]
+\foreach \i in {1,2,3,4}{
+ \coordinate (u\i) at (\i,1);
+ \coordinate (v\i) at (\i,0);}
+\foreach \i in {1,2,3,4}{
+ \draw[ink!40,dashed] (u\i)--(v\i);}
+\foreach \i in {2,3}{
+ \foreach \dx in {-.16,.16}{
+ \draw[sea,very thick] (\i+\dx,1)--(\i+\dx,0);
+ \foreach \y in {0,1}{\filldraw[fill=white,draw=sea,thick] (\i+\dx,\y) circle (2.8pt);}}}
+\foreach \i in {1,4}{
+ \draw[sea,very thick] (u\i)--(v\i);
+ \foreach \y in {0,1}{\filldraw[fill=white,draw=sea,thick] (\i,\y) circle (2.8pt);}}
+\node[anchor=east] at (.75,1) {$x$};
+\node[anchor=east] at (.75,0) {$y$};
+\node[align=left,text width=5.25cm,anchor=west] at (4.5,.5)
+ {Each green stroke contributes one missing-pair class.\\[4pt]
+  Choose $x$ labels for the rows of the matrix, $y$ labels for its columns.};
+\end{tikzpicture}
+\caption{The four inputs with $d=2$. Each stroke joins two vertices
+missing an edge. There are twelve vertices and sixteen
+coordinates in the answer.}
+\end{figure}
+
+Projection onto a missing pair gives the boundary of a product
+of disks, a sphere of dimension $W+1$. Write $\alpha_i$ for the
+sum of the pullbacks of the orientation classes for the $d_i$
+pairs with equal labels. Our sign is given in Section~\ref{s:algebra}.
+A choice of one label at each of the $2n$ positions gives an
+induced copy of $K$, called a transversal. Restriction to its
+weighted space gives one coordinate of the answer, since the
+target on that space is free of rank one. Arrange the coordinates
+in a $D$-by-$D$ matrix, putting the $x$ labels on the row side.
+
+\begin{thm}\label{t:main}
+Let $\mathcal V_R$ be the set of these matrices for the ordinary
+product $\angles{\alpha_1,\ldots,\alpha_n}$ on $\widehat Z$.
+It contains $(-1)^{n-1}I_D$. For arbitrary $d_i$ as above,
+\begin{align}
+ n\le L+1:\quad &\mathcal V_R=\{(-1)^{n-1}I_D\},
+                 \label{e:early}\\
+ n=L+2:\quad &\mathcal V_R=(-1)^{n-1}I_D+
+       \{u v^{\mathsf t}+u' {v'}^{\mathsf t}:u,v,u',v'\in R^D\}.
+                 \label{e:first}
+\end{align}
+For $n\ge L+2$ there are at least two values over every nonzero
+$R$. For all lengths use uniform interior size $d$ and let $F$
+be a field. If $0<c<1$ and
+\begin{equation}\label{e:condition}
+         \sum_{t\ge1} n\binom{n-2}{tL}(cd)^{-tL}\le 1-c ,
+\end{equation}
+every answer matrix over $F$ has rank at least $c^{n-1}D$.
+In particular zero is excluded over all nonzero $R$ if
+\begin{equation}\label{e:d}
+        d\ \ge\ \frac{L+1}{L}(n-2)
+              \left(\frac{n(L+1)+1}{L!}\right)^{1/L}.
+\end{equation}
+\end{thm}
+
+When $a=b=1$, $n=4$ and $d=2$, every individual transversal
+admits a defining system giving zero. On the whole space the
+minimum matrix rank is two over every field. It is impossible
+to realize those separate zero answers simultaneously.
+The next sections prove the estimates, including why the same
+few maps must be used across very many transversals.
+
+\section{Coefficients that must be reused}\label{s:algebra}
+
+We use the cochain algebra from \cite[\S2]{franz} in the weighted
+version of \cite[\S3]{switch}. At each labelled vertex there are
+a unit and letters $s_v,t_v=ds_v$ in degrees $w(v),w(v)+1$.
+Multiply with graded tensor signs. Products with two letters at
+one vertex vanish, and the $t$ positions must form a face.
+Support means the positions with a letter, including $s$'s.
+The comparison with singular cochains is multiplicative. In brief,
+use the primitive sphere chain and its primitive filling in each
+disk, then shuffle. This gives a coalgebra quasi-isomorphism
+on free integral chains, with contractible comparison cone.
+Dualizing and lifting defining systems along surjective
+quasi-isomorphisms gives all ordinary values over $R$. The
+comparison commutes with inserting basepoints at unused vertices.
+
+Kill also every monomial using two labels of one position.
+This is a differential ideal. Write $\B$ for the quotient algebra.
+In each summand we now have a subset $J$ of the original positions
+and a single label at each member of $J$. A restriction to a
+transversal just discards the other labels. For each face $F$
+of $K[J]$ let $E_J(F)$ be the ordered monomial with $t$'s on
+$F$ and $s$'s elsewhere in $J$, in the chosen labels, with sign
+\[
+                  (-1)^{\sum_{v\in F}\sum_{u\in J,\ u<v}w(u)} .
+\]
+Then $d$ is the augmented simplicial coboundary and the degree is
+$w(J)+|F|$, for $w(J)=\sum_{v\in J}w(v)$. The summand has
+\begin{equation}\label{e:hoch}
+           H^q_J=\HH^{q-w(J)-1}(K[J];R).
+\end{equation}
+On disjoint consecutive supports, the product sign in this
+basis is $(-1)^{w(J)|F'|}$ for second face $F'$. In general the
+sign of a nonzero product depends on the positions and the faces,
+independently of the labels. In the original algebra, order the
+labels of each position consecutively. The same simplicial formula
+holds there with the actual labelled vertices.
+
+Without $x_1y_n$ every induced complex is a disjoint union of
+contractible pieces. Indeed if an ordinary cross edge exists,
+let $j$ be the largest $x$ index present. One may dominate all
+$y$'s of index at least $j$ by any selected $y$ of index less
+than $j$. The remainder is a cone on $x_j$. With no cross edge
+the two rows are separate simplices. Adding $x_1y_n$ adds at most
+one circle and does so on the full set $V$. The same description
+holds with repeated labels, since vertices of the same position
+have identical closed neighborhoods. In particular only the full
+set of positions contributes in degree $nW+2$ in $\B$, and each
+labelling gives the generator
+\[
+          \eta=[E_V(x_1 y_n)] ,
+\]
+evaluated on $x_1,y_n,y_1,x_n,x_1$. The target in $\B$ is exactly
+the matrix of transversal restrictions. The quotient gives an
+upper bound on the set of possible answers. Attainment in the
+original space will be checked separately.
+
+\paragraph{The reference system.}
+Put $P_i=\{x_i,y_i\}$ and $P_{ij}=\bigcup_{k=i}^j P_k$.
+Take entries $A_{ij}$ on the proper nonempty intervals of
+$[1,n]$, of degree $(j-i+1)W+1$, with equations and value
+\begin{equation}\label{e:system}
+ d A_{ij}=\sum_{k=i}^{j-1}\overline A_{ik} A_{k+1,j},
+ \qquad
+ \Omega=\sum_{k=1}^{n-1}\overline A_{1k} A_{k+1,n},
+ \qquad \bar z=(-1)^{1+|z|}z.
+\end{equation}
+Use
+\[
+        A^0_{ij}=(-1)^{j-i}
+              \sum_{\text{matched labels on }P_{ij}} E_{P_{ij}}(x_i).
+\]
+The diagonal fixes the signs of the inputs. For a proper interval
+the neighbors of $x_i$ there are just the later $x$'s. On
+separated supports the product sign cancels the bar sign, so the
+terms are the edges of the required coboundary. On the full
+interval the missing edge of that computation is $x_1y_n$,
+giving $(-1)^{n-1}\eta$ on matched labels and zero otherwise.
+This system already works before taking the quotient.
+
+\begin{lem}\label{l:part}
+Every matrix obtained from a defining system in $\B$ is a sum of
+terms of the following form.
+\begin{enumerate}
+\item Partition the input word into consecutive intervals.
+Partition $V$ into disjoint supports, assigning one to each
+interval. The support $J$ for an interval of length $m$ has
+$w(J)=mW$ and $K[J]$ disconnected.
+\item A singleton interval $i$ has support $P_i$ and contributes
+the equality indicator of its two labels.
+\item A longer interval $I$ contributes a function $f_{I,J}$ of
+just the labels in $J$. The \emph{same} function occurs whenever
+$I,J$ recur.
+\end{enumerate}
+Multiply these functions, with an integral coefficient independent
+of the labels. The sum from singleton intervals alone is
+$(-1)^{n-1}I_D$.
+\end{lem}
+\begin{proof}
+We may change the entries at a given length by coboundaries,
+preserving all shorter entries and the final value class. This
+is the upper triangular change of variables in
+\cite[Lemma 4.1]{switch}, valid for either parity of $W$.
+For clarity, give matrix units $e_{ij}$ degree $(i-j)W$ and
+use graded tensor multiplication. Place
+$(-1)^{W\binom{j-i}2}A_{i+1,j}$ at $(i,j)$ in the strictly
+upper triangular array $C$, with zero in the omitted corner.
+Then $dC-C^2$ is concentrated there. Replacing $C$ by
+$(dG)G^{-1}+GCG^{-1}$ for $G$ equal to the identity plus
+degree-zero primitives on one superdiagonal preserves curvature
+and adds their coboundaries on that diagonal. Resetting the corner
+changes the answer by a coboundary.
+
+Normalize the input representatives to $A^0_{ii}$. No entry
+has an empty-face term. Inductively the right side has at least
+two $t$'s in each monomial, while $d$ on the empty face is
+injective in a nonempty support. Thus only terms with one $t$
+can contribute to terms with two $t$'s in any right side. Only
+the latter count in the full-support target.
+
+In a length-$m$ entry the one-$t$ coefficients are vertex
+functions on supports of weight $mW$. For each $J$ choose a
+spanning tree in each component of $K[J]$, with fixed roots,
+independently of the labels. Choose a $y$ root whenever possible
+as the first root. Use an empty-face primitive to set the first
+root value to zero. Do this in order of increasing length.
+The vertex function is recovered by summing prescribed edge
+differences along the trees and adding the other root value
+if the support is disconnected. That second root value is
+$f_{I,J}$. There are at most two components. No independence
+of these functions is assumed.
+
+Apply this recursion to the value on the chosen four-cycle.
+At each expansion a word interval is cut in two and a support
+is split disjointly. The tree sums and all multiplication signs
+are independent of labels. Eventually only the input indicators
+and second root values remain, proving the asserted form.
+For singleton intervals alone the recursion is the one for
+$A^0$, whose first roots are all zero and whose longer entries
+have no disconnected supports. This gives the stated first term.
+\end{proof}
+
+\section{At the first possible change}\label{s:first}
+
+\begin{lem}\label{l:forced}
+In a summand with a nonsingleton interval, the support of
+some nonsingleton interval has the form
+\begin{equation}\label{e:forced}
+       \{x_k\}\cup\{y_i:i\in S\},\quad
+       S\subseteq [n-1],\quad k=\min S,\quad
+       |S|=1+tL,\quad t\ge1 .
+\end{equation}
+Its interval length is $1+tb/g$. In particular $n\ge L+2$.
+At equality there are just two supports
+\[
+       P=\{x_1,y_1,\ldots,y_{n-1}\},\qquad
+       Q=\{x_2,\ldots,x_n,y_n\}.
+\]
+\end{lem}
+\begin{proof}
+Remove the pairs of all singleton intervals. Write $k,h$ for
+the smallest and largest remaining indices. Every disconnected
+support has at least one vertex of each row. Every $x$ index in
+it is at most every $y$ index in it. Thus the support containing
+$y_k$ contains exactly $x_k$ on the other row. Its weight gives
+$a+b|S|=mW$ with $m\ge2$, giving the length and cardinality
+in \eqref{e:forced}. In particular $h>k$. The support of $x_h$
+requires $y_h$ and cannot be the support of $y_k$. Hence $S$
+omits $h$ and is contained in $[n-1]$. This also proves the
+inequality on $n$. At equality $S=[n-1]$ and all remaining
+$x$'s must share the only remaining $y$.
+\end{proof}
+
+This proves \eqref{e:early}. At equality in the length bound
+the supports $P,Q$ can occur in either order. The interval
+lengths are $\ell=1+b/g$ and $r=1+a/g$ respectively. Since
+the endpoints have only one label, the two functions are just
+a column-label function and a row-label function. Each order
+gives at most one outer product. This proves the containment
+in \eqref{e:first}.
+
+\paragraph{Making both outer products.}
+Work in $\B$ first. Add $E_P(x_1)$ with arbitrary coefficients
+on the labels of $P$ to the prefix of length $\ell$, and
+$E_Q(y_n)$ with arbitrary coefficients on the labels of $Q$
+to the suffix of length $r$. Independently add the same kinds
+of cochains in reverse order, $Q$ on the prefix and $P$ on the
+suffix, with their own coefficients. These are cocycles. Each
+support meets every adjacent standard block occurring in a
+proper equation. For instance $P$ meets all pairs except the
+last, and a prefix ending at $\ell$ leaves at least two inputs.
+The last pair cannot be the next block by itself. The other
+three cases follow directly because $Q$ meets every pair but
+the first and both lengths are at least two. In the full
+equation all mixed terms with standard blocks vanish as well.
+Products between two changes of the same support vanish.
+The two remaining products are the two requested outer products,
+each with a fixed sign which can be absorbed into a coefficient.
+This proves equality in the quotient.
+
+\paragraph{Lifting back to all labelled vertices.}
+The following observation applies to both the preceding construction
+and the longer one below. Suppose our extra terms in $\B$ are
+of the following kinds:
+\begin{itemize}
+\item changes on prefixes or suffixes containing $x_1$ and
+missing $y_n$,
+\item changes on prefixes or suffixes containing $y_n$ and
+missing $x_1$.
+\end{itemize}
+Assume the changes use one $t$, and in a proper equation the two
+kinds cannot meet. In the preceding construction any prefix
+and suffix of opposite kinds would have to cover the whole
+interval to multiply. Prefixes cannot multiply other prefixes,
+nor suffixes other suffixes. Terms of the same kind multiply
+to zero because they share a vertex with only one label.
+
+Lift the indicated cochains to the labelled algebra and correct
+the proper equations by increasing length. Errors vanish in
+$\B$, so they are supported on sets using some position at
+least twice. They are closed by the shorter equations, and
+each term has two $t$'s. Every error is still on a prefix or
+suffix, with the same distinguished endpoint and the opposite
+endpoint missing. Indeed a standard block following a changed
+prefix in a proper equation ends before $n$, and one preceding
+a changed suffix starts after $1$. In the cases where the
+changed prefix contains $y_n$ or the changed suffix contains
+$x_1$, the adjacent standard block cannot contain the other
+endpoint either. Track the two kinds separately, since they
+have different supports. On each such support the induced
+complex has zero reduced first cohomology by the missing endpoint.
+Take a primitive with one $t$ on the same repeated support.
+This correction vanishes in $\B$ and propagates only to longer
+prefixes or suffixes of the same kind. The argument preserves
+the projected value. This proves \eqref{e:first} upstairs.
+
+\paragraph{Why a choice persists at every later length.}
+For $n>\ell+r$ use the changes of \cite[\S5]{switch} on just
+one fixed transversal, choosing label one throughout. For
+precision, put $h=n-r$, let $M=[\ell+1,h]$ and $O=[n]\setminus M$.
+Use supports
+\[
+ P'=\{x_1\}\cup\{y_i:i\in O,\ i\ne n\},\qquad
+ Q'=\{y_n\}\cup\{x_i:i\in O,\ i\ne1\}.
+\]
+At $[1,\ell]$ add $E_{P'}(x_1)$ with all labels one. At
+$[h+1,n]$ add $E_{Q'}(y_n)$ with all labels one. For
+$\ell<j\le h$ propagate the prefix by a signed sum of
+$E_{P'\cup P_{\ell+1,j}}(x_1)$ with labels one on $P'$ and
+all matched choices on the intervening pairs. For each labelling
+the extra right side consists of the edges from $x_1$ to the
+intervening $x$'s with unit coefficients. They have the same
+sign since the sum is closed on triangles with $x_1$, so one
+sign gives the required primitive.
+
+A standard block extending this prefix beyond $h$ in a proper
+equation meets $P'$ in a $y$ position. A standard block just
+before the suffix meets $Q'$ in an $x$ position if it starts
+at or before $\ell$. Otherwise its first $x$ has no edge to
+$y_n$. These checks in $\B$ also kill the final mixed terms
+with the standard system. The two kinds can meet only in the
+last equation, where on the all-one transversal they add a
+signed generator. The lifting argument applies. This proves
+the nonsingleton assertion.
+
+\section{Killing many changes at once}\label{s:dimension}
+
+Fix one defining system over a field. Regard its matrix as a
+linear map from the tensor product of the $y$ label spaces into
+that of the $x$ label spaces. By Lemma~\ref{l:forced} every
+nonstandard term has among its factors one map
+\begin{equation}\label{e:local}
+        f_{I,S}:\bigotimes_{j\in S} F^{d_j}
+                    \longrightarrow F^{d_k},\qquad k=\min S.
+\end{equation}
+Indeed the support in \eqref{e:forced} has no other row index.
+All other factors in that term use only complementary slots.
+For a fixed $S$ there are at most $n$ such maps, since the
+length of $I$ is determined. When the interior sizes equal
+$d$, the ratio of output to input dimension is $d^{1-|S|}$.
+The remaining members of $S$ after $k$ are all interior.
+
+We want a common kernel for these maps tensored with identities
+on the unused slots. This is the same aim as in the subspace
+argument for tensor decompositions on trees
+\cite[\S\emph{Minimal Tensor Networks on Trees}]{rank}.
+The sets $S$ here may cross. The following dimension count
+replaces the tree. It is a tensor-space form of the local lemma,
+proved directly so as to work over every field.
+
+\begin{lem}\label{l:dim}
+For a subset $T\subseteq[n-1]$, let $K(T)$ be the simultaneous
+kernel of all the extended maps with $S\subseteq T$ in the
+tensor product on $T$. Write $k(T)$ for its dimension divided
+by the ambient dimension. For $i\in T$ one has
+\begin{equation}\label{e:rec}
+ k(T)\ge k(T\setminus\{i\})
+   -\sum_{\substack{S\subseteq T,\ i\in S\\ |S|=1+tL,\ t\ge1}}
+                      n d^{1-|S|}\, k(T\setminus S).
+\end{equation}
+Under \eqref{e:condition}, $k(T)\ge c^{|T|}$.
+\end{lem}
+\begin{proof}
+First impose just the constraints on $T\setminus\{i\}$.
+For a new constraint on $S$ all the constraints entirely outside
+$S$ have already been imposed. The current space is therefore
+contained in the tensor product of the full space on $S$ with
+$K(T\setminus S)$. This follows by taking coefficients in a
+basis of the first tensor factor. Thus this new map costs at
+most $d_k\dim K(T\setminus S)$ dimensions. Summing these losses
+and normalizing proves \eqref{e:rec}.
+
+Prove the stronger statement $k(T)\ge c k(T\setminus\{i\})$
+by induction, starting at $k(\varnothing)=1$. For each $S$
+in the sum, the earlier inequalities give
+\[
+           k(T\setminus S)\le c^{1-|S|}
+                                     k(T\setminus\{i\}).
+\]
+There are at most $\binom{n-2}{tL}$ such sets for each $t$.
+Apply \eqref{e:condition}.
+\end{proof}
+
+On $K([n-1])$, adjoining the harmless one-dimensional last
+factor, every change from the reference system is zero.
+Our original matrix acts there by the signed identity. This
+proves the rank estimate. The subspace may depend on the
+defining system. Its dimension bound is uniform over all
+systems.
+
+Take $c=L/(L+1)$. Since
+$\binom{n-2}{tL}\le ((n-2)^L/L!)^t$, the left side of
+\eqref{e:condition} is bounded by $nq/(1-q)$, with
+$q=(n-2)^L/(L!(cd)^L)$. Under \eqref{e:d} we have
+$q\le1/(n(L+1)+1)$, as required. Over any nonzero commutative
+ring reduce a hypothetical zero system modulo a maximal ideal.
+It would give a zero system over a field. This proves
+Theorem~\ref{t:main}.
+
+\paragraph{A sharper finite test.}
+The estimate can be used without a common $c$. Put $b_0=1$ and
+compute successively
+\begin{equation}\label{e:finite}
+ b_m=1-\sum_{\substack{t\ge1\\1+tL\le m}}
+ \frac{(n-tb/g)\binom{m-1}{tL}\,d^{-tL}}
+      {b_{m-1} b_{m-2}\cdots b_{m-tL}}.
+\end{equation}
+Stop if a term $b_m$
+fails to be positive. The number of intervals of length $1+tb/g$
+is exactly $n-tb/g$. The same induction with this number gives
+$k(T)\ge b_m k(T\setminus\{i\})$ for $|T|=m$ while all terms
+are positive. Thus positivity through $m=n-1$ suffices. Reflecting
+the graph and interchanging the rows gives the corresponding
+estimate using $a$ instead of $b$, or one can apply the argument
+directly to the transpose using the support of $x_h$ in the
+proof of Lemma~\ref{l:forced}.
+
+
+\begin{prop}\label{p:limit}
+With $a,b$ fixed, the smallest $d$ passing the finite recursion
+through $n-1$ is asymptotic to
+\begin{equation}\label{e:price}
+           \frac{L+1}{L}\left(\frac{L+1}{L!}\right)^{1/L}
+                                 n^{1+1/L}.
+\end{equation}
+This is the exact asymptotic cost of \emph{this test}.
+\end{prop}
+\begin{proof}
+The induction using \eqref{e:condition} keeps every ratio in
+\eqref{e:finite} at least $c$, proving the upper bound from
+\eqref{e:d}. For the converse take $d$ at most $1-\varepsilon$
+times \eqref{e:price}, with $0<\varepsilon<1$. In a final interval
+of $\delta n$ steps for some fixed $\delta>0$, for large $n$,
+\[
+      \frac{(n-b/g)\binom{m-1}{L}}{d^L}
+        \ge A>\max_{0\le x\le1}(1-x)x^L
+                =\frac{L^L}{(L+1)^{L+1}} .
+\]
+This follows first at $m/n\to1$, then by taking $\delta$ small.
+If the preceding $L$ positive ratios are at most $x\le1$, the
+first term of \eqref{e:finite} already gives
+$b_m\le1-A/x^L$. The latter is less than $x$ by a uniform
+positive amount for $0<x\le1$. Starting with the upper bound one,
+each block of $L$ steps reduces the upper bound by at least that
+amount until positivity fails.
+\end{proof}
+
+For an integer implementation put $q_0=1$ and
+$q_m=d^m\prod_{i=1}^m b_i$. Clearing denominators gives
+\[
+ q_m=d\left(q_{m-1}-
+       \sum_{\substack{t\ge1\\1+tL\le m}}
+         (n-tb/g)\binom{m-1}{tL}\,q_{m-1-tL}\right).
+\]
+The exponential generating function for the recurrence continued
+formally is
+\[
+  \sum_{m\ge0}q_m\frac{z^m}{m!}
+     =\exp\left(dz-d\sum_{t\ge1}
+                  (n-tb/g)\frac{z^{1+tL}}{(1+tL)!}\right),
+\]
+by differentiating. The test needs only the first $n$ coefficients.
+For example \texttt{check\_identity.py} gives the following
+sufficient sizes using the more favorable row. Positivity of
+the ratios is monotone in $d$ by induction.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+ $n$ & 4&5&6&8&12&20\\
+\midrule
+ $(a,b)=(1,1)$ &2&5&8&16&38&104\\
+ $(a,b)=(3,1)$ &1&1&2&4&9&21\\
+ $(a,b)=(5,1)$ &1&1&1&2&4&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same program multiplies the cochains in the \emph{full}
+labelled complex. It solves the additional edge equations before
+projecting, including the cases of unequal interval lengths and
+odd $W$. In the twelve-vertex example alone it has to correct
+eight repeated supports.
+
+\section{Manifolds, fibers and the two ends of a number}\label{s:geo}
+
+Set $a=2s-1$, $b=1$, so $W=L=2s$. Choose $d=1$ below
+the transition, $d=2$ at it, and any integer meeting
+\eqref{e:d} afterwards. One may use \eqref{e:finite} instead
+whenever it improves the bound. Put
+\[
+                         m=(n-2)d+2 .
+\]
+Thus $\widehat K$ has $m$ vertices in each row.
+We give the geometric steps of Theorem~\ref{t:geometry}.
+
+\paragraph{Passing to larger spaces.}
+Whenever our weighted complex is induced on some vertices of
+another weighted complex, coordinate projection gives a retraction,
+with section using fixed boundary points. Pull back the inputs
+and one defining system. A zero value upstairs would restrict
+to a zero value downstairs. Distinct values remain distinct by
+the same section. This argument needs no claim about all systems
+upstairs coming from downstairs.
+
+For odd weights $w_v=2j_v-1$ the space is an ordinary complex
+moment-angle space. Replace each vertex by $j_v$ vertices and
+declare a set to be a face if the vertices with their blocks
+fully present form a face in the original complex. Grouping
+products of disks with their boundaries proves the identification
+\cite[Theorem 7.5]{bbcg}. The smallest missing face after this
+operation has size $s+1$ if the original least missing pair has
+block sum $s+1$ and the original complex is flag. This implies
+exactly $2s$-connectivity. In the product of disks the omitted
+cells have dimension at least $2s+2$, while projection on a
+least missing face retracts to $S^{2s+1}$.
+
+\paragraph{The manifold.}
+Make $\widehat K$ induced on one chosen end of each opposite
+pair in a cross-polytope boundary by stellar subdividing all
+missing edges among the chosen vertices. This deletes exactly
+their cofaces on that set. The result is flag and polytopal,
+since the operations preserve flagness and are dual to
+truncations. Give new vertices block size $s$. Then the least
+missing pair has block sum $s+1$ and the block operation preserves
+polytopality. Its moment-angle space is a smooth closed manifold
+\cite{bbcg,bp}. When $s=1$ no block operation is needed.
+
+\paragraph{The fiber.}
+Except for $x_1y_n$, the facets of $\widehat K$ consist of all
+labels over
+\[
+                y_1,\ldots,y_{i-1},x_i,\ldots,x_n
+                       \qquad(1\le i\le n+1).
+\]
+Each has size $m$ because the two sides use equal sizes at each
+index. Add $m-2$ new vertices and just the simplex they span with
+$x_1y_n$, including its faces. The resulting complex is pure and
+flag. Give new vertices block size $2(s+1)$. Perform the block
+operation and call the resulting complex $K'$. Each facet omits
+exactly one vertex in every block outside an old facet, hence
+has complement of size $2m-2$. Use
+\[
+         \Phi(z,u)=\sum_{F\text{ facet of }K'}
+                                    u_F\prod_{i\notin F}z_i .
+\]
+It is homogeneous of degree $2m-1$ and has trivial monodromy.
+The fiber over one has the homotopy type of the moment-angle
+space by \cite[Theorem 2.4]{in}. The projection to $z$ has
+affine hyperplane fibers with a continuous section over the
+nonvanishing locus of the coefficient vector. Scaling $u$
+trivializes the fibration over the punctured line.
+
+Before adjoining the new vertices the missing-edge graph was
+bipartite. Every triangle of the new missing-edge graph thus
+has total block size at least $2(s+1)$. The minimum edge sum
+is $s+1$. By the flag formula of Ishikawa and Nguyen
+\cite[Theorem 4.2]{in}, critical codimension is $2(s+1)$,
+giving equality in the Kato--Matsumoto bound. This proves
+Theorem~\ref{t:geometry}.
+
+\paragraph{Digits again.}
+There is also a fixed-degree strengthening of
+\cite[Corollary 8.1]{switch}. Take $s=1$ and replace every
+labelled vertex of $\widehat K$ by two vertices in the block
+construction, this time using intervals with their two endpoints.
+The real moment-angle complex is $\widehat Z$. Assign a distinct
+prime to every vertex in this last complex's defining simplicial
+complex. For each facet take as radix the product of the primes
+outside it. By \cite[Theorem 4.1]{ends} the space obtained by
+gluing simplex faces according to equal residues at the selected
+radices has $\widehat Z$ as a homotopy retract. It admits the
+nontrivial $n$-fold product already in input degree three.
+The version glued according to equal leading digit blocks is a
+wedge of suspensions, and every list of positive-degree classes
+there admits a zero system \cite[\S8]{switch}. The suspensions of
+the two spaces are homotopy equivalent \cite[Corollary 3.2]{ends}.
+
+\paragraph{What is the smallest sum?}
+For the graph \eqref{e:graph}, $d=1$ fails from $L+2$ on and
+$d=2$ works at the transition. Can one keep $d=2$ for all $n$?
+The common-kernel argument has deliberately forgotten some of
+the compatibility equations among the maps \eqref{e:local}.
+A second question is whether degree-three inputs on moment-angle
+manifolds can have \emph{singleton} nonzero products at every
+length. Here the two independent changes of the defining system
+still exist.
+
+\begin{thebibliography}{9}
+\bibitem{switch}
+Research program of J. Gray, with OpenAI Codex,
+\emph{When a Massey Product Changes Its Mind},
+\href{https://github.com/Jason1649/Math/blob/64b3d9cedab8925c01520204cae10bfec75984cc/research/tensor-galois/stupid-questions/Massey.tex#L125}{\S\S2--8}, 2026.
+\bibitem{rank} J. Gray, \emph{Kazhdan--Polishchuk Conjecture B,
+Linear Small Ideals, and Asymptotic Partition Rank in Every Order and
+Characteristic},
+\href{https://github.com/Jason1649/Math/blob/4d58c08f43e3b4a462ebace285c74b1ac4cee3f1/papers/33-Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank/Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank.tex#L1171}{subspace cuts on a minimal tree network}.
+\bibitem{lim} I. Limonchenko,
+\emph{Topology of polyhedral products over simplicial multiwedges},
+\href{https://arxiv.org/abs/1711.00461v2}{arXiv:1711.00461v2}.
+\bibitem{gl} J. Grbi\'c and A. Linton,
+\emph{Non-trivial higher Massey products in moment-angle complexes},
+\href{https://arxiv.org/abs/1911.07083v3}{arXiv:1911.07083v3}.
+\bibitem{franz} M. Franz, \emph{Dga models for moment-angle complexes},
+\href{https://arxiv.org/abs/2006.01571v2}{arXiv:2006.01571v2}, \S2.
+\bibitem{bbcg} A. Bahri, M. Bendersky, F. R. Cohen and S. Gitler,
+\emph{Operations on polyhedral products and a new topological
+construction of infinite families of toric manifolds},
+Homology Homotopy Appl. \textbf{17} (2015), 137--160.
+\bibitem{bp} V. M. Buchstaber and T. E. Panov, \emph{Toric Topology},
+Math. Surveys Monogr. \textbf{204}, AMS, 2015, Chapter 6.
+\bibitem{in} M. Ishikawa and T.-T. Nguyen, \emph{Homogeneous Milnor fibers
+and Kato--Matsumoto bounds via simplicial multiwedges},
+\href{https://arxiv.org/abs/2609.11396v1}{arXiv:2609.11396v1},
+\S\S2,4.
+\bibitem{ends}
+Research program of J. Gray, with OpenAI Codex,
+\emph{The Two Ends of a Number},
+\href{https://github.com/Jason1649/Math/blob/e373af60563990ea553d0d01d2084c7fa02dd133/research/tensor-galois/stupid-questions/Two-Ends.tex#L272}{Theorem 4.1}, 2026.
+\end{thebibliography}
+\end{document}
