@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.86in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Three},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\up}{\overline{\mathrm U}}
+\newcommand{\cupset}{\mathcal P}
+
+\newcommand{\ZZ}{\mathcal Z}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Three\\[2pt]
+\large The first undecidable Massey product on a graph}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the complex moment-angle space of a fixed triangle-free
+graph, four degree-three integral classes suffice to encode
+every computably enumerable set by ordinary zero membership.
+This holds for \emph{every} prescribed list of four degrees
+at least three. The graph, three inputs and an affine plane
+for the fourth are fixed. The result passes to closed smooth
+flag moment-angle manifolds over simple four-polytopes and to
+homogeneous Milnor fibers. The key is a use of the triple
+equations on auxiliary squares. They force two changes of
+primitive to give one partial matrix factorization. In the
+smallest degree the inner dimension is exactly three.
+\end{abstract}
+
+\section{The boundary}
+
+Let $\ZZ_K=(D^2,S^1)^K$ for a finite simplicial complex $K$
+on its actual vertices. Write $W_e$ for an effective universal
+enumeration of computably enumerable subsets of $\N$.
+
+\begin{thm}\label{t:main}
+Prescribe $d_1,d_2,d_3,d_4\ge3$. There is a finite triangle-free
+graph $K$ and a list of four integral cohomology classes on
+$\ZZ_K$ of these degrees, one of the two middle classes varying
+as $\alpha+e\beta+t\gamma$, such that the ordinary fourfold
+product is always defined and
+\[
+         0\in\angles{A_1,A_2,A_3,A_4}
+                      \quad\Longleftrightarrow\quad t\in W_e
+                      \qquad(e,t\in\N).
+\]
+For every integer pair it contains zero over $\Q,\R$, all rings
+of $\ell$-adic integers and all finite commutative rings.
+The six fixed classes are independent with split span modulo
+products of positive-degree classes.
+
+For any prescribed $d_5\ge3$ one can also arrange that
+definedness of the ordinary fivefold product with a fixed
+nonzero last input of degree $d_5$ is equivalent to the same
+condition. All assertions hold also on a fixed smooth closed
+flag polytopal moment-angle manifold over a simple four-polytope
+and on the Milnor fiber of a fixed homogeneous polynomial
+with trivial geometric monodromy.
+\end{thm}
+
+There is no positive cohomology below degree three on these
+moment-angle spaces. On a zero-dimensional $K$ all positive
+classes have representatives whose pairwise products vanish
+as cochains. Every such list therefore admits the zero value.
+On any finite triangulation, definedness through length four
+and zero membership through length three are linear problems
+after representatives are fixed \cite[\S6]{one}.
+Thus the graph dimension, least input degree and operation
+lengths here are simultaneously minimal. In contrast, single
+cup membership in bidegree $(3,3)$ on moment-angle spaces
+is decidable \cite{two}.
+
+The high degree in \cite{list} lets one write any integral
+tensor. In \cite{ways} a suspension separates the two factors
+of a partial matrix, reaching equal degrees from six on.
+In degree three every input is a sum of classes on missing
+edges. To keep a primitive from remembering \emph{both} the
+row and the column, we will make that primitive answer other
+equations outside the support where its value is read.
+
+\section{A pentagon and seven additional sets}\label{s:graph}
+
+Write $d_i-1=u,v,w,y$ in order, with $v\le w$. The opposite
+case follows by reversal, as explained below.
+Given a bipartite specification $G$ with rows $i$ and columns
+$j$, take disjoint sets of vertices in the order
+\[
+\begin{array}{c|cccccccc}
+ \toprule
+ &a&b&r_i&c_j&s_j&g&h&z\\
+ \midrule
+ \text{size}&1&u-1&v-1&1&v-1&w-v+1&y-1&1\\
+ \bottomrule
+\end{array}
+\]
+All sets of each kind are consecutive. A letter without its
+index in the edge rules means all such sets. Juxtaposition in
+the following lists means a complete bipartite graph. Put in
+exactly the following old edges.
+\[
+ ar,\quad az,\quad bc,\quad cz,\quad c_j s_j,\quad
+ sh,\quad hg,\quad gz,\qquad r_i s_j\quad(ij\in G).
+\]
+Append independent sets $U,V,W,L,F,D,B$ in that order.
+The size of $U$ is $w$ and all others have size $v$.
+Complete the edge list by the following table of joins, with
+each new edge listed once.
+\[
+\begin{array}{c|ccccccc}
+ \toprule
+ & U & V & W & L & F & D & B\\
+ \midrule
+ \text{join to}& r,b,z & s,z,D,B & r,c,L,F & b,g & h,z & r & b\\
+ \bottomrule
+\end{array}
+\]
+There are no triangles. For example the two separate sets
+$L,F$ allow us to meet each of $b,g,h,z$ without joining a
+single new vertex to both ends of $gh$ or $gz$.
+
+For a fixed $i,j$ omit the indices on their sets. Write
+$J=J_{ij}=abrcsghz$, now using juxtaposition for union.
+Choose the first members $r_*,s_*$ of $r,s$. For $ij\in G$ use
+the oriented pentagon
+\begin{equation}\label{e:pent}
+                     a,r_*,s_*,c,z,a
+\end{equation}
+to read a class in $\widetilde H^1(K[J])$.
+There are other cycles. A projection onto these particular
+coordinates suffices only if we can also give a simultaneous
+solution on all the others.
+
+\paragraph{Cochains.}
+Use the squarefree model over a commutative ring $R$ with unit
+\cite[\S2]{franz}, \cite[\S3]{switch}. Write $\sigma_x$ of
+degree one and $\tau_x=d\sigma_x$ of degree two at vertex $x$.
+Use graded tensor signs, set products at repeated vertices to
+zero, and keep only terms whose $\tau$ positions form a face.
+On support $I$ write $E_I(T)$ for the sum over $x\in T$ of
+the words with a single $\tau$ at $x$ and $\sigma$ elsewhere
+in $I$, signed by $(-1)^{\#\{i\in I:i<x\}}$.
+For an edge use the sum of the two position counts in the
+exponent and denote the resulting basis cochain by $E_I[x,x']$
+for $x<x'$. The differential is simplicial coboundary, with
+augmentation, and
+\[
+ H^m_I=\widetilde H^{m-|I|-1}(K[I];R).
+\]
+Thus a one-letter indicator will mean one $\tau$ letter. The
+product of two vertex indicators on disjoint supports,
+with the bar on the first factor, is their alternating edge
+cochain times the sign of the shuffle putting the concatenated
+supports in order. This follows by moving the degree-one
+letters past each other. The bar cancels the sign
+$(-1)^{|I|}$ from the first support.
+
+For proper inclusive intervals write
+\[
+  d A_{kl}=\sum_{k\le m<l}\bar A_{km}A_{m+1,l},
+  \qquad \bar A=(-1)^{1+|A|}A,\qquad A_{kk}=A_k .
+\]
+The last right side gives the ordinary value. We use the
+multiplicative comparison and change of representatives of
+\cite{switch,sharp}. In particular one can change an entry by
+a coboundary while preserving all shorter entries and the
+answer class. One may fix the input cochains throughout.
+All defining systems are allowed, regardless of supports.
+
+\section{Writing the entries}\label{s:reference}
+
+For each new set $T$ write $Z_T=E_T(T_*)$, using its first
+vertex. Put
+\[
+ X=\sum_j E_{s_j z}(s_j)+Z_D+Z_B,\qquad
+ \sigma_{gh}=\prod_{x\in gh}\sigma_x,\qquad f=w+y-v .
+\]
+Given arbitrary entries $M_{ij}\in R$ for $ij\in G$, set
+\begin{align*}
+ A_1&=E_{ab}(a),&
+ A_2&=\sum_{ij\in G} M_{ij} E_{r_i c_j}(c_j)
+                         +X+Z_V+Z_W+Z_L+Z_F,\\
+ A_3&=\sum_j E_{s_jg}(s_j)+Z_U,&
+ A_4&=E_{hz}(h).
+\end{align*}
+In sums indexed by $ij$ or $j$ write the indices implicitly.
+The following proper system will be the reference.
+\begin{align*}
+ A^0_{12}&=0,\\
+ A^0_{23}&=\sum_{ij\in G} M_{ij} E_{rcsg}(rs)
+                  -(-1)^{vw}\sum_j E_{Vsg}(V_*),\\
+ A^0_{34}&=-(-1)^f \big(X+(-1)^v Z_V\big)\sigma_{gh},\\
+ A^0_{123}&=-\sum_{ij\in G}M_{ij} E_{abrcsg}(a),\\
+ A^0_{234}&=-\sum_{ij\in G}M_{ij} E_{rcsghz}(rs).
+\end{align*}
+Here and henceforth a subscript with three digits denotes
+the whole indicated interval.
+
+\begin{lem}\label{l:write}
+These are defining entries. The corner cochain is
+\[
+     -\sum_{ij\in G}M_{ij} H_{ij},\qquad
+       H_{ij}=\sum_{x\in r_i} E_{J_{ij}}[a,x].
+\]
+In particular $H_{ij}$ reads as one on \eqref{e:pent}.
+For $ij\notin G$ the same $H_{ij}$ equals $dE_{J_{ij}}(r_i)$.
+\end{lem}
+\begin{proof}
+The chosen vertex of the first input has no neighbor selected
+in the second. In the next equation the $c$ indicator sees
+only the matching $s$. On $rcsg$ the indicator of $rs$ has
+just the $c$-to-$s$ boundary. The other contribution comes
+from $V_*$ against $s$. Its primitive is the indicated signed
+$V_*$, whose only neighbors there are in $s$. The sign
+includes moving $V$ across $sg$.
+
+The $s_jz$ terms in $A^0_{34}$ are precisely
+$-E_{s_jghz}(s_j)$ since $z$ moves across $f$ letters.
+The other terms are closed. The boundary is exactly the
+$s$-to-$h$ contribution. In the first triple the only surviving
+edges are $a$ to $r$, giving the stated negative primitive.
+In the second triple the auxiliary terms cancel because
+\begin{equation}\label{e:cancel}
+             (X+Z_V)(X+(-1)^v Z_V)=0 .
+\end{equation}
+Indeed $X^2=Z_V^2=0$ by overlaps or absent edges, and $Z_V$
+has degree $v+1$, like $X$. This explains why the extra
+$s_jz$ terms in the second input are needed. Adding $V$
+alone would leave an obstruction on $Vs_jghz$.
+
+Neither $W,L,F$ nor a $c$ indicator sees the additional
+$V,D,B$ indicators in $A^0_{34}$, and $W,L,F$ do not see $s$.
+The $V_*$ correction in $A^0_{23}$ misses $h$.
+What remains on $rcsghz$ is the $s$-to-$h$ cochain minus
+the $c$-to-$s$ cochain, times $M_{ij}$. This is the boundary
+of the negative $rs$ indicator. Finally only the first input
+against $A^0_{234}$ contributes to the corner. At an
+unspecified pair the vertices in $r$ are leaves at $a$
+on this support.
+\end{proof}
+
+\section{What the other equations force}\label{s:probe}
+
+Subtract the reference system from any system with the fixed
+inputs. Denote the three closed length-two differences by
+$P_0,T_0,Q_0$ in order. On a support of size $u+v$, the
+first is a function constant on components, modulo constants.
+Likewise for the other two on sizes $v+w,w+y$ respectively.
+We shall use the letter $P$ or $Q$ for such a support of
+$P_0$ or $Q_0$ inside $J$. Values compared on it are always
+values of the corresponding function.
+
+\begin{lem}\label{l:probe}
+On every specified $J$ we have the following equalities whenever
+both named vertices are present. A letter naming a set means
+any member.
+\begin{enumerate}
+\item On $P$, $r=b$ and $r=z$ in function values.
+\item On $Q$, $r=c$ in function values.
+\item On $Q$ meeting $r$ or $b$, $s=z$ in function values.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Subtract the two triple equations. Both
+\begin{equation}\label{e:triple}
+       \bar P_0 A_3+\bar A_1 T_0,\qquad
+       \bar T_0 A_4+\bar A_2 Q_0
+\end{equation}
+are exact. Read each on a square in a support of size
+$u+v+w$ or $v+w+y$ respectively. Every fitting summand is
+the product of two closed vertex functions there, extended
+on disjoint supports. Its evaluation can be nonzero only
+if the supports alternate around the square. Indeed, three
+successive vertices on one side have equal values. In the
+alternating case the evaluation is, up to sign, the product
+of the two differences. This argument concerns membership
+in the supports, including vertices with value zero.
+
+For the first assertion adjoin all of $U$ to $P$. Use $U_*$
+and one other member as opposite vertices, and a member of
+$r$ and one of $b$ or $z$ as the other diagonal. Only $Z_U$
+can occupy a diagonal among the inputs in the first expression
+of \eqref{e:triple}. Its difference is one.
+
+For the second assertion adjoin $W$ to $Q$ and use the
+diagonals $W_*,W'$ and $x,c$ with $x\in r$.
+The only competitor to $Z_W$ is the input on $rc$.
+It can contribute only if \emph{all} of $rc$ lies in $Q$.
+If $Q$ meets $s$, $x$ and $c$ are already connected.
+Otherwise $E=Q\setminus rc$ has size $w+y-v\ge2$ and
+therefore contains a vertex of $b,g,h$ or $z$, since $a$
+is single. Choose $N=L$ or $F$ adjacent to that vertex.
+Read the second expression on $WNE$ using the square with
+diagonals in $W,N$, each containing its first vertex.
+Only $Z_W,Z_N$ can occur. On $NE$ all members of $N$ are
+connected via the chosen vertex. Hence the difference on
+$WE$ at $W_*,W'$ vanishes as well. This removes the competitor
+in the original test, even when $M_{ij}$ is a zero divisor.
+
+For the third assertion adjoin $V$ and use the square across
+$V$ and a member of $s$ and $z$. The only competitor is the
+input on $sz$. If it fits, use $E=Q\setminus sz$ and the
+square across $V,N$ in $VNE$ with $N=D$ or $B$ according
+as $E$ meets $r$ or $b$. Again the two members of $N$ are
+connected through $E$. This kills the competing difference
+on $VE$. The fourth input occupies no diagonal in any of
+these tests.
+\end{proof}
+
+
+\section{The exact projected set}\label{s:matrix}
+
+Write $\mathcal F_n(G;R)$ for restrictions to $G$ of matrices
+$(p_i q_j)$ with $p_i$ a row and $q_j$ a column of length $n$.
+No field rank convention is involved.
+
+\begin{thm}\label{t:matrix}
+For $v\le w$ put
+\[
+                  n=\binom{u+w-v+y-1}{u-1}.
+\]
+The readings of the entire ordinary product on the specified
+pentagons are exactly
+\[
+                     -M+\mathcal F_n(G;R).
+\]
+Each such list $C$ is attained with full class
+$\sum_{ij\in G} C_{ij}[H_{ij}]$. In particular, ordinary
+zero membership is equivalent to $M\in\mathcal F_n(G;R)$.
+\end{thm}
+
+\begin{proof}
+We first dispose of the linear terms. On $abrc$ the first
+difference $P_0$ is constant by the first test and the edges
+$ar,bc$. On $sghz$ the last difference $Q_0$ is constant
+by connectivity. Make these two cochains zero on the indicated
+supports by coboundary changes. On $rcgh$ make $Q_0$ zero
+on the vertices of $r,c$, which have equal values by the
+second test. Changes on distinct supports can be made
+simultaneously.
+
+On $rcsghz$ write $D'$ for the difference of the two entries
+at $234$. This is a vertex function. Its differential is
+the second expression of \eqref{e:triple}. The first term
+there has an $h$ endpoint. Only $rc$ or $sz$ can supply the
+second input on this support. The two normalizations of
+$Q_0$ show that the differential vanishes along the path
+$r_*,s_*,c,z$. Thus $D'(r_*)=D'(z)$. Multiplying by $A_1$
+gives zero on the pentagon. The other triple difference
+times $A_4$ also reads as zero since $h$ is off the pentagon.
+
+As $A^0_{12}=0$, the only remaining linear term is
+$\bar P_0 A^0_{34}$, zero on $J$ by the normalization on
+$abrc$. Thus only the product $\bar P_0 Q_0$ can change
+the reading. On complementary nonempty supports each closed
+factor must have degree strictly greater than its support
+size to give a nonzero class. The two excesses add to two.
+Hence we need exactly the functions on complementary $P,Q$
+of sizes $u+v,w+y$. This excludes contributions of all other
+support sizes, including any classes of reduced degree one.
+
+\paragraph{Which partitions can change the value?}
+Each side must have two different values among its vertices
+on the pentagon. This follows by telescoping the alternating
+edge evaluation, or by subtracting a constant on either side.
+
+If $r_*\in P$, its value agrees with any $a,s_*,z$ present
+by edges or the first test. Thus $c\in P$ is needed, with
+all of $s,b,z$ absent there since each would join the two
+values. But then $Q$ contains $s,b,z$, so the third test
+gives $s_*=z$ there. Any $a$ there joins $z$. This is
+impossible.
+
+Now $r_*\in Q$. If $c\in Q$ the second test unites all visible
+values there. If even one member of $s$ is in $Q$, it joins
+$r_*$ and has the value of $z$ whenever $z$ is present, by
+the third test. Again there can be no two distinct visible
+values. Thus $c$ and all of $s$ are in $P$. This forces $z$
+into $Q$, since it would join $c$ to any $a$ on the first
+side. Hence $a\in P$ since it would join $r_*$ to $z$ in $Q$.
+No other member of $r$ can lie in $P$ since it would join
+$a$ to $s$. The surviving possibilities are exactly
+\begin{equation}\label{e:cuts}
+       P_j(I)=ac_js_j I,\qquad
+       Q_i(I)=r_i z\big((b\cup g\cup h)\setminus I\big),
+       \qquad I\subseteq b\cup g\cup h,\quad |I|=u-1 .
+\end{equation}
+There are $n$ choices. Only the difference at $a,c$ and
+the difference at $r_*,z$ are visible. Other components
+can exist but they do not meet the cycle. Taking the indicators
+of $a$ and $r$ gives a unit reading up to the shuffle sign.
+The first difference sees $j$ alone and the second sees $i$
+alone, even when supports are shared by many pentagons.
+The sign depends on $I$ alone. This gives the required
+upper inclusion over $R$.
+
+\paragraph{Filling all coordinates at once.}
+For each $I$ add $E_{P_j(I)}(a)$ to the first double entry
+with coefficient $q_{j,I}$ times its shuffle sign, and
+$E_{Q_i(I)}(r_i)$ to the last double entry with coefficient
+$p_{i,I}$. These indicators are closed. The first change
+multiplies both $A_3$ and $A^0_{34}$ to zero. In the second
+triple equation the new $r_i$ indicator meets only $Z_W,Z_D$
+from $A_2$. In particular every $s_jz$ term overlaps it at
+$z$. For each $T=W,D$ add to $A_{234}$ the term
+\[
+       -(-1)^{v(w+y)}p_{i,I} E_{T Q_i(I)}(T_*) .
+\]
+Its boundary gives the required edges since $T_*$ meets
+only $r_i$ on $Q_i(I)$. Its product with $A_1$ is zero.
+
+The two changing indicators have disjoint supports exactly
+when the choices of $I$ agree. Then their signed product
+is $H_{ij}$ times the chosen coefficients, after absorbing
+the shuffle sign. Thus the only extra terms off the list are
+multiples of $H_{ij}$ at unspecified pairs, exact by
+Lemma~\ref{l:write}. This proves full attainment.
+\end{proof}
+
+
+\section{Arithmetic and geometry}\label{s:geometry}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Reversing a system in the graded commutative model multiplies
+the entry on any interval $I$ by
+\[
+ (-1)^{|I|-1+\sum_{i<j\in I}(d_i-1)(d_j-1)}.
+\]
+Indeed for two blocks of cochain degrees $a',b'$ the discrepancy
+on reversal is $a'+b'+a'b'$ modulo two, the exponent gained
+on joining the blocks. The corner changes by the corresponding
+sign. Hence the assumption $v\le w$ costs nothing.
+
+The number $n$ is at least three since the pool contains
+$u-1$ chosen and $w-v+y\ge2$ unchosen vertices. We recall
+why three suffice \cite[\S4]{two}. Prescribe an $n$ by $n$
+identity. The corresponding factor blocks are inverse by the
+determinant identity, so they may both be set equal to the
+identity by change of basis. One can now prescribe individual
+coordinates. Pin all but the first three coordinates of all
+other vectors to zero. Use point rows $(x,y,1)$ and line
+columns $(A,B,C)^t$, with incidence prescribed by zero.
+A point $(x,0,1)$ makes the incident line $(1,0,*)^t$ read
+the abscissa $x$. Intersect with the fixed diagonal to get
+$(x,x,1)$, then use $(0,1,*)^t$ to copy it as an ordinate.
+These lines specify fresh points with independently prescribed
+coordinates. Put $(0,y,1)$ and $(x,z,1)$ on a line
+$(1,-1,*)^t$ to get $z=x+y$. Put $(1,x,1)$ and $(y,z,1)$
+on a line $(*,-1,0)^t$ to get $z=xy$. These rules work in
+both directions over every commutative ring.
+
+Take an integral polynomial $P(e,t,\mathbf x)$ whose integral
+solvability expresses $t\in W_e$ on natural parameters, by
+Davis--Putnam--Robinson--Matiyasevich \cite{mat} and four
+squares. Use the incidence rules to impose
+\[
+               (2l-1)(3l-1)P(e,t,\mathbf x)=0.
+\]
+The two linear factors have no integral zeros. Over every
+listed local field or ring choose an inverse of two or three,
+componentwise by the Chinese remainder theorem in finite
+characteristic. The specified matrix varies affinely with
+$e,t$, which are pinned in separate entries. The graph is
+fixed. Apply Theorem~\ref{t:matrix}.
+
+All six fixed coordinates can be detected separately by
+restriction to independent sets. Use $ab,hz,U$ for the
+three fixed inputs, $W$ for the constant term in the second,
+and the two $r_ic_j$ parameter supports for its two slopes.
+Each reading takes the difference of two vertex values.
+These restrictions kill every product of positive classes,
+since on a discrete complex every positive class has a
+representative using a $\tau$ and there is no edge. This
+also proves the discreteness assertion in Section~1.
+
+To append a fifth input take $d_5-1$ new isolated vertices
+and use one vertex indicator on the set. Definedness requires
+a filling of the first corner. Conversely, in the attaining
+system all entries have one $\tau$ in each term, including
+the explicit primitive of the final corner on missing pairs.
+Products with the fifth input vanish, so set all longer
+entries ending there to zero. Reversal of the first four,
+when needed, is done before this step. Restriction to the
+original induced complex gives the converse even for systems
+using the new vertices.
+
+\paragraph{Closed realization.}
+An induced subcomplex gives a coordinate retraction with
+section inserting circle basepoints. Pulling systems along
+both maps preserves the two decision equivalences and the
+split readings. To embed our graph on $m\ge5$ vertices in a
+flag polytopal three-sphere, start with the boundary of the
+cyclic four-polytope on these vertices. Every pair is an edge:
+on the moment curve a supporting affine function is given
+by the polynomial $(t-t_i)^2(t-t_j)^2$.
+
+Stellar subdivide all nonempty faces outside $K$ in order of
+decreasing dimension. On each old simplex this cones its
+subdivided boundary when it is outside $K$, and leaves it
+unchanged otherwise. The resulting faces are old faces of
+$K$ together with chains of outside faces containing the old
+face in their least member, allowing either part to be empty.
+This description gives flagness because $K$ is flag and
+pairwise comparable faces form a chain. It also gives the
+required induced inclusion. Stellar subdivision here is
+polytopal by placing a new point beyond precisely the facets
+containing the subdivided face, near its relative interior.
+Dualize to a simple four-polytope and take its smooth closed
+moment-angle manifold \cite{bp}. There are
+$2m^2-4m-|E(K)|$ vertices in the sphere, by the Euler relation
+and the incidence of two facets at each triangle. The manifold
+has dimension four more. With at least three rows this graph
+cannot be embedded in a two-sphere, since $a$ and two members
+of $U$ are joined to three distinct row vertices. This is a
+lower bound for this embedding method alone.
+
+\paragraph{Homogeneous realization.}
+If needed, give every isolated vertex a private new leaf so
+the graph is pure of dimension one. Call it $K'$ and use
+\[
+       \Phi(x,\lambda)=\sum_{E\in E(K')}
+                             \lambda_E\prod_{i\notin E} x_i .
+\]
+Here the sum ranges over the edges once each. The polynomial
+is homogeneous. Its fiber over one projects onto the points
+whose vanishing coordinates lie in some edge. The projection
+has affine fibers and a continuous section obtained from the
+conjugate coefficient vector divided by its squared norm.
+Straight-line contraction to that section gives a homotopy
+equivalence. This coordinate arrangement complement has the
+homotopy type of $\ZZ_{K'}$ \cite{bp}. Scaling $\lambda$
+alone trivializes the fibration over $\mathbb C^*$.
+\end{proof}
+
+\paragraph{Finite checks and remaining question.}
+\texttt{check\_three.py} uses ordered words on the full graph.
+It checks all sixteen patterns on two rows and two columns
+in equal degrees three through five and a missing-entry
+pattern for all sixteen parity choices with $v<w$. It checks
+the corner as a cochain, the missing-entry primitives, the
+possible square diagonals and all ordered partitions on one
+specified support per list. In degree three exactly three
+of seventy partitions survive. The proof for arbitrary graphs
+and rings uses the square equations, independently of these
+calculations. Can ordinary zero membership still encode every
+enumerable set on flag polytopal \emph{two}-spheres? Planarity
+would require a different way of making one coefficient
+answer several questions.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{ways} Research program of J. Gray, with OpenAI Codex, \emph{Two Ways Across}, 2026.
+\bibitem{list} Research program of J. Gray, with OpenAI Codex,
+\emph{One Homogeneous Polynomial and Every Enumerable Set}, 2026.
+\bibitem{franz} M. Franz, \emph{Dga models for moment-angle complexes},
+\href{https://arxiv.org/abs/2006.01571v2}{arXiv:2006.01571v2}, \S2.
+\bibitem{switch} Research program of J. Gray, with OpenAI Codex,
+\emph{When a Massey Product Changes Its Mind}, 2026.
+\bibitem{sharp} Same program, \emph{The First Dimension for an
+Undecidable Massey Product}, 2026.
+\bibitem{two} Same program, \emph{Two Isolated Vertices}, 2026.
+\bibitem{one} Same program, \emph{An Undecidable Question on One
+Smooth Manifold}, 2026.
+\bibitem{mat} Y. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\bibitem{bp} V. M. Buchstaber and T. E. Panov, \emph{Toric Topology},
+Math. Surveys Monogr. \textbf{204}, AMS, 2015.
+\end{thebibliography}
+\end{document}

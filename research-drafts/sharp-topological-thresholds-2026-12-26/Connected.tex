@@ -1,0 +1,623 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.86in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One Connected Intersection},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\up}{\overline{\mathrm U}}
+\newcommand{\cupset}{\mathcal P}
+
+\newcommand{\ZZ}{\mathcal Z}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}One Connected Intersection\\[2pt]
+\large Sharp dimensions for two codimensions and a connectivity bound}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every pair of positive codimensions $a,b$, the first
+closed dimension with undecidable integral cup membership
+on $(c-1)$-connected manifolds is $a+b+c$, for
+$1\le c\le\min(a,b)$. The same threshold holds for encoding
+enumerable sets by the homology class of a single spherical
+transverse intersection. Both submanifolds must be connected.
+For squares of even degree $a$ the threshold is $2a+c$.
+We also separate the least input degree $p$ from connectivity
+in the dimension bound for ordinary Massey products, obtaining
+$4p-2+c$. A common construction puts the largest degree on
+the factor transverse to a family of products of spheres.
+\end{abstract}
+
+\section{How much room does an equation need?}
+
+Manifolds here are closed, smooth, connected and oriented.
+Let $W_e$ be an effective universal enumeration of computably
+enumerable subsets of $\N$. In the geometric test prescribe
+only a homology class. Ask for connected, oriented, smoothly
+embedded closed submanifolds of the two indicated codimensions,
+transverse with nonempty connected intersection representing
+the given class with its intersection orientation. At the
+threshold we can even prescribe the intersection to be
+diffeomorphic to the standard sphere $S^c$. In the
+square test require also that the two submanifolds be homologous.
+
+\begin{thm}\label{t:main}
+Fix $1\le c\le a\le b$. In dimension $N=a+b+c$ there is a
+fixed $(c-1)$-connected manifold with free integral homology
+and an integral affine plane $z(e,t)$ in $H^{a+b}$, with its
+three coefficients part of a basis, such that the following
+are equivalent for $e,t\in\N$.
+\begin{enumerate}
+\item $t\in W_e$,
+\item $z(e,t)=xy$ for integral classes of degrees $a,b$,
+\item $\PD z(e,t)$ passes the geometric test,
+\item the same test succeeds with intersection diffeomorphic to $S^c$.
+\end{enumerate}
+If $a=b$ is even there is also a plane on this manifold with
+the same assertion for squares, requiring $x=y$ in (2) and
+homologous submanifolds in (3) and (4). Its three coefficients are
+twice members of a basis. For $c\le2$ one can make the square
+targets primitive. All the indicated algebraic tests succeed
+at every integer pair over $\Q,\R$, the $\ell$-adic integers
+for every prime $\ell$, and every finite commutative ring.
+\end{thm}
+
+The case $a=b=c=1$ follows from \cite[Theorem 1.1]{circle},
+even for two connected fibers of fibrations of a hyperbolic
+three-manifold. The case $a=b=c=2$ in \cite{even} distinguished
+the total intersection class and gave primitive targets. Here
+we require a single component, of positive dimension.
+
+\begin{prop}\label{p:lower}
+Below $a+b+c$ integral single-product membership is uniformly
+decidable on triangulated $(c-1)$-connected manifolds.
+The same holds for squares when $a=b$. On any one fixed
+manifold below that dimension the connected intersection tests
+are decidable. In odd degree the integral square test is
+uniformly decidable in every dimension.
+\end{prop}
+\begin{proof}
+Above the top the target is zero. Below the top in the asserted
+range it vanishes by duality since $0<N-a-b<c$. In top
+degree one integral quadratic equation suffices, including
+for squares \cite{gs}. Torsion factors cannot affect a free
+target. For intersections the only additional case with
+infinitely many possible targets is a zero-dimensional
+intersection, which if connected can give only $1$ or $-1$.
+This finite-set argument is for a fixed manifold and gives
+no uniform geometric recognition algorithm. Finally in odd
+degree $2x^2=0$ and $(x+y)^2=x^2+y^2$, so squares are the
+finite subgroup computed on generators.
+\end{proof}
+
+\section{A local operation on both submanifolds}\label{s:join}
+
+\begin{lem}\label{l:join}
+Let two connected oriented closed submanifolds $A,B$ meet
+transversely in positive dimension $c$. If both codimensions
+are at least two, one can replace the pair, preserving their
+individual homology classes, so that any two chosen components
+of the intersection merge and all others persist. The same
+holds if just one is a hypersurface and its complement is
+connected.
+\end{lem}
+\begin{proof}
+Take one point on each chosen component. Use simultaneous
+product charts in which the two tangent models are
+$\R^c\oplus\R^a$ and $\R^c\oplus\R^b$ inside
+$\R^c\oplus\R^a\oplus\R^b$. Choose oriented frames of the
+common plane and the two normal directions using the
+intersection orientation and the two coorientations.
+Remove small round balls and insert a cylinder between the
+boundary spheres. Match the frames with a reflection on
+$\R^c$ and the identity on both remaining blocks. This
+reverses the required boundary orientations on the ambient
+sphere, both subspheres and their common subsphere. Use
+the two product cylinders in the neck, smoothing near the
+ends in radial collars. They meet transversely along the
+common cylinder. On the intersection this is exactly the
+oriented connected sum at the two points, also when $c=1$.
+The individual submanifolds remain connected since both
+have dimension at least two.
+
+The ambient operation added one handle of index one in
+a cobordism. Cancel it by attaching a two-handle along a
+loop going once along the neck, off both subspheres, and
+returning through the old complement. To see that the return
+arc exists, the complement is connected by general position
+in codimension at least two. In the hypersurface case start
+in its connected complement and avoid the other submanifold
+by general position. Removing the two balls does not block
+the arc, by radial projection in the punctured charts followed
+by a small displacement. Make the arc embedded, and use
+a sufficiently small framed neighborhood disjoint from both
+submanifolds. The attaching circle crosses the belt sphere
+in a single transverse point. The handle cancellation theorem
+\cite{milnor} identifies the cobordism with a cylinder relative
+to its incoming end.
+
+Each submanifold traces an oriented cobordism inside this
+cylinder, using its own index-one handle in the ambient
+one-handle and the unchanged cylinder during cancellation.
+Consequently the outgoing pair transported back to the
+original manifold has the same individual homology classes.
+A connected cooriented hypersurface with nonzero class has
+connected complement, since a separating one bounds. Thus for
+such a hypersurface the operation can be iterated.
+\end{proof}
+
+
+\section{Putting the largest degree last}\label{s:trace}
+
+Assume $b\ge2$. Let $U,Y,E$ be free groups with fixed finite
+bases. Given an arbitrary integral array $\lambda_{ijs}$, we
+want to test
+\[
+       \Lambda(x,y)_s=\sum_{i,j}\lambda_{ijs}x_i y_j
+\]
+by pairing with the basis of $E$. Give $U,Y,E$ degrees $a,b,c$
+respectively.
+
+\begin{lem}\label{l:array}
+There is a manifold as in Theorem~\ref{t:main} with these
+coordinate groups in cohomology. In degrees $a,c$ take just
+the indicated groups of the relevant degree, adding them if
+degrees coincide. If $b>a$ there may be extra classes of
+degree $b$. In all cases pairing a product of degrees $a,b$
+with the $s$th class of $E$ gives
+\begin{equation}\label{e:read}
+ \begin{cases}
+   \Lambda(x_U,y_Y)_s,&a<b,\\
+   \Lambda(x_U,y_Y)_s+(-1)^a\Lambda(y_U,x_Y)_s,&a=b.
+ \end{cases}
+\end{equation}
+Extra classes for $b>a$ have zero $Y$ coordinates and do
+not contribute. For factors supported in $U,Y$ the product
+pairs to zero on any other summands of $H^c$. All assertions
+extend by scalars. The integral factors used here, supported
+in $U,Y$ in the appropriate degrees, admit embedded oriented
+dual representatives.
+\end{lem}
+
+\begin{proof}
+For each $j$ form a connected sum $C_j$ of $S^a\times S^c$,
+one copy per unit of absolute coefficient $\lambda_{ijs}$,
+with axes labelled $i,s$. Orient the copies so the evaluation
+in the order $a,b,c$ after crossing with $S^b$ has the
+required sign. For an empty column use a single summand with
+both axes labelled zero, meaning no coordinate is assigned.
+Form a connected sum $P$ of
+\[
+  S^a\times S^{N-a}\ (i),\qquad
+  S^c\times S^{N-c}\ (s),\qquad C_j\times S^b\ (j).
+\]
+Use the first two families as independent generators, called
+the base spheres. On $P$ the class of each $U$ or $E$ coordinate
+has value one on its base sphere and on each axis with that
+label, and zero on the other generators in its degree.
+Use the last sphere factors for $Y$. All these prescriptions
+are in the direct sums below top degree. For $a=c$ distinguish
+the two families of axes even though their dimensions agree.
+
+For each axis in each $C_j$ take its spherical homology class
+minus the corresponding base sphere, subtracting nothing for
+a zero label. These differences are spherical, using based
+sums or concatenating loops in dimension one. They extend
+to integral bases by retaining the base spheres and the
+unaffected generators. Represent them by disjoint embedded
+spheres. Indeed their dimensions are at most $a$ and $2a<N$.
+All normal bundles are trivial by stable parallelizability
+of products of spheres, their connected sums and products,
+and the stable range since the normal ranks exceed the sphere
+dimensions. For connected sums one can extend the stable
+framings over the connecting one-handles after matching the
+framings on disks.
+
+Perform framed surgery on the differences, with trace $W$
+from $P$ to $M$. Here are the homology details, including
+when adjacent handle indices occur. The relative core disks
+for $(W,P)$ attach independently in the original boundary.
+Their relative cellular differentials vanish and their
+boundary maps to $H_*(P)$ are the primitive injections just
+described. Thus $H_*(W)$ is the free quotient by those
+differences. For an axis of dimension $d=a,c$ the reverse
+index is $N-d$. The maps
+\[
+              H_{N-d}(W)\longrightarrow H_{N-d}(W,M)
+\]
+are onto. Under trace duality, the composite
+\[
+ H^d(P)\longrightarrow H^{d+1}(W,\partial W)
+                   \longrightarrow H^{d+1}(W,P)
+\]
+using zero on $M$ is evaluation on the attaching spheres,
+which is onto. Consequently $H_*(M)$ is free, obtained
+by removing the dual ranks in the degrees $N-d>b$.
+Both relative handle descriptions preserve $(c-1)$-connectivity.
+For $c=1$ only connectedness is asserted.
+
+In degrees $a,c$ there are now exactly the listed generators.
+Indeed $C_j$ has only its axes below its top, $a+c>a$,
+and $b\ge a$. All classes through degree $b$ on $M$ lift
+uniquely to $W$, and on $P$ their images are the annihilator
+of the differences. In degree $b>a$, take the $Y$ coordinates
+by restriction to the last sphere factors, even if $b=a+c$.
+Since the fundamental classes of $P,M$ agree in the trace,
+evaluate triple products on $P$. A $U$ factor and an $E$
+factor can contribute only on $C_j\times S^b$, and there
+only with the last sphere factor. Two $E$ factors on $C_j$
+give zero even if $a=c$, by the product pairing of the two
+different axes. These observations give \eqref{e:read} and
+the other asserted vanishings by graded commutativity.
+Freeness gives the same formulas over every coefficient ring.
+
+
+\paragraph{Representatives.}
+Any integral combination of $U$ comes from a map to $S^a$
+on $P$. Pinch to the summands and use projections and maps
+of the prescribed degrees. On each $C_j$ only the first axes
+are needed. The map extends over $W$ since each attaching
+sphere has smaller dimension or maps with degree zero. The
+same argument to $S^b$ works for $Y$. On $M$ take regular
+inverse images of points. When $a=b$, a factor can mix
+both types. Take the product of its two sphere maps to
+$S^a\times S^a$. The diagonal has dual class with coefficients
+$\pm1$ on the two axes, since it meets each once. Reverse
+degrees as needed and take the transverse preimage of the
+diagonal after smooth approximation. This realizes the sum,
+even if its square is nonzero.
+\end{proof}
+
+\paragraph{The simultaneous inverse image.}
+We strengthen the last part of Lemma~\ref{l:array}. For any
+two such factors with nonzero product one can choose the
+representatives so that their transverse intersection is
+a union of standard $c$-spheres.
+
+On $P$ take the two maps just described, independently even
+for equal classes. Call their product $\Psi$ and their
+two regular targets $T_1,T_2$, each a point or a diagonal.
+Their joint target $T_1\times T_2$ has codimension $a+b$.
+On a piece
+\[
+                       (S^a\times S^c)\times S^b
+\]
+the simultaneous map can be taken to depend only on
+$S^a\times S^b$. For unequal degrees it uses one map of each
+sphere, and for equal degrees it uses two maps of each sphere.
+Choose the maps of prescribed degrees so the joint inverse
+image on $S^a\times S^b$ is a finite transverse set. With
+unequal degrees take regular values separately. In equal
+degrees the condition is equality of the two maps
+\[
+           S^a\longrightarrow S^a\times S^a,\qquad
+           S^b\longrightarrow S^a\times S^a
+\]
+formed by grouping the two first coordinates and the two
+second coordinates respectively. Make the maps transverse
+to one another.
+
+Here are details for the pinch regions. On disks about the
+basepoints of the two source spheres make the maps constant
+at prescribed values missing the joint condition, with the
+same constants on every copy. In the equal-degree case
+choose distinct constant pairs. Make each paired map miss
+the other constant pair everywhere, possible since $a<2a$.
+Relative transversality on the remaining open sets now gives
+the finite intersection, with none over the chosen disks.
+For unequal degrees simply avoid the designated regular
+values on those disks. Take the summing disks of $C_j$ inside
+the regions constant in the first variable. On the necks
+of $C_j$ keep that variable constant, retaining the same
+second map throughout the column. This adds no joint inverse
+image. For the ambient connected sum take disks where both
+variables are constant. On the base summands only one
+variable is active and the same avoidance applies. Thus each
+joint point in the two sphere variables gives exactly a
+whole $S^c$ away from the summing regions.
+
+Choose the disjoint attaching spheres off this joint inverse
+image by general position, since $a+c<N$. The maps extend
+over the handles as before, using each sphere coordinate
+separately. On an attaching region the joint condition is
+absent. One may first retract the normal disks to the
+attaching sphere in a collar, still avoiding the joint target,
+then extend on the core disk and constantly in the normal
+disk direction. Make the core extensions avoid the joint
+target by relative transversality since
+\[
+                       d+1\le a+1<a+b
+\]
+for every attaching dimension $d$, using $b\ge2$.
+Consequently the outgoing boundary has the same joint inverse
+image. It is already transverse there, hence also transverse
+to the two individual conditions nearby. Small relative
+perturbations away from that neighborhood ensure individual
+transversality everywhere without new joint points. This
+proves the strengthening.
+
+\section{Two matrix sizes}\label{s:chart}
+
+\begin{proof}[Proof of Theorem~\ref{t:main} for $b\ge2$]
+Use a fixed polynomial $P(e,t,\mathbf z)$ representing
+$t\in W_e$ by integral solvability on natural parameters
+\cite{mat}, using four squares for nonnegative variables.
+As in \cite{even}, replace the polynomial by
+\[
+                 (2l-1)(3l-1)P(e,t,\mathbf z).
+\]
+The extra factors have no integral zeros. Over every ring
+listed in the theorem they allow a solution, using the inverse
+of two or three, componentwise by the Chinese remainder theorem
+in finite characteristic. Write down the gates of an arithmetic
+circuit for the resulting equation, with two variables pinned
+to $e,t$. This gives a quadratic system
+$Q(\xi)=(e,t,0,\ldots,0)$ with a fixed number of unknowns.
+
+For $k=1$ or $2$ take a matrix with $k$ initial rows and columns,
+then one more of each per unknown. Prescribe the initial square
+to be the identity. Prescribe each extra row on the initial
+columns and the corresponding column on the initial rows to
+agree in the first coordinate and be zero elsewhere. For any
+factorization through $k$ coordinates the two initial blocks
+are inverse, so a change of basis makes both the identity over
+any commutative ring. The extra rectangle must therefore have
+entries $\xi_i\xi_j$ where $\xi_i$ are the common first
+coordinates. Conversely these factors always exist for the
+indicated rectangle. Constants, linear terms and quadratic
+terms of $Q$ are linear readings of the matrix using respectively
+the first diagonal entry, the common coordinates, and the
+rectangle. Denote all readings by $\lambda$ and the required
+right side by $v(e,t)$. In particular $1,e,t$ occur separately.
+Put $\Lambda(x,y)=\lambda(xy^{\mathsf t})$.
+
+For $a<b$ use $k=1$ in Lemma~\ref{l:array}. For $a=b$ use
+$k=2$, since
+\[
+      x_U y_Y^{\mathsf t}+(-1)^a y_U x_Y^{\mathsf t}
+            =(\,x_U\ \ y_U\,)
+                \binom{y_Y^{\mathsf t}}{(-1)^a x_Y^{\mathsf t}}
+\]
+ranges over exactly the matrices factoring through two
+coordinates. Take as target the functional $v(e,t)$ on $E$,
+zero on the rest of $H^c$, using integral duality. Thus every
+solution of the cohomological test gives a solution of the
+quadratic system. Conversely choose just the indicated $U,Y$
+coordinates, so all other evaluations vanish. Separate entries
+$1,e,t$ give the split basis assertion.
+
+For even $a=b$ add a second, independent block of the array
+with $k=1$, using fresh $U,Y,E$ coordinates. Squaring on that
+block gives $2\Lambda(x_U,x_Y)$. Use the target $2v(e,t)$
+there and zero elsewhere. Cancel two only in the integral
+converse. All the other coefficient assertions follow by
+using a solution of the guarded system to construct the
+factors. For $c\le2$ one may take the connected sum also with
+$\mathbb{CP}^{a}\times S^c$, adding the square of the
+$(a/2)$th power of the hyperplane class to the square target.
+This is primitive in its summand, with the factor represented
+dually by $\mathbb{CP}^{a/2}\times S^c$. Products of classes
+from different summands vanish, and all measured degrees
+are below the top. For the two representatives use
+transverse projective subspaces meeting in one point, hence
+one additional $S^c$. Work in the two summands off the
+summing disks, tubing the representatives as below.
+Connectivity and freeness persist.
+
+\paragraph{Connectedness.}
+Take the representatives of Lemma~\ref{l:array} for the
+constructed factors with the spherical intersections just
+proved. For codimension at least two, tube
+components together along arcs avoiding the submanifold in
+their interiors, preserving the oriented homology class.
+Keep tube endpoints off the intersection. When both
+codimensions are at least two, general position keeps each
+tube off the other submanifold as well.
+For a hypersurface the factor is primitive since the product
+target is primitive. A primitive integral one-class has a
+connected oriented dual hypersurface. Start with the
+regular hypersurface already constructed.
+Two distinct components facing the same complementary region
+on the same side can be joined by an oriented tube there.
+Perform these mergers on the given hypersurface until none
+remain, keeping the arcs off the other submanifold by general
+position. Hence in the directed dual graph each vertex has indegree
+and outdegree at most one. A path gives zero class since
+every component separates. A cycle gives homologous components
+by taking boundaries of the complementary regions. Primitivity
+therefore gives one component, with connected complement.
+Now join components of the other submanifold by tubes off
+this hypersurface.
+
+The transverse intersection is nonempty by its nonzero class. Apply
+Lemma~\ref{l:join} until it is connected. Each merger of two standard
+spheres gives a standard sphere, since the identification in
+the chosen coordinate disks uses a linear reflection. This preserves
+equality of homology classes in the square case. Conversely
+the oriented transverse intersection formula gives the
+required cup equation. No assertion of isotopy after the
+mergers is needed.
+\end{proof}
+
+
+\section{Separating input degree from connectivity}\label{s:massey}
+
+\begin{thm}\label{t:dimension}
+For $1\le c\le p$, the least dimension of a closed
+$(c-1)$-connected manifold with undecidable ordinary integral
+fourfold zero membership for input degrees at least $p$ is
+\[
+                            4p-2+c .
+\]
+The same holds for fivefold definedness. The upper examples have
+all input degrees $p$ and free homology. One can fix an affine
+plane in one input with all the equivalences and local solutions
+of \cite[Theorem 1.1]{circle} concerning these two operations,
+with $t\in W_e$ as the integral criterion.
+\end{thm}
+
+\begin{proof}
+We give the modifications of \cite[\S\S2--5]{sharp}, using its
+ordinary cochain convention. In dimension $N<4p-2+c$ a
+fourth obstruction of degree $h\ge4p-2$ either lies in top
+degree or has zero target. Indeed if $h<N$, then
+$0<N-h<c$. The remainder of the decision argument in
+\cite[\S2]{sharp} uses only this dichotomy and orientability.
+More explicitly, fix representatives and solve the integral
+linear equations through length three. There is at most one
+quadratic equation for fourfold zero membership. For fivefold
+definedness the two top evaluations can be shifted by all
+products of the outer inputs with closed length-three changes.
+If the resulting subgroup of $\Z^2$ is nonzero, solve the
+congruences by residues, leaving at most one quadratic equation.
+If it is zero, duality makes inputs $1,2,4,5$ rationally zero.
+After killing these representatives rationally the two quadratic
+tests involve disjoint pairs of double entries, constrained
+separately by input $3$. The integral image is an affine full
+lattice in that rational product, hence a finite union of
+translates of a product lattice, as proved there. Solve one
+equation per factor \cite{gs}. This last case matters because
+$H^p$ need no longer be torsion-free. A zero input splits
+into shorter filled systems. The lower bound extends to
+nonorientable manifolds as well. Only $c=1$ permits them,
+and the top group is then $\Z/2$, so testing residues suffices.
+
+For $p=1$ use \cite{circle}. For $p\ge2$ put
+$q=2p-1$ and $N=2q+c$. Recall the complex $X$ of
+\cite[\S3]{sharp}. It is a wedge of $p$- and $q$-spheres
+with $2q$-cells attached by sums of brackets of maps of
+$q$-spheres. The signed calculation there gives, for any
+integral affine map $v$ and any integral linear map $\lambda$
+on a second exterior power, the entire set
+\begin{equation}\label{e:values}
+                 -v(e,t)+\{\lambda(x\wedge y)\}
+\end{equation}
+in degree $2q$ over any commutative ring. One input varies
+affinely and a fifth input is carried by a spare sphere summand.
+Each $2q$-cell has a representative $B_s\to X$ where $B_s$
+is a connected sum of products $S^q\times S^q$, mapping its
+axes by the bracket factors.
+
+Replace the starting manifold of \cite[\S4]{sharp} by the
+connected sum of
+\[
+      S^p\times S^{N-p},\qquad S^q\times S^{N-q},
+                    \qquad B_s\times S^c
+\]
+over the corresponding spheres and cells. Map to $X$ by
+projection and the indicated maps. Subtract from each $B_s$
+axis a lift of its prescribed map via the base spheres, in
+$\pi_q$ as in that proof. For $c=1$ choose any basing paths
+in the starting manifold. Their images cause no ambiguity
+in the simply connected complex $X$. These spherical classes
+give a primitive basis for the kernel on $H_q$, each mapping
+nullhomotopically to $X$. Since $2q<N$, the same framing and
+trace proof as in Lemma~\ref{l:array} applies. The map extends
+over the trace to give $f:M\to X$ on the outgoing manifold.
+The two handle indices are $q+1$ and $q+c$, possibly equal.
+All homology is free and $(c-1)$-connectivity is preserved.
+The map $f^*$ is split injective in degrees $p,2q$ and an
+isomorphism in degree $q$, by the base spheres, the $B_s$
+and the kernel computation. The possible intermediate
+cohomology degrees are
+\[
+                       c,p,q,q+c,N-p,2q.
+\]
+
+Pull back the input representatives. Match arbitrary defining
+entries on $M$ at length two by pulling from $X$, using the
+degree-$q$ isomorphism and removing exact differences by
+upper triangular changes. All the required pair and triple
+equations on $X$ can be solved since $H^{2p}(X)$ and
+$H^{3p-1}(X)$ vanish. In particular no vanishing assertion
+about $H^{2p}(M)$ is needed. At length three the remaining
+differences are closed of degree $3p-2$. The degree list shows
+this group vanishes unless $c=p-1$.
+
+In that exceptional case every input times $H^c(M)$ is zero.
+Indeed on the starting manifold the input lives on the first
+family of base spheres and the degree-$c$ classes on the last
+family of transverse factors. The product vanishes there.
+Both classes lift over the trace, whose degree-$q=p+c$
+cohomology injects into that of the starting manifold by
+the relative handle indices on that side. Thus the product
+vanishes on $M$ over every coefficient ring. Pairing with
+$H^c$ now shows that no length-three change times an input
+can affect the answer in degree $2q$. The pairing is perfect
+even after base change by integral freeness.
+
+This proves equality of the ordinary value sets after pullback.
+A filled first corner on $X$ extends to a fivefold system
+using the spare wedge summand as in \cite[\S4]{sharp}, and
+the converse follows from equality and split injectivity.
+Use the minors construction of \cite[\S5]{sharp} with the
+two pinned parameters $e,t$ and the guarded polynomial of
+Section~\ref{s:chart}. This proves the simultaneous assertion.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Least dimension & connected & simply connected & $2$-connected\\
+\midrule
+Degree-two products or squares & 5 & 6 & ---\\
+Degree-three products & 7 & 8 & 9\\
+Fourfold zero, degree two & 7 & 8 & ---\\
+Fourfold zero, degree three & 11 & 12 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A dash means that the indicated degree is forced to vanish.
+For arbitrary finite complexes the two corresponding thresholds
+are simply $a+b$ and $4p-2$ for $p\ge2$ in the latter problem.
+For cup products use the $(a+b)$-skeleton of the constructed
+manifold. Restriction is an isomorphism on both factors and
+injective on the target. For the fourfold and fivefold questions
+use $X$ itself. In both cases lower dimensions have zero
+target, with the remaining proper equations linear.
+
+\paragraph{Verification boundary.}
+The arithmetic checks of \cite{even,circle} apply to the same
+two-coordinate normalization and minor equations.
+\texttt{check\_connected.py} checks both signs in the factor
+formula, the independent coordinate readings, and the exceptional
+degrees in the traces. It does not implement manifold surgery.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{circle} Research program of J. Gray, with OpenAI Codex,
+\emph{One Circle Between Two Fibers}, 2026.
+\bibitem{even} Same program, \emph{Even Squares on One Six-Manifold}, 2026.
+\bibitem{sharp} Same program, \emph{The First Dimension for an
+Undecidable Massey Product}, 2026.
+\bibitem{gs} F. Grunewald and D. Segal,
+\href{https://doi.org/10.1017/S030500410005787X}{How to solve
+a quadratic equation in integers},
+Math. Proc. Cambridge Philos. Soc. \textbf{89} (1981), 1--5.
+\bibitem{milnor} C. T. C. Wall, \emph{Differential Topology},
+Cambridge University Press, 2016, Theorem 5.4.3.
+\bibitem{mat} Y. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\end{thebibliography}
+\end{document}
+

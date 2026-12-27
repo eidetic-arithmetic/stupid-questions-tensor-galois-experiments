@@ -1,0 +1,2 @@
+integer chart readings 1200 including both interchange signs
+cup dimension triples 11479 Massey pairs 819 length-three collisions 39

@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.86in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two Ways Across},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\up}{\overline{\mathrm U}}
+\newcommand{\cupset}{\mathcal P}
+
+\newcommand{\ZZ}{\mathcal Z}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Two Ways Across\\[2pt]
+\large Undecidable ordinary fourfold products from degree six on}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $d\ge6$, one fixed flag moment-angle manifold carries
+an undecidable zero-membership problem for four degree-$d$ inputs.
+The same holds for a homogeneous Milnor fiber and, with mixed
+degrees, for $(6,4,4,5)$. In the mixed case the ordinary
+indeterminacy writes exactly three products on each specified
+entry of a partial matrix. In equal degrees it writes four.
+The graph specifying which entries to test is arbitrary. In
+particular a single choice of primitives must solve all its
+equations. The varying input may have a decomposable component.
+\end{abstract}
+
+\section{One question with a fixed degree}
+
+For a simplicial complex $K$ on its actual vertices let $\ZZ_K$
+be its complex moment-angle space, the union over faces of the
+products using disks on the face and their boundary circles
+elsewhere. Let $W_e$ enumerate the computably enumerable subsets
+of $\N=\{0,1,\ldots\}$.
+
+\begin{thm}\label{t:main}
+For each of the degree lists
+\[
+                  (d,d,d,d),\quad d\ge6,\qquad (6,4,4,5)
+\]
+there is a fixed finite flag complex $K$ with integral classes
+$a_0,a_1,a_2$ in the first degree and $b,c,d'$ in the remaining
+degrees on $\ZZ_K$ such that
+\[
+      0\in\angles{a_0+ea_1+ta_2,b,c,d'}
+                \quad\Longleftrightarrow\quad t\in W_e
+                              \qquad (e,t\in\N).
+\]
+The ordinary product always exists. For every integer pair it
+contains zero over $\Q,\R$, every $\Z_p$ and every finite
+commutative ring. The six classes can be chosen to span a split
+free subgroup even modulo sums of products of positive-degree
+classes. All these conclusions hold on a smooth closed flag
+polytopal moment-angle manifold and on a homogeneous polynomial's
+Milnor fiber with trivial geometric monodromy.
+\end{thm}
+
+The high-degree construction in \cite{list} first writes the
+entire tensor and only then chooses degrees. Here the degree list
+is fixed before the equations are supplied. We pay for this by
+retaining only specified coordinates of the output. We must
+prove that simultaneous cancellation there can give zero on
+\emph{all} supports. The argument also explains a limitation:
+the part of the first input that carries the matrix is a product
+with a degree-three class. We do not settle input degrees three
+through five in the equal-degree problem.
+
+\section{The graph and its measurements}\label{s:graph}
+
+Start with any bipartite graph $G$ of specified pairs $ij$.
+Use four positions in each of two rows $X$ and $Y$. Each row is
+a clique. Position $X_1$ consists of vertices $r_i$, one per
+row of $G$. The other positions are fixed sets. Among the
+$X$ vertices mark two, called $u,v$. Cross edges are as follows.
+\begin{itemize}
+\item Each unmarked vertex in $X_k$ is joined to all of $Y_l$
+for $l<k$. The marked vertices have no cross edges.
+\item Join all of $X_1$ to all of $Y_4$.
+\end{itemize}
+Write the position sizes below with just one $r_i$ retained.
+A superscript $*$ in the table means that one of the listed
+vertices is marked, and $**$ means both are marked.
+\[
+\begin{array}{c|cccc|cccc|cc}
+ \toprule
+  & X_1&X_2&X_3&X_4&Y_1&Y_2&Y_3&Y_4&
+       \deg A_{12}&\deg A_{34}\\
+ \midrule
+ d\ge6 &1&(d-4)^*&1&2^*&d-5&3&d-2&d-3&2d-1&2d-1\\
+ \text{mixed}&1&1&1&3^{**}&1&2&2&1&9&8\\
+ \bottomrule
+\end{array}
+\]
+Each of $X_2,X_3,X_4$ has at least one unmarked vertex.
+
+For every column $j$ of $G$ add a pair $D_j$ of nonadjacent
+vertices. Join both to all the old vertices except that the
+two edges to $r_i$ are present exactly when $ij\in G$.
+Give distinct new pairs no edges to each other. Take the flag
+complex of this graph. For each $i$ let $L_i$ denote the old
+complex retaining only $r_i$ in the first position. Let $V_i$
+be its vertex set and $S_{ij}=V_i\cup D_j$.
+
+\begin{lem}\label{l:cycle}
+On $L_i$ the indicator of the edges from $r_i$ to $Y_4$,
+oriented in that order, represents a generator of reduced
+first cohomology. The complex has the homotopy type of a circle.
+For $ij\in G$ the support $S_{ij}$ induces its suspension.
+For $ij\notin G$ the induced complex has zero reduced second
+cohomology. All statements hold over every coefficient ring.
+\end{lem}
+\begin{proof}
+With the special edges to $Y_4$ deleted, the neighborhoods in
+the opposite row are nested. In any induced subcomplex having
+a cross edge, choose an $X$ vertex of maximal neighborhood.
+Every other $X$ vertex is dominated by it, and the resulting
+complex is a simplex on the $Y$ row with a cone on a nonempty
+face attached. This is contractible. Without any cross edge
+the rows are disjoint simplices if both present.
+
+Restoring the special edges on $L_i$ attaches the simplex on
+$r_i,Y_4$ along the two disjoint simplices on its ends. No
+other triangles use the new edges. The indicator pairs to one
+on the circuit $r_i,y_4,y_1,x_4,r_i$ for any $y_4\in Y_4$,
+$y_1\in Y_1$ and unmarked $x_4\in X_4$. A specified pair gives
+the join $L_i*D_j$. Otherwise the two cones have common base
+$L_i-\{r_i\}$, which is contractible by the same domination.
+Attaching them does not change homotopy type.
+\end{proof}
+
+\section{The ordinary product on this graph}\label{s:ordinary}
+
+Use the integral squarefree cochain model of \cite{franz,switch}
+over a commutative ring $R$. At each vertex use $s,t=ds$ in
+degrees one and two, graded tensor signs, and zero products at
+a repeated vertex. The $t$ positions must form a face. On a
+support $J$ write $E_J(F)$ for the monomial with $t$ on $F$
+and $s$ elsewhere in $J$, multiplied by
+$(-1)^{\sum_{v\in F}\#\{u\in J:u<v\}}$. Its differential is the
+augmented simplicial coboundary, so
+\begin{equation}\label{e:hoch}
+ H^q_J=\widetilde H^{q-|J|-1}(K[J];R).
+\end{equation}
+For consecutive disjoint supports $J,J'$ in order the product
+is restriction of the join with sign $(-1)^{|J||F'|}$ for the
+second face $F'$. In other orders include the shuffle of supports.
+We use the multiplicative comparison with singular cochains
+\cite[\S3]{switch}, which transports all ordinary defining systems
+up to their cohomological values. In particular it is valid
+over rings with zero divisors. Order the $D$ pairs first and
+then $X_1,Y_1,\ldots,X_4,Y_4$.
+
+Use inclusive intervals $[k,l]$, with $A_{kk}$ the inputs. Use
+$\bar A=(-1)^{1+|A|}A$ and
+\[
+ d A_{kl}=\sum_{k\le j<l}\bar A_{kj} A_{j+1,l}
+\]
+on proper intervals. The last right side represents the answer.
+At any length one can change entries by coboundaries, preserving
+shorter ones and the answer class. For unequal degrees this
+follows by giving the unit for interval $[k,l]$ degree
+$-\sum_{h=k}^l (|A_{hh}|-1)$ and using the signed upper
+triangular change in \cite[\S2]{sharp}. In particular we can fix
+the input cochains.
+
+\paragraph{Writing the prescribed list.}
+For one retained $r_i$ write $B_k=X_k\cup Y_k$, and
+$B_{kl}=\bigcup_{a=k}^l B_a$ inside $V_i$. Let
+\[
+             U_{kl}=(-1)^{l-k}\sum_{x\in X_k} E_{B_{kl}}(x).
+\]
+For $k=1$ the sum has the single retained vertex. Let $Z_j$ be
+the degree-three cocycle on $D_j$ given by the first vertex.
+Given an edge list $M=(M_{ij})_{ij\in G}$, use
+\begin{equation}\label{e:reference}
+ A^0_{kl}=U_{kl}\ (k>1),\qquad
+ A^0_{1l}=\sum_{ij\in G} M_{ij} Z_j U_{1l}^{\,i},
+\end{equation}
+where the superscript records the retained row. The diagonal
+entries are the four input cochains. Their degrees are as stated
+since the first gets three extra degrees. The other entries are
+taken on proper intervals.
+
+Indeed on a proper interval the $X_k$ indicator has as its
+external neighbors only the later $X$ vertices. The bar sign
+of a left block cancels the ordered support sign in its
+multiplication by a vertex cochain. Thus each cut supplies
+exactly its share of the coboundary, including for the marked
+vertices. Multiplying every first block on the left by $Z_j$
+changes the differential and bar signs together. At the full
+interval the omitted edges are precisely the special edges.
+Consequently the answer on $S_{ij}$ for $ij\in G$ is $M_{ij}$
+times a fixed signed generator by Lemma~\ref{l:cycle}. Orient
+each coordinate so this is $-M_{ij}$. The signs are uniform
+since every measured support has the same ordered positions.
+There are no other components of this reference answer.
+
+Write $F_h(G;R)$ for the edge lists $(p_i q_j)_{ij\in G}$
+where $p_i$ is a row and $q_j$ a column of length $h$ over $R$.
+The missing entries are left free.
+
+\begin{thm}\label{t:matrix}
+In the coordinates $S_{ij}$ for $ij\in G$, the entire projected
+ordinary fourfold product of the inputs in \eqref{e:reference} is
+\[
+              -M+F_h(G;R),\qquad
+ h=\begin{cases}4&\text{equal degrees},\\3&\text{mixed degrees}.\end{cases}
+\]
+Every list in this display can be attained with all other
+cohomology components zero. In particular, the full product
+contains zero exactly when $M\in F_h(G;R)$.
+\end{thm}
+
+\begin{proof}
+Fix any defining system with the indicated diagonal and write
+$\Delta_{kl}=A_{kl}-A^0_{kl}$. Length-two differences are closed.
+On each specified $S_{ij}$ the standard support of a block is
+$B_{kl}$, with $D_j$ added when $k=1$. At lengths two and
+three each such support is acyclic in the cochain model. In fact
+a proper consecutive interval of at least two positions contains
+an ordinary cross edge, no special edge, and has the contractible
+induced complex of Lemma~\ref{l:cycle}; a join with $D_j$ stays
+contractible. Kill all the length-two differences on their standard
+supports by the change above. Then on the standard length-three
+supports the differences are closed: a diagonal summand fitting
+inside the support can only leave the standard complementary
+block. Kill these differences too. These are simultaneous
+changes, performed once on each distinct support.
+
+On a specified full support the same complement argument leaves
+only
+\begin{equation}\label{e:only}
+                   [\bar\Delta_{12}]\,[\Delta_{34}]
+\end{equation}
+as a change of value. In particular no independence of solutions
+on different measured supports has been assumed.
+
+\paragraph{Count the cuts.}
+On $S_{ij}$ the complex is a join, so the cochain model splits as
+a tensor product. The $D_j$ part has just the unit and $Z_j$ in
+cohomology, both free with a split integral cochain model. Thus
+one factor of \eqref{e:only} carries $D_j$ in full and the
+other none. Neither can use an empty old part by the degrees in
+the table. For a contribution to the generator on $V_i$ both
+old supports must represent reduced degree-zero classes, since
+the shifts above size add to two. Each support must therefore
+be disconnected, meeting both cliques and containing no cross
+edge.
+
+Call the part with $r_i$ the part $P$ and the other $Q$. All of
+$Y_4$ is in $Q$. An unmarked $X_4$ vertex cannot be in $P$,
+since it would forbid every remaining $Y$ vertex there. Thus
+$Y_1,Y_2,Y_3$ lie in $P$, and all unmarked $X_2,X_3,X_4$
+lie in $Q$. Conversely any distribution of $u,v$ between these
+two parts leaves both disconnected. Let $P_0,Q_0$ be their
+forced portions. Their sizes are
+\[
+\begin{array}{c|cc|cc}
+\toprule
+ &|P_0|&|Q_0|& |P|\text{ without }D_j&|Q|\text{ with }D_j
+ \text{ on its side}\\
+\midrule
+\text{equal}&2d-3&2d-6&2d-2&2d-5\\
+\text{mixed, }P\text{ first}&6&4&8&4\\
+\text{mixed, }Q\text{ first}&6&4&7&5\\
+\bottomrule
+\end{array}
+\]
+The sizes in the last two columns count only old vertices.
+The $D_j$ factor must go on $Q$, since its presence on $P$
+would leave at most $2d-5$ or $5$ old vertices respectively,
+too few even for $P_0$.
+
+In equal degrees either order is possible with one marked vertex
+on each side. In mixed degrees putting $P$ first takes both
+marked vertices, and putting it second takes exactly one.
+This gives four or three ordered cuts. The two reduced classes
+at each cut have one coefficient each. Take the indicator of
+the $X$ row on $P$ and of the $Y$ row on $Q$, tensored on the
+latter with $Z_j$. Their product evaluates to a unit up to sign:
+on the four-cycle in Lemma~\ref{l:cycle} only $r_i y_4$ is
+selected. The coefficients on $P$ see $i$ alone and those on
+$Q\cup D_j$ see $j$ alone. Different ordered cuts use distinct
+entries or supports on each side. Absorb the uniform signs in the
+column coefficients. This proves the upper inclusion.
+
+\paragraph{Use the cuts at once.}
+Add these very cocycles, with the prescribed factor coefficients,
+to the two outer length-two entries, leaving everything else
+unchanged. Every old support used meets both $B_2$ and $B_3$
+on fixed vertices: $P$ has the $Y$ parts and $Q$ the unmarked
+$X$ parts. All extra terms in the triple equations and every
+mixed term with a standard double entry vanish as cochains.
+Two $P$ terms overlap and two $Q$ terms overlap. A disjoint
+$P,Q$ contributing in the two different entries must have
+complementary sets of marks by their sizes, hence is exactly a
+listed cut. Its support is $S_{ij}$. When $ij$ is unspecified
+the second cohomology in Lemma~\ref{l:cycle} vanishes, which
+is precisely the target by \eqref{e:hoch}. Thus there are no
+unpaid equations elsewhere. This proves both claims.
+\end{proof}
+
+\section{From one edge list to all enumerable sets}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For completeness we give the arithmetic of \cite[\S4]{two}
+in the precise form used here. For $h\ge3$ prescribe an
+$h$-by-$h$ identity in a partial matrix. The two factor blocks
+are inverse over any commutative ring, so a change of basis
+makes both the identity. Entries against them now pin individual
+coordinates. Set all coordinates beyond the first three to zero.
+
+Use rows $(x,y,1)$ and columns $(A,B,C)^t$. Asking for incidence
+is prescribing the entry zero. A variable row $(x,0,1)$ forces a
+column $(1,0,*)^t$ incident to it to have last coordinate $-x$.
+Using the line $(1,-1,0)^t$ gives the point $(x,x,1)$ and then the
+horizontal line $(0,1,-x)^t$. Thus one can make fresh copies of
+any point $(x,y,1)$. A line $(1,-1,*)^t$ through $(0,y,1)$ and
+$(x,z,1)$ imposes $z=x+y$. A line $(*,-1,0)^t$ through $(1,x,1)$
+and $(y,z,1)$ imposes $z=xy$. Pin constants, parameters and
+outputs separately. All the equations hold in both directions,
+with no divisions by a variable. The specification includes
+separate entries $1,e,t$.
+
+Use this construction for the guarded polynomial
+$(2w-1)(3w-1)P(e,t,z)$, required to vanish, where the integral
+solutions of $P=0$ express $t\in W_e$ by the
+Davis--Putnam--Robinson--Matiyasevich theorem \cite{mat} and
+four squares. The guard makes no new integral solutions, and
+$w=1/2$ or $1/3$ gives the local solutions, using the Chinese
+remainder theorem for finite characteristic. The fixed edge
+list varies affinely with $e,t$. Apply Theorem~\ref{t:matrix}.
+
+To keep the six classes independent even on indecomposables,
+for each class of degree $q$ adjoin a private set of $q-1$
+isolated vertices and add the indicator of one of them on that
+support. Restriction to its vertices detects just the added
+class with a split coordinate. The restricted space has no
+nonzero positive cup products by the cochain model, since
+every pair of distinct vertices is a nonedge. Thus the six
+coordinate readings annihilate decomposables. Any zero upstairs
+restricts to a zero downstairs. Conversely all the systems used
+in the attainment proof continue to work: each positive old
+entry has a $t$ letter on an old vertex, so its product with
+an added representative is zero. Products between the added
+representatives are also zero. This proves the stronger input
+claim. In particular independence in the quotient does not
+mean that the old component in the first input was indecomposable.
+
+Induced inclusions give coordinate retractions of moment-angle
+spaces with sections inserting circle basepoints. They preserve
+the equivalence for zero by pulling systems both ways. For the
+closed realization start with a cross-polytope boundary with
+one opposite pair per vertex. On one chosen end of each pair
+stellar subdivide every edge absent in the required graph.
+Each operation removes exactly its cofaces on old vertices,
+preserves flagness by the description of the new link, and is
+dual to truncation of a face. The final flag polytopal sphere
+therefore contains our complex as an induced subcomplex and
+gives a smooth closed manifold \cite{bp}.
+
+For the fiber, enlarge each smaller facet to the largest size
+by adding private vertices and its enlarged simplex, obtaining
+a pure complex $L$ with the old one induced. For the homogeneous
+polynomial
+\[
+             \Phi(z,u)=\sum_{F\ {\rm facet\ of}\ L}
+                                 u_F\prod_{i\notin F}z_i
+\]
+the fiber over one projects onto the complement of the coordinate
+subspaces specified by the nonfaces of $L$. The fibers of projection
+are affine hyperplanes with a section obtained by normalizing the
+conjugate coefficient vector. This gives a homotopy equivalence,
+and the complement retracts up to homotopy to $\ZZ_L$
+\cite{bp}. Scaling $u$ trivializes the family over
+$\mathbb C^*$. The coordinate readings also survive these
+retractions and equivalences.
+\end{proof}
+
+\paragraph{Length.}
+On the finite flag complex one can append a nonzero fifth input
+supported on two further isolated vertices. A fivefold system
+necessarily fills the first fourfold corner. Conversely use the
+explicit attaining system and a primitive for its final zero
+class. All the positive cocycles, entries and that primitive can
+be taken with at least one $t$ in each term: the final expression
+has three $t$ letters, and the differential raises their number
+by one. Hence their products with the new input vanish.
+Set all longer entries ending there to zero. One may also give
+the fifth input the common degree by using $d-1$ isolated
+vertices. The retractions transfer this result to the two
+geometric examples. Thus the first undecidable arities, four
+for zero and five for definedness, already occur in every equal
+degree from six on. Below those arities the equations are linear
+after fixing cocycles \cite[\S6]{one}.
+
+\paragraph{What the count uses.}
+The program \texttt{check\_ways.py} enumerates the disconnected
+cuts and computes signs by ordered words. It also checks the
+proper equations, a filled corner on a rectangle with a missing
+edge, and the mixed products away from the measured supports.
+The suspension by $D_j$ is doing two jobs. It lets a row and a
+column enter the same input, and its three degrees force that
+column onto the opposite side from the row in every surviving
+cut. A replacement must keep both properties. Deleting one of
+two marked vertices without rechecking the count can leave only
+two readings, where the integral shear algorithm applies.
+
+\begin{thebibliography}{9}
+\bibitem{list} Research program of J. Gray, with OpenAI Codex,
+\emph{One Homogeneous Polynomial and Every Enumerable Set}, 2026.
+\bibitem{franz} M. Franz, \emph{Dga models for moment-angle complexes},
+\href{https://arxiv.org/abs/2006.01571v2}{arXiv:2006.01571v2}, \S2.
+\bibitem{switch} Research program of J. Gray, with OpenAI Codex,
+\emph{When a Massey Product Changes Its Mind}, 2026.
+\bibitem{sharp} Same program, \emph{The First Dimension for an
+Undecidable Massey Product}, 2026.
+\bibitem{two} Same program, \emph{Two Isolated Vertices}, 2026.
+\bibitem{one} Same program, \emph{An Undecidable Question on One
+Smooth Manifold}, 2026.
+\bibitem{mat} Y. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\bibitem{bp} V. M. Buchstaber and T. E. Panov, \emph{Toric Topology},
+Math. Surveys Monogr. \textbf{204}, AMS, 2015.
+\end{thebibliography}
+\end{document}

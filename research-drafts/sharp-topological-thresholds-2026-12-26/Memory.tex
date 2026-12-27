@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.865in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How Long Is the Past of a Digit?},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\St}{\mathfrak S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\G}{\Gamma}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\F}{\mathsf F}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Qb}{\mathcal Q}
+\newcommand{\X}{\widetilde X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\Cf}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Bee}{\mathcal B}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Cone}{\operatorname{Cof}}
+\newcommand{\del}{\partial}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Phase}{\mathcal P\!h}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Zg}{\Z/g}
+\newcommand{\kt}{\kappa}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\win}{\mathcal W}
+\newcommand{\ar}{\mathcal R}
+\newcommand{\Ar}{\mathbf A}
+\newcommand{\dco}{\mathrm d}
+\newcommand{\mesh}{\mathcal M}
+\newcommand{\cl}{\operatorname{cl}}
+\title{\color{ink}How Long Is the Past of a Digit?\\[2pt]
+\large Exact memory of a potential for mixed radix exchange}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An adjacent digit exchange is charged a phase that depends
+on just two letters. Can this phase be a change in a sum
+over the word, with each summand seeing only its own letter
+and a bounded part of the past? We compute the exact filtration
+by the length of that past. With just three alphabets of sizes
+$2,3\cdot2^L,5\cdot2^L$ the answer has $2^L-1$ independent
+parameters. Precisely $2^s-1$ are available at length $s\le L$.
+A single explicit rational phase requires all $L$ preceding
+letters. For arbitrary radices the obstruction has a geometric
+description by the components of a graph of prime valuations.
+\end{abstract}
+
+\section{A change visible on two letters}
+
+Use $r\ge2$ species of letters $(i,a)$ with $0\le a<b_i$,
+$b_i\ge2$. A word is read low digit first. For each pair $i<j$
+and every $0\le n<b_i b_j$ allow the exchange
+\begin{equation}\label{e:swap}
+        (i,a)(j,c)\longrightarrow(j,d)(i,f),
+                \qquad n=a+b_i c=d+b_j f.
+\end{equation}
+The phase is $\theta_{ij}(n)\in\T=\R/\Z$. Negate it on
+the reverse exchange. We require equality of the phase sums
+in the two three-step reversals of every triple of distinct
+species. This is the scalar Yang--Baxter equation of \cite{ph}.
+Changing each letter by a phase changes the rule by a
+\emph{gauge}, the difference
+\[
+                  u_i(a)+u_j(c)-u_j(d)-u_i(f).
+\]
+Let $\Phase$ be the group of solutions modulo gauges.
+
+A potential $P$ assigns an element of $\T$ to each finite
+word. It accounts for the exchange if $P(\text{before})-
+P(\text{after})=\theta_{ij}(n)$ in \emph{every} surrounding
+word, including the empty surroundings. A potential has
+\emph{memory at most $s$} if it is a sum over the letters,
+each term determined by the letter and the previous $s$ letters.
+The rule can depend arbitrarily on both the values and the
+species of those letters. It is the same at all positions.
+Shorter histories can have arbitrary separate rules.
+Write $\win_s\subseteq\Phase$ for classes admitting such
+a potential. This is well defined since gauges have memory
+zero. In particular $\win_0=0$.
+
+\begin{thm}\label{t:family}
+Let $p,q,q'$ be distinct primes and $L\ge1$. For the three
+radices
+\[
+                       p,\qquad p^L q,\qquad p^L q'
+\]
+the group of phases of memory at most $s$ is a torus of
+dimension
+\[
+                    (p-1)(p^{\min(s,L)}-1).
+\]
+At $s=L$ it accounts for every class modulo the arithmetic
+phases of \eqref{e:arithmetic} below. Every class in
+$\win_L$ can be obtained from one arbitrary table on
+$p^L$ rows and $p$ columns. Even a rational choice of entries
+can require memory exactly $L$.
+\end{thm}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.65cm,font=\small]
+ \foreach \i in {0,1,...,7}{
+    \draw[ink!50] (\i,0) rectangle ++(1,1);
+    \node at (\i+.5,.5) {$a_{\i}$};}
+ \draw[sea,very thick] (1,-.08) rectangle (5,1.08);
+ \draw[rust,very thick] (5,-.12) rectangle (7,1.12);
+ \node[sea] at (3,1.75) {the preceding four letters};
+ \node[rust] at (6,-.8) {the exchange};
+ \draw[rust,->] (5.5,-.18) to[bend right=45] (6.5,-.18);
+\end{tikzpicture}
+\caption{Only the two indicated digits enter the exchange rule.
+The shortest potential can need the entire earlier window.}
+\end{figure}
+
+Here is the general pattern. Put
+\[
+       N=\prod_i b_i,\qquad G=\gcd_i b_i,\qquad
+       V=(v_p(b_i))_{p\mid N,i},\qquad h=\rank_{\Q}V .
+\]
+Let $\ar$ denote the arithmetic subgroup of classes given by
+\begin{equation}\label{e:arithmetic}
+ \theta_{ij}(n)=c_{ij}
+       +\alpha_i\lfloor n/b_i\rfloor-\alpha_j\lfloor n/b_j\rfloor,
+      \quad (b_i-1)\alpha_j=(b_j-1)\alpha_i .
+\end{equation}
+These include a constant phase per species pair.
+
+\begin{thm}\label{t:picture}
+For every list, each $\win_s$ is a torus, its intersection
+with $\ar$ is trivial and the filtration stabilizes after
+finitely many steps. Put $\win_\infty=\bigcup_s\win_s$.
+\begin{enumerate}
+\item If $h\ge3$ then $\Phase=\ar\oplus\win_\infty$.
+\item If $h=2$ then even $\ar+\win_\infty$ misses a
+positive-dimensional quotient.
+\item For $h\ge2$ the first step $\win_1$ consists exactly
+of the changes of a table of the high and low readings
+modulo the common factor $G$, as in \cite[Theorem 8.1]{ph}.
+It has dimension $(G-1)^2$. If $G=1$ then
+$\win_\infty=0$ in all ranks.
+\end{enumerate}
+The full list of dimensions, including the case $h=1$,
+is given in Theorem~\ref{t:window} and
+Proposition~\ref{p:powers}.
+\end{thm}
+
+\section{The past becomes one integer}\label{s:states}
+
+For a word $w$ let $m(w)$ be its numerical value and
+$B(w)$ the product of its radices. Use $m(\varnothing)=0$
+and $B(\varnothing)=1$. The previous digits determine a
+fraction $x=m(w)/B(w)\in[0,1)$. Appending $(i,a)$ sends it
+to $(x+a)/b_i$. At any resolution $M\ge1$ the integer
+$t=\lfloor Mx\rfloor$ therefore changes by the exact rule
+\begin{equation}\label{e:action}
+             t\cdot(i,a)=\left\lfloor\frac{t+Ma}{b_i}\right\rfloor .
+\end{equation}
+
+Let $X_M$ have cubes of type $S\subseteq[r]$ labelled
+$0\le z<M B_S$ where $B_S=\prod_{i\in S}b_i$. Its lower and
+upper faces deleting $i$ have labels
+$z\bmod M B_{S-i}$ and $\lfloor z/b_i\rfloor$.
+Thus the edges out of vertex $t$ have labels $t+Ma$, with
+endpoints as in \eqref{e:action}. Write $X=X_1$. The map
+$\pi_M:X_M\to X$ divides labels by $M$ and rounds down.
+More generally one can pass from any resolution to a divisor
+of it by the corresponding rounding. Cellular one-cochains
+are transition costs, and the coboundary is exactly the cost
+difference on the two paths of a square.
+
+\begin{lem}\label{l:past}
+For every $s\ge0$,
+\[
+       \win_s=\ker\!\left(
+             \pi_{G^s}^*:H^2(X;\T)\longrightarrow H^2(X_{G^s};\T)
+                    \right).
+\]
+\end{lem}
+\begin{proof}
+In any valid potential the last increment, on appending one
+letter, is unchanged by any exchange in the prefix. Indeed
+compare the same exchange with and without that last letter.
+Words with the same multiplicities and the same reading are
+related by exchanges, by sorting the species.
+
+Fix the letter to be appended. For a species history $H$ of
+length $s$ and place product $P$ let $f_H(x)$ be its increment
+when the history reads $\lfloor Px\rfloor$. These step functions
+are identical for every $H$. Compare prefixes with species
+$H H'$ and $H'H$, both reading $\lfloor P P'x\rfloor$.
+Their last $s$ positions read $\lfloor P'x\rfloor$ and
+$\lfloor Px\rfloor$. Equality of the increments proves the
+claim. The common function can jump only at points shared
+by all the grids. Since $\gcd_H B(H)=G^s$, it depends only
+on $\lfloor G^s x\rfloor$, with right-continuous endpoints.
+For a longer history its last $s$ places still determine this
+integer. This proves the assertion for all histories of length
+at least $s$.
+
+Every one of the $G^s$ possible integers occurs on an $s$-letter
+prefix. Evaluate an exchange just after it, at the end of a
+word. The rule for long histories is therefore a one-cochain
+on $X_{G^s}$ with coboundary $\pi_{G^s}^*\theta$. Conversely
+given this cochain use \eqref{e:action} from initial state zero
+and add the transition costs. The state depends on only the
+last $s$ letters once that many are available. Shorter histories
+give allowed initial rules. Swapping digits does not change
+the state after the pair, so all future terms cancel.
+\end{proof}
+
+
+\section{Which colors can disappear?}\label{s:colors}
+
+We give a formula also for resolutions $M$ which need not
+be powers of $G$. Write $v$ for the prime valuation vector
+and $\beta_i=v(b_i)$, $B=\sum_i\beta_i$. For this paragraph
+allow the primes of $M$ as extra rows of $V$, all zero if
+absent from $N$. Write $\gamma=v(M)$ and $\Lambda=\ker V$.
+For $d\mid N$ set $\delta=v(d)$ and
+\[
+             \mu(d)=\prod_{p^j\parallel d}
+                      (\varphi(p^j)-\varphi(p^{j-1})).
+\]
+For each coset of $V\Z^r$ having a representative $t$ in
+$0\le t\le B-\delta$ use the graph
+\begin{equation}\label{e:J}
+           z\in -t+V\Z^r,\qquad z\not\le0,\quad z\not\ge\delta,
+              \qquad\text{steps }\pm\beta_i.
+\end{equation}
+All inequalities are coordinatewise. Color its connected
+components by circle elements, modulo simultaneous addition
+of a constant. Use $\mu(d)$ independent copies of these colors.
+For $h\ge2$ the resulting tori are the coordinates of
+$\Phase/\ar$ by \cite[\S3]{ph}.
+
+\begin{thm}\label{t:window}
+Suppose $h\ge2$. Projection to $\Phase/\ar$ maps
+$\ker\pi_M^*$ isomorphically to the following coordinate
+subtorus. Give all unbounded components the reference color
+zero. Allow an arbitrary color just on the finite components
+$C$ satisfying
+\begin{equation}\label{e:bound}
+                        z\le v(M)\quad\text{for every } z\in C.
+\end{equation}
+This description has no finite kernel or extra components.
+For $M=G^s$ it gives $\win_s$. In particular
+\[
+ \dim\win_s=\sum_{d\mid N}\mu(d)\sum_{[t]}
+       \#\{C\text{ finite in \eqref{e:J}}:
+                    \max_{z\in C}z_p\le s v_p(G)\text{ for all }p\}.
+\]
+For arbitrary $M$ the kernel is contained in $\win_\infty$.
+\end{thm}
+
+Here the reference color zero is a condition on a subtorus.
+In general two unbounded components in the same graph can
+have different colors, and their difference cannot disappear
+at any resolution.
+
+\subsection*{The enlarged complex}
+
+Let $A_M^*$ be the cellular cochains on $X_M$ vanishing at
+label zero of each type, after splitting off the constants.
+As in \cite[Proposition 4.2]{corner}, cyclic first difference
+and summation give a short exact sequence
+\begin{equation}\label{e:seq}
+      0\longrightarrow A_M^*\xrightarrow{\Delta}D_M^*
+                    \xrightarrow{\eps}E^*\longrightarrow0.
+\end{equation}
+The groups $D_M^q$ use arbitrary functions on the $M B_S$
+labels for each $|S|=q$. The signed contribution on adding $i$
+is, before the ordering sign,
+\[
+          y\longmapsto\one_{b_i\mid z}y(z/b_i)-y(z\bmod M B_S).
+\]
+The sum map lands in the exterior algebra on $r$ generators
+with differential left wedge by $\sum(1-b_i)e_i$.
+The sequence works over the integers and over $\T$.
+Under refinement from $1$ to $M$, the middle map of complexes
+is extension to the labels divisible by $M$, with value zero
+elsewhere. Indeed $\Delta$ of a function of $\lfloor z/M\rfloor$
+has exactly this form. The map on $E$ is the identity.
+
+For clarity, the integral decomposition of $D_M$ uses
+Anderson's basis on the cyclic sets of order $M B_S$.
+Its rows are
+\begin{equation}\label{e:row}
+          \one_{\{ k z/(M B_S)=\xi\bmod1\}},
+       \qquad dk\mid M B_S,\qquad \xi\in\A_d ,
+\end{equation}
+where $\A_d$ has $\mu(d)$ chosen points of exact order $d$.
+See \cite[Lemma 2.2]{sus}. At fixed $d,\xi$ the differential
+carries a row with label $k$ to the row with that label minus
+the one with label $k b_i$, in the new directions with their
+signs. Old rows retain their $d,\xi,k$ under refinement,
+since $dk\mid B_S$ forces the nonzero entries of their
+new rows to be at multiples of $M$.
+
+In $P=\R^r/\Lambda$ let $L$ and $U_\gamma$ be the full
+cubical subcomplexes on the tests
+\[
+           Vx-t\not\ge\delta,\qquad Vx-t\not\le\gamma
+\]
+respectively. For the enlarged complex allow $d\mid M N$
+and all cosets $[t]$ with surviving cubes. The surviving
+cube with bottom $x$ and directions $S$ has
+\[
+          Vx-t\le\gamma,\quad V(x+\one_S)-t\ge\delta,\quad
+                 v(k)=V(x+\one_S)-t-\delta .
+\]
+These are exactly the labels of \eqref{e:row}, grouped by
+coset. Thus the summands of $D_M^*$ are relative cochains
+of $(P,L\cup U_\gamma)$. Under refinement the old relative
+cochains extend by zero, since $U_\gamma\subseteq U_0$.
+In particular new rows at primes absent from $N$ cause no
+additional identifications of old cosets.
+
+Put $J_\gamma=L\cap U_\gamma$. Both ideals lift to contractible
+subsets of $\R^r$ by straight contraction of compact subsets
+down or up. Their inclusions into $P$ are homotopy equivalences.
+The triple and cellular excision give
+\begin{equation}\label{e:rel}
+       H^j(P,L\cup U_\gamma)\cong H^{j-1}(U_\gamma,J_\gamma)
+                     \cong H^{j-1}(P,J_\gamma)
+                    \qquad(j\ge1).
+\end{equation}
+These identifications are natural when $\gamma$ increases.
+The analogous homology statement holds too.
+
+\begin{proof}[Proof of Theorem~\ref{t:window}]
+Translate any finite path realizing a period in $\Lambda$ by
+a sufficiently large multiple of an integer direction having
+one positive and one negative prime reading. Such a direction
+exists since $h\ge2$. This puts the path inside $J_\gamma$.
+Hence $J_\gamma$ is nonempty and maps onto $H_1(P)$.
+Equation \eqref{e:rel} identifies $H^2(D_M;\T)$ with the
+component colors of the various $J_\gamma$ modulo constants,
+and gives $H^1(D_M;\T)=0$. The colors form a connected torus,
+since the relative cohomology has a finite cellular model.
+Its image in the finite $H^2(E;\T)$ vanishes. The constants
+split off by evaluation and the connecting map from
+$H^1(E;\T)$ gives the arithmetic phases exactly as in
+\cite[\S2]{ph}. At resolution $M$ use the two high digits
+of the pair read from $\lfloor z/M\rfloor$. We have a
+commutative diagram of short exact sequences
+\[
+\begin{array}{ccccccccc}
+0&\to&\ar&\to&H^2(X;\T)&\to&H^2(D_1;\T)&\to&0\\
+ &&\Vert&&\downarrow\pi_M^*&&\downarrow&&\\
+0&\to&\ar&\to&H^2(X_M;\T)&\to&H^2(D_M;\T)&\to&0 .
+\end{array}
+\]
+The middle and right vertical kernels are therefore isomorphic.
+
+The right map restricts component colors from $J_0$ to
+$J_\gamma$. Each unbounded component of \eqref{e:J} meets
+$J_\gamma$. Indeed the escape proof in \cite[Lemma 4.1]{ph}
+connects every vertex of sufficiently large normalized spread
+to arbitrarily deep mixed-sign positions. Such positions have
+an entry larger than the prescribed bound $\gamma$. Thus the
+kernel after subtracting a common color is precisely the
+freedom on the components missed by $J_\gamma$. This is
+\eqref{e:bound}.
+
+On every finite component all coordinates at primes not
+dividing $G$ are zero. A positive reading there would allow
+unlimited subtraction of a step missing the prime, and a
+deficient one unlimited addition. Consequently every finite
+component is eventually missed by $J_{s v(G)}$. To compare
+the two lifts of the same colors at resolutions $M$ and $G^s$,
+pass to the common refinement $M G^s$. Both disappear there
+and the projection to colors is injective on its kernel.
+This proves the assertion for arbitrary $M$ as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:picture} in rank at least two]
+In rank at least three each graph has just one unbounded
+component by \cite[Lemma 4.1]{ph}. In rank two the graph
+for $t=0,d=1$ has two. There are finitely many relevant graphs
+and finitely many components in each. The first two assertions
+follow. At memory one, a component in $z\le v(G)$ cannot have
+an edge. The upper endpoint of any edge exceeds $v(G)$
+somewhere, since the lower endpoint is positive somewhere
+and $\beta_i\ge v(G)$. Conversely every isolated vertex has
+$z\le v(G)$ or a subtraction would be possible. These are
+exactly the table factors of \cite[Theorem 8.1]{ph}. The
+boundary table itself is a memory-one potential, by assigning
+each cut to the digit immediately after it. Finally $G=1$
+makes $\pi_{G^s}$ the identity.
+\end{proof}
+
+
+\section{Powers of one base}\label{s:one}
+
+Suppose $h=1$, so $b_i=b^{k_i}$ with $\gcd_i k_i=1$.
+Put $k_*=\min k_i$, $K=\sum k_i$. For $2\le j\le K$
+use the graph on $1,\ldots,j-1$ with edges of lengths $k_i$.
+Let $c_j$ be its number of components and $a_j(s)$ the
+number of these components meeting
+$\{s k_*+1,\ldots,j-1\}$. An interval with lower endpoint
+above its upper endpoint is empty.
+
+\begin{prop}\label{p:powers}
+The subgroup $\win_s$ is a torus meeting $\ar$ trivially, of
+dimension
+\[
+     (b-1)^2\sum_{j=2}^K b^{j-2}
+          \big(c_j-\max(1,a_j(s))\big).
+\]
+In particular the filtration again stabilizes.
+\end{prop}
+\begin{proof}
+Use the one-dimensional level basis of \cite[\S5]{ph}, with
+$M=b^{s k_*}$. The grid now has rows given just by the step
+lengths $k_i$, and the level $j$ has multiplicity
+$1,b-2,(b-1)^2 b^{j-2}$ respectively for $j=0,1,j\ge2$.
+Use levels up to $K+s k_*$. On the new points of level $j\ge2$
+the lifts from level $j-1$ give all fiber sums by induction.
+The individual points except one per fiber complete these to
+a unimodular basis. All older rows are included literally as
+functions supported on the old points under refinement. The intersection has graph on
+$1,\ldots,j-1$ before refinement and on
+$s k_*+1,\ldots,j-1$ afterwards. This follows directly from
+the two tests in \eqref{e:rel}.
+
+For all these intervals the group of signed step counts of
+closed walks is saturated in $\ker(k:\Z^r\to\Z)$.
+Indeed \cite[\S5]{ph} proves this for every interval length
+by computing over every field the dimension of the assignments
+to steps which are gradients. In fact a function has constant
+increments for each step exactly when its list of successive
+differences is constant along all those steps on the shorter
+interval. This counts the functions by connected components,
+in every characteristic. The kernel when recording increments
+is constant on components of the original interval. Unused
+steps are arbitrary. Translation has no effect. Thus \eqref{e:rel} and its homology version
+give free integral homology in degrees one and two for the
+relative complex, including for the empty graph.
+Both $H^1(D_M;\T)$ and $H^2(D_M;\T)$ are connected, so the
+same two short exact sequences apply.
+
+In $H^1(P,J_0;\T)$ a class killed by restriction to
+$H^1(P,J_\gamma;\T)$ must have zero image in $H^1(P;\T)$.
+It therefore comes from component colors modulo constants.
+It vanishes precisely when the colors on all old components
+met by the new intersection agree. With no component met,
+all differences disappear. Counting these choices gives the
+formula and completes Theorem~\ref{t:picture}.
+\end{proof}
+
+\section{One short digit and two long digits}\label{s:family}
+
+\begin{proof}[Count in Theorem~\ref{t:family}]
+Use the rows $p,q,q'$ in this order. Finite components are
+supported on the $p$-axis, including the support of $\delta$.
+Write $d=p^j$. The possible axis vertices are
+$(z,0,0)$ for $1\le z\le j-1$ and the first step joins them
+all. They lie in one coset. An exit by one of the long
+steps is possible by addition from the bottom or subtraction
+from the top exactly when $j>L+1$. Thus for $2\le j\le L+1$
+there is one finite component and there are no others.
+Each occurs in the coset of zero, which is included since
+$d\mid N$. The component disappears at memory $j-1$.
+Its multiplicity is $(p-1)^2p^{j-2}$. Summing gives
+$(p-1)(p^{\min(s,L)}-1)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.06cm,y=.63cm,font=\small]
+ \foreach \j in {2,...,6}{
+   \pgfmathtruncatemacro{\last}{\j-1}
+   \node[anchor=east] at (0,-\j) {$d=2^{\j}$};
+   \draw[ink,line width=.85pt] (1,-\j)--(\last,-\j);
+   \foreach \z in {1,...,\last}{\fill[sea] (\z,-\j) circle(2.5pt);}
+   \pgfmathtruncatemacro{\mult}{2^(\j-2)}
+   \node at (6.9,-\j) {$\mult$};
+ }
+ \node at (6.9,-.85) {copies};
+ \draw[rust,dashed,thick] (3.5,-1.3)--(3.5,-6.6);
+ \node[rust] at (3.5,-.65) {$s=3$};
+\end{tikzpicture}
+\caption{With $p=2,L=5$, a component contributes only once the
+whole row lies to the left of the cut. The first three rows
+give seven parameters. The five rows give thirty-one.}
+\end{figure}
+
+\subsection*{A table which attains the bound}
+
+Let $M=p^L$. At state $t\in\{0,\ldots,M-1\}$ and base-$p$
+digit $a$ take an arbitrary value $F(t,a)\in\T$.
+Scanning one such digit changes the state to
+$\tau(t,a)=\lfloor t/p\rfloor+p^{L-1}a$.
+On a short letter charge $F$ once. On a long letter
+scan the lowest $L$ base-$p$ digits by this rule and add
+the $L$ charges. In either case the state handed to the
+next letter is the actual state \eqref{e:action} for the
+whole letter. For a long digit $a$ of radix $M q$ it is
+$\lfloor a/q\rfloor$, which may differ from the temporary
+state after the scan.
+
+For two long letters the first $L$ scanned digits are the
+same in either order, and the remaining terms start from
+states independent of $t$. For a short and a long letter
+the first $L$ scans are again identical. If the short
+letter is first, the last scan sees the state formed by
+the preceding $L$ scans. If the long letter is first, it
+sees the actual state after that letter. Both are independent
+of the initial state. Thus the difference on the two paths
+is a phase on the original square. Since the end states
+agree, it is valid in any surrounding word and satisfies
+the braid equations by telescoping.
+
+\begin{prop}\label{p:table}
+The kernel of this table construction modulo gauge consists
+exactly of the tables
+\[
+               F(t,a)=u(a)+v(t)-v(\tau(t,a)).
+\]
+The construction gives all of $\win_L$.
+\end{prop}
+\begin{proof}
+Such a table telescopes on the temporary scan. Correcting
+the temporary end state to the actual one changes the charge
+by a function of the long letter alone. Thus it gives a gauge.
+
+Conversely, suppose the phase is a gauge. After subtracting
+the corresponding letter costs, the transition charges give
+a closed one-cochain on $X_M$. Every such cochain is a sum
+of letter costs and a vertex coboundary. To verify this,
+split off constants and use \eqref{e:seq}.
+We proved $H^1(D_M;\T)=0$ for $h\ge2$, so only the connecting
+map from $H^0(E;\T)$ remains. Lift an element $\alpha$ of
+this latter group at vertex label zero. After differencing
+and summing, its representative on an edge with label $z$
+is $-\alpha\lfloor z/M\rfloor$, again a letter cost.
+Restrict now to the short letters to get the required form.
+
+There are $p$ letter parameters and $M-1$ independent
+vertex differences. Indeed appending $L$ zeros takes every
+state to zero, so an invariant vertex function is constant.
+The intersection with letter costs is zero, since each fixed
+digit has a fixed state given by repeating that digit.
+Thus the image is a subtorus of dimension
+$Mp-p-M+1=(p-1)(M-1)$. This is the entire connected
+$\win_L$ by the count.
+\end{proof}
+
+\begin{cor}\label{c:explicit}
+Take $F(t,a)=ta/(M+1)$ modulo one. The resulting rational
+phase has memory exactly $L$.
+\end{cor}
+\begin{proof}
+If it admitted a shorter potential, Lemma~\ref{l:past}
+would give charges pulled back from $X_{p^{L-1}}$.
+Their difference from the table charges would be closed
+on $X_M$. By the preceding proof the short-digit charges
+would have the form
+\[
+        F(t,a)=f(\lfloor t/p\rfloor,a)
+                      +v(t)-v(\tau(t,a)).
+\]
+Here any letter term has been absorbed into $f$. Compare
+starts $0,1$, whose next states agree at every fixed digit.
+The difference would be independent of $a$, contrary to
+the formula. This finishes Theorem~\ref{t:family}.
+\end{proof}
+
+\paragraph{Checking the count directly.}
+Let $R_M$ denote the matrix of the square
+coboundary on the original transition costs, and $R'_M$
+the matrix obtained by subtracting from each row the first
+row in its block of $M$ consecutive labels of the same type.
+A coboundary constant on blocks descends to a cocycle by
+injectivity of pullback on three-cochains. Hence
+\[
+ \dim\ker\pi_M^*=\rank R_M-\rank R'_M-\rank R_1 .
+\]
+The accompanying \texttt{check\_memory.py} uses integral
+Smith reduction. For $2,48,80$ it gives dimensions $1,3,7,15$
+at $M=2,4,8,16$. For $4,32$ it gives $6,30,30$ at
+$M=4,16,64$. It also compares the charges from all starting
+states on $86\,465$ squares with specified starts.
+
+\paragraph{A different question about the past.}
+A finite set of states can remember the parity of a word
+forever. Can such a rule account for a phase that defeats
+every finite window, even after removing its arithmetic part?
+If a window of length $L$ is genuinely required, can some
+other finite memory cost much less than the $p^L$ states in
+this example?
+
+\begin{thebibliography}{9}
+\bibitem{ph}
+J. Gray and OpenAI Codex, \emph{How Much Phase Can a Braid Hide?},
+December 2026,
+\href{https://github.com/Jason1649/Math/blob/dbb8feecae852a0aa478103f6541e7740efa7f38/research/tensor-galois/stupid-questions/Phases.tex#L267}{the graph},
+\href{https://github.com/Jason1649/Math/blob/dbb8feecae852a0aa478103f6541e7740efa7f38/research/tensor-galois/stupid-questions/Phases.tex#L460}{the power case}
+and \href{https://github.com/Jason1649/Math/blob/dbb8feecae852a0aa478103f6541e7740efa7f38/research/tensor-galois/stupid-questions/Phases.tex#L692}{the cut table}.
+\bibitem{corner}
+J. Gray and OpenAI Codex, \emph{Fitting a Space into the Corner
+of a Digit}, December 2026,
+\href{https://github.com/Jason1649/Math/blob/53d7df4d56aab4d4a161397c58c3553eb847a4c2/research/tensor-galois/stupid-questions/Corners.tex#L489}{the difference complex}.
+\bibitem{sus}
+J. Gray and OpenAI Codex, \emph{A New Base Suspends the Universe},
+December 2026,
+\href{https://github.com/Jason1649/Math/blob/28e874f24a79cbaeffc3e67ddc4dabe86ee267ca/research/tensor-galois/stupid-questions/Suspension.tex#L243}{Anderson's basis}.
+\end{thebibliography}
+\end{document}

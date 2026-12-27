@@ -1,0 +1,26 @@
+Window dimensions from integral square matrices
+  (2, 6, 10) at [2] gives [1]
+  (2, 12, 20) at [2, 4] gives [1, 3]
+  (2, 24, 40) at [2, 4, 8] gives [1, 3, 7]
+  (2, 48, 80) at [2, 4, 8, 16] gives [1, 3, 7, 15]
+  (3, 6, 15) at [3] gives [4]
+  (3, 18, 45) at [3, 9] gives [4, 16]
+  (5, 10, 15) at [5] gives [16]
+  ta/(M+1) on 86465 squares with specified starts, all end states and charges agree
+Other resolutions, including primes absent from the list
+  (2, 3) at [2, 3, 5, 6, 10] gives [0, 0, 0, 0, 0]
+  (2, 6) at [2, 3, 5, 6, 10] gives [1, 0, 0, 1, 1]
+  (3, 15) at [2, 3, 6, 9] gives [0, 4, 4, 4]
+  (2, 12, 20) at [2, 4, 5, 6, 12] gives [1, 3, 0, 1, 3]
+  (4, 6, 10) at [2, 4, 6] gives [1, 1, 1]
+Powers of one base, with arbitrary step lengths
+  (2, 2) at [2, 4] gives [0, 0]
+  (4, 8) at [4, 16] gives [6, 6]
+  (8, 16) at [8, 64] gives [42, 42]
+  (4, 4, 8) at [4, 16, 64] gives [6, 6, 6]
+  (4, 8, 8) at [4, 16, 64] gives [6, 6, 6]
+  (4, 32) at [4, 16, 64] gives [6, 30, 30]
+  (9, 27) at [9, 81] gives [48, 48]
+  (4, 16, 16) at [4, 16, 64] gives [0, 0, 0]
+  (6, 6) at [6, 36] gives [0, 0]
+All comparisons passed. Every block-difference matrix has only unit nonzero Smith entries.

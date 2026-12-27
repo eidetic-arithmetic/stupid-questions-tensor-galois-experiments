@@ -1,0 +1,21 @@
+degrees (3, 3, 3, 3) patterns 16 cuts 70 live 3
+degrees (4, 4, 4, 4) patterns 16 cuts 924 live 10
+degrees (5, 5, 5, 5) patterns 16 cuts 12870 live 35
+degrees (3, 3, 5, 3) patterns 1 cuts 210 live 5
+degrees (3, 3, 5, 4) patterns 1 cuts 330 live 6
+degrees (3, 3, 6, 3) patterns 1 cuts 330 live 6
+degrees (3, 3, 6, 4) patterns 1 cuts 495 live 7
+degrees (3, 4, 5, 3) patterns 1 cuts 462 live 4
+degrees (3, 4, 5, 4) patterns 1 cuts 792 live 5
+degrees (3, 4, 6, 3) patterns 1 cuts 792 live 5
+degrees (3, 4, 6, 4) patterns 1 cuts 1287 live 6
+degrees (4, 3, 5, 3) patterns 1 cuts 462 live 15
+degrees (4, 3, 5, 4) patterns 1 cuts 792 live 21
+degrees (4, 3, 6, 3) patterns 1 cuts 792 live 21
+degrees (4, 3, 6, 4) patterns 1 cuts 1287 live 28
+degrees (4, 4, 5, 3) patterns 1 cuts 924 live 10
+degrees (4, 4, 5, 4) patterns 1 cuts 1716 live 15
+degrees (4, 4, 6, 3) patterns 1 cuts 1716 live 15
+degrees (4, 4, 6, 4) patterns 1 cuts 3003 live 21
+reference, perturbations, squares, off-list primitives and triangle exclusions checked
+all cuts enumerated on one specified support per degree list

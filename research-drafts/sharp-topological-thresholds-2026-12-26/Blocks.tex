@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.86in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Six Slots and a Surface of Genus 960},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\up}{\overline{\mathrm U}}
+\newcommand{\cupset}{\mathcal P}
+
+\newcommand{\ZZ}{\mathcal Z}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Six Slots and a Surface of Genus 960\\[2pt]
+\large A list of integer instructions for a fixed three-manifold}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We specify the braid blocks for a single surface bundle in
+which integral cup membership, the homology class of one
+circle of intersection of two fibers, ordinary fourfold zero
+membership and fivefold definedness can all read the same
+universal Diophantine predicate. There are six first-position
+coefficients including the constant. The file \texttt{blocks.json}
+lists every block. The universal polynomial is the explicit
+28-unknown polynomial of Jones in the notation of Hanson.
+The construction is independent of the numerical coding of
+any particular Turing machine.
+\end{abstract}
+
+\section{How to read the file}\label{s:file}
+
+The keys \texttt{input}, \texttt{rows}, \texttt{tracks} give,
+respectively, the ordered six slots
+\[
+                 \xi=(1,e,t,m_1,m_2,m_3),
+\]
+the number $340$ and an ordered list of $610$ records.
+Indices start at zero. Arrange $960$ holes in a disk in order
+\[
+   F_0,\ldots,F_5,\ G,H,K,\ U_0,\ldots,U_{339},\
+                        E_0,\ldots,E_{609},\ H' .
+\]
+Read record $s$ as $[L_s,j_s]$. For each triple $[k,i,j]$
+of $L_s$ push $E_s$ around the word $[U_i,U_j]^k$.
+If $j_s$ is a number, follow these pushes by the push around
+$[[[F_{j_s},G],H],K]^{-1}$. If it is \texttt{null}, omit
+that push. Use $[A,B]=ABA^{-1}B^{-1}$ and the direction making
+the displayed word the longitude after forgetting the moving
+strand. Take the standard ordered meridians in the punctured
+disk, with disjoint paths from the outer boundary and the
+basepoint of the moving loop reached along its path.
+Stack in file order. There are $28\,618$ triples and six
+non-null indices.
+
+Use zero framing, double the disk with holes and follow the
+front braid by one positive twist along each doubled arc as
+in \cite[\S3]{circle}. Take the mapping torus. The definition
+involves no parameter choices. In its free second cohomology
+take $z(\xi)$ to have entry $\xi_{j_s}$ at $E_s$ for each
+non-null index, and zero everywhere else, including the fiber.
+There is one index of each kind, on separate tracks.
+The first four inputs correspond to
+$\sum_j\xi_j F_j,G,H,K$ in the sense of using the indicated
+linear combination of the dual characters. Append the dual
+of $H'$ for the fifth.
+
+\begin{thm}\label{t:main}
+The bundle has $b_1=961$. For $e,t\in\N$ and positive
+$m_1,m_2,m_3$, consider Jones's positive-integer predicate
+with number
+\[
+              n=1+(e+t)(e+t+1)/2+t
+\]
+and those three parameters \cite{jones,hanson}. Its truth
+is equivalent to each of the following conditions:
+\begin{enumerate}
+\item $z(\xi)$ is one integral product of two one-classes.
+\item $\PD z(\xi)$ is represented by a single transverse
+circle of intersection of two connected fibers, which may
+be required to have cohomology rays in any given neighborhood
+of the original fibration ray.
+\item The ordinary fourfold product contains zero.
+\item The ordinary fivefold product is defined.
+\end{enumerate}
+The fourfold product always exists. At every integer tuple
+the algebraic tests succeed over $\Q,\R$, every $\Z_p$ and
+every finite commutative ring. There is a fixed positive
+triple of parameters for which the criterion on $e,t$ is
+$t\in W_e$ for an effective enumeration of the computably
+enumerable sets.
+\end{thm}
+
+For the last assertion choose a Jones index for the single
+enumerable set of positive codes of pairs with $t\in W_e$.
+The file needs no knowledge of this index. No numerical
+triple for a given programming language is asserted.
+
+\section{Computing the large power with quadratic equations}\label{s:gates}
+
+Let $R_1,\ldots,R_{18}$ denote the expressions inside the
+eighteen outer squares of \cite[Figure 6, p.~14]{hanson}.
+The function \texttt{jones} in \texttt{bundle.py} gives the
+ordered arithmetic expressions, taking $a,b,c$ there to
+mean $m_1,m_2,m_3$. Use positive arguments as in Jones.
+We use the universal representation theorem of Jones with
+this transcription. The algebraic equivalence to the
+displayed predicate can also be read independently of its
+universality.
+
+Introduce integer variables for the five nonconstant slots,
+pin them by the right sides, and impose the displayed Cantor
+equation after multiplying by two. With new variables
+$l,\delta$ impose
+\[
+              G=6l^2-5l+1,\qquad G(\delta-1)=0 .
+\]
+For $1\le i\le28$ impose
+\[
+           x_i=A_i^2+B_i^2+C_i^2+C_i+\delta.
+\]
+Use all eighteen equations
+\begin{equation}\label{e:switch}
+       R_i(x;n,m)+(\delta-1)R_i(0;n,m)=0 .
+\end{equation}
+The list of constant evaluations is
+\[
+ (0,0,-1,2m_1,-m_2,-m_3,0,0,0,1,0,-1,0,-1,0,-1,-1,0).
+\]
+In particular the correction is at most quadratic.
+
+Over the integers $G=(2l-1)(3l-1)$ is nonzero. Hence
+$\delta=1$ and the $x_i$ range exactly over the positive
+integers. Indeed for every $d\ge0$ the three-square theorem
+applied to $4d+1$ gives two even squares and an odd square,
+so $d=A^2+B^2+C(C+1)$. Thus \eqref{e:switch} asks for the
+simultaneous vanishing of all the residuals, equivalent to
+the sum of their squares vanishing over the integers.
+
+Over the other rings choose $l$ so that $G=0$, using the
+inverse of two or of three, componentwise by the Chinese
+remainder theorem in finite characteristic. Take $\delta=0$
+and all $A_i,B_i,C_i=0$. This solves every equation, with
+$n$ obtained first over the integers. This use of the value
+at zero avoids multiplying each large residual by a guard.
+
+\paragraph{Quadratic expressions.}
+Store expressions of degree at most two. When a multiplication
+would exceed that degree, assign each quadratic operand to
+a fresh variable by one defining equation, using the same
+variable on reuse of an identical coefficient list. Multiply
+the resulting linear expressions. The directed list of
+definitions is triangular, so it has exactly one extension
+of any given starting values over any ring.
+
+The power in $R_2$ is $x_5^{5^{60}}$. Form odd powers through
+$15$ by repeated multiplication by $x_5^2$. Read the binary
+exponent from the left. For a leading one take up to four
+bits, trimming trailing zeros. For a chunk of length $d$
+square $d$ times and multiply by the stored odd power indexed
+by the chunk. A zero bit gives one squaring. Start directly
+at the first odd power. Thus no integer of the size of the
+evaluated power need be written down.
+
+
+\section{From the equations to the page}\label{s:page}
+
+There are $92$ starting variables, namely five pinned inputs,
+$n,\delta,l$ and $84$ variables for the positive arguments.
+There are $245$ definitions, including the $28$ arguments
+themselves. The number of equations is
+\[
+                5+1+245+1+18=270 .
+\]
+Write the resulting $337$ variables in creation order as $s_i$,
+starting at one. Use two unit rows followed by the rows
+$(s_i,s_{i+1})$ for $0\le i\le337$, where $s_0=s_{338}=0$.
+Impose determinant one for the first two rows. The two end
+zeros and $337$ consecutive equalities are linear in minors
+with the unit rows after normalizing the first two rows by
+their inverse. This gives $340$ setup equations. They work
+over every commutative ring. For each remaining equation use
+\[
+ s_i s_j = s_{i-1}s_{j+1}
+            -\det\big((s_{i-1},s_i),(s_j,s_{j+1})\big)
+                                \qquad(1\le i\le j\le337).
+\]
+Iterate towards the ends. This is the integral basis change
+of \cite[\S6]{circle}. Collecting the minor coefficients gives
+the lists $L_s$. The first right side is one, the five parameter
+pins give the other five nonzero slots, and all remaining
+equations have zero right side.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{t:main}]
+The preceding calculation says exactly that the map of minors
+given by $L_s$ can attain the required $610$ entries if and
+only if the quadratic system has a solution. Apply
+\cite[\S\S2--4]{circle}. That proof permits any number
+of alternative first letters since they all occupy the same
+first matrix position. The track projection recovers precisely
+these equations. Choosing both characters supported on $U$
+gives zero on all other tracks and the fiber. The entire
+ordinary fourfold set is the set of single products translated
+by $-z(\xi)$, and the spare hole supplies fivefold definedness
+exactly at zero. Abelianization gives the genus plus one
+generators. The first track makes every target primitive,
+so the two submersions of \cite[Lemma 2.1]{circle} give the
+single circle. This proves all assertions.
+\end{proof}
+
+\paragraph{Two size consequences.}
+The monodromy search of \cite[\S5]{circle} gives a hyperbolic
+example of the same genus with all the conclusions, including
+two norm-minimizing fibers in one cone. For the single-product
+and single-circle tests alone delete all six $F$ holes,
+$G,H,K,H'$ and the six four-letter pushes. The functional
+$z(\xi)$ still uses the same track indices. The remaining
+longitude calculation is unchanged for cups, and the fibration
+direction still annihilates first cohomology. This gives
+genus $950$ and $b_1=951$, also after the search. In particular
+among hyperbolic bundles with free homology and a primitive
+fibration direction annihilating first cohomology the least
+possible first Betti number for undecidable cup membership
+lies between $9$ and $951$ inclusive. For the lower bound,
+split off the primitive direction from the triple form and
+apply \cite[Theorem 1.1]{seven} on the quotient.
+
+\paragraph{Verification.}
+Run \texttt{python3 -B bundle.py} for the checks and add
+\texttt{-{}-emit} to regenerate the JSON. The checker expands
+each minor with the two normalized columns and compares
+every coefficient to the circuit, including the setup rows.
+It also tracks the exponent by addition and tests the circuit
+modulo eight moduli against residual evaluations using direct
+modular powering. Its numerical tests share the transcription
+of the residuals. They do not check Jones's theorem, determine
+a machine index, or perform the pseudo-Anosov search. The
+explicit bundle in the file is the one before that search.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{circle} Research program of J. Gray, with OpenAI Codex,
+\emph{One Circle Between Two Fibers}, 2026.
+\bibitem{seven} Same program,
+\emph{Seven Generators Still Allow a Decision}, 2026.
+\bibitem{jones} J. P. Jones,
+\href{https://doi.org/10.2307/2273588}{Universal Diophantine
+equation}, J. Symbolic Logic \textbf{47} (1982), 549--571.
+\bibitem{hanson} J. E. Hanson,
+\href{https://james-hanson.github.io/publications/AnyFunction.pdf}
+{\emph{Any function I can actually write down is measurable, right?}},
+Figure 6, footnote 15 and \S4.1.
+\end{thebibliography}
+\end{document}
+

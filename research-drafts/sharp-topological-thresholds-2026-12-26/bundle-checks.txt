@@ -1,0 +1,5 @@
+integer variables 337 equations 270
+rows 340 tracks 610 first input slots 6
+two-letter blocks 28618 four-letter blocks 6
+genus 960 first Betti number 961
+all minor coefficients checked and 80 modular evaluations passed

@@ -1,6 +1,6 @@
 # Sharp topological thresholds and digit exchange — research drafts, 26 December 2026 UTC
 
-Seven original companion manuscripts extending the December 26 topology and arithmetic drafts. They are research drafts, not independently certified results. Exact PDF, TeX and original finite checkers/transcripts are preserved.
+Thirteen original companion manuscripts extending the December 26 topology and arithmetic drafts. They are research drafts, not independently certified results. Exact PDF, TeX and original finite checkers/transcripts are preserved.
 
 - **[Even Squares on One Six-Manifold](Even-Squares.pdf)** ([source](Even-Squares.tex), [checker](check_even.py)): claims the sharp dimension six for undecidability of degree-two integral square membership and single degree-two cup-product membership on closed simply connected manifolds. On a fixed smooth spin six-manifold with free even cohomology, primitive target planes encode every computably enumerable set by their rows while rational, real, p-adic integral and finite-ring tests pass. The lower-dimensional algorithm and surgery are written, not finite computations. Source first commit 2026-12-26 23:51:00 UTC.
 - **[Seven Generators Still Allow a Decision](Seven.pdf)** ([source](Seven.tex), [checker](check_seven.py)): claims a uniform algorithm for integral single cup membership of degree-one classes on oriented closed three-manifolds through first Betti number seven, including torsion in first homology. With free first homology, seven is claimed the first rank where all local tests can pass while integral membership fails; undecidability at rank eight is not established. Source first commit 23:47:06 UTC.
@@ -14,7 +14,7 @@ The preceding public [topology collection](../topology-and-fixed-letters-2026-12
 
 ## Verification and provenance
 
-Source snapshot `dc6d1b5a8f70685a4172b49d2be3c2c0de0ecd39`. [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) records exact original Git object identities. [SHA256SUMS](SHA256SUMS) records checksums of all 26 original files. No fresh independent written proof audit, Lean replay or TeX rebuild is claimed. The original six Python transcripts report finite tests; they do not certify the unbounded decision, surgery, topology or homotopy claims.
+Source snapshot `dc6d1b5a8f70685a4172b49d2be3c2c0de0ecd39`. [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) records exact original Git object identities. [SHA256SUMS](SHA256SUMS) records checksums of all 51 original files. No fresh independent written proof audit, Lean replay or TeX rebuild is claimed. The original six Python transcripts report finite tests; they do not certify the unbounded decision, surgery, topology or homotopy claims.
 
 Run the supplied standard-library checkers (Python 3; see each script and transcript):
 ```sh
@@ -36,3 +36,33 @@ The exact eight original files are taken from source revision `52edc9e63a05ebb25
 PYTHONPATH=../topology-and-fixed-letters-2026-12-26 python3 -B check_circle.py | diff -u circle-checks.txt -
 python3 -B check_corners.py | diff -u corner-checks.txt -
 ```
+
+## Six further manuscripts (27 December 2026, through 00:42 UTC)
+
+The six following research drafts extend the earlier sharp thresholds and mixed-radix collection. They retain exact source PDFs, TeX, Python, finite transcripts, and the braid instruction data. The current source snapshot is `6c7cd8f5062a844eb07237af95651f0bdde21db1`. Their written arguments have not undergone a new independent mathematical/Lean audit; the original finite transcripts are source-reported, not newly replayed.
+
+- **[Two Ways Across](Two-Ways.pdf)** ([source](Two-Ways.tex), [checker](check_ways.py)): ordinary fourfold Massey zero membership on fixed flag moment-angle manifolds is claimed undecidable for every equal input degree at least six and for the mixed list (6,4,4,5), with fivefold definedness and homogeneous Milnor-fiber analogues. The finite checker reports ordered cuts and corner signs for three degree lists. First source revision `5552a6ede704`.
+- **[Three](Three.pdf)** ([source](Three.tex), [checker](check_three.py)): strengthens this to *every* list of four input degrees at least three on a fixed triangle-free graph's moment-angle space; an affine plane in one middle input reads enumerable sets. The same construction supplies fixed smooth closed flag polytopal examples over simple four-polytopes and homogeneous Milnor fibers, plus ordinary fivefold definedness for a prescribed fifth degree at least three. Degree three, graph dimension one and the operation lengths are minimal in the stated sense; this does not assert a prescribed low dimension for the resulting polytopal manifold itself. Local tests always succeed over the stated rational, real, p-adic integral and finite rings. First source revision `017cc262de9f`.
+- **[One Connected Intersection](Connected.pdf)** ([source](Connected.tex), [checker](check_connected.py)): sharp claimed closed dimension a+b+c for undecidable integral single-product membership at degrees a,b on (c−1)-connected manifolds, with 1≤c≤min(a,b); the same target can be realized as a single transverse standard sphere S^c between two connected embedded submanifolds. Even square threshold 2a+c; ordinary Massey bounds separate least input degree p from connectivity at 4p−2+c in the stated range. The lower geometric result below the dimension applies to a fixed manifold, not a uniform geometric recognition algorithm. First source revision `50a3569d48cd`.
+- **[Six Slots and a Surface of Genus 960](Blocks.pdf)** ([source](Blocks.tex), [integer braid instructions](blocks.json), [generator and checker](bundle.py)): a single genus-960 surface bundle with b₁=961 and six first-position slots (one constant) encodes Jones’s 28-unknown universal arithmetic predicate through four equivalent algebraic/geometric tests. The 340 rows and 610 tracks give 28,618 two-letter and six four-letter blocks. Original checker reports all minor coefficients and 80 modular evaluations, not an independent check of Jones's universal theorem or a numerical machine index. The explicit data is **before** the pseudo-Anosov search; a hyperbolic bundle of the same genus is a separate claimed existence consequence, not a specified hyperbolic triangulation. First source revision `5f4fa26b2b9b`.
+- **[How Much Phase Can a Braid Hide?](Phases.pdf)** ([source](Phases.tex), [checker](check_phases.py)): exact classification of scalar Yang–Baxter phases modulo digit rephasing; every phase arithmetic and every phase unitarily realizable are equivalent to prime-valuation rank at least three and common gcd one. A compact-group/component classification and finite formula are supplied also outside this regime; finite checks cover 185 sorted lists and six larger table-column tests. First source revision `dbb8feecae85`.
+- **[How Long Is the Past of a Digit?](Memory.pdf)** ([source](Memory.tex), [checker](check_memory.py)): exact memory filtration for word potentials. For distinct primes p,q,q′ and radices p,p^Lq,p^Lq′, the group at memory s has dimension (p−1)(p^min(s,L)−1); rational phases can require the entire window L. The general description uses a prime-valuation component graph; the finite transcript includes 86,465 squares. First source revision `adfc54e857b0`.
+
+### Dependencies and reproduction
+
+Previously published inputs have been checked by identical Git blob identity against the source snapshot. For Blocks read [One Circle](One-Circle.tex), [Seven](Seven.tex). For Connected read [One Circle](One-Circle.tex), [Even Squares](Even-Squares.tex), [Sharp Dimension](Sharp-Dimension.tex). For Three and Two Ways read the exact public [Every List](../topology-and-fixed-letters-2026-12-26/Every-List.tex), [Massey](../topology-and-fixed-letters-2026-12-26/Massey.tex), [Two Vertices](../topology-and-fixed-letters-2026-12-26/Two-Vertices.tex), [One Manifold](../topology-and-fixed-letters-2026-12-26/One-Manifold.tex) and [Sharp Dimension](Sharp-Dimension.tex). Three also cites Two Ways. For Phases and Memory read [Exchange](Exchange.tex), [Suspension](Suspension.tex), [Corners](Corners.tex), then [Phases](Phases.tex). Original private citation URLs in the exact sources have been left unchanged; these are their public equivalents.
+
+From this directory, Python 3 and SymPy (for phase and memory checks), with the original public checker imports in the adjacent directory:
+
+```sh
+sha256sum -c SHA256SUMS
+export PYTHONPATH=../topology-and-fixed-letters-2026-12-26
+python3 -B check_ways.py | diff -u ways-checks.txt -
+python3 -B check_three.py | diff -u three-checks.txt -
+python3 -B check_connected.py | diff -u connected-checks.txt -
+python3 -B bundle.py | diff -u bundle-checks.txt -
+python3 -B check_phases.py | diff -u phase-checks.txt -
+python3 -B check_memory.py | diff -u memory-checks.txt -
+```
+
+Run the bundle generator with `--emit` in a disposable copy to regenerate the instruction list. The finite checks cannot establish universal arithmetic, topological recognition, or general phase-classification claims.
