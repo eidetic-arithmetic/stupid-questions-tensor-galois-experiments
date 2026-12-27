@@ -1,5 +1,7 @@
 # Integral cup membership, digit geometry, and phase realizations — research drafts (27 December 2026 UTC)
 
+**14:42 UTC continuation:** [One Relation from Three Equations](three-equations/README.md) improves the fixed hyperbolic upper bound to 99; exact checker replay passed. Previous 100-bound and earlier editions are retained.
+
 **08:31 UTC continuation:** [The fixed hyperbolic cup-membership bound is now 108; eight-variable cubic commuting-family obstruction](CONTINUATION-0831.md). Earlier 111 construction and its companion proofs are retained.
 
 **06:42 UTC continuation:** [Eight revised/new manuscripts and exact verification files](CONTINUATION-0642.md), including the updated fixed hyperbolic undecidability upper bound at first Betti number 111 (formerly 136). Prior edition remains pinned.

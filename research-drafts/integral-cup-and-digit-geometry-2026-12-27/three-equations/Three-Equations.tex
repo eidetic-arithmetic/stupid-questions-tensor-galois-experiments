@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One Relation from Three Equations},pdfauthor={Jason Gray and Nick Etz},pdfsubject={Eidetic Arithmetic. Research draft with OpenAI Codex assistance.}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}One Relation from Three Equations\\[3pt]\large Eliminating two witnesses inside an alternating contraction}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Eidetic Arithmetic, with OpenAI Codex assistance}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Three equations linear in two witnesses can sometimes be replaced
+by a cross product on their own three coordinates. We give an
+integral version for a primitive relation with one coefficient
+equal to one. The square of the radix in a binary weight test
+provides exactly the missing coefficient in this relation.
+We obtain undecidable single integral cup membership on a fixed
+closed hyperbolic three-manifold with first Betti number $99$.
+\end{abstract}
+
+\section{Three parallel readings}\label{s:principle}
+
+Let $u_0,u_1$ be two row covectors on a free lattice. We impose
+determinant one on their readings on the two columns $x,y$.
+Using a common change of columns in $\mathrm{SL}_2(\Z)$ normalize
+the readings to $(1,0),(0,1)$. Every two-form then reads a
+linear combination of two-row minors. We call the coefficient of
+a covector $v$ in the contraction of a three-form with $x,y$ the
+component at $v$, using a fixed coordinate system containing $v$.
+Write $[a,b]$ for the determinant of two rows.
+
+\begin{lem}\label{l:three}
+Suppose three ordinary equation coordinates $v_i$ have residuals
+$F_i$ supplied by terms $Q_i\wedge v_i$ and their targets. Suppose
+$F_i$ and three row covectors $P_i$ use none of these three
+coordinates. On the allowed rows assume $P_i$ read $h_i u$ with
+$h_1,h_2\in\Z$, $h_3=1$ and $u$ a primitive row.
+Add the alternating form
+\[
+ P_1\wedge v_2\wedge v_3+
+ P_2\wedge v_3\wedge v_1+
+ P_3\wedge v_1\wedge v_2 .
+\]
+Every solution at these three coordinates satisfies
+$h_1 F_1+h_2 F_2+F_3=0$. Conversely if the relation holds and
+$F_1,F_2$ are integers, those three components can be satisfied
+by integral rows at the $v_i$.
+\end{lem}
+\begin{proof}
+Put $b_i=[u,v_i]$ in row notation. The new residual vector is
+$F+h\times b$. Its pairing with $h$ gives the relation.
+Choose $b_3=0$, $b_2=F_1$, $b_1=-F_2$. Primitivity supplies
+integral rows, with the freedom to add any multiple of $u$ to
+each. The equation at $v_3$ follows from the relation.
+\end{proof}
+
+The lemma concerns three components only. It works with rational
+coefficients after a common clearing of denominators in the entire
+group. The remaining components must be treated as well.
+
+\section{A signed arithmetic list}\label{s:list}
+
+\begin{thm}\label{t:cup}
+For every computably enumerable $S_0\subseteq\mathbb N$ there
+is a fixed closed connected oriented hyperbolic three-manifold
+with free integral homology and $b_1=99$ and an affine line of
+primitive integral two-classes $z(t)$ such that, for $t\ge0$,
+\[
+       z(t)\in\{x\smile y:x,y\in H^1(-;\Z)\}
+                           \quad\Longleftrightarrow\quad t\in S_0 .
+\]
+There is also a hyperbolic surface bundle with the same property,
+genus $99$, $b_1=100$ and primitive fibration class annihilating
+all one-classes under cup product.
+\end{thm}
+
+Use the list of \cite[\S3]{digits} with the two inequalities of
+\cite[\S2]{sign}. Thus six letters are dropped, and the two
+slack conditions are
+\[
+        16a^2\lambda^2-4(e^2+z^2)\ge0,\qquad
+        J^2-4(C-D)^2-1\ge0 .
+\]
+In particular $N=64qR$ and $N^2=\beta Y$. We retain all the
+notation of that list, including the signed Lucas equations
+of \cite[\S2]{carry}. We only change the storage of $\Sigma,Z$,
+whose definitions and uses are
+\begin{align*}
+ \Sigma&=S+T_1, & Z&=(N+1)\Sigma+N+1-S,\\
+ X&=(N-1)Z, & J&=X+1+(Z'-2)k',\\
+ B&=2X+1, & R'&=B-C+Cy'.
+\end{align*}
+Write $X_*=J-1-(Z'-2)k'$. In the last equation use $2X_*+1$
+for $B$. For the other equations on this display take
+\begin{equation}\label{e:fh}
+ \begin{split}
+ F&=(-S-T_1,\ S-N-1,\ X_*),\\
+ h&=(\beta Y-1,\ N-1,\ 1).
+ \end{split}
+\end{equation}
+The expressions have degree at most two and the entries of $h$
+are affine. The single condition $h\cdot F=0$ gives exactly
+$X_*=(N-1)((N+1)(S+T_1)+N+1-S)$. On a lift of the signed
+list $S,T_1$ are integers, so the lemma applies. In the
+opposite direction $X_*$ is integral as soon as $J,Z',k'$ are.
+The preliminary bounds on $S,T_1,\Sigma,Z$ in
+\cite[Proposition 3.1]{digits} require only their rational values.
+Once $p,q$ have been recovered as powers of two, all four are
+integers by the displayed block formulas there.
+
+\section{The rows and all their components}\label{s:rows}
+
+\paragraph{Ordinary rows.}
+Use $23$ rows $(a_{i-1},a_i)$, $0\le i\le22$, with
+$a_{-1}=a_{22}=0$. Impose the two zeros and the $22$ identifications
+by minors with the normalized rows. Evaluate
+$\sum_{i=0}^{21}a_i v^i$ at $v=0,\ldots,9$ and divide by
+$d_v=\prod_{0\le j\le9,\ j\ne v}(v-j)$. Read in this order
+\[
+        L,\ N,\ Z',\ t,\ p,\ r,\ P_J,\ A,\ r_E,\ G .
+\]
+Use $a_{10},\ldots,a_{21}$ in order for
+\[
+        q,\ f',\ x,\ z,\ R,\ L',\ W,\ J,\ P_E,\ E,\ D,\ \gamma .
+\]
+These readings admit integral lifts of all integer assignments
+by subtracting the remainder of the high part modulo
+$\prod_{i=0}^9(v-i)$ and adding the ten Lagrange polynomials
+multiplied by their $d_v$ and the corresponding letters.
+All internal products are available by iterating
+$a_i a_j=a_{i-1}a_{j+1}-[(a_{i-1},a_i),(a_j,a_{j+1})]$
+for $i\le j$.
+
+On a separate row impose equality of the two entries, reading
+$(Y,Y)$. For a row $(b,c')$ write $f_v=vc'-b$ and
+$f_\infty=c'$. Use four rows with the indicated readings and
+quadratic partners.
+\[
+\begin{array}{c|c|c}
+ (v,v') & (f_v,f_{v'}) & \text{partners}\\\hline
+ (\infty,8)&(T',R')&(\gamma,r_E)\\
+ (2,3)&(k',u)&(Z',t)\\
+ (4,5)&(e',O)&(p,r)\\
+ (6,7)&(r_J,\eta)&(P_J,A)
+\end{array}
+\]
+All four changes are integral unimodular. The weighted sum of
+the path rows with coefficients $v^i/d_v$ reads the
+corresponding evaluation times $(v,1)$. The last row reads
+$(\gamma,0)$. This gives every product in the table, including
+the new use of $k'$ in $X_*$. Finish with the two rows
+$(9P_H-H,P_H),(9H-r_H,H)$ with one identification for $H$.
+Their determinant gives $P_Hr_H-H^2$ and slope nine supplies $GH$.
+
+\paragraph{The seven shared coordinates.}
+For \eqref{e:fh} use Lemma~\ref{l:three} with $u=(1,1)$,
+using the $Y$ row, the weighted sum at one and $u_0+u_1$.
+For $L'=(2\ell+1)Y$ and $W=(7w+2)Y$ use the two terms
+reading $7(L'-Y),2(W-2Y)$ on $v_\ell,v_w$ and the shared
+term $14 P_Y\wedge v_\ell\wedge v_w$, where $P_Y$ is the
+$Y$ row. These two equations read
+$\ell=f_1(v_w)$ and $w=-f_1(v_\ell)$.
+On $v_x,v_y$ read $T'-C$ and $2(R'-2X_*-1+C)$ and use
+$2P_C\wedge v_x\wedge v_y$ where $P_C$ reads $(C,0)$ by
+$C=2\gamma+1$. Thus $x'=f_\infty(v_y)$ and
+$y'=-f_\infty(v_x)$. Use the same positive scaling on all seven
+coordinates. Their targets are zero.
+
+\paragraph{From a contraction to the list.}
+Clear denominators of the ordinary equations and use the two
+quaternion groups of \cite[Lemma 1.1]{sign} for the two
+inequalities. In any integral solution the input fixes $t$.
+The $p$ equation makes $p$ integral, and $d_5=5!\,4!$
+divides $(5!)^2$, so the permitted relaxation $(5!)^2r\in\Z$
+of \cite[Proposition 3.1]{digits} applies. The definitions of
+$L,N,A,Z',P_J$ make them integers. The Pell equation and
+$P_E=AE$ with $A$ even make
+$F_{\rm Pell}^2=(P_E/2)^2-E^2+1$ an integer, where
+$F_{\rm Pell}=13r_E+1$. Hence $F_{\rm Pell}$ is integral and
+$13\nmid d_8$ gives $r_E$ integral. Then $G$ is integral.
+In particular $X_*$ is integral. Lemma~\ref{l:three} and
+Section~\ref{s:list} now recover the signed list with both
+inequalities, proving membership.
+
+\paragraph{Lifting and correcting.}
+Use the arithmetic lift of \cite{digits,carry}. In this lift
+$y'$ is even. Indeed $H=\psi_B(G)$ and $C=\psi_B(A)$ are
+odd since $B$ is odd and $G,A$ even. Also $F_{\rm Pell}$
+is odd since $E$ is even and $F_{\rm Pell}^2=1+(A^2/4-1)E^2$.
+Thus $R'=(H-C)/F_{\rm Pell}$ is even and
+$Cy'=R'-B+C$ is even.
+
+Give $v_\ell,v_w$ the rows $(w,0),(-\ell,0)$ and give
+$v_x,v_y$ the rows
+\[
+                   (0,-y'),\qquad (8x'-y'/2,x').
+\]
+At $v_1,v_2,v_3$ use
+\[
+              ((N+1)\Sigma-Z,0),\qquad(\Sigma,0),\qquad
+              (b,b),\qquad b=4 f_2(v_y).
+\]
+The cross product in Lemma~\ref{l:three} gives exactly the
+three missing terms $(\Sigma,Z-(N+1)\Sigma,-(N-1)Z)$.
+
+For a linear reading $f_s$ on a row $U$ via a minor, the change
+on $U$ from the corresponding equation row $V$ is $-f_s(V)$.
+The combined change on the first row of the table is therefore
+$-f_\infty(v_x)-2 f_8(v_y)=0$. On the second row, the two uses
+of $k'$ cancel since the change there is
+$(Z'-2)(f_2(v_3)-4f_2(v_y))=0$. This uses the affine reading
+of $(Z'-2)k'$ via the slope-two sum minus twice $(2,1)$.
+No other shared term involves either of these rows.
+
+The only errors outside the path and normalized rows can now
+occur on the row of $O$ and on the $Y$ row. Correct the first with
+$O-qL=0$, whose change on this row is a fixed multiple of
+$-f_5$. Correct the second with the equality of its entries,
+whose change is a primitive linear form on its equation row.
+Use the path identifications in order and then the last end zero
+as in \cite[\S4]{digits}. In fact each identification has
+two-form $u_0\wedge B_i+u_1\wedge B_{i+1}$ for path covectors
+$B_i$, so the second entry of its equation row alone changes
+the component at $B_i$ without affecting $B_{i+1}$.
+All corrections are integral after including the product of
+the fixed pivot factors in the common scaling of the seven
+coordinates. At each step the uncorrected errors remain multiples
+of the remaining factors. All used equation coordinates have
+zero targets. The normalized components follow by evaluating
+the contraction on the two columns. The inequality rows are
+still zero, so the quaternion lifts supply both signs.
+
+There are $2+23+1+4+2=32$ rows, $1+24+1+1+32=59$
+equation coordinates and eight quaternion coordinates.
+The determinant-one target gives primitivity and only the
+input target varies. The surgery, hyperbolic replacement and
+bundle constructions in \cite[\S6]{carry} finish the proof
+of Theorem~\ref{t:cup}.
+
+\paragraph{Reproduction.}
+The companion \texttt{check\_three\_equations.py} checks
+the weighted relation and all seven components as polynomials,
+assembles the integral form of the test in \cite[\S4]{digits},
+and checks twenty integral lifts of the shared equations,
+including the cancellations and the separate sign corrections.
+The option \texttt{--emit} prints its triple list.
+
+\begin{thebibliography}{3}
+\bibitem{carry}
+J. Gray, assisted by OpenAI Astra,
+\emph{Counting the Carries},
+\href{https://github.com/Jason1649/Math/blob/d46d78791580f57ad3a8308ea9cef2fda5b5fec8/research/tensor-galois/stupid-questions/Carry.tex}{source and proofs}.
+\bibitem{digits}
+J. Gray and N. Etz, with OpenAI Codex assistance,
+\emph{One Mask for Two Tests},
+\href{https://github.com/Jason1649/Math/blob/68e5c2ea73567e78fa1d950c6ec113f34305854f/research/tensor-galois/stupid-questions/Three-Digits.tex}{source and proofs}.
+\bibitem{sign}
+J. Gray and N. Etz, with OpenAI Codex assistance,
+\emph{Four Rows for a Sign},
+\href{https://github.com/Jason1649/Math/blob/5af05c1ec0dea4a1c0b08c5f529bb51fe748a08f/research/tensor-galois/stupid-questions/Quaternion-Rows.tex}{source and proofs}.
+\end{thebibliography}
+\end{document}

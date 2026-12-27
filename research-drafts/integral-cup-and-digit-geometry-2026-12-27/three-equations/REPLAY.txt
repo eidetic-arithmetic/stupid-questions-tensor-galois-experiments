@@ -1,0 +1,4 @@
+cross product and weighted relation checked over the polynomial ring
+32 rows, 59 equation coordinates and eight sign coordinates
+99 generators, 2739 terms, exact polynomial comparison
+20 integral lifts, all seven shared equations, all 32 rows and 40 quaternion corrections

@@ -104,3 +104,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Cup membership bound 104 and universal signed quartic in 45 unknowns (27 December 2026)](research-drafts/integral-cup-and-digit-geometry-2026-12-27/CONTINUATION-1042.md): exact original draft and checker; neither bound is claimed optimal.
 
 - [Cup membership upper bound 100 — 27 December 2026](research-drafts/integral-cup-and-digit-geometry-2026-12-27/quaternion-rows/README.md): four quaternion rows per sign and fresh exact checker replay.
+
+- [Cup membership upper bound 99 — 27 December 2026](research-drafts/integral-cup-and-digit-geometry-2026-12-27/three-equations/README.md): two witness eliminations by a cross product; exact PDF and fresh 99-generator checker replay.
