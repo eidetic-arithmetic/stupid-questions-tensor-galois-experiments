@@ -1,0 +1,6 @@
+Exact through order 121: 49 primitive orbits, 37 conjugation invariant
+Exact at order 23: 2 orbits, reduction modulo 47 and difference counts
+Numerical phases and moments on exact orbit permutations: [4, 20, 100, 500, 2500]
+Numerical norm bound and trace gap on eleven points: [11, 22, 33, 121, 253, 803, 1353]
+Numerical three-entry adjustment, two rank bounds, m in [2, 3, 5, 9, 16, 23, 31, 63]
+All checks passed

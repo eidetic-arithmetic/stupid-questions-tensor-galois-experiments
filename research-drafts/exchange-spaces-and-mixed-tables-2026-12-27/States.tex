@@ -1,0 +1,975 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A Question Mark in a Word of Digits},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\win}{\mathcal W}
+\newcommand{\ar}{\mathcal R}
+\newcommand{\G}{\Gamma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\spr}{\operatorname{spr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\qmark}{\mathord{\text{\textbf{?}}}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\one}{\mathbf1}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}A Question Mark in a Word of Digits\\[2pt]
+\large Exact costs in states, dimension and operator norm}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Charge a phase when two adjacent mixed-radix digits exchange
+positions. We determine when the phase is the change of a sum
+computed by a finite machine, and the least possible number of
+states. Exactly the same phases can be realized by complex
+matrices with every word nonzero. There is a second exact
+minimum, usually different, for the dimension. The argument
+uses Furstenberg's theorem on closed invariant subsets of the
+circle and an invariance of the fundamental group under every
+rational subdivision. It requires two multiplicatively independent
+radices. A family of signs has exact costs $2^L$ states and
+$L+1$ dimensions. Even in arbitrarily many dimensions, keeping
+all products bounded above and away from zero has sharp uniform
+Hilbert norm cost $\sqrt{L+1}$.
+\end{abstract}
+
+\section{Three prices for one sign}
+
+Let the digits have species $i=1,\ldots,r$ and values
+$0\le a<b_i$, with every $b_i\ge2$. The low digit comes first.
+For $i<j$ and every $0\le n<b_i b_j$ make the exchange
+\begin{equation}\label{e:exchange}
+       (i,a)(j,c)\longrightarrow(j,d)(i,f),\qquad
+                    a+b_i c=n=d+b_j f .
+\end{equation}
+It costs $\theta_{ij}(n)\in\T=\R/\Z$, negated on reversal.
+Use $e(x)=\exp(2\pi\mathrm i x)$. Require equal sums on the
+two three-exchange reversals of every triple of distinct
+species. This is the scalar Yang--Baxter equation, with the
+underlying exchanges of \cite{ly,simon}.
+
+A \emph{machine} has a finite nonempty set of states, an initial
+state, and for each state and each digit a new state and a cost
+in $\T$. Add the costs along a word. The total before the
+exchange minus the total after it must be $\theta_{ij}(n)$
+in every surrounding word. A terminal cost can be put in
+the transitions by telescoping.
+
+A \emph{matrix realization} uses square complex matrices
+of the same finite dimension with
+\begin{equation}\label{e:matrix}
+         A_{i,a} A_{j,c}=e(\theta_{ij}(n)) A_{j,d} A_{i,f}.
+\end{equation}
+We require $A_w\ne0$ for \emph{every} word $w$, where
+$A_w$ is the product in reading order. Matrices act on
+rows on the right. Individual letters can be singular.
+
+For the third cost, use all dimensions, require
+$\inf_w\|A_w\|>0$, and minimize $\sup_w\|A_w\|$ over
+these realizations, using the Hilbert operator norm.
+Include the empty word with product the identity.
+
+\begin{thm}\label{t:example}
+For each $L\ge1$ there is a sign rule for the three radices
+\[
+                        3,\qquad 2\cdot3^L,\qquad 5\cdot3^L
+\]
+whose three minima are
+\[
+       \boxed{\quad 2^L\text{ states},\qquad
+                      L+1\text{ dimensions},\qquad
+                         \sqrt{L+1}\text{ in norm}.\quad}
+\]
+The first two minima can be multiplied simultaneously by
+any positive integer $d$ by adding a constant phase of order
+$d$ to one species pair. The third stays the same.
+\end{thm}
+
+Here is the sign. Read the ternary alphabet as $0,1,\qmark$.
+The question asks for the bit $L$ places ago. If another
+question intervened, the answer is zero. A bit one costs
+$1/2$, a zero costs nothing. The question also cancels
+the earlier history for the future. Section~\ref{s:question}
+specifies the two longer alphabets and proves the bounds.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.73cm,y=.7cm,font=\small,>=Stealth]
+\foreach \i/\x in {0/1,1/0,2/1,3/1,4/0,5/\qmark}{
+  \draw[ink!55] (\i,0) rectangle ++(1,1);
+  \node at (\i+.5,.5) {$\x$};}
+\draw[sea,very thick] (0,0) rectangle (1,1);
+\draw[rust,very thick] (5,0) rectangle (6,1);
+\draw[->,rust,thick] (5.5,1.1) to[bend right=25] node[above] {five back} (.5,1.1);
+\node[right,ink] at (6.45,.5) {cost $1/2$};
+\foreach \i/\x in {0/1,1/0,2/\qmark,3/1,4/0,5/\qmark}{
+  \draw[ink!55] (\i,-1.5) rectangle ++(1,1);
+  \node at (\i+.5,-1) {$\x$};}
+\draw[rust,very thick] (2,-1.5) rectangle ++(1,1);
+\draw[rust,very thick] (5,-1.5) rectangle ++(1,1);
+\node[right,ink] at (6.45,-1) {last cost $0$};
+\end{tikzpicture}
+\caption{Until the next question, any one of the five earlier
+bits can still be requested. Afterwards none of them can.}
+\end{figure}
+
+\section{The general answer}\label{s:main}
+
+Put $N=\prod b_i$, $G=\gcd b_i$, $g=\gcd(b_i-1)$, and
+let $h$ be the rank over $\Q$ of the prime valuation vectors
+of the radices. Throughout assume $h\ge2$. Equivalently some
+two radices have no equal positive powers.
+Adding to the cost of every letter $\ell$ a scalar $u_\ell$
+changes the exchange by the gauge
+\[
+                 u_{i,a}+u_{j,c}-u_{j,d}-u_{i,f}.
+\]
+In \eqref{e:matrix} multiply each letter by $e(u_\ell)$.
+All three costs are invariant under gauges.
+
+A \emph{window} of size $s$ is a sum of letter costs which
+can depend on the preceding $s$ letters, with separate rules
+for shorter histories. Write $\win$ for the classes modulo
+gauge obtained as changes of such a sum for some $s$.
+The arithmetic classes $\ar$ have representatives
+\begin{equation}\label{e:arithmetic}
+   \rho_{ij}(n)=c_{ij}+
+       \alpha_i\lfloor n/b_i\rfloor-
+       \alpha_j\lfloor n/b_j\rfloor,\qquad
+    (b_i-1)\alpha_j=(b_j-1)\alpha_i .
+\end{equation}
+The constants are unique. One may take all
+$\alpha_i\in\T[g]$ by the common change
+$\alpha_i\mapsto\alpha_i+(b_i-1)y$
+\cite[Theorem 1.1 and \S7]{ph}. Write $\ar_{\rm tor}$
+for the subgroup of finite order, given by rational
+$c_{ij}$.
+
+\begin{thm}\label{t:criterion}
+The following are equivalent.
+\begin{enumerate}
+\item A machine exists.
+\item A finite-dimensional matrix realization with every
+word nonzero exists.
+\item A matrix realization with all word norms bounded above
+and bounded away from zero exists.
+\item $[\theta]\in\win\oplus\ar_{\rm tor}$.
+\end{enumerate}
+In particular every rational phase works when $h\ge3$.
+For the independent pair $2,3$ even a single minus sign,
+at $n=5$ with all other signs positive, defeats all three tests.
+\end{thm}
+
+For the numerical answer write $\theta=W+\rho$ as in part 4,
+absorbing a gauge into $W$. At size $s$ one may compute
+$W$ on the $M_0=G^s$ states $0\le c<M_0$ with transition
+\begin{equation}\label{e:grid}
+                    c\cdot(i,a)=\left\lfloor
+                         \frac{c+M_0 a}{b_i}\right\rfloor .
+\end{equation}
+This is \cite[Lemma 2.1]{mem}. Write $F_c(w)$ for the
+cumulative cost from $c$. Let $\LL$ be the alphabet and set
+\begin{equation}\label{e:H}
+        H=(e(F_c(w)))_{c,\,w\in\LL^s},\qquad
+        k=\rank_\C H,\qquad
+        n=\#\{\text{different row lines of }H\}.
+\end{equation}
+For $s=0$ use the single entry $1$. Let $d(\rho)$ be the
+least dimension of an \emph{invertible} realization of $\rho$.
+It has a finite formula in Section~\ref{s:degree}.
+
+\begin{thm}\label{t:cost}
+The minimum number of states is $n\,d(\rho)$. The minimum
+matrix dimension with every word nonzero is $k\,d(\rho)$.
+In particular neither answer depends on the choice of a window
+or of its costs. With $s$ fixed, the only matrix needed for
+the two window factors is \eqref{e:H}.
+\end{thm}
+
+\section{The smallest images live on intervals}\label{s:intervals}
+
+A word $w$ with place product $B_w$ has a reading
+$0\le m_w<B_w$, with $m_{uv}=m_u+B_u m_v$.
+Two words are related by exchanges exactly when they have
+the same reading and the same species multiplicities.
+Sort the species to see this. Use the open interval
+\[
+                   J_w=(m_w/B_w,(m_w+1)/B_w)
+\]
+on the circle, omitting the endpoints even for the empty word.
+Adding low digits on the left subdivides an interval.
+Appending $(i,a)$ on the right sends $x$ to $(x+a)/b_i$.
+
+In a machine discard unreachable states and identify states
+whose future cumulative costs agree on every word. These
+identifications respect each one-step cost and each transition,
+by considering one letter and then every suffix. In the
+resulting machine, performing an exchange from any state
+leads to the same state in the two orders. Indeed compare
+the cost identity with and without an arbitrary suffix,
+using a prefix reaching the given state. Hence the states
+carry a right action of the uncharged digit monoid.
+
+For either this action or a matrix realization, denote the
+image of the whole set or row space under $w$ by $I(w)$.
+Use cardinality or dimension as its size. Exchanging digits
+does not change the image. We will also use the set case
+for arbitrary finite right actions without costs.
+
+\begin{lem}\label{l:images}
+Let $d$ be the least image size and assume $d>0$. There
+exists an integer $M\ge1$ and a list $I_t$ of images of size
+$d$, $0\le t<M$, such that each letter $\ell=(i,a)$ maps
+$I_t$ bijectively onto
+\[
+                 I_{t\cdot\ell},\qquad
+      t\cdot\ell=\lfloor(t+Ma)/b_i\rfloor .
+\]
+For row spaces these are linear isomorphisms.
+One may take any multiple of the resulting $M$.
+\end{lem}
+\begin{proof}
+If two words of minimum size have intersecting intervals,
+extend both on the left to common multiplicities sufficiently
+large to put a whole subinterval of that resolution in the
+intersection. The two extensions can be chosen with identical
+readings, and hence with identical images. Each extended
+image is a subset of the original one and has size at least
+$d$. Thus the original images coincide.
+
+The union $U$ of the open intervals of words of minimum size
+therefore carries a locally constant image. Appending any
+letter to a minimum word preserves its size. Thus each
+inverse branch $x\mapsto(x+a)/b_i$ takes $U$ into $U$,
+and carries the indicated image bijectively to the new one.
+Consequently the complement is closed and forward invariant
+under multiplication by each $b_i$ on the circle. The branch
+endpoints cause no difficulty since $0$ is in the complement.
+
+By Furstenberg's theorem \cite{fur,bg} a proper closed set
+forward invariant under two multiplicatively independent
+integer multiplications is finite. This uses the topological
+theorem, with no assumption about invariant measures.
+Its points here are rational by finiteness of each forward
+orbit. Take $M$ a common denominator. Every open mesh interval
+$(t/M,(t+1)/M)$ lies in $U$ and carries one image $I_t$.
+An inverse branch maps it into the indicated mesh interval.
+\end{proof}
+
+\section{Changing the mesh preserves the group}\label{s:group}
+
+At resolution $M$ use the directed graph with vertices
+$0,\ldots,M-1$ and an edge for each letter at each vertex,
+using the transition of Lemma~\ref{l:images}. Attach a square
+for each exchange from each vertex. Call this space $X_M$,
+and put $X=X_1$. This is the two-skeleton of the cubical
+space in \cite{mem}. The map $\pi_M:X_M\to X$ forgets the
+state. The group of $X$, by \cite[Theorem 1.1]{ex}, is
+\begin{equation}\label{e:affine}
+   \G=\Z[1/N]\rtimes\Z^r=
+   \langle T,U_i\mid [U_i,U_j]=1,\ U_i T U_i^{-1}=T^{b_i}\rangle,
+            \qquad (i,a)\mapsto T^a U_i.
+\end{equation}
+We compose paths in traversal order.
+
+\begin{thm}\label{t:pi}
+For \emph{every} $M$, $X_M$ is connected and
+$(\pi_M)_*:\pi_1(X_M,0)\to\G$ is an isomorphism.
+Each vertex $t$ can be reached from zero by an edge path
+whose projection is trivial in $\G$. Inverses of edges
+are allowed.
+\end{thm}
+
+\begin{proof}
+For a species word $w$ of place product $P$ and integer
+$m\ge0$ let $P_w(m)$ be the path from $m\bmod M$ with
+letter reading $\lfloor m/M\rfloor\bmod P$. Its endpoint is
+$\lfloor m/P\rfloor\bmod M$. At the first place $i$ the
+edge is labelled by $m\bmod M b_i$, and the next place uses
+$\lfloor m/b_i\rfloor$ in place of $m$. Squares allow
+reordering the species at fixed $m$. For $m\ge1$ put
+\[
+           D(m)=P_w(m-1)P_w(m)^{-1}\qquad(P\nmid m).
+\]
+This is an arrow from $m-1$ to $m$ modulo $M$.
+It is independent of $w$ subject to the indicated condition.
+Indeed appending any common species suffix to the two
+paths adds identical edges since the two floors agree.
+One can thus pad to common multiplicities.
+
+We claim $D(m)$ depends only on $m\bmod M$.
+Two rules replace those of \cite[Lemma 2.1]{ex}.
+When $P\nmid m$, the value is constant on $m\bmod MP$.
+At a multiple use
+\begin{equation}\label{e:wrap}
+       D(Pm)=P_w(Pm-1)\,D(m)\,P_w(Pm)^{-1},
+\end{equation}
+by appending a species word with product not dividing $m$.
+The outer paths depend only on $m\bmod M$.
+
+Take independent radices $p,q$. For each prime $\ell\mid pq$
+put $a_\ell=v_\ell(p)$, $c_\ell=v_\ell(q)$ and let $I$ be
+the primes attaining the minimum $\eta$ of $a_\ell/c_\ell$,
+with $+\infty$ allowed. Write $\nu_p(m)=\max\{j:p^j\mid m\}$,
+even for composite $p$. We first show
+\begin{equation}\label{e:min}
+ m'\equiv m\pmod{M\prod_{\ell\in I}\ell^{a_\ell(\nu_p(m)+1)}}
+                         \ \Longrightarrow\ D(m')=D(m)
+                  \qquad(m,m'\ge1).
+\end{equation}
+For large $K$ compare the two congruences with residues
+$p^K m,p^K m'$ and respective moduli
+\[
+         M p^{K+\nu_p(m)+1},\qquad M q^{\nu_q(p^K m')+1}.
+\]
+They meet. After removing the common factor $M$ from the
+moduli and the difference of the residues, the gcd condition
+at primes in $I$ follows from \eqref{e:min}. At every other
+prime its required exponent is at most $K a_\ell$ for large
+$K$, because
+$\nu_q(p^K m')\le K\eta+O_{m',p,q}(1)$
+and $c_\ell\eta<a_\ell$ off $I$ in the support of $pq$.
+The two original residues are nonzero modulo their respective
+radix powers. Apply the first rule to a positive common
+representative. This gives $D(p^K m)=D(p^K m')$, and the
+outer paths in \eqref{e:wrap} cancel since $m\equiv m'\bmod M$.
+
+Interchange $p,q$ for the second assertion of the same kind.
+The two extreme prime sets are disjoint by independence.
+The two moduli in these assertions therefore have gcd $M$,
+including when $M$ has primes in either set. Given any
+$m,m'$ agreeing modulo $M$, apply the two assertions to a
+positive intermediate integer from the Chinese remainder
+theorem. This proves the claim.
+
+Set $r_0=1,\ r_n=D(1)\cdots D(n)$ and let $E_i(n)$ be the
+single edge of label $n\bmod M b_i$. Set $U_i=E_i(0)$.
+The nonmultiple rule from the definition of $D$ and the
+multiple rule \eqref{e:wrap} give by induction
+\begin{equation}\label{e:vertical}
+        r_n E_i(n)= U_i r_{\lfloor n/b_i\rfloor}.
+\end{equation}
+Indeed $D(n)E_i(n)$ is $E_i(n-1)$ followed, just when
+$b_i\mid n$, by $D(n/b_i)$. For $T=r_M^{-1}$ the equality
+at $n=M b_i$ says $U_i T U_i^{-1}=T^{b_i}$ by periodicity.
+The $U_i$ commute by the zero squares. For $0\le t<M$,
+$0\le a<b_i$, the same equality reads
+\[
+        r_t E_i(t+Ma) r_{t\cdot(i,a)}^{-1}=T^a U_i .
+\]
+The $r_t$ connect the graph and these transported edges
+generate its fundamental group after attaching squares.
+Every $r_t$ for $t<M$ projects trivially by the definition
+of $D$, taking a common $P>M$. At $M$, the two projected
+paths have readings zero and one, so $r_M$ projects to
+$T^{-1}$ in \eqref{e:affine}. This proves the isomorphism.
+\end{proof}
+
+\section{The dimension contributed by the group}\label{s:degree}
+
+First consider invertible matrices, without a restriction on
+their norms. An invertible solution in dimension $D$ projects
+to an ordinary reading of the digits in $\PGL_D(\C)$.
+Use \eqref{e:affine} and lift its generators to matrices
+$T,U_i$, choosing $\det T=1$. They satisfy
+\begin{equation}\label{e:commute}
+    U_i T U_i^{-1}=e(\alpha_i)T^{b_i},\qquad
+             U_i U_j=e(c_{ij})U_j U_i .
+\end{equation}
+The scalar factors are $D$-th roots of unity by determinants.
+Conjugating $T$ in the two orders gives the compatibility in
+\eqref{e:arithmetic}. Up to nonzero scalars the letters are
+$T^a U_i$, giving exactly \eqref{e:arithmetic} on multiplication.
+Taking arguments of the letter scalars accounts for the gauge.
+Thus invertible realizations give only $\ar_{\rm tor}$.
+After another scalar change of $T$ of modulus one we may
+use any fixed representative of the given $\alpha$.
+
+We give a finite formula for the minimum. Use the maps on
+the circle
+\[
+                 f_i(x)=b_i x+\alpha_i .
+\]
+They commute. Consider finite nonempty sets $O$ on which
+they act by permutations, transitively together. Take the
+stabilizer $J\subset\Z^r$ of any member. Regard the $c_{ij}$
+as an alternating form $c$ on $\Z^r$ with values in $\T$,
+and put
+\[
+               J^\perp=\{h\in J:c(h,J)=0\}.
+\]
+Here and below the radical is taken \emph{inside} the
+lattice indicated.
+
+\begin{prop}\label{p:degree}
+For $\rho\in\ar_{\rm tor}$ the minimum is
+\begin{equation}\label{e:dimension}
+             d(\rho)=\min_O |O|\sqrt{[J:J^\perp]} .
+\end{equation}
+It is attained by monomial unitaries, matrices with one
+nonzero entry of modulus one in each row and column.
+Every simple invertible realization, meaning one with no
+proper nonzero common invariant subspace, has dimension
+one of the displayed numbers and has finite projective image.
+\end{prop}
+
+\begin{proof}
+The eigenvalues of $T$ are permuted by the power maps in
+\eqref{e:commute}. Indeed similarity makes each induced map
+on the finite spectrum surjective. Periodicity forces every
+eigenvalue to be a root of unity. For a row eigenvector $v$
+of eigenvalue $e(x)$ the vector $vU_i$ has eigenvalue
+$e(f_i(x))$. Choose one orbit $O$.
+
+For $h\in\Z^r$ use the ordered product $U^h$. Two such
+products commute up to $e(c(h,h'))$. Choose a maximal
+isotropic subgroup $L/J^\perp$ of the finite group
+$J/J^\perp$. It equals its own orthogonal complement there,
+since any extra perpendicular element could be adjoined.
+The alternating pairing identifies the group with its
+character group, so
+\[
+                 [J:L]=|L/J^\perp|=\sqrt{[J:J^\perp]} .
+\]
+On one $T$-eigenspace the commuting $U^\ell$, $\ell\in L$,
+have a common eigenvector. Translate it by $U^h$ over
+$\Z^r/L$. The lines are well defined.
+Different cosets modulo $J$ have different $T$-eigenvalues.
+Within a coset modulo $J$, distinct translates have distinct
+joint $L$-eigencharacters up to the common scalar factors
+in the multiplication of the $U^\ell$. Their ratios are
+$e(c(h-h',\ell))$ and separate by maximality. The vectors
+are therefore linearly independent. Their span is invariant
+and has the desired dimension. For a simple realization
+this is the whole space, so $T$ is diagonalizable there.
+
+For existence choose an orbit, a point $x$ on it and $L$
+as above. For precision, let formal symbols $u_h$ multiply by
+\[
+             u_h u_k=e\left(\sum_{i<j}c_{ij}h_i k_j\right)
+                                      u_{h+k} .
+\]
+On $L$ this twisted group algebra admits a one-dimensional
+right module with unitary values. Its basis generators commute
+and are invertible, and ordered Laurent monomials in them
+are unit multiples of the $u_\ell$. Assign the generators
+value one. Extend this module by tensoring on the right with
+the whole twisted group algebra over the algebra on $L$.
+The coset lines of $\Z^r/L$ give a basis with monomial
+unitary action of the $u_{e_i}$. On line $h$ assign $T$
+the eigenvalue $e(f^h(x))$, using inverse permutations on
+the orbit for negative indices. This is well defined since
+$L\subset J$. The two equations \eqref{e:commute} follow,
+giving a realization. The separating eigenvalues and joint
+characters above also show it is simple.
+
+In a simple realization some common positive power of every
+$U_i$ centralizes $T$ and all $U_j$, by the finite orbit
+and commutators. Hence these powers are scalar. In the
+projective group the finite cyclic subgroup generated by $T$
+is normal by \eqref{e:commute}, and the quotient generated by
+the $U_i$ is finite abelian. This proves the last assertion,
+including after restoring arbitrary scalar lifts of letters.
+\end{proof}
+
+There is a finite stopping rule for \eqref{e:dimension}.
+Take $\alpha_i\in\T[g]$. The set $\T[g]$ is acted on by
+translations, so an orbit there gives a bound $D_0$.
+For a better or equal orbit one must have $f_1^j(x)=x$
+for some $1\le j\le D_0$. Each equation gives a finite
+list. Close each candidate under the $f_i$ until the size
+exceeds $D_0$ or the set stabilizes. Test the permutations.
+A stabilizer and the radical can be computed from the finite
+permutations and reduction by a denominator of $c$.
+
+\section{Separating the finite past from the group}\label{s:split}
+
+We will use two facts proved in \cite[Theorems 1.2 and
+3.1]{mem}. They hold for every positive $M$:
+\begin{equation}\label{e:memory}
+ \ker\big(\pi_M^*:H^2(X;\T)\longrightarrow H^2(X_M;\T)\big)
+       \ \subseteq\ \win,\qquad \win\cap\ar=0.
+\end{equation}
+Here use the full cubical spaces to interpret cohomology.
+On the two-skeleta these assertions concern only phases
+satisfying the cube equations. A phase is a two-cocycle,
+a gauge is a coboundary, and pullback means charging the
+same phase on the square out of each state.
+The reason arbitrary $M$ works in \eqref{e:memory} is that
+refinement can remove only bounded components of the graph
+of valuations, and all such components disappear on a
+sufficiently fine grid of size $G^s$.
+
+In the machine case, use a basis vector for each state.
+A transition sends the vector to that of the next state
+multiplied by $e(\text{cost})$. After the identifications
+of Section~\ref{s:intervals} we get a realization of
+\eqref{e:matrix}. Its restriction to the spans of the
+$I_t$ of Lemma~\ref{l:images} is by monomial unitaries
+between spaces of equal dimension. In the matrix case
+use that lemma directly. In either case write $E_{t,\ell}$
+for the resulting isomorphisms in bases of the $I_t$.
+Their two products on a square differ by the scalar
+$e(\theta_{ij}(n))$.
+
+\begin{lem}\label{l:separate}
+In both models $[\theta]\in\win\oplus\ar_{\rm tor}$.
+For any choice $\theta=W+\rho$ as in Section~\ref{s:main}
+one can take $M$ a multiple of $M_0$ and identify a common
+row space $E$ with the $I_t$ by maps $\iota_t$ so that
+\begin{equation}\label{e:separate}
+       \iota_t(v)A_\ell=
+          e(F_{\bar t}(\ell))\,\iota_{t\cdot\ell}(v G_\ell),
+                 \qquad \bar t=\lfloor M_0 t/M\rfloor .
+\end{equation}
+Here $G_\ell$ are one invertible realization of $\rho$,
+independent of $t$. For a machine, the identifications and
+the $G_\ell$ can be taken monomial unitary.
+\end{lem}
+
+\begin{proof}
+First project all edge maps to the projective linear group.
+Both orders around any square agree, so they act on paths
+modulo the square relations, with inverse maps on reversed
+edges. Identify the spaces by transport along the $r_t$ of
+Theorem~\ref{t:pi}, choosing actual lifts along those paths.
+For a fixed letter $\ell$ its transported edge has the same
+projective value from every start, because
+$r_t E_\ell(t)r_{t\cdot\ell}^{-1}$ as a path always represents
+the same element of $\pi_1$. Use one lift $G_\ell$ per letter.
+Thus the actual edge maps in these identifications differ
+from $G_\ell$ by nonzero scalar factors.
+
+On $X$ the $G_\ell$ satisfy the exchanges up to scalars.
+After dividing each $G_\ell$ by the positive root
+$|\det G_\ell|^{1/\dim E}$ every such scalar has modulus one.
+They define a phase $\rho'$ by the braid on invertible
+products, and $[\rho']\in\ar_{\rm tor}$ by
+Section~\ref{s:degree}. The arguments of the remaining
+edge scalars give a coboundary for
+$\pi_M^*(\theta-\rho')$. By \eqref{e:memory} this proves
+the first assertion.
+
+Refine $M$ to a multiple of $M_0$ before doing the same
+transport on the edges divided by $e(F_{\bar t}(\ell))$.
+Rounding to the coarse grid commutes with the transitions.
+Now the desired phase upstairs is $\pi_M^*\rho$.
+The difference $[\rho]-[\rho']$ is arithmetic and killed
+by this pullback, so vanishes by \eqref{e:memory}. Rephase
+the $G_\ell$ by letter scalars to give $\rho$ exactly.
+The remaining edge ratios are a closed $\C^\times$-valued
+one-cochain. By Theorem~\ref{t:pi} its character on loops
+is pulled back from $X$. Absorb that character into the
+$G_\ell$. The residual ratios are vertex differences,
+which can be absorbed into the $\iota_t$. This gives
+\eqref{e:separate}. For monomial unitaries all the operations
+can take place within that group, using circle scalars.
+\end{proof}
+
+\begin{cor}\label{c:actions}
+Every finite right action of the digit monoid has a nonempty
+invariant subset which is an equivariant image of a product
+of a rational mesh with a finite permutation action of
+$\G$. In the product the group coordinate is determined by
+the image.
+\end{cor}
+\begin{proof}
+Use the $I_t$ without costs. Path transport as in the proof,
+now in a permutation group, gives the product action mapping
+onto $\bigcup I_t$. If two pairs represent the same state,
+append a fixed long word of zeros. Their mesh vertices then
+agree, so their group coordinates agree there by the
+bijection at a vertex. Invert the permutation of that word.
+\end{proof}
+
+\section{The matrix of futures}\label{s:futures}
+
+For each coarse state $c$ write $h_c$ for its row of $H$ and
+put $V_H=\Span_\C\{h_c\}$. After any $s$ letters the coarse
+state is independent of the start, because the product of
+the radices is divisible by $G^s$. Define on these rows
+\begin{equation}\label{e:B}
+                  h_c B_\ell=e(F_c(\ell))h_{c\cdot\ell}.
+\end{equation}
+These are well-defined linear maps. The coordinate at $w$,
+$|w|=s$, on the right is $e(F_c(\ell w))$. This is the
+coordinate of $h_c$ at the first $s$ letters of $\ell w$
+times a unit scalar independent of $c$, by synchronization.
+Thus each coordinate of the output is obtained from one
+coordinate of the input. In particular the $B_\ell$ contract
+the supremum norm. They realize $W$ and no product vanishes.
+
+For every length at least $s$ the matrix $B_w$ has rank one.
+Up to a scalar of modulus one its action is
+\begin{equation}\label{e:one}
+                  v\longmapsto v(u) h_c ,
+\end{equation}
+where $u$ is the first $s$ letters and $c$ is the state
+determined by the last $s$. Every combination of $u,c$ occurs
+at length $2s$, since every mesh state is reached by a word
+of $s$ letters. All products have spectral radius one.
+For long words this follows from $|h_c(u)|=1$, and for
+short nonempty words by taking powers.
+
+\begin{proof}[Proof of Theorems~\ref{t:criterion} and \ref{t:cost}]
+For the upper bound use $B_\ell\otimes G_\ell$ with the
+monomial unitaries of Proposition~\ref{p:degree}.
+These products are uniformly bounded and have spectral
+radius one. On the $n$ row lines of $H$ choose one of the
+original rows on each line. Equation \eqref{e:B} takes a
+representative to a representative up to a phase. This gives
+a machine for $W$: record the new line and charge the
+argument of the multiplier in $\T$. Equation \eqref{e:matrix}
+for the $B_\ell$ gives exactly the desired difference and
+the same next line. Take its product with the machine on
+basis vectors for the $G_\ell$.
+
+For the lower bound apply Lemma~\ref{l:separate}. There is
+a surjective intertwiner
+\begin{equation}\label{e:onto}
+ \sum_t I_t\longrightarrow V_H\otimes E,\qquad
+               \iota_t(v)\longmapsto h_{\bar t}\otimes v .
+\end{equation}
+To prove that the prescription is linear, suppose
+$\sum_t\iota_t(v_t)=0$. Append an arbitrary $s$-letter word
+$w$ followed by enough zeros to take every fine state to zero.
+After the first $s$ letters all coarse states agree. The
+additional window phases from the zeros are common, the
+total $G$-matrix is invertible, and the last embedding is
+the same. Thus
+\[
+                        \sum_t h_{\bar t}(w)v_t=0 .
+\]
+This proves the claim for every coordinate. Surjectivity
+follows from the full list of coarse states and the action
+formula gives intertwining.
+
+The dimension is therefore at least $k\dim E$. In a machine
+each $\iota_t$ takes basis vectors to scalar multiples of
+individual states. The images in \eqref{e:onto} exhibit
+$n\dim E$ different lines, because the second factors are
+basis vectors and the first factors run through all the row
+lines. Hence there are at least that many states.
+Since $\dim E\ge d(\rho)$, both bounds are sharp.
+
+In valuation rank at least three every phase is in
+$\win\oplus\ar$ by \cite[Theorem 1.2]{mem}, so every
+finite-order class qualifies. For $2,3$ we have $G=g=1$.
+Windows give only gauges and arithmetic classes are constant.
+At $n=0,5$ each gauge is zero, so the specified single
+minus sign cannot occur.
+\end{proof}
+
+\section{The simple representations that kill no word}\label{s:simple}
+
+The same argument gives a classification that will let us
+use the bounds in arbitrary ambient dimensions.
+
+\begin{prop}\label{p:simple}
+For fixed $F,\rho$ as above, the simple realizations with
+every word nonzero are exactly
+\[
+                            B_\ell\otimes G_\ell
+\]
+up to simultaneous similarity, with $G$ any simple invertible
+realization of $\rho$. Two of these tuples are similar if
+and only if the corresponding $G$ are similar.
+\end{prop}
+\begin{proof}
+In a simple realization the source of \eqref{e:onto}
+is the entire space and the kernel must vanish. The
+resulting $G$ is simple by invariance of a tensor factor.
+
+Conversely let $G$ be simple. Its projective image is a
+finite group by Proposition~\ref{p:degree}, so positive
+words, including the empty one, realize that whole image.
+Their linear span is the full matrix algebra on $E$ by
+Burnside's theorem over $\C$. One can also see the latter
+claim directly in the basis of Proposition~\ref{p:degree}.
+The algebra contains inverses by Cayley--Hamilton. Hence
+it contains $T$ up to scalar by dividing two letters of
+one species, and contains the $U_i$ up to scalar.
+Polynomials in $T$ separate its eigenspaces. On each one
+the joint $L$-characters separate the basis lines. This
+gives all diagonal projections and the transitive monomial
+action gives all matrix units.
+
+Prescribe an initial and a final block of $s$ letters.
+As the middle varies, \eqref{e:one} is fixed projectively,
+while the $G$-factors span every matrix. The evaluation
+functionals and the final rows separately span the dual
+and the space. Hence the products span the full endomorphism
+algebra, as required.
+
+An intertwining isomorphism must carry the image of each
+$s$-letter word to the corresponding image. These are the
+spaces $h_c\otimes E$. Write the restriction there as
+$h_c\otimes v\mapsto h_c\otimes S_c(v)$. Applying a fixed
+word of $s$ letters from every $c$ gives the same final
+state, the same invertible $G$-factors in the two models,
+and identical window scalars on the two sides of the
+intertwining equation. It follows that $S_c$ is independent
+of $c$. The letter equations now give an intertwiner between
+the two invertible tuples. The reverse implication is immediate.
+\end{proof}
+
+\section{A Hilbert norm can cost more}\label{s:norm}
+
+For the window alone put
+\begin{equation}\label{e:kappa}
+       \kappa(H)=\min_{\text{inner products on }V_H}
+                        \max_{|w|\le2s}\|B_w\|.
+\end{equation}
+Only the windows and their transition rule enter this definition.
+All longer products are already represented up to unit
+scalar by \eqref{e:one}. We use the factorization norm
+\[
+         \gamma_2(H)=\inf_{H=XY}
+             \max_i\|X_{i,-}\|_2\,\max_j\|Y_{-,j}\|_2
+\]
+over finite complex matrix factorizations.
+
+\begin{thm}\label{t:norm}
+Among all finite-dimensional realizations with word norms
+bounded away from zero, the minimum uniform upper bound is
+$\kappa(H)$. It is attained in dimension $k\,d(\rho)$, and
+\[
+                  \gamma_2(H)\ \le\ \kappa(H)\ \le\ \sqrt k .
+\]
+The value is one exactly when the window class is zero.
+If the window class is nonzero, any realization by Hilbert
+contractions has a word $w$ for which $\|A_w^j\|$ tends to
+zero exponentially.
+\end{thm}
+\begin{proof}
+Every inner product of cost at most $C$ satisfies, by
+\eqref{e:one},
+\[
+            \max_c\|h_c\|\ \max_u\|\ev_u\|_*\le C .
+\]
+This gives the stated lower bound from a factorization using
+the rows and evaluations in orthonormal coordinates. Normalize
+the first maximum to one. The rows span $V_H$ and the
+evaluations span its dual, so a bound on the second maximum
+and this normalization put the inner products in a compact
+part of the positive definite cone. Thus a minimum exists.
+At cost one all row and evaluation pairs have equality
+in Cauchy--Schwarz. Fixing one evaluation forces all rows
+to be proportional. In dimension one the $B_\ell$ are
+scalars, giving a gauge. Conversely a zero window class may
+use $s=0$ and $k=1$ by the dimension formula.
+
+For the upper bound choose a probability distribution on
+the evaluations maximizing the determinant of the Gram
+matrix of
+\[
+                       \|v\|^2=\sum_u p_u |v(u)|^2 .
+\]
+The maximum is positive as the evaluations span. Moving an
+infinitesimal amount toward the point mass at
+$u$ gives logarithmic derivative $\|\ev_u\|_*^2-k\le0$.
+Hence $\|v\|\le\|v\|_\infty\le\sqrt k\|v\|$.
+All $B_w$ contract the supremum norm, proving the bound.
+Tensor with monomial unitaries for $\rho$ to attain the
+minimum in \eqref{e:kappa} as an upper bound for the full
+problem. The products have spectral radius one.
+
+It remains to exclude any gain in a larger space. Take a
+realization with
+\[
+                     0<\delta\le\|A_w\|\le C<\infty
+\]
+for every word. Taking powers shows that every product has
+spectral radius one. Use a finite composition series by common
+invariant subspaces, with the quotient Hilbert norms. Every
+product has norm at most $C$ on each simple factor.
+Form a word containing every letter and also a zero word
+for each factor which kills some word. The spectrum of its
+product is the union of the spectra on the diagonal factors.
+Thus some simple factor killing no word has spectral radius
+one on this product. By Proposition~\ref{p:simple} that
+factor is $B\otimes G$ in some inner product.
+
+Because $G$ has finite projective image, every $G_w$ is
+a scalar times a matrix of finite order. Thus
+$\spr(G_w)=|\det G_w|^{1/\dim E}$ is multiplicative in $w$.
+All these radii are at most one since $\spr(B_w)=1$. They
+are one on the chosen word, hence on every letter. The
+projective classes of $G_w$ now have lifts unique up to
+unit scalars when determinants have modulus one.
+
+Average the inner product on $V_H\otimes E$ over the
+finite projective group acting on the second factor, with
+these normalized lifts. The bound $C$ on every
+$B_w\otimes G_w$ persists. Indeed moving a group element
+past $G_w$ permutes the terms of the average by conjugation,
+with only unit scalars. For the averaged norm the operators
+$1\otimes G_w$ are isometries. Thus $B_w\otimes 1$ has norm
+at most $C$. Restrict to $V_H\otimes v$ for any fixed
+nonzero $v$ to obtain $\kappa(H)\le C$.
+
+Finally, if all letters are contractions and the window class
+is nonzero, some word must have norm strictly less than one,
+since otherwise the uniform cost would be one. Its powers
+give the final assertion.
+\end{proof}
+
+\section{One question mark}\label{s:question}
+
+\begin{proof}[Proof of Theorem~\ref{t:example}]
+Put $M=3^L$. View the state $c$ of \eqref{e:grid} as a
+list of $L$ trits, oldest first, corresponding to the
+least significant trit first in $c$. A ternary input
+drops the oldest trit and appends the new one. The cost
+of the new trit is $1/2$ exactly when it is $\qmark$,
+the state has no $\qmark$, and the oldest trit is one.
+Otherwise the cost is zero.
+
+On a long letter of radix $Mq$, $q=2,5$, scan its lowest
+$L$ ternary places by this rule, adding their costs.
+At the end replace the temporary state by $\lfloor a/q\rfloor$,
+the actual state in \eqref{e:grid} for the whole long digit
+$a$. The two states can differ. This is the table construction
+of \cite[\S5]{mem}. To check directly, in either order of
+two exchanged letters the first $L$ scans spell the same low
+trits of the same reading. The remaining scans start
+independently of the initial state, either because of a
+long-letter replacement or because $L$ trits have already
+been scanned. The final state of the pair agrees by its
+reading. Thus the difference is a function of the exchange
+alone in all surrounding words. Take this difference as
+$\theta$, which satisfies the braid by telescoping.
+
+Replace every trit up to and including the last question
+mark in the initial state by zero. Let
+$v=(v_1,\ldots,v_L)\in\{0,1\}^L$ be the resulting list.
+During the first $L$ scans the only possible request for
+the old history is at the \emph{first} question mark.
+If it is at place $j\le L$, the sign is $(-1)^{v_j}$.
+All costs after those $L$ scans are independent of the
+old history. In particular the actual replacement at a
+long letter does not add a second request.
+
+Consequently every column of $H$, up to sign, is either
+constant one or one of the functions $(-1)^{v_j}$.
+They all occur by using $L$ short digits with either
+no question mark or one in the specified position.
+Every $v$ occurs. Including the constant column therefore
+gives $2^L$ different row lines. On one row per binary
+list the $L+1$ displayed columns are pairwise orthogonal,
+so $k=L+1$. These facts give the first two minima.
+The history length is itself sharp. If a shorter window
+existed, the two starts $0,1$ in the ternary mesh would
+have proportional future rows. Indeed the shortened
+charges read only $\lfloor c/3\rfloor$ to begin with,
+and the difference of the two lifts is a closed cochain
+on $X_M$. By Theorem~\ref{t:pi} this is a letter character
+and a vertex difference, which change the rows only by
+common column factors and row scalars after synchronization.
+The first request distinguishes the two starts.
+
+For the norm let $H_0$ be the $2^L$ by $L+1$ submatrix just
+exhibited. Its nuclear norm, the sum of the singular values,
+is $(L+1)\sqrt{2^L}$. In any factorization $H_0=XY$ the
+nuclear norm is at most $\|X\|_{\rm F}\|Y\|_{\rm F}$ by
+Cauchy--Schwarz and the singular value decomposition.
+Bounding these Frobenius norms by the largest row and
+column norms times $\sqrt{2^L}$ and $\sqrt{L+1}$ respectively
+gives $\gamma_2(H)\ge\sqrt{L+1}$. Theorem~\ref{t:norm}
+gives equality.
+
+The optional constant $1/d$ on the first pair has minimum
+invertible dimension $d$. Determinants give divisibility by
+$d$ and a diagonal matrix of successive $d$-th roots and a
+cyclic permutation attain it. This multiplies the two
+minima in Theorem~\ref{t:cost} by $d$, with no effect on
+the norm.
+\end{proof}
+
+\paragraph{Seeing the matrices.}
+In coordinates $(1,(-1)^{v_1},\ldots,(-1)^{v_L})$ the
+short letters $a=0,1$ and $\qmark$ act on general vectors by
+\[
+   (y_0,\ldots,y_L)\longmapsto
+   \begin{cases}
+   (y_0,y_2,\ldots,y_L,(-1)^a y_0), & a=0,1,\\
+   y_1(1,1,\ldots,1), & a=\qmark .
+   \end{cases}
+\]
+Each long letter reads one coordinate, selected by the
+first question or by its absence, and multiplies it by
+the row of its replacement state. Thus one can see both
+the linear dimension and the norm cost without ever
+writing a matrix with $2^L$ rows.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{check\_states.py} compares all
+letter updates with the trit scan and compares the signed
+coordinate matrices on every square for $1\le L\le4$. At
+$L=4$ there are $67\,311$ squares, $14\,812$ with negative
+sign. It tests projected paths on several meshes, including
+$35$ and $36$ for $12,18$. For the arithmetic example with
+$c_{12}=\alpha_3=1/2$ and remaining entries zero,
+\eqref{e:dimension} gives $4$ on $3,5,13$ and $2$ on
+$3,11,13$. Here the orbit of zero bounds the minimum by four.
+The script enumerates every orbit of size at most four and
+computes the restricted commutator form using closed walks.
+
+\paragraph{If a word may vanish.}
+Allowing individual words to go to zero changes the problem
+substantially. The least image in Section~\ref{s:intervals}
+can be zero. Its open intervals can still leave a finite
+set of rational endpoints. Do these points account for
+\emph{every} simple realization that kills a word?
+
+\begin{thebibliography}{9}
+\bibitem{ly} H. Li and D. Yang, \emph{Boundary quotient
+$C^*$-algebras of products of odometers},
+\href{https://arxiv.org/abs/1702.05814}{arXiv:1702.05814},
+Example 4.4.
+\bibitem{simon} D. Simon, \emph{Mixed radix numeration
+bases, Horner's rule, Yang--Baxter equation and Furstenberg's
+conjecture}, \href{https://arxiv.org/abs/2405.19798}{arXiv:2405.19798},
+Theorem 4.3.
+\bibitem{fur} H. Furstenberg, Disjointness in ergodic theory,
+minimal sets, and a problem in Diophantine approximation,
+\emph{Math. Systems Theory} \textbf{1} (1967), 1--49.
+\bibitem{bg} C. Badea and S. Grivaux, Around Furstenberg's
+times $p$, times $q$ conjecture, \emph{Discrete Analysis}
+2024:10, \href{https://arxiv.org/abs/2303.01089v3}{Theorem 1.1}.
+\bibitem{ex} Research program of J. Gray, with OpenAI Codex,
+\emph{Who Taught the Digits to Count?}, December 2026,
+\href{https://github.com/Jason1649/Math/blob/9b6148fc64342995bf0056e5dfe31c765dbecc12/research/tensor-galois/stupid-questions/Exchange.tex#L73}{the group}
+and \href{https://github.com/Jason1649/Math/blob/9b6148fc64342995bf0056e5dfe31c765dbecc12/research/tensor-galois/stupid-questions/Exchange.tex#L136}{the two moduli}.
+\bibitem{ph} Same program, \emph{How Much Phase Can a Braid Hide?},
+\href{https://github.com/Jason1649/Math/blob/dbb8feecae852a0aa478103f6541e7740efa7f38/research/tensor-galois/stupid-questions/Phases.tex#L610}{the operator criterion}.
+\bibitem{mem} Same program, \emph{How Long Is the Past of a Digit?},
+\href{https://github.com/Jason1649/Math/blob/adfc54e857b006ceaeb39c47fdf8a551d5cdab5d/research/tensor-galois/stupid-questions/Memory.tex#L199}{history and mesh},
+\href{https://github.com/Jason1649/Math/blob/adfc54e857b006ceaeb39c47fdf8a551d5cdab5d/research/tensor-galois/stupid-questions/Memory.tex#L264}{the kernel}
+and \href{https://github.com/Jason1649/Math/blob/adfc54e857b006ceaeb39c47fdf8a551d5cdab5d/research/tensor-galois/stupid-questions/Memory.tex#L518}{the long scan}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+Signed sums and all cross translations for sizes 3 through 120
+Only +1 and -1 preserve the layer in all five tests
+Rank 31104, 14 marked positions, 1906 pair tests, 728 associativities
+Rank 186624, 56 marked positions, 18800 pair tests, 2912 associativities
+F2, products of support one for tu and a changed column: [30894, 0]
+F3, products of support one for tu and a changed column: [30894, 0]
+Distinct fixed variation (2,2) over Z/4, both sides nonzero
+Quintic has distinct factors of degrees 2,3 modulo two and is irreducible modulo three
+All checks passed

@@ -1,0 +1,18 @@
+b=2, lengths through 8: 466 fork differences, 17788 trims
+b=3, lengths through 6: 1044 fork differences, 26224 trims
+k=(1, 1, 6), 3 missing cube boundaries, checked modulo 1
+  projected [0,4]^2, 7 widths, coordinatewise max Betti [25, 16, 0]
+k=(2, 2, 3), 3 missing cube boundaries, checked modulo 2
+  projected [0,5]^2, 6 widths, coordinatewise max Betti [36, 25, 0]
+k=(3, 4, 5, 7), 7 missing cube boundaries, checked modulo 3
+  projected [0,4]^3, 18 widths, coordinatewise max Betti [125, 149, 64, 0]
+k=(2, 3, 5, 7, 9), 15 missing cube boundaries, checked modulo 2
+  projected [0,3]^4, 25 widths, coordinatewise max Betti [256, 297, 189, 81, 0]
+k=(3, 4, 5, 6, 7), 15 missing cube boundaries, checked modulo 3
+  projected [0,3]^4, 24 widths, coordinatewise max Betti [256, 465, 315, 81, 0]
+k=(4, 5, 6, 7, 8, 9), 31 missing cube boundaries, checked modulo 4
+  projected [0,2]^5, 38 widths, coordinatewise max Betti [243, 502, 432, 180, 32, 0]
+k=(5, 6, 7, 8, 9, 10, 11), 63 missing cube boundaries, checked modulo 5
+  projected [0,2]^6, 55 widths, coordinatewise max Betti [729, 1897, 2178, 1312, 421, 64, 0]
+Every nonzero Smith factor in the finite boxes is one
+All checks passed

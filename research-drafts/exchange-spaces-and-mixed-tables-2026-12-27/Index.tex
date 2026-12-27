@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.9in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Where the Extra Two Comes From},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\Gamma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tp}{\T_p}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Where the Extra Two Comes From\\[2pt]
+\large The period and index of digit exchange}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The least dimension for a system of invertible matrices with
+specified mixed-radix commutation phases divides every possible
+dimension. We give a prime-by-prime formula for it. In one case
+a noncyclic group of units forces an extra factor of two, detected
+by an alternating pairing. With the bases fixed in advance, every
+divisor permitted by a sharp period--index bound actually occurs.
+We require just one multiplicatively independent pair.
+\end{abstract}
+
+\section{Two minus signs}
+
+Take a diagonalizable matrix $T$ and three invertible matrices
+$U_i$, all over $\C$. Ask for
+\[
+  U_1U_2=-U_2U_1,\qquad [U_1,U_3]=[U_2,U_3]=1,\qquad
+  U_i T U_i^{-1}=(-1)^{[i=3]}T^{b_i}
+\]
+with $T$ invertible. Use group commutators. How small can
+the matrices be? Here is what happens when only the middle
+exponent changes.
+\[
+\begin{array}{ccc}
+\toprule
+(b_1,b_2,b_3)&\text{possible dimensions}&
+                       \text{order of the phase}\\
+\midrule
+(3,5,13)&4,8,12,16,\ldots&2\\
+(3,11,13)&2,4,6,8,\ldots&2\\
+\bottomrule
+\end{array}
+\]
+The two minus signs have identical positions. The gcd of
+the three exponents decreased by one apiece is two in both
+rows. Both rows give the same alternating pairing. In the
+first row two symmetries that have to anticommute are trying
+to act freely on the same small spectrum. The distinction
+appears modulo eight.
+
+Here is the general question. Fix $r$ radices $b_i\ge2$,
+including two with no equal positive powers. Write
+$g=\gcd_i(b_i-1)$, $\T=\R/\Z$, $e(x)=\exp(2\pi\mathrm ix)$.
+Choose constants $c_{ij}\in\Q/\Z$ for $i<j$ and
+$\alpha_i\in\T[g]$, the subgroup killed by $g$.
+On the two words reading $n=a+b_i k=d+b_j f$, with
+$0\le a,f<b_i$, $0\le k,d<b_j$, impose
+\begin{equation}\label{e:digits}
+ A_{i,a} A_{j,k}
+    = e\big(c_{ij}+\alpha_i k-\alpha_j f\big)\, A_{j,d} A_{i,f}.
+\end{equation}
+These are precisely the phases admitting finite-dimensional
+invertible realizations, up to multiplying individual letters
+by scalars of modulus one \cite[\S7]{ph}, \cite[\S5]{st}.
+Such changes are called gauges. In these parameters the
+$c_{ij}$ are unique and $\alpha_i$ may change by
+$(b_i-1)y$ for one common $y\in\T$. Equivalently one
+can use invertible $T,U_i$ with
+\begin{equation}\label{e:TU}
+  U_i U_j=e(c_{ij}) U_j U_i,\qquad
+  U_i T U_i^{-1}=e(\alpha_i)T^{b_i},
+       \qquad A_{i,a}=T^a U_i.
+\end{equation}
+These equations give the same dimension problem. Project to
+the projective linear group, apply the reading theorem
+\cite[Theorem 1.1]{ex}, lift the resulting generators and
+use the gauge classification. In a simple solution $T$ is
+automatically diagonalizable.
+
+Let $m=\per(\rho)$ be the order of the class of
+$\rho=(c,\alpha)$ modulo gauges. Let $D=\ind(\rho)$
+be the least positive dimension of an invertible realization.
+
+\begin{thm}\label{t:main}
+The possible dimensions are exactly the positive multiples of
+$D$. The minimum is attained by a simple realization by
+monomial unitary matrices. For each \emph{fixed} list of
+radices as above and each $m\ge1$, the possible indices at
+period $m$ are all integers in the divisibility range
+\[
+ \boxed{\quad m\mid D\mid
+      m^{\lfloor r/2\rfloor}
+       \begin{cases}
+          1&r\ \text{even},\\
+          \gcd(m,g)&r\ \text{odd}.
+       \end{cases}\quad}
+\]
+\end{thm}
+
+For example with three species the two rows in the table are
+at the two ends of the range. With four species any fixed
+radices work for every $m\mid D\mid m^2$. The bases can all
+have the same prime support.
+
+\section{The degree at one point}
+
+Let $\G=\Z^r$ with basis $e_i$ and extend $c$ to an
+alternating form on $\G$ with $c(e_i,e_j)=c_{ij}$.
+The commuting maps $x\mapsto b_i x+\alpha_i$ on $\T$
+permute a finite orbit of $x$ exactly for the rational
+points of denominator coprime to $\prod b_i$. Indeed
+periodicity makes the point rational, then the component
+at a prime dividing some $b_i$ vanishes by periodicity
+for that $i$, since $\alpha_i$ has no such component.
+Conversely use the finite group containing $x$ and the
+$\alpha_i$ on which all slopes are units.
+
+For a lattice $J$ of finite index in $\G$ write
+\begin{equation}\label{e:cost}
+ C_c(J)=[\G:J]\,\sqrt{[J:\rad(c|_J)]}.
+\end{equation}
+This is the smallest index in $\G$ of a $c$-isotropic
+sublattice contained in $J$. It divides the index of
+every such sublattice. To see this, quotient by the
+radical. A maximal isotropic subgroup of a finite group
+with perfect alternating form equals its orthogonal, hence
+has order the square root of the order of the group. Every
+isotropic subgroup extends to one.
+
+By \cite[Proposition 5.1]{st}, taking for $J$ the stabilizer
+of $x$ gives exactly the simple degree attached to this orbit.
+Indeed $U_i$ moves the $T$-eigenlines over $x$ to those over
+$b_i x+\alpha_i$, with matrices acting on rows. Translate a
+common eigenvector for the lifts of a maximal isotropic lattice
+in $J$. Conversely the same lattice gives a monomial model
+by induction, with $T$ prescribed on the cosets. Thus all
+simple degrees arise this way and each occurs. In an arbitrary
+realization take a composition series. Restrictions and quotients
+of the invertible matrices are invertible, so the degree is a
+sum of simple degrees.
+
+\section{The local formula}\label{s:formula}
+
+Write $\Tp$ for the $p$-primary subgroup of $\Q/\Z$.
+Use $c_p,\alpha_p$ for the primary components. Set
+\[
+ R=\rad(c_p),\qquad P=\G/R,\qquad D_0=\sqrt{|P|}.
+\]
+The finite group $P$ has its perfect alternating form from
+$c_p$. All of this notation is local at $p$. For $p\nmid g$
+put $D_p=D_0$.
+
+For $p\mid g$ let $a=v_p(g)$ and put
+\[
+ B_h=\prod_i b_i^{h_i},\qquad
+ A(h)=\sum_i h_i\alpha_{i,p},\qquad F_h(x)=B_h x+A(h)
+                         \quad (h\in\G,\ x\in\Tp).
+\]
+The rationals integral at $p$ act on $\Tp$ using inverses
+of denominators. The maps form an action because the $B_h$
+fix $\T[p^a]$ pointwise. Choose a basis $r_1,\ldots,r_r$
+of $R$, arranging for the least value
+\begin{equation}\label{e:eval}
+ e_0=\min_j v_p(B_{r_j}-1)=v_p(B_{r_1}-1)
+\end{equation}
+to occur first. Use $v_p(0)=\infty$. The minimum is finite
+since $R$ has finite index, and is also the minimum over $R$.
+Define the power of $p$
+\begin{equation}\label{e:res}
+ q=\left|\left\langle
+     A(r_j)-\frac{B_{r_j}-1}{B_{r_1}-1}A(r_1)
+                         :1\le j\le r\right\rangle\right|.
+\end{equation}
+In particular $q=1$ for a zero subgroup.
+
+\begin{thm}\label{t:formula}
+The index is $\prod_p D_p$. For $p\mid g$ use
+\[
+                    D_p=D_0\,q\,\eps .
+\]
+The factor $\eps$ is one except for the following test. Run
+the test only if
+\[
+         p=2,\qquad a=1,\qquad q=1,\qquad
+         A(R)\ne0,\qquad e_0\ge2.
+\]
+Write $A(h)=s(h)/2$ with $s(h)\in\Z/2$. In $P$ take
+the kernel $K$ of the homomorphism induced by
+\begin{equation}\label{e:psi}
+           h\longmapsto B_h+2^{e_0}s(h)
+                \pmod {2^{e_0+1}}
+                  \quad\text{in }(\Z/2^{e_0+1})^\times.
+\end{equation}
+Then $\eps=1$ if $K^\perp\subset K$ and $\eps=2$
+otherwise.
+\end{thm}
+
+Only primes dividing $g$ or denominators of the constants
+need be used. The test involves a single kernel in a finite
+abelian group. The next sections explain why it replaces an
+optimization over all rational points.
+
+\section{Minimize the orbit on the radical first}
+
+For any $J\subset\G$ of finite index, take $K=(J+R)/R$.
+The factorization
+\begin{equation}\label{e:key}
+ \frac{C_{c_p}(J)}{D_0}
+   =[R:R\cap J]\,
+      \sqrt{[K^\perp:K^\perp\cap K]}
+\end{equation}
+follows from $|K^\perp|=|P|/|K|$ and
+$[J:\rad(c_p|_J)]=|K|/|K\cap K^\perp|$. The last square
+root is an integer by the perfect alternating form on
+$K^\perp/(K\cap K^\perp)$. It is one whenever $\G/J$ is
+cyclic. In that case $K^\perp$ is dual to the cyclic
+quotient $P/K$ and is itself cyclic, hence isotropic.
+
+\begin{lem}\label{l:rad}
+For $p\mid g$, the number $q$ is the least positive integer
+$t$ for which there is a $y\in\Tp$ satisfying
+\[
+             t A(h)+(B_h-1)y=0\qquad(h\in R).
+\]
+It divides the size of every $R$-orbit in $\Tp$ and equals
+the size of one.
+\end{lem}
+\begin{proof}
+It suffices to solve the equations on a basis, since $B_h$
+fixes the values of $A$. The first equation is solvable
+by divisibility. Once it is solved, substituting into the
+others gives exactly the condition that $t$ kill the
+generators in \eqref{e:res}. The exponent of their finite
+cyclic group is its order.
+
+Given an $R$-orbit, sum its points into $y$. Each $F_h$
+permutes the orbit for $h\in R$, giving the equations with
+$t$ the orbit size. For attainment choose $x$ solving
+\begin{equation}\label{e:x}
+                 (B_{r_1}-1)x=-A(r_1).
+\end{equation}
+The displacements $F_{r_j}(x)-x$ are exactly the generators
+in \eqref{e:res}. They lie in $\T[p^a]$, where all slopes
+act trivially. The orbit is therefore the translate by $x$
+of the subgroup they generate.
+\end{proof}
+
+\begin{lem}\label{l:cyclic}
+If $p\mid g$ and either $p$ is odd or $a\ge2$, the
+permutation group on every $\G$-orbit in $\Tp$ is cyclic.
+\end{lem}
+\begin{proof}
+At $x$ choose a displacement $F_h(x)-x$ of maximum
+order $p^k$. The whole orbit lies in $x+\T[p^k]$. But
+\[
+     F_{p^j h}(x)-x
+        =(1+B_h+\cdots+B_h^{p^j-1})(F_h(x)-x).
+\]
+The parenthesis has valuation $j$. For $j=1$ expand
+$B_h=1+z$ and sum the binomial expansions modulo $p^2$.
+The sum is $p$ modulo $p^2$ since $p\mid z$, with $4\mid z$
+when $p=2$. Iterate with $B_h^p$ and its successive
+$p$-th powers. Thus $F_h$ has a cycle of length $p^k$
+at $x$. A commuting transitive action with such a cycle
+is cyclic.
+\end{proof}
+
+For $J$ the stabilizer of $x$ the factor $[R:R\cap J]$
+in \eqref{e:key} is the $R$-orbit size. The two lemmas give
+both divisibility by $D_0 q$ and attainment in the cyclic
+case. For use also at two, every $\G$-orbit index here is
+a power of $p$. On a sufficiently large finite cyclic
+$p$-group the translations and the units congruent to
+one modulo $p$ generate a $p$-group.
+
+\section{Why the group of units matters at two}
+
+Let $p=2$ and $a=1$. At $x=0$ the action is by
+translations of order at most two, with
+\[
+                  C_{c_2}(J)=D_0\,|A(R)|.
+\]
+This attains the lower bound unless $q=1$ and
+$A(R)\ne0$. In that remaining case $A(r_1)\ne0$
+by \eqref{e:res}. To attain $D_0$ the point must be fixed
+by $R$. Exactly the solutions of \eqref{e:x} are fixed,
+by Lemma~\ref{l:rad} and its proof. They are all the odd
+multiples of $1/2^{e_0+1}$.
+
+When $e_0=1$ such a point has orbit of size at most two,
+so $D_0$ occurs. Otherwise for any odd numerator $u$,
+the action on $u/2^{e_0+1}$ multiplies the numerator
+by \eqref{e:psi}. Indeed $2^{e_0}u\equiv 2^{e_0}$ modulo
+$2^{e_0+1}$. This also proves that the displayed map
+is multiplicative and trivial on $R$. Thus every candidate
+has the same stabilizer with image $K$ in $P$.
+By \eqref{e:key} it works exactly if $K^\perp\subset K$.
+If it fails, every degree here is a power of two divisible
+by $D_0$ and strictly larger. The choice $x=0$ already
+attains $2D_0$. This proves the entire local assertion.
+
+\paragraph{The opening puzzle.}
+Here $P=(\Z/2)^2$ with its perfect pairing,
+$R=\langle 2e_1,2e_2,e_3\rangle$, $D_0=2$.
+The numbers $3^2-1$, $b_2^2-1$ have valuation at least
+three, while $13-1$ has valuation two. Hence $e_0=2$,
+$q=1$. On the basis of $\G$ the adjusted units modulo
+eight are
+\[
+             (3,5,1)\qquad\text{or}\qquad (3,3,1).
+\]
+In the first case the kernel in $P$ is zero. In the second
+case it is a line equal to its perpendicular. These give
+four and two, respectively. For the second list a realization
+in dimension two has $T$ diagonal with exponents $1/8,3/8$,
+$U_3=1$ and
+\[
+     U_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+      \qquad U_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+
+\section{Reassembling the primes}
+
+Let $J$ stabilize a rational point admissible in Section~2,
+and $J_p$ its $p$-component stabilizer, so $J\subseteq J_p$.
+For $p\mid g$, $C_{c_p}(J_p)$ divides $C_c(J)$ by
+the isotropic interpretation in \eqref{e:cost}. In fact a
+maximal isotropic lattice in $J$ for $c$ is isotropic for each
+$c_p$. For $p\nmid g$ take $\G$ in place of $J_p$, giving
+the factor $D_0$ even when the slopes are nonunits. Thus
+every simple degree is divisible by $\prod_p D_p$.
+
+Conversely choose the sum of the minimizing primary points
+for $p\mid g$ and use zero elsewhere. This is an admissible
+rational point. Its stabilizer $J$ is the intersection of
+lattices $J_p$ of pairwise coprime prime-power indices.
+For $p\nmid g$ use $J_p=\G$. Then $[J_p:J]$ is prime
+to $p$, so $J$ and $J_p$ have the same image in the finite
+$p$-group $\G/\rad(c_p)$. Their restricted alternating
+forms therefore give the same square-root factor at $p$.
+Also $[\G:J]$ has $p$-part $[\G:J_p]$. This proves
+$C_c(J)=\prod_p D_p$ and Theorem~\ref{t:formula}.
+The simple monomial construction, composition series and
+direct sums now give the dimension assertions of
+Theorem~\ref{t:main}.
+
+\section{Every index on the same fixed bases}\label{s:range}
+
+Determinants in \eqref{e:digits} show $m\mid D$.
+Fix $p$ and write $v=v_p(m)$, $a=v_p(g)$, $t=\min(v,a)$.
+The values of $c_p$ have order dividing $p^v$. We can
+take $A$ with values killed by $p^t$. For $a>0$ make the
+common gauge change to set $\alpha_{k,p}=0$ at an index
+with $v_p(b_k-1)=a$. This uses an element killed by
+$p^{2a}$, so all new entries are still killed by $p^a$.
+The multiple $p^v\alpha_p$ is a common gauge change from
+zero, say by $y\in\Tp$. Its $k$-th entry vanishes, so
+$p^a y=0$ and all its entries vanish. For $a=0$ take
+$A=0$.
+
+Put $k_0=\lfloor r/2\rfloor$. The perfect alternating
+group $P$ is a sum of pairs
+$(\Z/p^{l_j})^2$, $1\le j\le k_0$, with
+$v\ge l_1\ge\cdots\ge l_{k_0}\ge0$. Indeed split off a
+point of largest order and a partner pairing to that
+order. This is a perfect summand with a perpendicular
+complement, so repeat and pad by zeros. Hence
+$D_0=p^{\sum l_j}$. At zero the orbit quotient is cyclic,
+so $D_p$ divides $D_0\,|A(R)|$ for $p\mid g$. Always
+$|A(R)|\le p^t$. For even $r$, Smith form of $R$ in
+$\G$ gives $R\subset p^{l_{k_0}}\G$. Thus
+$|A(R)|\le p^{v-l_{k_0}}$, which proves the upper
+bound for even $r$ as well.
+
+\begin{lem}\label{l:redundant}
+Suppose $p\mid g$, $v\ge1$ and $r\ge3$. There is a basis
+of $\G$ consisting of $r-1$ of the original vectors and
+one vector $u$ such that
+\[
+ v_p(B_u-1)\ \ge\ s_0,\qquad
+             s_0=\min_i v_p(b_i^{p^v}-1).
+\]
+\end{lem}
+\begin{proof}
+Reduce the $b_i$ modulo $p^{s_0}$. They generate an abelian
+$p$-group of generator rank at most two. For odd $p$ the
+principal units are cyclic, by the power computation of
+Lemma~\ref{l:cyclic} applied to $1+p$. At two the units
+congruent to one modulo four are generated by $5$, and one
+may also need $-1$. The small moduli give the same bound.
+The bound passes to subgroups by the structure theorem for
+finite abelian groups. In the quotient of the generated
+group by its $p$-th powers choose at most two of the $b_i$
+giving a basis. They generate the group itself by iteration.
+Express an omitted $b_j$ as a product of the others, say
+$\prod_{i\ne j} b_i^{n_i}$ modulo $p^{s_0}$. Take
+$u=e_j-\sum_{i\ne j}n_i e_i$.
+\end{proof}
+
+For attainment prescribe a prime-power part $p^w$ of an
+allowed index with $v>0$. Write
+\[
+       w=v+l_2+\cdots+l_{k_0}+z,\qquad
+           0\le l_j\le v,\quad 0\le z\le t
+\]
+with $z=0$ when $r$ is even. This is possible throughout
+the stated range. Use disjoint pairs in a basis, giving
+the alternating form the values of orders
+$p^v,p^{l_2},\ldots,p^{l_{k_0}}$ on them and zero between
+pairs. If $z=0$, take $\alpha_p=0$. This gives $p^w$.
+
+For $z>0$ use the basis of Lemma~\ref{l:redundant},
+leaving $u$ unpaired. Take $A(u)=1/p^z$ and $A=0$ on
+the other basis vectors. On $R$ this has order $p^z$
+even modulo the changes $(B_h-1)y$. Indeed $R$ contains
+$p^v\G$ and $u$. If $jA(h)+(B_h-1)y=0$ on $R$,
+the equations at $p^v e_i$ force $p^{s_0}y=0$.
+The equation at $u$ then forces $p^z\mid j$.
+Thus $q=p^z$ and the exceptional test is unnecessary.
+This gives precisely the desired $p^w$ on the prescribed
+radices. Add the primary forms and translations in the
+original coordinates. The constants have order $m$
+and the translations are killed by $m$. The case $m=1$
+uses zero everywhere. This finishes Theorem~\ref{t:main}.
+
+\paragraph{Consequences for a finite memory.}
+For a phase that is the sum of a bounded window and
+$\rho$, the invertible cost here multiplies the rank of
+the matrix of future costs to give the least dimension in
+which no word vanishes \cite[Theorem 2.2]{st}. Moreover
+every simple realization with no vanishing word has
+dimension divisible by this least dimension, by
+\cite[Proposition 8.1]{st} and the divisibility just proved.
+For reducible realizations permitting singular letters one
+can always pad with zero blocks, so those dimensions contain
+every integer from the minimum onward.
+
+\paragraph{Checks.}
+The accompanying \texttt{check\_index.py} compares the
+formula with direct finite orbit computations, keeping all
+the primary components of each point together in the latter.
+It also constructs the full divisibility ranges on fixed
+lists. See \texttt{index-checks.txt} for the parameters.
+
+\begin{thebibliography}{9}
+\bibitem{ex} Research program of J.~Gray, with OpenAI Codex,
+\emph{Who Taught the Digits to Count?}, 2026, the group theorem.
+\bibitem{ph} Same program, \emph{How Much Phase Can a Braid Hide?},
+2026, arithmetic classes and realizations.
+\bibitem{st} Same program, \emph{A Question Mark in a Word of
+Digits}, 2026, the orbit construction and the matrix of futures.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,780 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.91in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two Bases of the Same Number Field},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mix}{\mathcal M}
+\newcommand{\boxx}{\mathcal B}
+\newcommand{\copyset}{\mathcal V}
+\newcommand{\pt}{\Spec\Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Aff}{\mathbb A}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Two Bases of the Same Number Field\\[2pt]
+\large Every finite complex between two multiplication tables}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Write the multiplication table of the integers of a cyclotomic
+field twice, in two integral bases. Keep every entry on which
+the tables agree. Which choices at the remaining places preserve
+associativity? The answer can be any affine scheme of finite
+type over the integers with two disjoint integral sections.
+Every surviving multiplication still gives the original ring,
+with the original generator. Require each real entry to stay
+between its two parental values. The answer can now be exactly
+any finite polyhedron. Literal copying gives the vertices,
+polynomial motions recover the faces, and the minimum degree
+of a motion along an edge can be prescribed to be any power
+of two from four on. All parental entries lie between $-2$
+and $2$.
+\end{abstract}
+
+\section{The field never changes}
+
+Do two bases of a single number field have enough room
+between them to hide a surface? A singularity? An unsolvable
+word problem? Here is the experiment of \cite[\S9]{sq}
+with the two parents required to agree on much more.
+
+Let $N$ be a power of two and put
+\[
+             \OO_N=\Z[t]/(t^N+1)=\Z[\zeta_{2N}].
+\]
+This is the full ring of integers of the cyclotomic field
+$\Q(\zeta_{2N})$ \cite[Chapter 2]{wash}.
+Take two ordered integral bases starting with $1,t$.
+A table has one scalar entry for each ordered triple of basis
+positions, the indicated coefficient of the product of the
+first two. Let $A,B$ be the two tables. Define three experiments.
+\begin{itemize}
+\item $\mix(A,B)$ is the affine scheme of associative tables
+that retain the entries where $A=B$. At every other place
+supply one independent scalar. There is no imposed commutativity.
+\item $\boxx(A,B)$ consists of the real points with every entry
+in the closed interval between its values in $A$ and $B$.
+\item $\copyset(A,B)$ consists of the integral tables made by
+copying each entry from either $A$ or $B$ and satisfying
+associativity.
+\end{itemize}
+All three tests use the supplied correspondence of the bases.
+The unit is retained by the first test.
+
+\begin{thm}\label{t:shapes}
+Let $L$ be a finite simplicial complex with two specified
+nonadjacent vertices $p,q$. Let $d\ge2$. There are a power
+of two $N$ and tables $A,B$ as above such that
+\begin{enumerate}
+\item $\boxx(A,B)$ is homeomorphic to $|L|$ by a polynomial
+map from barycentric coordinates with an affine inverse on
+the image. Its literal copies $\copyset(A,B)$ are precisely
+the vertices, with $A,B$ corresponding to $p,q$.
+\item A set of vertices belongs to one face exactly when
+their tables can all be visited on a single polynomial path
+in the box of associative tables. Between any two different
+vertices of a face the least possible degree is $2^d$.
+There is no nonconstant straight segment anywhere in the space.
+\item Every point of $\mix(A,B)$ over every commutative ring
+$R$ with unit gives $\OO_N\otimes R$ by a specified isomorphism
+preserving $1,t$. The bases of the two parents agree with the
+power basis outside the same small list of positions.
+All parental entries belong to $\{0,\pm1,\pm2\}$.
+\end{enumerate}
+\end{thm}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.95, line width=1pt]
+\coordinate (a) at (0,0);
+\coordinate (b) at (1.3,1.6);
+\coordinate (c) at (2.6,0);
+\coordinate (e) at (4.3,1.35);
+\coordinate (f) at (5.75,0);
+\coordinate (g) at (4.4,-.7);
+\fill[sea!13] (a)--(b)--(c)--cycle;
+\draw[ink] (a)--(b)--(c)--cycle (c)--(e)--(f)--(g)--(c);
+\draw[sea,line width=1.8pt,->,>=Stealth] (a) to[bend left=11] (c);
+\draw[rust,line width=1.8pt,->,>=Stealth] (c)--(e);
+\draw[sea,line width=1.8pt,->,>=Stealth] (e)--(f);
+\foreach \v in {a,b,c,e,f,g} \fill[ink] (\v) circle(3pt);
+\node[below left] at (a) {$A$};
+\node[below right] at (f) {$B$};
+\node[anchor=west,text width=5.25cm,align=left,font=\small] at (6.8,.52)
+ {Six tables can be copied. Three polynomial pieces are
+ necessary and sufficient to get from $A$ to $B$. The hole
+ on the right survives.};
+\end{tikzpicture}
+\caption{Projection to barycentric coordinates. Even an edge drawn
+straight here is curved in the original structure constants.}
+\end{figure}
+
+In particular no bound on the topology follows from
+semisimplicity over $\Q$, a fixed isomorphism type within
+the experiment, or very small entries.
+The condition on the two vertices costs nothing for realizing
+a polyhedron with at least two points, by subdivision.
+A one-point space is obtained by taking identical bases.
+
+\begin{thm}\label{t:scheme}
+Let $S$ be an affine scheme of finite type over $\Z$ with
+two disjoint sections $p,q$ over $\Z$. There are $N,A,B$ of
+the stated kind and a pointed isomorphism of schemes over $\Z$
+\[
+                    (S,p,q)\ \simeq\ (\mix(A,B),A,B).
+\]
+Part 3 of Theorem~\ref{t:shapes} holds. At each position where
+the parents differ, the resulting coefficient has the form
+\[
+                         A_\nu+(B_\nu-A_\nu)m_\nu,
+\]
+where $m_\nu$ is a coordinate or the product of two coordinates
+in an explicit presentation of $S$. Every coordinate occurs
+with $B_\nu-A_\nu=\pm1$, and so does its square.
+\end{thm}
+
+The disjointness condition is obtained for any affine scheme
+$X$ of finite type by taking $S=X\amalg\pt\amalg\pt$.
+Even nonreduced structure is retained. For instance the
+additional point given by $z^a=0$ can have arbitrary thickness,
+although the algebra whose multiplication is varying is
+separable on every characteristic-zero fiber.
+
+One can also allow independent interpolation
+$A_\nu+(B_\nu-A_\nu)s_\nu$ in a ring. The \emph{tables} so
+obtained after imposing associativity give exactly the same
+functor, by the displayed formula. Different lists of $s_\nu$
+can describe the same table in the presence of $2$-torsion.
+
+\section{Equations with two known answers}\label{s:matrix}
+
+The first task is to put all the equations in the product
+of two matrices. There will be a separate unknown at each
+free entry, even when two entries should eventually be equal.
+We will need some control of which entries can vary in the
+same column.
+
+\begin{lem}\label{l:balanced}
+The pointed scheme in Theorem~\ref{t:scheme} has a presentation
+with coordinates $z_1,\ldots,z_n$, sections $\zero,\one$, and
+equations of just two kinds,
+\[
+       z_i z_j=z_k\quad (i\ne k),\qquad
+       \sum_{i\in I}z_i-\sum_{j\in J}z_j=0
+              \quad(I\cap J=\varnothing,\ |I|=|J|).
+\]
+New coordinates beyond an initial embedding with the indicated
+sections can be taken to be monomials of positive degree in the
+initial coordinates.
+\end{lem}
+\begin{proof}
+The two section ideals are comaximal, so choose $v$ taking
+values $0,1$ on them. Include $v$ and replace any other
+generator $u$ by
+\[
+             u-u(p)+(1-u(q)+u(p))v .
+\]
+This gives the required embedding. In its equations there is
+no constant term and the sum of the coefficients is zero.
+Introduce a fresh variable for each successive multiplication
+building a monomial. The equations left are balanced linear
+equations. When a term is repeated, use a fresh copy, equated
+to the original variable by another linear equation.
+Each new variable is fixed uniquely by the old ones over
+every ring. These operations give inverse polynomial maps.
+\end{proof}
+
+\begin{lem}\label{l:matrix}
+Any such presentation can be written as
+\begin{equation}\label{e:zeros}
+                            YV=0
+\end{equation}
+with fixed entries $0,\pm1$ and independent free entries.
+Every free entry is a copy of a coordinate on the solution
+scheme, and each coordinate occurs. Set
+\begin{equation}\label{e:H}
+   T=\begin{pmatrix}0&Y&0\\0&0&V\\0&0&0\end{pmatrix},
+        \qquad H=I+T .
+\end{equation}
+Each column of $H$ has at most one free entry. If two
+different columns have a free entry in the same row, there
+is no other row where both can be nonzero.
+\end{lem}
+
+\begin{proof}
+Use one main row of $Y$ and one main column of $V$ for each
+equation $\ell$. Also use one auxiliary row and one auxiliary
+column for each variable $i$. Denote these indices by
+$\ell$ and $i^*$, respectively. The shared dimension is a
+list of positions $s$. Each gives the outer product
+$Y_{-,s}V_{s,-}$. Entries omitted below are zero.
+
+For each term of equation $\ell$ use a private position.
+The following are the only assignments there, with $u,w$
+new independent entries on every use.
+\[
+\begin{array}{c|cc|cc}
+ &Y_{\ell,s}&\text{other in }Y_{-,s}&V_{s,\ell}
+                                      &\text{other in } V_{s,-}\\ \hline
+ \epsilon z_i \quad(\epsilon=\pm1)&u& &\epsilon&V_{s,i^*}=1\\
+ z_i z_j&u&Y_{j^*,s}=1&w&V_{s,i^*}=1
+\end{array}
+\]
+Say $i$ is used on the left in either row of this table,
+and $j$ on the right only in its second row. There is at most
+one occurrence of a given variable on a given side in each
+equation. In a multiplication equation the second term is
+$-z_k$ with $k\ne i$.
+
+Add two positions $P_i,Q_i$ per variable, with two new
+independent entries $a_i,b_i$. Use
+\[
+\begin{array}{c|cc|cc}
+s &Y_{i^*,s}&Y_{\ell,s}&V_{s,i^*}&V_{s,\ell}\\ \hline
+P_i&1&-1\text{ if $\ell$ uses $i$ on the left}&a_i&0\\
+Q_i&b_i&0&-1&-1\text{ if $\ell$ uses $i$ on the right}.
+\end{array}
+\]
+Finally each product $z_i z_j$ contributed a fixed $1$ at
+$(j^*,i^*)$. Cancel it with its own additional position carrying
+just $Y_{j^*,s}=-1,\ V_{s,i^*}=1$.
+
+The two off-diagonal blocks of \eqref{e:zeros} now say
+$u=a_i$ and $w=b_j$ where these occurrences are present.
+The auxiliary block is diagonal with entries $a_i-b_i$.
+The main block is diagonal too, with exactly the desired
+equations after these identifications. Taking $z_i=a_i$
+gives the isomorphism over $\Z$.
+
+A column of $Y$ has at most one free entry. Two such columns
+with a free entry in the same row must be term positions
+in one equation. At most one of them is a product position,
+so they have no further common support. In $V$, each main
+column uses at most one product, each auxiliary column has
+just $a_i$ free, and each row has at most one free entry.
+The blocks of $Y$ and $V$ use different rows. The diagonal
+of $H$ introduces no second overlap between columns of the
+same block. This proves the two column assertions.
+\end{proof}
+
+For an example of what is being required, the equation
+$z_1 z_2=z_3$ has private positions for $z_1z_2$ and
+$-z_3$. Before imposing any identifications, the main corner
+of the product is $uw-u'$. The remaining nonzero conditions
+are $u-a_1,\ u'-a_3,\ w-b_2$ and the three differences
+$a_i-b_i$. The constant contribution at $(2^*,1^*)$ has
+been canceled. No variable has had to be put into two places
+by hand.
+
+\section{Hiding the matrices among powers of a root of unity}
+\label{s:powers}
+
+Write $m$ for the size of $H$. Choose exponents
+$D=\{d_1,\ldots,d_m\}$ in $\{3,\ldots,N-3\}$ with the
+following properties.
+\begin{enumerate}
+\item No two are consecutive. All sums of two, including
+doubles, lie strictly above $\max D$ and below $N$.
+\item The sums determine their unordered pairs, with repetition.
+In particular all ordered differences of distinct elements
+are distinct modulo $N$.
+\end{enumerate}
+Take an odd prime $p>m$ of size $O(m)$ by Bertrand's postulate.
+Use the Erd\H{o}s--Tur\'an construction \cite{et}
+$c_i=2pi+(i^2\bmod p)$ for $1\le i\le m$. Put $C=c_m$,
+$d_i=4C+c_i$ and take $N$ the first power of two above $10C+2$.
+Equality of two sums of the $c_i$ gives equality of the
+sums of the indices by division by $2p$, then equality of
+the sums of their squares modulo $p$. As $p$ is odd, these
+determine both the sum and product in $\F_p$ and hence the
+unordered pair. There is no wrap ambiguity for
+differences since the width is less than $N/2$.
+One can also take $N$ arbitrarily larger.
+
+Use the usual powers $e_a=t^a$ at all positions $a\notin D$.
+At position $d_j$ put
+\[
+                       x_j=\sum_i H_{ij} t^{d_i}.
+\]
+This gives a basis for any choice of free entries because
+$H$ is upper unitriangular. Our parents use the two solutions
+in which all free entries are zero or all are one.
+For every solution of \eqref{e:zeros} the inverse matrix is
+\begin{equation}\label{e:inverse}
+                      K=H^{-1}=I-T
+\end{equation}
+since $T^2=0$. In particular this holds at the two parents.
+
+\subsection*{What one generator forces}
+
+\begin{lem}\label{l:force}
+Any associative table agreeing with the two parents where
+they agree comes from a unique solution of \eqref{e:zeros}.
+\end{lem}
+\begin{proof}
+In a candidate table read off two matrices $H',K'$ by
+\begin{equation}\label{e:two}
+ x_j e_1=\sum_i H'_{ij}e_{d_i+1},\qquad
+ e_{d_i-1} e_1=\sum_j K'_{ji}x_j .
+\end{equation}
+These equalities have no other terms because their other
+coefficients vanish in both parents. The matrices have all
+the fixed entries of $I+T$ and $I-T$ respectively. Their
+remaining entries are as yet independent.
+We also have $e_1^2=e_2$ and $e_{d_i-1}e_2=e_{d_i+1}$
+at every table. Consequently just the $m$ associativities
+\[
+          (e_{d_i-1}e_1)e_1=e_{d_i-1}(e_1 e_1)
+\]
+give $H'K'=I$. Write $H'=I+T'$ with the indicated three
+blocks. Its inverse is $I-T'+(T')^2$. But the top right block
+of $K'$ is fixed zero. Thus $(T')^2=0$, precisely the
+matrix product \eqref{e:zeros}, and $K'=I-T'$.
+
+Now right multiplication by $e_1$ is completely determined.
+Outside \eqref{e:two} it advances the power by one with
+$e_{N-1}e_1=-e_0$. Via the basis defined by $H'$ this is the
+ordinary signed shift. The powers starting from the unit
+are therefore a basis and $e_1^N=-e_0$. In an associative
+algebra this determines every product, including the order
+of the two factors. Equivalently the map from $R[t]/(t^N+1)$
+defined by $t\mapsto e_1$ is a homomorphism carrying its
+standard basis to a basis.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, node distance=1.8cm]
+\node[draw=ink,rounded corners=2pt,inner sep=7pt] (l) at (0,0) {$e_{d_i-1}$};
+\node[draw=sea,rounded corners=2pt,inner sep=7pt] (m) at (4,0)
+        {$\displaystyle\sum_j K'_{ji}x_j$};
+\node[draw=ink,rounded corners=2pt,inner sep=7pt] (r) at (8,0) {$e_{d_i+1}$};
+\draw[->,very thick,ink] (l)--node[above] {$\times\,e_1$} (m);
+\draw[->,very thick,ink] (m)--node[above] {$\times\,e_1$} (r);
+\draw[->,thick,rust] (l.south) to[bend right=23]
+       node[below] {$\times\,e_2$ \quad fixed} (r.south);
+\end{tikzpicture}
+\caption{Skipping a changed position must agree with taking
+two steps through it. The missing block of the inverse then
+forces all the equations.}
+\end{figure}
+
+\subsection*{Why the rest of the table imposes no more conditions}
+
+\begin{lem}\label{l:noextra}
+Use a solution of \eqref{e:zeros} and form the actual table.
+Each coefficient is either constant, or
+\[
+                       c+\epsilon f,\qquad
+             \epsilon\in\{\pm1,\pm2\},
+\]
+where $f$ is one free entry or the product of two free entries.
+At the two parents the values of $f$ are $0$ and $1$.
+All coefficients there have absolute value at most two.
+\end{lem}
+\begin{proof}
+For two unchanged powers the output is, up to sign, either
+an unchanged power or a column of $K$. Multiplication of an
+$x_j$ by an unchanged power $e_a$ shifts all exponents by
+$a$ modulo $N$ with possible signs. When $a=0$ the product
+is fixed. Otherwise at most one shifted exponent is back in
+$D$, by uniqueness of the differences. Thus a coefficient
+is, up to sign, a single entry of $H$ or a product of one
+entry of $H$ and one of $K$.
+
+For $x_j x_k$ all the output positions are unchanged. At
+$2d_i$ the coefficient is $H_{ij}H_{ik}$. At $d_i+d_h$ with
+$i\ne h$ it is
+\begin{equation}\label{e:twoProducts}
+                   H_{ij}H_{hk}+H_{hj}H_{ik}.
+\end{equation}
+For $j=k$ this is twice one product. For $j\ne k$ the two
+terms cannot both be nonconstant. Indeed each column has at
+most one free entry. If the two free entries are in different
+rows of this rectangle they occur in the same product.
+If they are in the same row, the other row cannot be in
+both column supports by Lemma~\ref{l:matrix}. This proves
+the assertion. The bound on the parents also follows since
+each displayed term there is $0$ or $\pm1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:scheme}]
+Every common entry is constant by Lemma~\ref{l:noextra}.
+Lemma~\ref{l:force} proves the converse and gives the inverse
+map by reading coefficients. These are polynomial maps over
+$\Z$. For each variable use a free position $H_{ij}$ carrying
+it. In \eqref{e:two} its coefficient is the variable itself.
+In $x_j^2$ the coefficient at $2d_i$ is its square.
+The uniqueness of unordered sums is needed here even for
+doubles. This proves all the assertions.
+\end{proof}
+
+In particular, over $\R$ the interval test on the whole table
+is \emph{exactly} $0\le z_i\le1$ on the variables. The same
+equivalence holds for literal copying and $z_i\in\{0,1\}$
+over $\Z$. Necessity follows from \eqref{e:two} and
+sufficiency from the monomial formula. This observes all
+table entries, including products far from the generator.
+
+\paragraph{Degree of a motion.}
+If the variables move polynomially in a real parameter with
+maximum degree $a>0$, the degree of the table is exactly
+$2a$. The upper bound is Lemma~\ref{l:noextra} and the lower
+bound comes from a recorded square. Conversely a polynomial
+path of tables always gives polynomial variables by projection.
+Thus no nonconstant line segment is possible.
+
+\section{Every finite polyhedron, with its faces}\label{s:poly}
+
+\begin{proof}[Proof of Theorem~\ref{t:shapes}]
+Start with the affine equations
+\begin{equation}\label{e:faces}
+       \sum_i x_i=1,\qquad
+       \prod_{i\in F} x_i=0
+                    \quad(F\text{ a minimal nonface of } L)
+\end{equation}
+indexed by the vertices of $L$. The basis vectors at $p,q$
+give disjoint sections. A signed real solution can lie beyond
+its simplex. We must build the positivity tests into the two
+parents.
+
+Use $v=x_q$, and write $I$ for the vertices other than $p,q$.
+Take as initial coordinates
+\begin{equation}\label{e:box}
+   v,\qquad h=1-x_p,\qquad z_i=v+x_i,\qquad k_i=h-x_i
+                                            \quad (i\in I).
+\end{equation}
+These are all zero at $p$ and all one at $q$. The inverse is
+affine. Include the indicated linear relations using
+$x_p=1-h,\ x_q=v,\ x_i=z_i-v$.
+
+For a point of $|L|$, all coordinates in \eqref{e:box}
+belong to $[0,1]$. Conversely suppose they are in this interval.
+Then $x_p,x_q\ge0$. If $v=0$, then $x_i=z_i\ge0$ for $i\in I$.
+If $v>0$, the nonedge $pq$ forces $x_p=0$, so $h=1$ and
+$x_i=1-k_i\ge0$. Thus the interval test cuts out exactly $|L|$.
+Its binary choices give precisely the vertices.
+
+\paragraph{Keeping the degree low on an edge.}
+For each minimal nonface, multiply its vertices in $I$ first.
+For a nonempty initial segment $J$ of that list use
+\[
+                        w_J=v+\prod_{i\in J}x_i .
+\]
+At a singleton this is $z_i$. Introduce the others by
+\begin{equation}\label{e:chain}
+       w_{J\cup\{i\}}=v+(w_J-v)(z_i-v)
+                           \qquad (i\notin J).
+\end{equation}
+These coordinates also have values $0,1$ at the two sections
+and stay in $[0,1]$ on $|L|$, since the product is at most
+any one of its nonnegative factors and $v+x_i\le1$.
+With $J$ now the full list in $I$, finish the nonface equation
+by setting $w_J-v$ to zero, or by multiplying it first by
+$1-h$ or by $v$ if the nonface also contains $p$ or $q$.
+The only minimal nonface containing both is $pq$, with
+equation $(1-h)v=0$.
+
+Expand these quadratic equations and apply the operations
+of Lemma~\ref{l:balanced}. They introduce just copies and
+products of two coordinates, so the interval and binary
+tests are unchanged. On any edge parameterized affinely,
+the $w_J$ have degree at most two. A degree-two $w_J$
+requires that $J$ consist of the two endpoints in $I$.
+On this edge $v=0$, every next $z_i$ in \eqref{e:chain}
+is zero, and $h=1$. Thus even the individual monomials in
+the expanded equations have degree at most two on an edge.
+
+\paragraph{Choosing the degree.}
+In addition, for each coordinate in \eqref{e:box} adjoin a
+chain of $d-1$ squarings, with the output of each a fresh
+variable. This preserves both tests. Apply Lemmas~\ref{l:matrix}
+through \ref{l:noextra}. All variables are polynomial in $x$,
+and the original $x$ are read affinely from table entries.
+Hence we have the stated polynomial homeomorphism.
+
+Along a linearly parameterized edge the variables have degree
+at most $2^{d-1}$. On \emph{any} nonconstant polynomial path
+in the resulting box some initial coordinate in \eqref{e:box}
+varies, so the last square in its chain has degree at least
+$2^{d-1}$. The table records one further square. This proves
+the degree assertion, with equality along each edge.
+
+Finally a polynomial path gives polynomials $x_i$ satisfying
+\eqref{e:faces} on an interval, hence identically. As $\R[s]$
+is a domain, the union of their supports along the path
+is contained in a single face. The same argument works for
+real analytic paths on a connected interval. Conversely one
+polynomial path in a simplex can visit any finite list of its
+vertices. Start with a constant path and a marked time.
+Given finitely many distinct marked times $s_j\in[0,1]$,
+divide $\prod_j(s-s_j)^2$ by its positive maximum on $[0,1]$
+to get a polynomial $f$ with values in $[0,1]$. Replace the
+path $P$ by $(1-f)P+f e_i$ for the next vertex $i$.
+All earlier visits remain and a new one occurs at a maximum.
+Compose with the polynomial map to tables. This proves the
+face assertion.
+\end{proof}
+
+\begin{cor}\label{c:distance}
+The minimum number of polynomial pieces joining two literal
+copies is their graph distance in $L$, with infinity allowed.
+Every piece can have degree at most $2^d$.
+\end{cor}
+\begin{proof}
+The edge paths give the upper bound. For any such path choose
+a vertex of the support at every junction. Two successive
+choices agree or are adjacent since the piece between them
+lies in one face. This gives the lower bound.
+\end{proof}
+
+\begin{cor}\label{c:word}
+There is one fixed pair of bases of one cyclotomic integer
+ring for which the following problem is undecidable. A loop
+is given as a list of arcs from a fixed finite library of
+integer polynomial arcs of degree at most four in the box,
+with literal copies at every junction. Can the loop contract
+through associative tables in the box?
+\end{cor}
+\begin{proof}
+Take a finite connected simplicial complex whose fundamental
+group has unsolvable word problem, using a finite presentation
+as in the Novikov--Boone theorem \cite{boone}. Such a complex
+can be obtained by triangulating a graph of generators and
+attaching disks via simplicial mapping cylinders for the
+relators. Subdivide to have nonadjacent $p,q$ and use $d=2$.
+Fix edge loops representing the generators. On each edge substitute
+$(1-s)e_i+s e_j$ into the polynomial table formulas.
+These arcs have integral coefficients in both directions. A word contracts exactly
+when the resulting loop of multiplication tables contracts,
+by the homeomorphism. The allowed contractions are arbitrary
+continuous ones in the box.
+\end{proof}
+
+The same undecidability holds with all real associative
+completions permitted during the contraction. In fact the
+real solution set of \eqref{e:faces} retracts by
+\[
+       x_i\longmapsto
+             \frac{\max(x_i,0)}{\sum_j\max(x_j,0)}
+\]
+onto $|L|$. The denominator is positive and the straight
+homotopy in these coordinates never adds to the support.
+All auxiliary variables are uniquely determined polynomials.
+Over $\C$ use $|x_i|^2$ in the numerator and normalize by
+their sum. This last map sends the complex locus into the
+real simplex complex and preserves every face. The same
+straight homotopy gives a homotopy equivalence, since its
+restriction to the simplex complex also stays there.
+
+\section{What can be decided from two tables?}
+
+\paragraph{The smallest picture needed for the construction.}
+For a short example take $N=16$, leave all powers in place
+except for $t^5$, and put
+\[
+                   y=t^5+z t^3
+\]
+there. Use $z=0,1$ for the two parents. The exponents $3,5$
+have the required sum and difference properties. The
+change of basis and its inverse have off-diagonal entries
+$z,-z$ respectively. As in
+\eqref{e:two}, the multiplication by $t$ on the two sides
+of the changed position forces the entries to be negatives.
+The solution space is the affine line. Among the entries are
+\[
+     t^4t=y-z t^3,\qquad yt=t^6+z t^4,\qquad
+                y^2=t^{10}+2z t^8+z^2t^6 .
+\]
+Thus the interval of solutions projects to a parabola.
+There are only the two literal choices. Over a field of
+characteristic two the middle term of $y^2$ is always zero,
+and the other measurements still recover $z$.
+
+\paragraph{A third literal copy and a singularity.}
+For $N=32$ use $D=\{7,9,13\}$. Leave $t^7$ unchanged
+and replace the other two powers by
+\[
+               t^9+u t^7,\qquad t^{13}+w t^9 .
+\]
+Take parents $(u,w)=(1,0),(0,1)$. The missing top right
+entry of the inverse forces $uw=0$. Conversely the calculation
+of Lemma~\ref{l:noextra} applies. In this case each varying
+term is a signed multiple of $u,w,u^2,w^2$ or $uw$,
+possibly with a constant added. Only the last monomial is
+equal at the two parents and it vanishes on the locus.
+Thus the completion scheme is the crossing of the two axes.
+The power basis at the crossing gives a third literal copy.
+Moving between the parents takes exactly two polynomial pieces.
+
+\begin{thm}\label{t:algorithm}
+There is one fixed pair $A,B$ as in Theorem~\ref{t:scheme}
+and two individual coefficient positions with this property.
+For a fixed effective enumeration $W_e$ of the computably
+enumerable subsets of $\N$, prescribe the two coefficients
+to be $e+2,n+2$. An integral associative completion exists
+exactly when $n\in W_e$. For all $e,n$ a completion with the
+same prescribed coefficients exists over $\Q,\R$, every
+$\Z_p$, and every finite commutative ring with unit.
+
+For varying pairs of integral tables, deciding whether there
+is a third literal associative copy is NP-complete. Hardness
+already holds for the cyclotomic parents above. The number
+of additional literal copies can be exactly the number of
+satisfying assignments of a given Boolean circuit.
+\end{thm}
+
+\begin{proof}
+For the first assertion, use the Davis--Putnam--Robinson--%
+Matiyasevich theorem \cite{dprm} to choose a polynomial $P$
+whose integral witnesses $u$ give precisely $n\in W_e$ for
+$e,n\in\N$. Nonnegative auxiliary variables can be represented
+by sums of four squares. Form the affine scheme
+\[
+            (2w-1)(3w-1)P(e,n,u)=0
+\]
+and take its disjoint union with the two parent sections.
+On the first piece prescribe two functions $e+2,n+2$, on the
+other two pieces the constants $0,1$ respectively. Include
+both functions among the generators in Lemma~\ref{l:balanced}.
+They survive unchanged, with separate actual coefficients
+by \eqref{e:two}. An integral point with the specified entries
+has to use the first piece, since $\Spec\Z$ is connected,
+and neither guard factor can vanish there. Locally use
+$w=1/2$ or $1/3$ wherever defined. In any finite ring choose
+$w$ first modulo its characteristic, solving separately on
+the prime powers by these two choices. This is the guard of
+\cite[\S2]{all}.
+
+For literal copying, introduce Boolean variables $a,b$ with
+$ab=a$. For each input and gate value $x$ impose
+\[
+                 x^2=x,\qquad ax=a,\qquad bx=x .
+\]
+Impose $a^2=a$, $b^2=b$ as well. Use the circuit basis AND
+and NOT, with equations $z=xy$ and $z+x=a+b$ respectively.
+The final output must equal $b$. Both all-zero and all-one
+assignments work. They are the only possibilities if $a=b$.
+At $(a,b)=(0,1)$ we get exactly the satisfying assignments,
+with all gate values uniquely determined. The operations
+in Lemma~\ref{l:balanced} preserve this count on binary points.
+Thus literal copies other than the two parents are in bijection
+with the satisfying assignments.
+
+For these bounded size equations the matrix sizes are linear
+in the circuit size, and the elementary exponent choice uses
+$N=O(m^2)$. Even the full tables can be output in polynomial
+time. Circuit satisfiability gives hardness. Choosing a table,
+checking the copying rule and testing all basis associativities
+gives membership in NP. The first assertion allows unbounded
+integers at the free positions. Literal copying has finitely
+many candidates.
+\end{proof}
+
+The two phenomena already coexist in a single pair. In the
+first construction one may include a third function taking
+value $2$ on the first piece and $0,1$ on the parents. Now
+\emph{only} the parents can be copied literally, while the
+problem with two prescribed entries is still undecidable.
+
+\section{One ring for all the experiments}
+
+There is a way of keeping even the ambient ring fixed while
+the affine schemes vary. Use the ring
+\[
+       \OO_\infty=\bigcup_{j\ge1}\Z[\exp(\pi\mathrm i/2^j)]
+\]
+with the integral basis of $\exp(\pi\mathrm i s)$ for dyadic
+$s\in[0,1)$. At every finite level this is the power basis
+restricted to that level. Modify just the finitely many positions
+$s=d_i/N$ from the construction.
+
+\begin{cor}\label{c:infty}
+For this one ring, changes of two bases at finitely many
+places give all the pointed schemes of Theorem~\ref{t:scheme}.
+The restrictions to every level containing the chosen level
+are isomorphisms on the functors of associative tables.
+\end{cor}
+\begin{proof}
+At a higher level of rank $N'$ multiply all chosen exponents
+by $N'/N$. The separation properties still hold and the proof
+of Theorem~\ref{t:scheme} applies with the new primitive root.
+The old products are unchanged under this refinement.
+Any compatible candidate table preserves each such finite
+level, since outside coefficients vanish in both parents.
+Every associative completion on a level is determined by
+the same entries of $H$ and restricts with exactly those
+values. Taking the union proves the claim, including over
+arbitrary coefficient rings.
+\end{proof}
+
+Only finitely many basis positions are changed. Infinitely
+many entries of the multiplication table may change.
+In the finite construction one may also insist that the
+fraction of changed basis positions be arbitrarily small.
+
+\paragraph{Reproducing the construction.}
+The companion \texttt{mixed\_bases.py} builds the two bases
+and answers individual product queries using sparse columns.
+For example, its presentation of $z_1 z_2=z_3$ uses $m=25$
+and $N=16\,384$. In the table of the solution $(2,3,6)$
+the coefficient of position $6180$ in the product of positions
+$6878$ and $1$ is $6$, counting the unit as position zero.
+The script \texttt{check\_bases.py} tests all $8192$ independent
+binary assignments in the two matrices for this example.
+Exactly four work over each of $\Z,\F_2,\F_3$.
+It also checks the full tables in the two small examples,
+the face tests for Figure~1 and a complex with a minimal
+nonface of size four. These finite checks are independent
+of the use of undecidability theorems.
+
+\paragraph{Two further questions.}
+How small can the conductor be in terms of the number of
+equations? And how much of this freedom survives if the only
+permitted change of the basis is a permutation? These are
+different from finding invariants of the underlying field.
+In every experiment here even the marked generator is retained.
+
+\begin{thebibliography}{9}
+\bibitem{sq} Research program of J. Gray, with OpenAI Codex,
+\emph{Stupid Questions}, December 2026,
+\href{https://github.com/Jason1649/Math/blob/85cb8bff6ba3fa9eda3831c87a46317716d721d7/research/tensor-galois/stupid-questions/Stupid-Questions.tex#L591}{\S9}.
+\bibitem{wash} L. C. Washington, \emph{Introduction to Cyclotomic
+Fields}, 2nd ed., Springer, 1997, Chapter 2.
+\bibitem{et} P. Erd\H{o}s and P. Tur\'an, On a problem of
+Sidon in additive number theory, and on some related problems,
+\emph{Journal of the London Mathematical Society}
+\textbf{16} (1941), 212--215.
+\bibitem{boone} W. W. Boone, The word problem,
+\emph{Annals of Mathematics} \textbf{70} (1959), 207--265.
+\bibitem{dprm} Y. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\bibitem{all} Research program of J. Gray, with OpenAI Codex,
+\emph{One Homogeneous Polynomial and Every Enumerable Set},
+December 2026,
+\href{https://github.com/Jason1649/Math/blob/1ed657c8bb39dbeb1aec28a989412c539ca497ab/research/tensor-galois/stupid-questions/Every-List.tex#L131}{\S2}.
+\end{thebibliography}
+\end{document}

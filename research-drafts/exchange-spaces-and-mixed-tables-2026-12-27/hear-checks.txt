@@ -1,0 +1,6 @@
+b=2, lengths (1, 1, 6), degrees (1, 6), Betti (1, 4, 69, 129)
+b=2, lengths (2, 2, 3), degrees (2, 4), Betti (1, 4, 29, 89)
+Direct integral comparisons: 117 digit spaces and 3041 strips
+Every nonzero Smith factor in these comparisons is one
+44652 distinct polynomials; 44366 distinct (base, r, Euler) triples
+All checks passed

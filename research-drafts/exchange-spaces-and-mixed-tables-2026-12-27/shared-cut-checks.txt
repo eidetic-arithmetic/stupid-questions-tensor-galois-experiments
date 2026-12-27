@@ -1,0 +1,17 @@
+largest 2 length 0 units 1 ranks 1
+largest 2 length 1 units 6 ranks 2 4
+largest 2 length 2 units 24 ranks 4 10 6
+largest 2 length 3 units 80 ranks 6 14 24 16
+largest 2 length 4 units 240 ranks 16 22 30 24 16
+largest 2 length 5 units 672 ranks 20 24 40 54 60 40
+largest 2 length 6 units 1792 ranks 40 56 48 64 66 72 48
+largest 3 length 4 units 1215 ranks 36 33 44 36 36
+smaller (0, 0) ranks 72 42 36 40 limit 72 42 216 384
+smaller (0, 1) ranks 24 14 18 32 limit 24 14 72 128
+smaller (0, 2) ranks 30 28 54 96 limit 72 42 216 384
+smaller (1, 0) ranks 36 21 54 72 limit 36 21 108 192
+smaller (1, 1) ranks 12 7 36 64 limit 12 7 36 64
+smaller (1, 2) ranks 18 21 108 192 limit 36 21 108 192
+smaller (2, 0) ranks 18 28 90 136 limit 72 42 216 384
+smaller (2, 1) ranks 6 14 72 128 limit 24 14 72 128
+smaller (2, 2) ranks 12 42 216 384 limit 72 42 216 384

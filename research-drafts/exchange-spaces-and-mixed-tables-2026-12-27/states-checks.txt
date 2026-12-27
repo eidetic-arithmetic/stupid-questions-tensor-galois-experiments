@@ -1,0 +1,13 @@
+L=1: 2 row lines, Gram=2 I_2, 153 squares, 34 minus
+L=2: 4 row lines, Gram=4 I_3, 999 squares, 228 minus
+L=3: 8 row lines, Gram=8 I_4, 7857 squares, 1808 minus
+L=4: 16 row lines, Gram=16 I_5, 67311 squares, 14812 minus
+Mesh 1 on (2, 3), 82 projected adjacent paths
+Mesh 5 on (2, 3), 410 projected adjacent paths
+Mesh 36 on (12, 18), 45144 projected adjacent paths
+Mesh 35 on (12, 18), 43890 projected adjacent paths
+Mesh 14 on (6, 10), 13272 projected adjacent paths
+Mesh 21 on (4, 12), 19110 projected adjacent paths
+Signs at c12 and alpha3 on (3, 5, 13): 3 orbits through size 4, minimum 4
+Signs at c12 and alpha3 on (3, 11, 13): 4 orbits through size 4, minimum 2
+All checks passed

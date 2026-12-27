@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.875in]{geometry}
+\usepackage{xcolor,tikz,float}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Can You Hear the Bases?},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\hh}{\widetilde H}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Can You Hear the Bases?\\[2pt]
+\large Integral homology of exchange in powers of one base}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When all radices are powers of one base, the fundamental group
+of the digit exchange space forgets the block lengths. The
+rational Betti numbers recover every one of them. In fact the
+homology is integrally free. Its whole Poincaré polynomial comes
+from the times at which the cycle space of a finite distance
+graph needs a new generator. The calculation passes from words
+to a Koszul complex on binary forms. The higher cycles are
+exterior powers of the first cycles, integrally.
+\end{abstract}
+
+\section{Two acoustically close lists}
+
+Consider these two triples of alphabet sizes.
+\[
+                       (2,2,64),\qquad (4,4,8).
+\]
+The fundamental groups of the two exchange spaces are both
+$F_2\times\Z^2$, with $F_2$ free of rank two
+\cite[Theorem 1.1]{ex}. Both Euler characteristics are $-63$.
+The second Betti numbers are $69$ and $29$.
+
+Fix $b\ge2$ and a nonempty list of positive integers
+$\kk=(k_1,\ldots,k_r)$ with $\gcd_i k_i=1$. Use the radices
+$b_i=b^{k_i}$. The digit exchange space $X$ has, for each
+$S\subseteq [r]$, one cube in directions $S$ for every
+base-$b$ word of length $k_S=\sum_{i\in S}k_i$. There is
+one vertex. The two faces deleting $i$ erase the last or
+first $k_i$ letters, respectively. In particular the square
+relations exchange two adjacent blocks, preserving their
+whole string but changing which block length comes first.
+This is the space of \cite[\S5]{ex} in the other case
+of its group theorem.
+
+\begin{thm}\label{t:hear}
+The integral homology of $X$ is torsion-free. The dimensions
+of homology over any one field, in their given degrees,
+determine the multiset $\{b_i\}$. In particular these spaces
+are homotopy equivalent precisely for equal multisets.
+\end{thm}
+
+Here is the exact polynomial. Put $K=\sum_i k_i$.
+For $w\ge0$, form the graph on $0,\ldots,w$ with an edge
+$n\to n+k_i$ whenever it fits, retaining parallel edges
+for different $i$. Let $c_w$ count components, and put
+\begin{equation}\label{e:z}
+  z_w=\sum_i\max(0,w+1-k_i)-(w+1)+c_w,\qquad z_w=0\ (w<0).
+\end{equation}
+For each $w\ge0$ take
+$z_w-2z_{w-1}+z_{w-2}$ copies of $w$. The result will be
+a list $\dd=(d_1,\ldots,d_{r-1})$ of positive integers
+summing to $K-1$. It suffices to go up to
+$\min k_i+\max k_i$.
+
+\begin{thm}\label{t:polynomial}
+With $u$ recording homological degree one,
+\begin{align}
+ P_X(u)&=\sum_q\rk H_q(X;\Z)\,u^q \notag\\
+   &=(1+u)^r+
+       b u(1+u)\prod_{j=1}^{r-1}(1+b^{d_j}u)
+          -u\prod_{i=1}^{r}(1+b^{k_i}u).
+                 \label{e:P}
+\end{align}
+If $k_1=1$ this becomes
+\begin{equation}\label{e:one}
+         P_X(u)=(1+u)^r+(b-1)u\prod_{i=2}^r(1+b^{k_i}u).
+\end{equation}
+\end{thm}
+
+In the first example $\kk=(1,1,6)$ gives $\dd=(1,6)$.
+In the second, $\kk=(2,2,3)$ gives $\dd=(2,4)$. One
+cycle is the difference of the parallel edges of length two.
+The next new cycle appears at width four.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.7cm,y=1cm,font=\small]
+\foreach \j in {0,...,4} {
+  \fill[ink] (\j,0) circle (2pt);
+  \node[below=2pt,fill=white,inner sep=1pt] at (\j,0) {$\j$};}
+\draw[sea,very thick] (0,0) to[bend left=25] (2,0)
+                      to[bend left=25] (4,0);
+\draw[sea,very thick] (1,0) to[bend left=25] (3,0);
+\draw[sea,densely dashed] (0,0) to[bend left=34] (2,0)
+                           to[bend left=34] (4,0);
+\draw[sea,densely dashed] (1,0) to[bend left=34] (3,0);
+\draw[rust,very thick] (0,0) to[bend right=33] (3,0);
+\draw[rust,very thick] (1,0) to[bend right=33] (4,0);
+\end{tikzpicture}
+\caption{Parallel green edges give three translates of the
+first cycle. The circuit $0,2,4,1,3,0$ uses both red edges
+and is independent of those three translates.}
+\end{figure}
+
+\section{Take apart a word}
+
+Write $V=\Z^b$ with basis the letters and augmentation
+sending each letter to one. Replace the basis by the
+zero digit $o$ and the differences $a-o$ for $a\ne o$.
+Call a difference a mark. The cellular groups are sums of
+$V^{\otimes k_S}$. A face map applies the augmentation to
+the erased slots. Thus a term is zero if a mark is erased,
+and otherwise it keeps exactly the same marked word,
+shortened by some copies of $o$.
+
+An unmarked word contributes to a subcomplex with zero
+differential, one generator for each $S$. In the rest of
+the complex fix the subword from the first mark to the last,
+including both. For a prescribed length $s$ there are
+\begin{equation}\label{e:cores}
+       a_1=b-1,\qquad a_s=(b-1)^2 b^{s-2}\quad(s\ge2)
+\end{equation}
+choices. Each choice gives a direct summand with basis
+$(S,n)$ where $0\le n\le k_S-s$ counts leading copies
+of $o$. Up to the usual alternating sign a face deleting
+$i$ has entries at $n-k_i$ and $n$ with opposite signs,
+omitting each disallowed term.
+
+For $w\ge0$, let $Y_w$ have cubes $(I,n)$ for
+$I\subseteq[r]$ and $0\le n\le w-k_I$, with faces
+$(I-i,n)$ and $(I-i,n+k_i)$. Its graph is the one
+in \eqref{e:z}. The summand just obtained is the integral
+cochain complex of $Y_{K-s}$ in reversed degree, via
+$I=[r]\setminus S$. Indeed the coboundary adds $i$ and
+replaces $n$ by $n-k_i$ or $n$. With upper face first
+in both differentials, multiplying by
+$(-1)^{\sum_{i\in S}(i-1)}$ accounts for the difference
+between the two ordering signs. Consequently
+\begin{equation}\label{e:words}
+   H_q(X;\Z)\ \cong\
+     \Z^{\binom rq}\oplus
+     \bigoplus_{s=1}^K H^{r-q}(Y_{K-s};\Z)^{a_s}.
+\end{equation}
+This gives a separate route to the one-base calculation
+of \cite[\S5]{ph} and avoids any field extension.
+
+\section{A graph gives all the Koszul cycles}
+
+Set $R=\Z[x,y]$ with both variables of degree one.
+Take the graded module $E=\bigoplus_i R(-k_i)$ with
+basis $e_i$ of degree $k_i$. Use the Koszul differential
+on $\bigwedge^* E$ defined by
+\[
+                        \partial e_i=x^{k_i}-y^{k_i}.
+\]
+The chain complex in degree $w$ is precisely the cellular
+chain complex of $Y_w$. Use the basis
+$x^n y^{w-k_I-n}e_I$. In particular the first cycles
+$Z_1=\ker(E\to R)$ in that degree are exactly the graph
+cycles of rank $z_w$.
+
+\begin{lem}\label{l:syzygies}
+The module $Z_1$ is graded free on the degrees $\dd$.
+One can choose integral cycles that give the same free
+basis after reduction to any field.
+\end{lem}
+\begin{proof}
+Inside the group of cycles of the graph at width $w$,
+multiplication by $x$ or $y$ gives the cycles on
+$[1,w]$ or $[0,w-1]$. Their intersection is the cycles
+on $[1,w-1]$. Thus the quotient by their sum has rank
+$z_w-2z_{w-1}+z_{w-2}$. This argument works over every
+field, with the same numbers. The integral cycle groups
+reduce to the corresponding cycle spaces, for example
+by a spanning forest. The integral quotient has no
+torsion, by comparison of the ranks with its dimensions
+modulo each prime.
+
+Choose lifts of a basis of each quotient. They generate by
+induction in degree. The rank in degree $w$ of a free module
+on these lifts is $z_w$, by summing the second differences
+twice. Thus they are free generators, also after reduction
+to every field.
+
+For $a=\min k_i$, $M=\max k_i$ and $w\ge a+M-1$ the
+graph is connected. Contract the steps of size $a$.
+On residues modulo $a$ all moves by the $k_i$ are present,
+and the gcd assumption gives connectivity. Hence
+\[
+                 z_w=(r-1)(w+1)-K+1
+                      \qquad(w\ge a+M-1).
+\]
+There are no more generators after degree $a+M$.
+Comparing this linear expression with
+$\sum_j\max(0,w+1-d_j)$ gives the length and sum of
+the list claimed above. There are no cycles below degree
+$a$. When $a=k_1=1$, the first direction already gives
+a spanning tree and each further edge gives one cycle.
+Thus $\dd$ consists of the remaining $k_i$ in this case.
+\end{proof}
+
+\begin{prop}\label{p:wedge}
+For every $j\ge0$, the cycles $Z_j$ of the Koszul complex
+are exactly $\bigwedge^j Z_1$ inside $\bigwedge^j E$.
+This holds over $\Z$ and every field.
+\end{prop}
+\begin{proof}
+Work over the polynomial ring $R$ in either case, first
+over its fraction field. The Koszul contraction is by a
+nonzero covector. In a basis putting this covector in the
+first position, its kernel in degree $j$ is exactly the
+exterior power of its kernel in degree one.
+
+Write an integral cycle in this exterior basis using the
+generators of Lemma~\ref{l:syzygies}, initially allowing
+rational functions as coefficients. Localize at the ideal
+of each irreducible polynomial, including prime integers for
+the integral ring. The entries of the contracting covector
+now generate a principal ideal. Divide out its generator,
+which leaves the same cycles and gives a split surjection
+in degree one. The same basis argument shows that all our
+coefficients are in this localization. Since $R$ is a unique
+factorization domain, a fraction integral at every such
+prime has unit denominator in lowest terms. Thus the original cycle
+is in $\bigwedge^j Z_1$ over $R$ itself.
+\end{proof}
+
+\begin{cor}\label{c:graph}
+Every $Y_w$ has torsion-free integral homology. Write
+$E_j(\kk)=\sum_{|S|=j}t^{k_S}$ and use the same convention
+for $\dd$, with empty out-of-range sums. Then
+\begin{equation}\label{e:series}
+ \sum_{w\ge0}\rk H_j(Y_w;\Z)\,t^w
+      =\frac{E_j(\dd)+E_{j+1}(\dd)-E_{j+1}(\kk)}{(1-t)^2}.
+\end{equation}
+\end{cor}
+\begin{proof}
+In each width the dimension of homology over a field is
+the dimension of the cycles in degrees $j$ and $j+1$
+together, less the chain dimension in degree $j+1$.
+The free modules in Proposition~\ref{p:wedge} give precisely
+these three Hilbert series. The dimensions are independent
+of the characteristic. The integral assertion follows from
+the universal coefficient theorem, degree by degree.
+\end{proof}
+
+\section{Why the short polynomial appears}
+
+Equation \eqref{e:words} and Corollary~\ref{c:graph} give the
+integral assertion for $X$. Sum over the nonempty subwords.
+Their length generating function is especially useful here,
+since
+\[
+         \frac{\sum_{s\ge1}a_s t^s}{(1-t)^2}
+                    =\frac{1}{1-bt}-\frac{1}{1-t}.
+\]
+Set $j=r-q$ and multiply this expression by the numerator
+in \eqref{e:series}. We need the coefficient of $t^K$.
+The contribution of $1/(1-t)$ is zero, since no exponent
+in the numerator exceeds $K$ and its value at one is
+$\binom{r-1}j+\binom{r-1}{j+1}-\binom r{j+1}=0$.
+For the other part each $t^a$ in the numerator contributes
+$b^{K-a}$. Complementing the subsets gives respectively
+\[
+   b\!\!\sum_{|S|=q-1} b^{d_S},\qquad
+   b\!\!\sum_{|S|=q-2} b^{d_S},\qquad
+        -\!\!\sum_{|S|=q-1} b^{k_S},
+\]
+where $\sum d_j=K-1$ supplies the two factors of $b$.
+Restoring the unmarked words proves \eqref{e:P}.
+The last assertion of Lemma~\ref{l:syzygies} gives
+\eqref{e:one}, finishing Theorem~\ref{t:polynomial}.
+
+\section{Recovering a list without the words}
+
+The degree of $P_X$ is $r$, since the unmarked words give
+a free summand in top degree. The first Betti number is
+$r+b-1$. We know, therefore, $r,b$ and the integer
+\[
+                       (-1)^r P_X(-1)=\prod_i(b^{k_i}-1).
+\]
+By the primitive divisor theorem of Zsigmondy \cite{zsig},
+for $n\ge2$ there is a prime of order $n$ for $b$ except
+when $n=2$ and $b+1$ is a power of two, or when
+$(b,n)=(2,6)$.
+
+Compare two lists of equal length with the same product and
+cancel common entries. The largest remaining exponent, if at
+least two, must be exceptional. An exponent one alone cannot
+distinguish two lists of equal length. In the exceptional case
+of largest exponent two, the product and length determine the
+two counts anyway, since $b^2-1>b-1$.
+
+For $b=2$ use
+\[
+                        2^6-1=(2^3-1)(2^2-1)^2.
+\]
+Replacing each six in either list by $3,2,2$ makes the
+multiplicities of all exponents at least two agree, by descending
+primitive divisors. Return to the original lists. Any ambiguity
+is an exchange of copies of
+\[
+                          (6,1,1)\quad\longleftrightarrow\quad(3,2,2).
+\]
+The extra ones are forced by the length. Hence at least one list
+contains two ones. If both contain a one, formula \eqref{e:one}
+and factorization recover the same list from $P_X$.
+If only one does, then $P_X(u)-(1+u)^r$ vanishes at
+$u=-1/2$ on that side. On the other side all $k_i\ge2$,
+and all $d_j\ge2$ by the graph calculation. At $-1/2$ the
+two products in
+\[
+              2(1+u)\prod_j(1+2^{d_j}u)-\prod_i(1+2^{k_i}u)
+\]
+are nonzero with opposite signs before subtraction.
+This distinguishes the two polynomials, proving
+Theorem~\ref{t:hear}.
+
+\paragraph{Scope.}
+The recovery uses the assumption that the radices are powers
+of one base. Among all exchange spaces this case is recognizable
+from the fundamental group. It contains a nonabelian free group,
+while in the presence of an independent pair the group is
+metabelian \cite[Theorem 1.1]{ex}. Recovering the list from
+the homotopy type for that other family is a separate question.
+
+\paragraph{Checks.}
+The program \texttt{check\_hear.py} computes the coefficients
+both from the distance graphs and from the original digit face
+matrices in small cases. It also checks higher Koszul differentials
+on wider strips and tests for coincident polynomials in a finite
+range. See \texttt{hear-checks.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{ex} Research program of J.~Gray, with OpenAI Codex,
+\emph{Who Taught the Digits to Count?}, 2026, the two groups.
+\bibitem{ph} Same program, \emph{How Much Phase Can a Braid Hide?},
+2026, the one-base calculation.
+\bibitem{zsig} K.~Zsigmondy, Zur Theorie der Potenzreste,
+\emph{Monatshefte für Mathematik und Physik} \textbf{3}
+(1892), 265--284.
+\end{thebibliography}
+\end{document}

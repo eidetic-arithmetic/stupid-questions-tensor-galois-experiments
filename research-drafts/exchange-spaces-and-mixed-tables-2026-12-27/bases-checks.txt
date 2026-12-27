@@ -1,0 +1,14 @@
+All sum, difference and separation tests for sizes 1 through 200
+Rank 16, D=(3, 5), 5 tables, every triple and every common coefficient
+Rank 32, D=(7, 9, 13), 6 tables, every triple and every common coefficient
+Equation xy=z, dimension 25 for H, cyclotomic rank 16384
+  8192 independent bit patterns, exactly four solutions over Z, F2, F3
+  at (2, 3, 6) coefficient (6878,1,6180) reads 6
+  2164 pairs including every changed-column overlap, 4 solutions
+Repeated terms and a cubic, 57 solutions in [-2,2]^4
+  12316 pairs including every changed-column overlap, 8 solutions
+Box on 6 vertices, 14 nonempty faces, 7 edges of degree 4
+Box on 6 vertices, 38 nonempty faces, 14 edges of degree 4
+Box on 6 vertices, 38 nonempty faces, 14 edges of degree 8
+Box on 3 vertices, 5 nonempty faces, 2 edges of degree 32
+All checks passed

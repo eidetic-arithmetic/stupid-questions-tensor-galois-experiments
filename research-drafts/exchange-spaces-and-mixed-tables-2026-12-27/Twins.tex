@@ -1,0 +1,756 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.9in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What If Both Parents Are the Same Table?},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mix}{\mathcal M}
+\newcommand{\boxx}{\mathcal B}
+\newcommand{\copyset}{\mathcal V}
+\newcommand{\pt}{\Spec\Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Aff}{\mathbb A}
+\newcommand{\inv}{\iota}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\elt}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}What If Both Parents Are the Same Table?\\[2pt]
+\large Universality under a fixed relabelling, even after forgetting the labels}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Write down a multiplication table. Swap the first two basis
+labels, the next two, and so on. Combine the original and the
+relabelling by choosing every scalar coefficient independently
+between its two values. Keep the associative answers and
+forget the names of all basis elements.
+The resulting space can be any finite polyhedron. One can
+even recover the faces from the possibility of moving among
+literal copies by a polynomial path.
+We use a single integral basis of a cyclotomic field.
+Before imposing intervals the scheme is two copies of
+a prescribed affine scheme glued along one section.
+The involution interchanges the copies. Its fixed scheme
+remembers exactly the first infinitesimal neighborhood of
+the section. The additional unlabelled answers can have
+Galois group $S_n$ for every $n\ge5$, even over the ambient
+cyclotomic field.
+\end{abstract}
+
+\section{One input, with the names removed at the end}
+
+Start with just one integral multiplication table $A$ of
+even rank. Use the fixed operation
+\[
+                         \inv=(1\ 2)(3\ 4)(5\ 6)\cdots
+\]
+on all three indices to get $\inv A$. The second parent is
+therefore already known.
+An entry is a single structure constant, with the order
+of the two inputs specified. In the experiment of
+\cite[\S9]{sq} and \cite{tb}, enforce associativity and
+\begin{enumerate}
+\item keep every entry on which $A$ and $\inv A$ agree,
+giving the scheme $\mix$ over $\Z$,
+\item for the box $\boxx\subset\mix(\R)$, keep all entries
+within their closed parental intervals,
+\item for literal copies $\copyset$, use just the parental
+endpoints at each entry.
+\end{enumerate}
+There are no further conditions.
+Two answers are called unlabelled equivalents if one becomes
+the other by \emph{any} simultaneous permutation of all
+basis indices. Their abstract algebras will always be isomorphic
+in our examples. Equivalence of their unordered bases is the
+additional question.
+
+\begin{thm}\label{t:main}
+Let $L$ be a finite complex with two nonadjacent vertices $p,q$.
+For some integral basis of the integers in a cyclotomic field
+the following hold.
+\begin{enumerate}
+\item The box, up to all relabellings, is homeomorphic to $|L|$.
+The literal copies up to all relabellings are exactly its
+vertices. The original table gives $q$.
+\item A set of these vertices lies in a face exactly when a
+single polynomial path in $\boxx$ can visit representatives
+of all of them.
+\item With the labels retained, the box is two copies of
+$|L|$ glued at $p$. Among \emph{all} permutations, only the
+identity and $\inv$ ever take a table in the box to a table
+in the box. The latter exchanges the two copies.
+\end{enumerate}
+The last assertion about permutations holds on $\mix(R)$
+for \emph{every} nonzero commutative ring $R$. Every table over every ring obtained in the first
+test gives the original algebra by a specified change of basis.
+The integer entries of $A$ have absolute value at most two.
+\end{thm}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.88cm,y=.8cm,>=Stealth,line width=1.1pt]
+\foreach \s/\col in {-1/ink,1/sea}{
+  \draw[\col] (0,0)--(\s*1.6,1)--(\s*3,0)--(\s*1.6,-1)--cycle;
+  \foreach \x/\y in {1.6/1,3/0,1.6/-1}
+    \fill[\col] (\s*\x,\y) circle(2.5pt);
+}
+\fill[rust] (0,0) circle(3.1pt);
+\node[below,rust] at (0,0) {$p$};
+\node[left,ink] at (-3,0) {$A$};
+\node[right,sea] at (3,0) {$\inv A$};
+\draw[->,ink,line width=.9pt] (-1.5,1.33) to[bend left=21] node[above] {$\inv$} (1.5,1.33);
+\draw[->,ink,line width=.8pt] (4.6,0)--(6.45,0) node[midway,above,font=\small] {forget};
+\draw[sea] (7.2,0)--(8.8,1)--(10.2,0)--(8.8,-1)--cycle;
+\foreach \x/\y in {8.8/1,10.2/0,8.8/-1} \fill[sea] (\x,\y) circle(2.5pt);
+\fill[rust] (7.2,0) circle(3.1pt);
+\node[left,rust] at (7.2,0) {$p$};
+\node[right,sea] at (10.2,0) {$q$};
+\end{tikzpicture}
+\caption{The square with no diagonal. Removing every name
+identifies the two loops and leaves the hole.}
+\end{figure}
+
+Here is the algebraic assertion. All coefficient rings are
+commutative with unit. For $S=\Spec D$ over $\Z$ with
+section $p$ let $I=\ker(D\xrightarrow{p}\Z)$ and write
+\[
+        S\vee_p S=\Spec(D\times_{\Z}D),\qquad
+            D\times_{\Z}D=\Z\oplus I_+\oplus I_-,
+                       \quad I_+ I_-=0 .
+\]
+Each summand $I_\pm$ has its original multiplication.
+
+\begin{thm}\label{t:scheme}
+For every affine scheme $S$ of finite type over $\Z$ with two
+disjoint sections $p,q$, one can choose $A$ as above so that
+\[
+       (\mix,\inv)\cong(S\vee_p S,\text{interchange}).
+\]
+The parents are the two copies of $q$. The affine quotient by
+$\inv$ is $S$ and the fixed scheme is $\Spec(D/I^2)$.
+These statements commute with arbitrary change of the base
+ring. The assertion about all permutations holds over every nonzero
+commutative ring for these tables as well.
+\end{thm}
+
+Over a field, the fixed scheme has just one rational point.
+Its infinitesimal points need not be trivial. For example,
+if $S$ is affine space of dimension $r$ with the origin as
+$p$, the fixed tables over $k[\elt]/(\elt^2)$ form $k^r$.
+The experiment can detect a tangent space even when its
+only symmetric answer over a field is known beforehand.
+
+\section{Two exponents, one of them reversed}
+
+We recall exactly what is used from \cite[\S2]{tb}.
+Present $S$ with coordinates $z_i$ taking values $0,1$
+respectively on $p,q$. There is a matrix of size $m$
+\begin{equation}\label{e:H}
+       H=1+T,\qquad
+         T=\begin{pmatrix}0&Y&0\\0&0&V\\0&0&0\end{pmatrix}
+\end{equation}
+with constant entries $0,\pm1$ and independent free entries
+in $Y,V$ so that $T^2=0$ presents $S$. Every free entry then
+equals one of the coordinates and each coordinate appears.
+Every column of $H$ has at most one free entry. Two columns
+with a free entry in the same row have no further common
+support. The proof in \cite[Lemmas 2.1 and 2.2]{tb} first
+expresses the equations as multiplications and balanced
+linear relations. Private positions in the product $YV$
+represent their terms, and auxiliary rows and columns equate
+different occurrences of the same variable. We require this
+control of columns to keep the common entries unchanged.
+
+For a marker used in characteristic two, append to $T$ the
+fixed direct summand
+$\left(\begin{smallmatrix}0&1&1\\0&0&0\\0&0&0\end{smallmatrix}\right)$.
+Continue to write $m$ for the new size. All column properties
+are preserved. The last two columns always have a nonzero
+off-diagonal term.
+
+Choose an odd prime $\ell>4m$, a power of two $N>4m+4$,
+and a power of three $P>4\ell$. Put $B=(P-1)/2$. Use the
+pairs
+\begin{equation}\label{e:address}
+            a_i=m+i,\qquad b_i=1+(i^2\bmod\ell),
+              \qquad D_s(i)=(a_i,s b_i),\qquad 1\le i\le m,
+\end{equation}
+where $s=\pm1$. Work modulo $(N,P)$. For each sign the
+second coordinates have absolute values in $[2,\ell]$.
+Both $N$ and $P$ can be taken of order $m$ by Bertrand's
+postulate.
+
+\begin{lem}\label{l:tags}
+The following uniqueness statements hold with signs fixed.
+\begin{enumerate}
+\item $D_s(i)+D_s(j)$ determines the unordered pair, including
+doubles. $D_s(i)+D_{-s}(j)$ determines the ordered pair.
+Neither sum is in either list.
+\item A translate of the list $D_s$ meets either specified
+list $D_r$ in at most one place, except for the zero
+translation with $s=r$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+All comparisons within one expression can be made before
+modular reduction by the chosen sizes. For sums, the first
+coordinate gives $i+j$. At like signs the second gives
+$i^2+j^2$ modulo $\ell$, hence the unordered roots. At
+opposite signs it gives $(i+j)(i-j)$ modulo $\ell$, which
+determines the difference. The first coordinates of all
+sums exceed $2m$.
+
+For a translation the first coordinate gives $i-j$. A
+nonzero difference and $i^2-j^2$ give $i+j$ modulo $\ell$.
+At opposite signs we know $i^2+j^2$ instead, hence
+$(i+j)^2$ modulo $\ell$. Since $2\le i+j\le 2m<\ell/2$,
+there is only one possible sum. At like signs a zero
+difference requires $i=j$ and the translation is zero.
+\end{proof}
+
+A second exponent is useful here. Reversing a single
+exponent can send many ordered pairs to difference zero.
+Their coefficients could cancel in both parents, imposing
+extra equations.
+
+\section{The basis}\label{s:basis}
+
+Take primitive roots $t,u$ of orders $2N,3P$ respectively
+and put $\omega=u^P$. Work in
+\[
+                  \OO=\Z[t,u]=\Z[\zeta_{6NP}] .
+\]
+The coprime orders and the power bases give a presentation by
+\[
+           t^N=-1,\qquad \omega^2+\omega+1=0,\qquad
+           u^P=\omega ,
+\]
+free of rank $2NP$. Indeed the displayed relations span by
+$2NP$ monomials and this is the degree of the field.
+This is its ring of integers by \cite[Chapter 2]{wash}.
+
+Take the following basis, with every occurrence of the two
+signs ordered as consecutive partners. For $0\le a<N$ take
+\begin{align}
+        &\omega^s t^a &&(b=0), \nonumber\\
+        &t^a u^{s b},\qquad \omega^s t^a u^{s b}
+                        &&(1\le b\le B).\label{e:list}
+\end{align}
+Indeed the exponents $-B,\ldots,B$ represent all residues
+modulo $P$ and the two coefficients for each residue are a
+basis of $\Z[\omega]$. The Galois automorphism $t\mapsto t$,
+$u\mapsto u^{-1}$ exchanges the partners. The unit has
+coordinates $-\omega-\omega^{-1}$ in the sense that the
+two indicated positions have coefficient $-1$.
+
+For each sign let
+\[
+               v_{s,i}=t^{a_i}u^{s b_i}.
+\]
+Keep all the $v_{s,i}$ and change only the partners of the
+second kind at the indicated positions. More precisely put
+\begin{equation}\label{e:x}
+       x_{s,j}=\sum_i (H_s)_{ij}\,\omega^s v_{s,i}
+               \quad\text{in place of }\omega^s v_{s,j}.
+\end{equation}
+Use a separate copy $H_s$ of \eqref{e:H} for each sign.
+Whenever $T_s^2=0$ its inverse change of basis is
+$K_s=1-T_s$. Use $(p,q)$ for the two matrices in the first
+table $A$ and $(q,p)$ in the second. Applying the Galois
+automorphism to the first basis gives the second one in
+the partner order. The two tables on the given positions
+are precisely $A,\inv A$.
+
+\begin{lem}\label{l:forced}
+Every associative table retaining the common entries is given
+by \eqref{e:x} for two points of $S$.
+\end{lem}
+\begin{proof}
+The entire layer $b=0$ retains its products, as they stay in
+that layer. Its unit $e=-\omega-\omega^{-1}$ acts as a unit
+there. The positions $u,u^{-1}$ commute with each other and
+with that layer, with their usual products. Indeed all these
+outputs are at $b=0,1$, away from the changed positions.
+
+The generated subalgebra, on which $e$ acts as unit, contains
+all pure positions $t^a u^{s b}$ with $b>0$. First use layer zero and $u^s$ to
+obtain every $t^a u^s$. Then multiply these successively
+by $u^s$ through exponent $B$. Each of the latter products
+is a single unchanged pure position, hence fixed. Also
+$u^{B}u=\omega u^{-B}$ holds since the positions at $B$
+are unchanged. This gives $u^P=\omega$.
+
+Multiplying the pure positions by the corresponding
+$\omega^s$ gives the rest of the basis away from the
+selected pairs. At a selected pair read off
+\begin{equation}\label{e:HK}
+ v_{s,i}\,\omega^s=\sum_j (K'_s)_{ji}x_{s,j},\qquad
+ x_{s,j}\,\omega^{-s}=\sum_i (H'_s)_{ij}v_{s,i}.
+\end{equation}
+All undisplayed coefficients vanish in both parents.
+The matrices $K'_s,H'_s$ have the fixed entries of $1-T_s$
+and $1+T_s$ respectively. In particular $K'_s$ is upper
+unitriangular. The first product therefore puts the remaining
+basis positions in the generated algebra. We now know that
+the entire table is unital and commutative, and generated
+by the indicated roots.
+
+Associativity on the two products in \eqref{e:HK} gives
+$H'_s K'_s=1$. For $H'_s=1+T'_s$, the top right block of its
+inverse is the corresponding block of $(T'_s)^2$, forced
+zero in $K'_s$. Thus $(T'_s)^2=0$ for both signs. Finally
+the map from the displayed presentation of $\OO\otimes R$
+sends a basis to a basis by \eqref{e:HK}, so it is an
+isomorphism. This proves the lemma over any $R$.
+\end{proof}
+
+\section{The two copies touch only at the origin}
+
+\begin{lem}\label{l:cross}
+In the coordinates of Lemma~\ref{l:forced}, the complete list
+of additional equations from the common entries is
+\begin{equation}\label{e:cross}
+                  z_i^+ z_j^-=0\qquad\text{for every }i,j .
+\end{equation}
+Every remaining varying coefficient has the form $c+\epsilon f$
+where $f$ is a coordinate or a product of two coordinates
+on one side, $\epsilon=\pm1$ or $\pm2$, and $c$ is integral.
+\end{lem}
+\begin{proof}
+Multiplying two original monomials gives, up to sign, a
+power of $\omega$ at one pair of exponents modulo $(N,P)$.
+Resolving that power in the two local coefficients of
+\eqref{e:list} gives only $0,\pm1$, always at least one
+unit.
+
+In $x_{+,j}x_{-,k}$ the ordered contributions from
+$(i,h)$ have distinct exponent pairs and none hits a
+changed position, by Lemma~\ref{l:tags}. At least one
+coefficient reads, up to sign,
+\[
+                         (H_+)_{ij}(H_-)_{hk}.
+\]
+Each coordinate occurs as an entry, so every product in
+\eqref{e:cross} is read. It vanishes in both parents.
+Conversely these equations take care of all products of
+free entries from opposite sides.
+
+Consider now all other products.
+\begin{itemize}
+\item Two unchanged positions give constant coefficients
+or entries of one $K_s$ up to sign. In a pair with one changed
+position only one of the two local basis vectors has been
+changed, so the unchanged term has its own output position.
+\item An unchanged position times $x_{s,j}$ translates the
+list $D_s$. Outside a changed output, each contribution is
+a single entry of $H_s$ up to sign. For outputs changed in
+a specified sign $r$, at most one translated position can
+contribute, giving products of entries of $H_s,K_r$.
+In the exceptional case of zero translation back to the same
+list, the multiplier is $\omega^{\pm1}$. Resolving its product
+with $\omega^s$ gives the same coefficients at every selected
+pair on that side. The changed terms then use $K_s H_s=1$.
+\item In $x_{s,j}x_{s,k}$ the sums avoid both lists.
+The coefficient of a double is a signed product of two entries.
+An unordered pair with different indices $i,h$ gives, up to
+a constant factor $0,\pm1$,
+\[
+          (H_s)_{ij}(H_s)_{hk}+(H_s)_{hj}(H_s)_{ik}.
+\]
+If $j=k$ this is twice one product. Otherwise at most
+one summand can vary. Indeed with a free entry in each
+column, different free rows put both in the same summand,
+and a common free row excludes any second common support.
+\end{itemize}
+It follows that every coefficient in both parents has absolute
+value at most two. After \eqref{e:cross}, any coefficient with
+a varying term in the description has different endpoint
+values, since its one-sided monomial takes $0$ and $1$.
+Thus no further common coefficient imposes a condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:scheme}, apart from the
+permutation assertion]
+The coordinates $z_i$ generate the ideal $I$ as they all
+vanish at $p$ and generate $D$ as an algebra. Hence the
+equations of Lemma~\ref{l:cross} give exactly the fiber product
+ring of Section~1. Indeed in $D\otimes D$ the summand
+$I\otimes I$ is killed, leaving $\Z\oplus I_+\oplus I_-$.
+The isomorphism and inverse are polynomial by
+\eqref{e:x}, \eqref{e:HK} and Lemma~\ref{l:cross}. The
+action swaps the summands. Its invariant ring is the
+diagonal copy of $D$. Its fixed scheme is obtained by
+identifying each element of $I_+$ with its twin in $I_-$,
+which kills exactly $I^2$ in the resulting copy of $D$.
+The same decompositions, computations of invariants and
+quotients work after every base change. No division by two
+is involved.
+\end{proof}
+
+Over a domain one of the two coordinate lists must vanish
+entirely. Over a general ring the mixed equations are essential.
+For example one can put first-order variations on \emph{both}
+sides over dual numbers. Merely taking the union of the two
+sets of points on each test ring would lose these answers.
+
+\section{Forgetting every name}\label{s:forget}
+
+Why should the two obvious permutations be the only ones?
+Over $\C$ the field algebra becomes a product of $2NP$ copies
+of $\C$, with all permutations of the primitive idempotents
+as automorphisms. We need to distinguish those permutations
+that can possibly carry one of our bases to another.
+
+\begin{lem}\label{l:root}
+Every permutation of basis labels taking one table of
+$\mix(R)$ to another over a nonzero ring induces on the algebra in the
+coordinates $t,u$ one of the two maps
+\[
+                    (t,u)\mapsto(t,u),\quad(t,u^{-1}).
+\]
+The induced relabellings are exactly $1,\inv$ respectively.
+\end{lem}
+\begin{proof}
+It suffices to rule out other permutations over fields,
+by reduction at a maximal ideal. Over any ring the two
+remaining permutations act on the parameters as claimed
+by the construction and the readout \eqref{e:HK}.
+
+Work over a field $k$. We recognize a monomial by a
+multiplication count. Multiplying $tu$ by any pure position
+$t^a u^b$ with $1\le b<B$ gives a vector of support one,
+even at a wrap in $t$. These give $N(B-1)$ successes.
+In contrast, suppose a changed column has two or more
+nonzero terms. Multiplication by any unchanged monomial
+translates their distinct exponent pairs. Its product cannot
+have support one unless a pair hits one of the selected
+positions. There are at most $m$ starting terms, $2m$
+possible targets, and at most two monomial basis positions
+at any translating pair. Even including the $2m$ selected
+inputs, the number of successes is bounded by
+\[
+                     4m^2+2m<N(B-1).
+\]
+Thus the image of $tu$ under a basis permutation is always
+an original monomial.
+
+Write $n=2N$ in characteristic different from two and $n=N$
+in characteristic two. The orders of $t,u$ are $n,3P$.
+Indeed $t^N=-1$ and $u^P=\omega\ne1$, with smaller
+powers excluded by the free basis above. This remains true
+in characteristic three, where $\omega-1$ is nonzero
+and nilpotent. Since the orders are coprime, $tu$ generates
+the entire algebra, and its image is a primitive power of
+$tu$. Therefore the map acts as $t\mapsto t^r,u\mapsto u^l$
+for units $r,l$ modulo $n,3P$ respectively.
+
+Every monomial $t^a u^b$ is a power of $tu$ by the Chinese
+remainder theorem for $n,3P$. Since the image of $tu$ is a
+generator of this very cyclic group, the group is carried
+onto itself, in both directions.
+A column with at least two terms is never a monomial since
+each term uses a different exponent pair. At every pair
+the coefficient of an original monomial is a power of
+$\omega$ up to sign. In particular the projection of the
+monomial basis positions onto $t$-exponents is exactly
+$[0,N-1]$ modulo $n$. If $n=2N$, multiplication by $r$
+preserves this half interval. Its value at $1$ lies in
+$[1,N-1]$. If it exceeded one, the first positive $a$ with
+$ar\ge N$ would satisfy $a<N$ and $ar<2N$, a contradiction.
+Thus $r=1$ in this case.
+
+At $t$-exponent zero nothing has been changed. The
+$u$-exponents there are
+\[
+                 \pm\big([1,B]\cup[P,P+B]\big)
+                             \pmod {3P}.
+\]
+Their complement with zero removed is the pair of intervals
+$E=\pm[B+1,2B]$ in the cycle of length $6B+3$.
+Among nonzero translations $h$, the overlap $|E\cap(E+h)|$
+is largest precisely at $h=\pm(3B+1)$. Indeed the intervals
+have length $B$, with starting points separated by $3B+1$
+and $3B+2$. For a representative $1\le h\le3B+1$, overlap
+with the original intervals contributes $2(B-h)_+$, and
+the two cross overlaps contribute
+\[
+                 (B-|3B+1-h|)_+ + (B-|3B+2-h|)_+ .
+\]
+Here $x_+=\max(x,0)$. Only the latter range can reach
+$2B-1$, and does so just at $3B+1$. Since $3B+1$ is a unit
+modulo $6B+3$, preserving $E$ forces $l=\pm1$.
+
+It remains to determine $r$ in characteristic two. The $b_i$
+are distinct because $i+j<\ell$ for the indices here.
+Among $i=m-1,m$ choose the one with $a_i$ odd. At
+$u$-exponent $P+b_i$ all $t$-exponents modulo $N$ occur as
+basis monomials except $a_i$, missing because of the marker.
+The same statement holds at $-(P+b_i)$. Since $l=\pm1$,
+we have $r a_i=a_i$ modulo $N$ and hence $r=1$.
+
+Finally these two automorphisms either preserve both lists of
+basis monomials or exchange corresponding ones. In a changed
+list each vector has last nonzero coefficient one at its
+own index, by triangularity, so its index is determined even
+if the rest of its column vanishes. The unchanged positions
+are disjoint from the spans of the changed lists in the
+original basis. Thus even on special parameter values the
+only possible permutations are the asserted ones.
+\end{proof}
+
+\paragraph{A shorter test over the complex numbers.}
+Use the mean square norm on the product over all complex field
+embeddings. Every finite order element of the unit group has
+norm one. Every original monomial has that norm. The
+monomials in any one list $\omega^s v_{s,i}$ are orthonormal,
+since the exponents $a_i$ of $t$ are distinct modulo $N$ and
+the primitive $2N$-th roots are precisely the roots of
+$X^N+1$. The average over these roots kills every nonzero
+difference here. The embeddings in $t$ and $u$ vary
+independently. Therefore the squared norm of $x_{s,j}$ is
+\[
+                       1+\sum_{i\ne j}|(H_s)_{ij}|^2 .
+\]
+All finite order basis vectors are original monomials.
+
+
+\begin{cor}\label{c:full}
+In the affine space of all tables let $\Y$ be the
+scheme-theoretic union of all translates of $\mix$ by
+the symmetric group $G$ of the basis labels. Its affine
+quotient by $G$ is $S$ and this commutes with base change.
+\end{cor}
+\begin{proof}
+Two translates indexed by distinct cosets of
+$\langle\inv\rangle$ cannot meet even at a field-valued
+point by Lemma~\ref{l:root}. Thus their ideals are comaximal.
+The union is a disjoint union of copies of $\mix$. Restricting
+an invariant function to one copy identifies the invariant
+ring with that for $\langle\inv\rangle$ there. A function
+invariant on that copy extends uniquely by translation.
+Apply Theorem~\ref{t:scheme}, whose permutation assertion
+is now also proved.
+\end{proof}
+
+A categorical quotient need not compute orbits of points
+over every test ring. In this case the description of the
+actual equivalence relation on $\mix(R)$ is separate and
+valid for all nonzero $R$.
+
+\section{The shape that survives}\label{s:top}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the presentation of \cite[\S4]{tb} for the complex
+$L$. We recall the interval and polynomial properties so
+that the two uses of labels are explicit.
+
+Use coordinates $x_i$ summing to one and set every product
+on a minimal nonface to zero. Initial coordinates of the
+presentation with endpoints $\zero,\one$ are
+\[
+   v=x_q,\qquad h=1-x_p,\qquad
+   z_i=v+x_i,\qquad k_i=h-x_i\qquad(i\ne p,q).
+\]
+In the unit cube they force $x_i\ge0$. Indeed if $v=0$
+then $x_i=z_i$ for $i\ne p,q$. If $v>0$ then $x_p=0$
+by the nonedge and $x_i=1-k_i$. Conversely every point of
+the complex gives coordinates in that cube.
+The additional coordinates are partial products of distinct
+$x_i$ with $i\ne p,q$ plus $v$, copies and products of
+coordinates, as in \cite[\S4]{tb}. They stay in the cube.
+All are polynomial in $x$, and $x$ is recovered affinely.
+Binary solutions give exactly the vertices.
+
+Every coordinate is read at a position of \eqref{e:HK}
+with coefficient one. By Lemma~\ref{l:cross} the interval
+and literal tests on both lists are therefore exactly
+the tests on the individual variables. The mixed equations
+allow just one nonzero list over $\R$. This gives the two
+copies joined at their common all-zero point $p$. The inverse
+is continuous on both closed copies. By Lemma~\ref{l:root}
+the only further identification is the interchange and
+the quotient is $|L|$. The quotient topology agrees with
+the one induced from the ambient space of all real tables
+modulo all relabellings, by compactness.
+
+A polynomial path stays on one side, since the products
+in \eqref{e:cross} vanish identically in $\R[s]$. Likewise
+its barycentric coordinates have collective support in a
+single face by the nonface equations. Conversely one can
+visit any finite list of vertices in a simplex by a polynomial
+path. Given earlier marked times, multiply their squared
+linear factors and divide by the maximum on $[0,1]$. The
+result $f$ lies between zero and one, vanishes at those
+times and reaches one. Replace the old path $P$ by
+$(1-f)P+f e_i$ for the next vertex. Lifting through the
+table polynomials on one side gives the required motion.
+\end{proof}
+
+\begin{cor}\label{c:motion}
+For a connected $L$ the minimum number of polynomial
+pieces to go from $A$ to $\inv A$ is twice the distance
+from $q$ to $p$ in its graph. One can impose in addition
+that the minimum degree between adjacent literal copies
+on a side is $2^d$ for any specified $d\ge2$.
+\end{cor}
+\begin{proof}
+A change of sides passes through $p$. A polynomial piece
+lies in one face. Pick a support vertex at every junction
+to obtain the lower bound by graph distance. The edge
+paths attain it. For the degree assertion use the
+$d-1$ successive squarings of the initial coordinates in
+\cite[\S4]{tb}. Along an affine edge the partial products
+there and their expanded quadratic terms have degree at
+most two. Thus the maximum variable degree is $2^{d-1}$
+on such an edge, and at least that on any nonconstant
+polynomial path. The table doubles the maximum degree.
+Indeed each free entry of $H_s$ has its square read at
+the corresponding doubled exponent pair in the square of
+its column, with at least one unit coefficient. No other
+term reaches that pair.
+\end{proof}
+
+Thus even the motion from a table to its own renaming
+can require arbitrarily many separate polynomial pieces.
+In the unlabelled space one can also realize a fixed
+undecidable loop contraction problem by choosing $L$ as in
+\cite[Corollary 4.2]{tb}. Each edge is given by an integer
+polynomial arc of degree at most four when $d=2$.
+One may ask for any continuous contraction in the quotient.
+
+\section{Nonabelian answers from an abelian field}\label{s:primes}
+
+\begin{thm}\label{t:galois}
+For every $n\ge5$ one can choose one table $A$ for which
+the unlabelled associative answers over $\overline{\Q}$
+are the original class, the fixed class, and $n$ more.
+The Galois group on those $n$ is the full symmetric group
+$S_n$, even over
+\[
+                \bigcup_{a,b\ge0}\Q(\zeta_{2^a3^b}).
+\]
+In particular this holds after adjoining the entire
+cyclotomic field used to build $A$.
+\end{thm}
+\begin{proof}
+Use a monic integral polynomial $f$ of degree $n$ with
+the following squarefree factor degrees, obtained by choosing
+distinct irreducibles over the three finite fields and using
+the Chinese remainder theorem coefficient by coefficient:
+\[
+\begin{array}{c|l}
+  2& n\\
+  3& 1,\ n-1\\
+  5& 2,\ n-2\text{ if $n$ is odd}\quad
+             \text{or}\quad 2,\ 1,\ n-3\text{ if $n$ is even}.
+\end{array}
+\]
+At each of these primes all the roots lift in an unramified
+extension by Hensel's lemma. Frobenius permutes the lifts as
+it permutes their distinct reductions, giving the indicated
+cycle type in the splitting group. The first row gives
+transitivity. The stabilizer of the point fixed by the
+second cycle is transitive on the rest, giving double
+transitivity. An odd power of the last permutation gives
+a transposition. Its conjugates give all transpositions.
+
+Take $S$ to be the disjoint union of
+$\Spec\Z[x]/(f)$ and two sections $p,q$. By
+Theorem~\ref{t:scheme} and Lemma~\ref{l:root}, the geometric
+orbits on tables are naturally the geometric points of $S$.
+These identifications are defined over $\Z$, so Galois acts
+on the $n$ extra classes exactly as on the roots.
+
+The splitting field is unramified at two and three. A common
+subfield with any finite level of the displayed tower is
+abelian over $\Q$ and unramified outside two and three by
+cyclotomic ramification. Any nontrivial abelian quotient of
+$S_n$ has order two, and every quadratic number field ramifies
+at some finite prime. Thus the intersection is $\Q$ at every
+level. This proves the assertion over the union.
+\end{proof}
+
+For instance $x^5-x-1$ gives a concrete quintic. Modulo
+three it is irreducible and modulo two it is
+$(x^2+x+1)(x^3+x^2+1)$. A five-cycle and a transposition
+suffice here, since the successive translates of an edge
+by a five-cycle form a connected graph.
+The discriminant is $2869$.
+
+\begin{cor}\label{c:zeta}
+For every affine scheme $X$ of finite type over $\Z$ there
+is a table $A$ as above such that, over every finite field
+$\F_Q$, the labelled and unlabelled numbers of associative
+completions are respectively
+\[
+                  2|X(\F_Q)|+3,\qquad |X(\F_Q)|+2 .
+\]
+In particular if $U_j$ is the unlabelled count over
+$\F_{p^j}$, its local zeta function is
+\[
+            \exp\!\left(\sum_{j\ge1} U_j\,\frac{T^j}{j}\right)
+                     =\frac{Z(X_{\F_p},T)}{(1-T)^2}.
+\]
+\end{cor}
+\begin{proof}
+Use $S=X\amalg\pt\amalg\pt$. Over a field the two copies
+meet in one point, and only the exchange identifies distinct
+answers. Even if one first reduces the parents and then
+freezes every agreement, the same counts hold. A new agreement
+requires $\epsilon=\pm2$ in Lemma~\ref{l:cross} and
+characteristic two, where the coefficient is already constant.
+The zeta identity follows by exponentiating.
+\end{proof}
+
+Thus the assignment starts with one basis equipped with a pairing
+and counts unordered bases at the end. The intervening choice
+of correspondence, fixed here once and for all by consecutive
+pairs, is part of the experiment. Arbitrary changes of basis
+as the final equivalence relation would leave just one answer.
+
+\paragraph{Finite checks.}
+The companion \texttt{check\_twins.py} verifies the two-exponent
+tests through $m=120$ and computes products in two examples
+using \texttt{mixed\_bases.py}. At rank $31\,104$ in both
+characteristics two and three, $tu$ had $30\,894$ products
+of support one and the last changed positive column had none.
+The two coordinate lists $(2),(2)$ modulo four give a fixed
+variation distinct from the origin. The script also checks
+the two factorizations used in the quintic example.
+
+\begin{thebibliography}{9}
+\bibitem{sq} Research program of J. Gray, with OpenAI Codex,
+\emph{Stupid Questions}, December 2026,
+\href{https://github.com/Jason1649/Math/blob/85cb8bff6ba3fa9eda3831c87a46317716d721d7/research/tensor-galois/stupid-questions/Stupid-Questions.tex#L591}{\S9}.
+\bibitem{tb} Research program of J. Gray, with OpenAI Codex,
+\emph{Two Bases of the Same Number Field}, December 2026,
+\href{https://github.com/Jason1649/Math/blob/c40ff0b3f6699c97c5966334863693922be7c1c7/research/tensor-galois/stupid-questions/Two-Bases.tex#L210}{the matrix construction}
+and \href{https://github.com/Jason1649/Math/blob/c40ff0b3f6699c97c5966334863693922be7c1c7/research/tensor-galois/stupid-questions/Two-Bases.tex#L450}{the interval test}.
+\bibitem{wash} L. C. Washington, \emph{Introduction to Cyclotomic
+Fields}, 2nd ed., Springer, 1997, Chapter 2.
+\end{thebibliography}
+\end{document}

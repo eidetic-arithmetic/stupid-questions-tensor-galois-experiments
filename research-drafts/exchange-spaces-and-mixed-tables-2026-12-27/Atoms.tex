@@ -1,0 +1,918 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.88in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Every Matrix Forgets a Word},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\G}{\Gamma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Every Matrix Forgets a Word\\[2pt]
+\large Irreducible representations of twisted digit exchange}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two opposite irrational phases on the six exchanges between
+a binary and a ternary digit make every finite matrix
+representation annihilate some word. Nevertheless a single
+finite irreducible representation can be injective through any
+prescribed length $L$, including on all linear combinations.
+The least dimensions have orders $3^L$ for simple and for
+semisimple representations, and $3^{L/2}$ without those
+restrictions. We prove a classification by rational points
+and a twisted torus whenever the active bases include a
+multiplicatively independent pair. For the smaller models
+we cut each species separately. For arbitrary radices and
+phases, sharing the cuts achieves the square root of the
+dimension of the word space within a fixed factor.
+\end{abstract}
+
+\section{Two opposite prices}
+
+Use two letters $x_0,x_1$ of one species and three
+$y_0,y_1,y_2$ of another. Fix an irrational $\lambda$ and
+set $z=\exp(2\pi\mathrm i\lambda)$. Impose just six relations.
+\begin{equation}\label{e:six}
+\begin{array}{lll}
+ x_0y_0=z\,y_0 x_0,&x_1y_0=y_1x_0,&x_0y_1=y_2x_0,\\
+ x_1y_1=y_0x_1,&x_0y_2=y_1x_1,&x_1y_2=z^{-1}y_2x_1 .
+\end{array}
+\end{equation}
+Write $\A$ for the resulting associative complex algebra with
+identity. Throughout we use unital representations by ordinary
+complex matrices and right actions on rows. Simplicity means
+there is no common invariant subspace other than zero and the
+whole space. Semisimple representations are direct sums of
+simple ones.
+
+Say a representation sees length $L$ if it is injective on
+the vector space $\A_{\le L}$ spanned by all words of length
+at most $L$. The relations already hold in that vector space.
+
+\begin{thm}\label{t:six}
+Every finite-dimensional representation of \eqref{e:six}
+kills a word. For each $L\ge1$, even a \emph{single simple}
+finite-dimensional representation can see length $L$.
+Writing $d_L,s_L,h_L$ for the least dimensions with no
+restriction, with semisimplicity and with simplicity,
+respectively, one has
+\[
+           d_L=\Theta(3^{L/2}),\qquad
+           2\cdot3^{L-1}\le s_L\le h_L\le 8\cdot3^L,
+                      \qquad h_L\ge3^L .
+\]
+The upper bound for $d_L$ uses matrices annihilating
+\emph{all} words longer than $L$. The upper bound for
+$h_L$ uses partial permutation matrices with entries of
+modulus one on their supports. Distinct basis words through
+length $L$ have disjoint matrix supports in this model.
+\end{thm}
+
+In particular the algebra embeds into a product of finite
+matrix algebras by simple representations, and the same is
+true after discarding any finite initial part of our sequence.
+Still, for every finite collection of finite representations
+a single word is zero in all of them. Just concatenate a
+word killed by each.
+
+\section{What can a simple representation do?}\label{s:class}
+
+Use $r$ species with radices $b_i\ge2$ and letters
+$(i,a)$ for $0\le a<b_i$. For $i<j$ put
+\begin{equation}\label{e:braid}
+      (i,a)(j,c)=e(\theta_{ij}(n))(j,d)(i,f),\qquad
+       n=a+b_i c=d+b_j f,
+\end{equation}
+where $e(t)=\exp(2\pi\mathrm i t)$, $\T=\R/\Z$ and the
+$\theta_{ij}$ are $\T$-valued. Require equal total phases
+in both three-swap reversals of triples of distinct species.
+This is the scalar Yang--Baxter condition. Use $\A$ also
+for this general algebra.
+
+For $t\in\N^r$ (including zero) put $B_t=\prod_i b_i^{t_i}$.
+The piece $\A_t$ of multiplicities $t$ has a basis indexed
+by $0\le n<B_t$. Use any fixed species order, with low
+digits first. Indeed sorting adjacent inversions terminates,
+and the only overlaps are disjoint swaps and the three-swap
+condition. Thus sorting gives a unique scalar times a sorted
+word, a linear normal form unchanged by the relations.
+For two words their readings and place products satisfy
+\[
+          n_{uv}=n_u+B_u n_v,\qquad B_{uv}=B_u B_v,
+\]
+where subscripts on $B$ may denote a word or its
+multiplicities. In particular \emph{every} multiplication
+\begin{equation}\label{e:product}
+                  \A_s\otimes\A_t\longrightarrow\A_{s+t}
+\end{equation}
+is a vector space isomorphism. Division with remainder by
+$B_s$ recovers the two readings.
+
+A species is active if some letter acts nontrivially.
+Inactive species can simply be discarded, with all their
+matrices restored as zero afterwards. In the classification
+that follows we assume all remaining species active and at
+least two of their bases multiplicatively independent. Put
+$N=\prod_i b_i$. The classification allows arbitrary singular
+letters.
+
+On
+\[
+       \mathcal P=\{x\in\Q\cap[0,1]:
+                 \gcd(\operatorname{den}(x),N)=1\}
+\]
+let $\mu_i$ be multiplication by $b_i$ modulo one in the
+interior, fixing both endpoints separately. These are
+commuting permutations with finite joint orbits. Write
+$\sigma_i=\mu_i^{-1}$. On each orbit $\OO$ and for each
+species there is one prescribed letter out of each point,
+\begin{equation}\label{e:digit}
+       a_i(x)=b_i\sigma_i(x)-x,\qquad
+                     x\xrightarrow{(i,a_i(x))}\sigma_i(x).
+\end{equation}
+Indeed $a_i(x)$ is an integer from $0$ to $b_i-1$. Read
+the exchange phase out of $x$ on that square,
+\begin{equation}\label{e:on-orbit}
+    \theta_{ij}^{\OO}(x)=
+       \theta_{ij}\big(a_i(x)+b_i a_j(\sigma_i x)\big).
+\end{equation}
+Call $\OO$ compatible if
+\begin{equation}\label{e:criterion}
+            \sum_{x\in\OO}\theta_{ij}^{\OO}(x)\in\Q/\Z
+                              \qquad(i<j).
+\end{equation}
+
+\begin{thm}\label{t:class}
+Every finite-dimensional simple representation on these
+active species has one of the following forms.
+\begin{enumerate}
+\item It kills no word. These are precisely the tensor
+products of the finite-window matrices and simple invertible
+matrices in \cite[Proposition 8.1]{st}, under the phase
+criterion there.
+\item It kills a word. There is a unique compatible orbit
+$\OO$ and there are equal-dimensional spaces $V_x$ with
+\[
+     V=\bigoplus_{x\in\OO} V_x,\qquad
+     A_{i,a}: V_x\ \begin{cases}
+        \xrightarrow{\ \sim\ } V_{\sigma_i x}&a=a_i(x),\\
+        \longrightarrow 0&a\ne a_i(x).
+     \end{cases}
+\]
+Each compatible orbit occurs. The simple degree on it is
+\begin{equation}\label{e:degree}
+             |\OO|\,\sqrt{[J:\rad\omega]} .
+\end{equation}
+Here $J$ is the lattice of returns and $\omega$ the
+alternating form given by the square phases on its torus,
+as defined in Section~\ref{s:torus}. After fixed choices
+the isomorphism classes on this orbit are parametrized by
+$\Hom(\rad\omega,\C^\times)$.
+\end{enumerate}
+\end{thm}
+
+The second case is forced by the zero word itself. We make
+no initial assumption of a basis permuted by the letters.
+For a general list the theorem classifies the simple modules
+whose active set contains an independent pair. Even one
+active species alone can give arbitrary simple tuples for
+a free associative algebra.
+
+\section{A vanished word leaves only rational endpoints}
+
+Write $A_w$ for the action of a word. For any active species
+$i$,
+\begin{equation}\label{e:essential}
+       \sum_a \im A_{i,a}=V,\qquad
+                    \bigcap_a\ker A_{i,a}=0 .
+\end{equation}
+Both indicated spaces are invariant by the exchanges.
+For the first, a final letter of a different species can
+be moved before the $i$-letter. For the second, bring an
+$i$-letter back to the front. For the same species the
+image after a final $A_{i,b}$ always lies in the sum,
+while a vector in the common kernel satisfies $v A_{i,b}=0$
+for every $b$. Use simplicity and activity. Thus any surviving
+word, meaning $A_w\ne0$, can be extended on either side
+by some letter of \emph{each} species and still survive.
+
+Put
+\[
+               I_w=[n_w/B_w,(n_w+1)/B_w].
+\]
+Prepending low letters subdivides this interval. Appending
+a letter $(i,a)$ sends it by $x\mapsto(x+a)/b_i$.
+Remove from the circle the interiors of all intervals of
+vanished words. The complement $C$ contains zero, and is
+closed and forward invariant under each multiplication by
+$b_i$. Indeed every inverse branch takes a removed open
+interval into another such interval. If one word vanishes,
+$C$ is proper. By Furstenberg's topological theorem for
+two multiplicatively independent integer maps
+\cite{fur,bg}, $C$ is finite. Its points are rational by
+periodicity or eventual periodicity. From here on, include
+both representatives $0,1$ of zero in $C$.
+
+\begin{lem}\label{l:point}
+For every surviving word $w$ the closed interval $I_w$
+meets $C\cap\mathcal P$.
+\end{lem}
+\begin{proof}
+First $I_w$ meets $C$. Extend $w$ indefinitely on the left
+through surviving words, cycling through all the species.
+The nested intervals shrink to a point. If that point were
+in the interior of a vanished word interval, eventually
+a whole extended interval would be inside it and every
+species count would be large enough to put that vanished
+word last. Indeed after sorting into the specified suffix
+order, the subinterval determines the suffix reading by
+division. This contradicts survival.
+
+Now extend $w$ on the right through a surviving word $wv$
+with $B_v$ divisible by the entire part of every denominator
+in $C$ supported on primes of $N$. This is possible by
+\eqref{e:essential} and finiteness. Take $y\in I_{wv}\cap C$
+by the first part. Then
+\[
+                 x=B_v y-n_v\in I_w\cap C
+\]
+by forward invariance, allowing the two endpoints. Its
+denominator is prime to $N$.
+\end{proof}
+
+The maps $\mu_i$ permute the finite set $C\cap\mathcal P$
+by injectivity and forward invariance. Choose $l$ with
+$2^{-l}$ smaller than its minimum spacing. Every surviving
+word of length at least $l$ now has a unique point of that
+set in its interval. Call it its endpoint. For such a word
+ending at $x$, a surviving appendage of species $i$ must
+use $a_i(x)$ and end at $\sigma_i x$. Indeed if the new
+point is $y$ then $b_i y-a=x$. At $y=0,1$ this forces
+$x=y$. In the interior the denominator condition precludes
+an ambiguous integer. Such an appendage always exists.
+
+Take all points that occur this way as endpoints of long
+words and define
+\[
+      V_x=\sum_{\substack{|w|\ge l,\ A_w\ne0\\
+                             I_w\ni x}}\im A_w .
+\]
+This set of points is a union of orbits. A wrong digit of
+species $i$ kills $V_x$. The one correct digit therefore
+acts injectively on $V_x$ by \eqref{e:essential} and maps
+into $V_{\sigma_i x}$. Around a finite cycle the dimensions
+agree, so all these injections are isomorphisms.
+
+The sum of the $V_x$ is nonzero and invariant, hence is all
+of $V$. To see directness, start at one point and follow
+any fixed list of $l$ species using the prescribed letters.
+The resulting word is allowed from no other point. Indeed
+the destination must be in its interval, which contains at
+most one point, and each of the steps on points is a
+permutation. The word therefore isolates the chosen
+summand and is injective there. This proves directness.
+Simplicity now leaves one orbit. The long word images
+also show that an intertwiner must preserve the individual
+points, since continuing with the prescribed letters recovers
+each summand. This gives the asserted intrinsic orbit
+and spaces.
+
+\section{The torus of returns}\label{s:torus}
+
+On a finite orbit $\OO$ of \eqref{e:digit}, the destination
+of a species word of multiplicities $t$ from $x$ is
+$\sigma^t x$ and its only allowed reading is
+\begin{equation}\label{e:only}
+                       B_t\sigma^t x-x .
+\end{equation}
+In particular a legal path on one side of an exchange is
+legal on the other. The allowed edges and their commuting
+squares and higher cubes give the unit grid on
+$\R^r/J$, where
+\[
+                   J=\{h\in\Z^r:\sigma^h x=x\}
+\]
+is independent of the basepoint. Orient a square by first
+moving in direction $i$, then $j$ for $i<j$.
+The charges \eqref{e:on-orbit} form a cubical two-cocycle,
+since the three-swap relation holds on each allowed cube.
+Its evaluation on two-cycles gives
+\begin{equation}\label{e:form}
+          \omega\in H^2(\R^r/J;\T)
+                          =\Hom(\textstyle\bigwedge^2 J,\T).
+\end{equation}
+Here the homology identification is that of a torus.
+The radical in \eqref{e:degree} is
+$\{h\in J:\omega(h,k)=0\ \text{for every }k\in J\}$.
+
+\begin{lem}\label{l:transfer}
+The compatibility test \eqref{e:criterion} says exactly
+that $\omega$ has finite order. If so, after rescaling
+each allowed edge by a fixed unit scalar, the phases
+can be taken constant on the orbit, with rational values.
+\end{lem}
+\begin{proof}
+The sum of the squares of type $i,j$ over all points is
+the transfer of the coordinate two-torus under the cover
+$\R^r/J\to\R^r/\Z^r$. Its pushforward is $|\OO|$ times
+that coordinate class. These cycles span rational second
+homology, since $\bigwedge^2 J\to\bigwedge^2\Z^r$ has
+finite-index image. Rationality on them is equivalent to
+rationality on all integral cycles.
+
+When $\omega$ is rational, extend it to a rational-valued
+alternating form $c$ on $\Z^r$, with values taken modulo
+one. This just requires division in $\Q/\Z$ in Smith
+coordinates for the finite-index inclusion of exterior
+squares. The constant cocycle $c_{ij}$ pulls back to the
+given class. The remaining difference is a coboundary,
+which is precisely rescaling the edges. This argument
+avoids choosing real lifts of the original phase sums.
+\end{proof}
+
+Invertible maps on equal-dimensional fibers satisfying the
+square relations require compatibility. Take determinants
+and sum the arguments around every square of a given type
+over all points. Each edge cancels, leaving the common
+dimension times the sum in \eqref{e:criterion} equal to
+zero in $\T$.
+
+Conversely use Lemma~\ref{l:transfer} and work first with
+constant phases. Summing the edge maps of a species gives
+an invertible $U_i$ carrying $V_x$ to $V_{\sigma_i x}$,
+with
+\[
+                   U_i U_j=e(c_{ij})U_j U_i.
+\]
+Equivalently use the algebra of symbols $u_h$, $h\in\Z^r$,
+with multiplication
+\[
+              u_h u_k=e\left(\sum_{i<j}c_{ij}h_i k_j\right)
+                                  u_{h+k}.
+\]
+The fiber at one point is a module for the subalgebra
+on $J$. Conversely tensor such a right module over this
+subalgebra with the whole algebra. The cosets supply
+the fibers, and $u_{e_i}$ the transports. Cutting the
+transports down to the prescribed letters and undoing
+the fixed edge scalars gives the original phases.
+All other products are zero on both sides of their
+exchange. These procedures are inverse up to isomorphism,
+since transport from one fiber identifies the entire
+induced module. Every model kills a word, by taking
+$B_t>|\OO|$ in \eqref{e:only}.
+
+Simplicity here is equivalent to simplicity on one fiber.
+An invariant subspace of a fiber for the return maps
+transports consistently to every other fiber. In the other
+direction any invariant subspace of the entire tuple, if
+nonzero, meets some fiber nontrivially. Apply a sufficiently
+long legal continuation isolating a nonzero component as
+in Section~3. The intersections with the fibers are
+transported into each other, with equal dimensions by the
+finite cycles. This gives a return-invariant subspace.
+These arguments are unaffected by rescaling the individual
+edge blocks.
+
+\paragraph{The simple modules of the return algebra.}
+Let $R=\rad\omega$. Precisely the symbols on $R$ span
+the center, by the commutation pairing. This center is a
+Laurent polynomial algebra after choosing generators on
+a basis of $R$. The center acts by scalars in a finite
+simple module. Fixing any nonzero values on those generators
+leaves an algebra of dimension $[J:R]$, with a basis of units
+indexed by $J/R$. Indeed the original algebra is free over
+the center on coset representatives. Conjugation by the units
+acts on these lines by distinct characters of $J/R$, by
+nondegeneracy. Every nonzero two-sided ideal therefore
+contains an individual unit, by character projection.
+The algebra is simple, hence a full matrix algebra over
+$\C$. Its unique simple module has dimension
+$\sqrt{[J:R]}$. This proves \eqref{e:degree}, the
+parametrization and Theorem~\ref{t:class}.
+
+\section{Which algebras are separated by their simple matrices?}
+\label{s:separate}
+
+Here the \emph{original} list contains an independent pair.
+We allow all finite-dimensional simple representations in
+the question, including ones that discard some species.
+A family separates the algebra if the intersection of its
+kernels is zero.
+
+\begin{thm}\label{t:separate}
+The finite-dimensional simple representations separate
+$\A$ exactly when there are infinitely many compatible
+orbits for the full list. In the other case some one word
+is zero in every finite-dimensional simple representation.
+If all the radices are multiplicatively independent and
+there are infinitely many compatible orbits, a single
+finite-dimensional simple representation can see any
+prescribed length.
+\end{thm}
+
+\begin{proof}
+An infinite collection of these orbits is dense in the
+circle by Furstenberg's topological theorem. Each individual
+basis word survives on an orbit meeting the interior of
+its interval. Indeed the target $y$ there has predecessor
+$B_t y-n$ in the same orbit. All distinct words of the
+same multiplicities have disjoint sets of sources in a
+given orbit representation. Thus a nonzero homogeneous
+component survives by choosing an orbit for one of its
+terms. Multiplying all letters of species $i$ by a common
+nonzero scalar $z_i$ preserves the relations and simplicity.
+The components now carry distinct monomials in the $z_i$,
+so some choice detects the whole element.
+
+Conversely a simple representation killing no word would
+give compatibility of every orbit. To see this also for
+noninvertible letters, use \cite[Theorem 2.1]{st}. The phase
+is a sum of a bounded window and a rational arithmetic
+phase, up to a letter gauge. A window is computed on a
+mesh of size $M$ with transition
+\[
+               a:\ t\longmapsto\lfloor(t+Ma)/b_i\rfloor
+\]
+by a sum of edge costs. On an orbit at $x$ take the bin
+$\lfloor Mx\rfloor$, with the last bin for $x=1$.
+For the interior use $M$ a power of $\gcd_i b_i$ as
+in that theorem, so there is no interior orbit point
+on a bin boundary. The transition agrees with
+\eqref{e:digit}, including the two fixed endpoints.
+Hence the window on the orbit is a coboundary. Its
+sums in \eqref{e:criterion} vanish just as for a letter
+gauge, while the rational part has rational sums.
+
+Suppose now only finitely many compatible orbits occur.
+Choose a word using every species with closed interval
+missing all of them. This is possible by taking all
+multiplicities sufficiently large. It vanishes by
+Theorem~\ref{t:class} on every simple representation with
+all species active. On one with an inactive species it
+vanishes for that reason alone.
+
+For the final assertion, whole orbits of growing denominator
+become dense individually. Otherwise take a Hausdorff
+subsequential limit missing some open arc. It is forward
+invariant, hence finite. Call it $F$. A whole orbit
+sufficiently close to $F$ must lie in $F$. In fact choose
+a tolerance $\eta$ with $(b_1+1)\eta$ smaller than the
+spacing of $F$ and than $1/2$, using spacing one for a
+singleton. The nearest point in $F$ evolves under
+multiplication by $b_1$ to the next nearest point, and
+the distance multiplies by $b_1$. Indeed if $x,x'$ are
+successive points and $y,y'$ their nearest points, then
+$d(b_1y,y')<(b_1+1)\eta$, forcing $b_1y=y'$ on the
+circle. The distance stays below $\eta$ forever, so it
+starts at zero. This contradicts growing
+denominator.
+
+Now choose one compatible orbit of large denominator $Q$
+meeting all the required open intervals. With multiplicative
+independence distinct $t$ give distinct products $B_t$.
+Once $Q$ exceeds them all, the destinations of a given
+source under these different products are distinct. Indeed
+equality would imply $Q\mid B_t-B_{t'}$. Combined with
+disjoint sources for a fixed $t$, this gives pairwise
+disjoint nonzero matrix blocks for all the basis elements
+in the prescribed range.
+\end{proof}
+
+\section{The irrational example}\label{s:example}
+
+In \eqref{e:six} a finite representation killing no word
+is impossible by \cite[Theorem 2.1]{st}. Here the bases
+are coprime, so the mesh of every window has size one.
+The gcd of $2-1$ and $3-1$ is also one. Thus the only
+allowed phases up to gauge would be rational constants.
+At readings zero and five the exchange gauge vanishes.
+The actual phases are $\lambda$ and $-\lambda$.
+
+For each $Q=5^j$, $j\ge1$, take the points $a/Q$
+with $1\le a<Q$ prime to five. Two generates all units
+modulo $Q$ by \cite[Lemma 5.1]{real}. The orbit is
+invariant under reflection $x\mapsto1-x$. The unique
+two-letter reading ending at $y$ is $\lfloor 6y\rfloor$.
+Reflection therefore interchanges costs $\lambda$ and
+$-\lambda$, giving orbit sum zero. For two species the
+transfer in Lemma~\ref{l:transfer} is the fundamental
+class of the covering torus. Thus $\omega=0$ and
+one-dimensional fibers suffice. There is even a direct
+recipe. Put unit weights on the binary edges. For
+the ternary weights use $v_x$ satisfying
+\begin{equation}\label{e:weights}
+             v_{\sigma_1 x}=e(\theta^{\OO}_{12}(x))v_x .
+\end{equation}
+This is consistent around the single binary cycle by
+the orbit sum.
+
+Take the least such $Q>2\cdot3^L$. The largest gap is
+at most $2/Q$, so every interval required through length
+$L$ is hit in its interior. The disjointness argument in
+Theorem~\ref{t:separate} applies. The dimension is
+$4Q/5\le8\cdot3^L$. In these same models, as $j\to\infty$
+the normalized Hilbert--Schmidt inner products of basis
+words have the limit
+\[
+    \tr(A_u A_v^*)\longrightarrow
+       \begin{cases}
+         1/B_u&u=v,\\
+         0&u\ne v .
+       \end{cases}
+\]
+Here $u,v$ are in the chosen normal form. The diagonal
+entry is the fraction of orbit points in the corresponding
+interval. This tends to its length by uniform distribution
+of the units, or just by subtracting the mesh of the
+multiples of five.
+
+For a simple representation seeing length $L\ge1$, both
+species are active. Every ternary word of length $L$ must
+survive. A point of its orbit permits just one of these
+$3^L$ words. Thus at least $3^L$ points are needed.
+In a semisimple representation use the $2\cdot3^{L-1}$
+words with one binary letter first and the rest ternary,
+for $L\ge2$. Only summands with both species active can
+see them. Again count points across those summands.
+For $L=1$ already the dimension of the six-dimensional
+filtered piece gives a lower bound of three on the
+matrix size. This proves all the bounds in
+Theorem~\ref{t:six} except the one for unrestricted
+representations.
+
+\section{A cut in each direction}\label{s:cuts}
+
+There is a general construction behind the smaller
+dimension. It works over any field. The interchange maps
+may be arbitrary linear maps subject to associativity and
+the following hypothesis.
+
+\begin{thm}\label{t:cuts}
+Let $\A$ be a unital $\N^r$-graded algebra over a field,
+with $\A_0$ the field, $\dim \A_{e_i}=b_i\ge2$ finite,
+and every multiplication \eqref{e:product} an isomorphism.
+For $t\in\N^r$ there is a finite module on which $\A_t$
+fills one whole rectangular matrix block, isomorphically,
+and all other degrees contribute zero to that block.
+The module kills all degrees outside $[0,t]$ and has
+dimension at most
+\[
+                   \prod_i\frac{2 b_i}{b_i-1}
+                              b_i^{\lceil t_i/2\rceil}.
+\]
+If there is a unique largest $b_i=b$, the least dimension
+seeing the entire filtered space through length $L$ has
+order $b^{L/2}$. The same order suffices with the extra
+requirement of killing the entire tail beyond $L$.
+\end{thm}
+
+\begin{proof}
+Here and below a cut is a vector of integers. First allow
+\emph{every} cut $p\in\Z^r$ and write $p=p^+-p^-$ with
+nonnegative, disjoint parts. Put at $p$ the space
+\begin{equation}\label{e:cut}
+                  V_p=\A_{p^-}^*\otimes\A_{p^+}.
+\end{equation}
+A functional waits to consume the letters still missing
+in the negative directions. The word built up in the
+positive directions has to let them through.
+
+More precisely, $x\in\A_d$ acts to the right from $p$
+to $q=p+d$. Put $h=p^--q^-\ge0$. Use the two splittings
+\[
+        \A_{p^++d}=\A_h\otimes\A_{q^+},\qquad
+        \A_{p^-}=\A_h\otimes\A_{q^-},
+\]
+both by inverse multiplication. For $f\otimes a\in V_p$,
+write $ax=\sum_j u_j\otimes v_j$ in the first splitting.
+Define
+\begin{equation}\label{e:move}
+         (f\otimes a)x=\sum_j f(u_j\,\cdot\,)\otimes v_j .
+\end{equation}
+The functional here takes $w$ to $f(u_j w)$. This is
+independent of tensor expressions. After a second move
+by $y$ consuming $k$ further letters in multidegree,
+one has split $axy$ first at $h$, then at $k$ in the
+remainder. This is the splitting into $h,k$ and the
+final positive part, by associativity and invertibility
+of multiplication. Contracting in two steps evaluates
+$f$ on the product of the first two factors followed by
+its argument. This is exactly the move by $xy$.
+The identity acts identically.
+
+Take $\ell_i=\lfloor t_i/2\rfloor$, $m=t-\ell$ and
+retain only $-\ell\le p\le m$, declaring exits zero.
+Coordinatewise monotonicity prevents reentry. The block
+from $-\ell$ to $m$ of $x\in\A_t$ is now exactly
+\[
+    \A_t\ \xrightarrow{\sim}\ \A_\ell\otimes\A_m
+          \ \xrightarrow{\sim}\ \Hom(\A_\ell^*,\A_m).
+\]
+Only degree $t$ can reach it. Every other degree outside
+the full box of possible differences acts by zero.
+In particular no positive degree acts invertibly.
+The dimension is exactly
+\begin{equation}\label{e:cost}
+     \sum_{-\ell\le p\le m}\prod_i b_i^{|p_i|}
+         = \prod_i\left(\sum_{j=-\ell_i}^{m_i} b_i^{|j|}\right).
+\end{equation}
+Two geometric series give the stated bound. The point of
+\eqref{e:move} is that some coordinates of a cut may be
+positive while others are still negative.
+
+Take the direct sum for all $|t|=\sum_i t_i\le L$.
+Each distinguished block recovers a whole homogeneous
+component. When $b_1=b$ is uniquely largest, the cost
+is bounded by a constant depending only on the list times
+\[
+     \sum_{|t|\le L} B_t^{1/2}
+       \le \frac{b^{L/2}}{1-b^{-1/2}}
+                     \prod_{i>1}(1-\sqrt{b_i/b})^{-1}.
+\]
+Conversely the single component $\A_{Le_1}$ already
+requires $b^L$ independent matrix entries in the sense
+that the square of the dimension must be at least $b^L$.
+This proves the theorem, and finishes Theorem~\ref{t:six}.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.31cm,y=.99cm,font=\small]
+\foreach \i in {-2,-1,0,1,2}{
+  \foreach \j in {-2,-1,0,1,2}{
+    \pgfmathtruncatemacro{\dcut}{round(2^abs(\i)*3^abs(\j))}
+    \node[rounded corners=2pt,fill=ink!7,text=ink,minimum width=8mm,minimum height=6.2mm]
+         (n\i_\j) at (\i,\j) {\dcut};
+  }
+  \node[font=\footnotesize,text=black!70] at (\i,-2.62){$\i$};
+  \node[font=\footnotesize,text=black!70] at (-2.62,\i){$\i$};
+}
+\foreach \j in {-2,-1,0,1,2}{
+  \foreach \i/\k in {-2/-1,-1/0,0/1,1/2}{
+    \draw[-{Stealth[length=1.4mm]},black!40] (n\i_\j) -- (n\k_\j);
+    \draw[-{Stealth[length=1.4mm]},black!40] (n\j_\i) -- (n\j_\k);
+  }
+}
+\foreach \i/\k in {-2/-1,-1/0,0/1,1/2}{
+    \draw[-{Stealth[length=1.7mm]},rust,very thick] (n-2_\i) -- (n-2_\k);
+    \draw[-{Stealth[length=1.7mm]},rust,very thick] (n\i_2) -- (n\k_2);
+    \draw[-{Stealth[length=1.7mm]},sea,very thick] (n\i_\i) -- (n\k_\i);
+    \draw[-{Stealth[length=1.7mm]},sea,very thick] (n\k_\i) -- (n\k_\k);
+}
+\node[anchor=west,text=ink] at (2.55,2) {$\A_{(2,2)}$};
+\node[anchor=west,text=rust] at (2.55,.95){ternary first};
+\node[anchor=west,text=sea] at (2.55,.26){alternating};
+\node[anchor=west,align=left] at (2.55,-1.3){$325$ dimensions\\$36\times36$ block};
+\node[anchor=east,text=ink] at (-2.97,-2) {$\A_{(2,2)}^*$};
+\end{tikzpicture}
+\caption{Dimensions at the cuts for two binary and two ternary
+digits on each side. Either path realizes the entire block.
+Changing paths changes the input basis by the exchange relations.}
+\end{figure}
+
+For example, at $t=(4,4)$ the cut $(-2,2)$ carries a
+functional on the four binary words and a ternary word
+of length two. A new binary digit must traverse that
+ternary word before the functional evaluates it. All
+the phases of this passage are determined by the algebra.
+In a monomial basis such as the digit basis, the moves
+take a basis vector to zero or a scalar multiple of one
+basis vector. Different vectors may have the same image.
+
+If the maximum is attained $g$ times, counting dimensions
+and using this construction give, respectively,
+\[
+  \Omega\big((L+1)^{(g-1)/2} b^{L/2}\big)
+           \quad\text{and}\quad
+  O\big((L+1)^{g-1} b^{L/2}\big).
+\]
+Indeed there are $\binom{n+g-1}{g-1}$ compositions of
+$n$ in the largest directions, with zeros allowed.
+Can one share blocks across these compositions?
+
+\section{Sharing the cuts}\label{s:ties}
+
+For the digit exchanges the answer is yes. In fact the
+square root of the vector space dimension always suffices
+up to a fixed factor.
+
+\begin{thm}\label{t:ties}
+For every list of radices and every scalar phase satisfying
+the three-swap condition, the least dimension seeing length
+$L$ is
+\[
+ \Theta\!\left(\sqrt{\dim\A_{\le L}}\right)=
+ \Theta\big((L+1)^{(g-1)/2} b^{L/2}\big).
+\]
+Here $b$ is the largest radix and $g$ its multiplicity.
+One may require all words of length $>L$ to be zero.
+The constants depend only on the list.
+\end{thm}
+
+\paragraph{How to charge for a matrix of coefficients.}
+Allow a coarser grading obtained by counting some species
+together. For a target degree $t$ in this grading let
+\[
+                D:\A_t\longrightarrow\Hom(E,F)
+\]
+be injective, with $E,F$ finite-dimensional. At a cut
+$0\le a\le t$ put
+\begin{equation}\label{e:flatten}
+  R_a(D)=\operatorname{rank}\left(
+  E\otimes\A_a\longrightarrow\Hom(\A_{t-a},F),\quad
+              e\otimes x\longmapsto[y\mapsto e D(xy)]\right).
+\end{equation}
+There is a module of dimension $\sum_a R_a(D)$ detecting
+all of $\A_t$ in its block from $0$ to $t$. Simply take the
+image spaces in \eqref{e:flatten}. A letter $z$ acts by
+$H\mapsto[y\mapsto H(zy)]$, with exits zero. These are
+well-defined maps by associativity, and form a right action.
+The block on $x\in\A_t$ sends the function $eD(\cdot)$ to
+$eD(x)$. All other degrees contribute zero to the block.
+This works without any product isomorphism for the coarser
+grading.
+
+\paragraph{Equal radices leave the digits in place.}
+First use just the $g$ species of size $b$, and grade
+them together by length $n$. Put
+\[
+ S_j=\binom{j+g-1}{g-1},\qquad
+ M=\lceil\sqrt{S_n}\rceil,\qquad l=\lfloor n/2\rfloor.
+\]
+Write a word as a species string $i_1,\ldots,i_n$ and a
+digit string $d_1,\ldots,d_n$. An adjacent exchange changes
+only the species string. Write $\theta_{ij}(x,y)$ for
+its phase on digits $x,y$, extending by antisymmetry and
+zero on the diagonal. There are constants $c_{ij}$ and
+functions $f_i$ of two digits with
+\begin{equation}\label{e:pot}
+               \theta_{ij}(x,y)=c_{ij}+f_i(x,y)-f_j(x,y).
+\end{equation}
+Indeed $\theta_{ij}+\theta_{jk}-\theta_{ik}$ takes the same
+value at $(x,y)$ and $(y,z)$ by the three-swap condition.
+Any pair leads to any other pair in two steps, so this
+function is constant. Take $c_{ij}=\theta_{ij}(0,0)$ and
+$f_i=\theta_{ig}-c_{ig}$. This includes one or two species.
+
+Choose different pairs of labels from $\{1,\ldots,M\}^2$
+for the $S_n$ possible multiplicity lists. Let $D(w)$
+be the matrix unit with row given by the first label and
+the first $l$ digits, column given by the second label
+and the last $n-l$ digits, multiplied by $e(P(w))$, where
+\begin{align}
+ P(w)={}&\sum_{\substack{a<c\\i_a<i_c}} c_{i_a i_c}
+       +\sum_{1\le h<l}\ \sum_{s\le h} f_{i_s}(d_h,d_{h+1})
+   \label{e:outwards}\\
+       &\hspace{1.5cm}
+       -\sum_{\substack{1\le h<n\\h\ge l}}\ \sum_{s>h}
+                          f_{i_s}(d_h,d_{h+1}).\notag
+\end{align}
+In an exchange at positions $h,h+1$ only the term at that
+boundary can change in the last two sums. Either convention
+gives precisely the difference in \eqref{e:pot} after the
+constant is included. Thus $D$ is well-defined. It is
+injective since all normal words have different positions.
+
+For $j\le l$ the rows in \eqref{e:flatten} come from a
+prefix of length $j$ and a selected row of $D$. Its first
+$j$ digits have to agree with the prefix. Up to a scalar
+the resulting row depends only on
+\begin{itemize}
+\item the multiplicities in the prefix, and its final
+digit if present,
+\item the selected first label and the remaining $l-j$
+digits of the row index.
+\end{itemize}
+Indeed the terms of \eqref{e:outwards} strictly inside
+the prefix use only the prefix. At its boundary keep the
+last digit. Beyond the boundary any use of species on
+the left is through their counts. The constant sum has
+the same property for its cross terms. For $j\ge l$ count
+columns instead. The terms strictly inside the suffix
+now use only the suffix, by the minus sign and the
+right-hand sum in \eqref{e:outwards}. Keep its first digit.
+Consequently
+\begin{equation}\label{e:small}
+ R_j(D)\le bM
+ \begin{cases}
+       S_j b^{l-j}&j\le l,\\
+       S_{n-j} b^{j-l}&j\ge l .
+ \end{cases}
+\end{equation}
+The sum is $O(M b^{n/2})$, since $\sum S_j b^{-j}$ converges.
+The labels are shared by all multiplicity lists. Only the
+shorter end of the word pays for keeping counts.
+
+\paragraph{Letting smaller species through.}
+Write $P_w$ for a homogeneous space of the smaller species,
+$D_w=\dim P_w=\prod_{i:\,b_i<b} b_i^{w_i}$, and $H_j$
+for the equal-largest space just treated. Use degree
+$(k,n)$, keeping all small multiplicities. In this paragraph
+tensor factors written next to each other indicate products
+in the specified order. Put $k^-=\lfloor k/2\rfloor$
+coordinatewise and $k^+=k-k^-$. By the original
+isomorphisms, summed over the multiplicities in $H_n$,
+\[
+              \A_{(k,n)}=P_{k^-}\otimes H_n\otimes P_{k^+}.
+\]
+Use the injective coefficient matrix $\widehat D$ that
+applies $D$ in the middle and adds the first small factor
+to the row and the last to the column. In other words,
+its source and target are $P_{k^-}^*\otimes E$ and
+$F\otimes P_{k^+}$. We claim
+\begin{equation}\label{e:pass}
+             R_{(w,j)}(\widehat D)\le
+                         D_{|w-k^-|}\,R_j(D)
+\end{equation}
+with componentwise absolute values.
+
+To see the rank bound put $w_0=\min(w,k^-)$, $w_1=w-w_0$,
+$v_0=k^--w_0$, $v_1=k^+-w_1$. In tensor coordinates take
+prefix and suffix in the orders
+\[
+     \underbrace{P_{w_0}\ H_j\ P_{w_1}}_{\text{prefix}}
+          \quad\big|\quad
+     \underbrace{P_{v_0}\ H_{n-j}\ P_{v_1}}_{\text{suffix}}.
+\]
+First interchange the two adjacent small factors at the
+bar. For purposes of separating the two sides, write the
+interchange $P_{w_1}\otimes P_{v_0}\to P_{v_0}\otimes P_{w_1}$
+as a sum of at most $D_{w_1}D_{v_0}$ terms $A\otimes B$,
+where $A:P_{w_1}\to P_{v_0}$ and $B:P_{v_0}\to P_{w_1}$.
+Expand in a basis for the first Hom space. This count
+holds for \emph{any} linear interchange.
+
+In each term move the new $P_{v_0}$ left through $H_j$
+and the new $P_{w_1}$ right through $H_{n-j}$. These
+operations now occur on separate sides of the bar.
+Combine the outer small factors and evaluate against the
+small row and column indices, still on their own sides.
+Only the pairing \eqref{e:flatten} for $D$ remains across
+the bar. Precomposing a pairing on its two sides cannot
+raise its rank. Since $w_1+v_0=|w-k^-|$, this proves
+\eqref{e:pass}.
+
+Finally sum \eqref{e:pass} over $w,j$. By the geometric
+sum in \eqref{e:cost} the module costs
+$O(\sqrt{D_k}\sqrt{S_n}\,b^{n/2})$. Add these modules for
+$|k|+n\le L$. The sum over smaller species is bounded
+after taking out $(L+1)^{(g-1)/2}b^{L/2}$, since every
+ratio $\sqrt{b_i/b}$ there is strictly less than one.
+The component $H_L$ already has dimension $S_L b^L$.
+This proves Theorem~\ref{t:ties}.
+\qed
+
+\paragraph{Finite checks.}
+The accompanying \texttt{check\_atoms.py} verifies the
+irrational example using integer exponents of $z$. It
+tests every square on the orbits, the supports of all
+basis words through the requested lengths and every
+letter square on several cut modules. It also compares
+the distinguished block with inverse multiplication.
+The small cases are in \texttt{atom-checks.txt}.
+The second check, \texttt{check\_shared\_cuts.py}, uses
+$\mathbb F_{101}$. It checks \eqref{e:outwards} on three
+equal species with nonconstant charges, and the ranks
+in \eqref{e:small}. It checks \eqref{e:pass} on the five
+species $2,3,4,4,4$ with zero charges. The ranks appear in
+\texttt{shared-cut-checks.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{fur} H.~Furstenberg, Disjointness in ergodic theory,
+minimal sets, and a problem in Diophantine approximation,
+\emph{Math. Systems Theory} \textbf{1} (1967), 1--49.
+\bibitem{bg} C.~Badea and S.~Grivaux, Around Furstenberg's
+times $p$, times $q$ conjecture, \emph{Discrete Analysis}
+2024:10, \href{https://arxiv.org/abs/2303.01089v3}{Theorem 1.1}.
+\bibitem{st} Research program of J.~Gray, with OpenAI Codex,
+\emph{A Question Mark in a Word of Digits}, 2026,
+\href{https://github.com/Jason1649/Math/blob/1bc309bcbad924d1b0cb9f6d6da8fc4d094bc6b6/research/tensor-galois/stupid-questions/States.tex#L172}{Theorem 2.1}
+and \href{https://github.com/Jason1649/Math/blob/1bc309bcbad924d1b0cb9f6d6da8fc4d094bc6b6/research/tensor-galois/stupid-questions/States.tex#L692}{Proposition 8.1}.
+\bibitem{real} Same program, \emph{Why Is the Trace Real?},
+\href{https://github.com/Jason1649/Math/blob/a86fb0987da2c1adc7bc54a31e575868bfd4b4cc/research/tensor-galois/stupid-questions/Real-Trace.tex#L402}{Lemma 5.1}.
+\end{thebibliography}
+\end{document}

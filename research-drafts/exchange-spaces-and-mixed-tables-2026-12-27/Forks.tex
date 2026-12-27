@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.88in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A Fork at Each End},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\X}{\widetilde X}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Fa}{\mathcal F}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Sl}{\mathcal S}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Vee}{\bigvee_{\mathbb N}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}A Fork at Each End\\[2pt]
+\large The universal cover of digit exchange in powers of one base}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Downstairs the Betti numbers remember every alphabet size.
+Upstairs the homotopy type forgets even the base. We split
+the universal cover into double suspensions of integer slabs,
+using four ways to extend a directed path in a tree. There
+are infinitely many spheres in every possible dimension
+as wedge summands. These give the entire space if one of
+the alphabets spells a single digit of the primitive base
+or if there are at most four alphabets. The splitting,
+combined with the independent-base case, shows that every
+universal cover of digit exchange is a double suspension.
+\end{abstract}
+
+\section{Two spaces from the same list}
+
+Let $b\ge2$, $b_i=b^{k_i}$ for $1\le i\le r$,
+$k_i\ge1$, $\gcd_i k_i=1$, and $K=\sum_i k_i$.
+Write $k(h)=\sum_i k_i h_i$ on $\Z^r$ and
+$k_S=\sum_{i\in S}k_i$. In the digit exchange space $X$,
+a cube in directions $S$ is a base-$b$ word of length $k_S$.
+The faces deleting $i$ remove the last or first $k_i$
+digits. There is one vertex. The homology of $X$ determines
+all $b_i$ among such lists \cite[Theorem 1.1]{hear}.
+
+For $w\ge0$ define the slab $\Sl_w$ in the unit cubical
+grid on $\R^r$ to be the full subcomplex on
+\[
+                           0\le k(h)\le w .
+\]
+In particular we keep a cube only when all its vertices
+qualify. These are the lifts of the finite strips
+in \cite[\S2]{hear} under the translation lattice $\ker k$.
+Each is nonempty. Write $\Vee A$ for a countable infinity
+of copies in a wedge. We suppress the deck action.
+
+\begin{thm}\label{t:split}
+The universal cover has a homotopy equivalence
+\begin{equation}\label{e:main}
+          \X\simeq\bigvee_{w=0}^{K-2}\Vee\Sigma^2\Sl_w .
+\end{equation}
+In particular its homotopy type is independent of $b$.
+\end{thm}
+
+\begin{thm}\label{t:spheres}
+For $r\ge2$ the space
+\begin{equation}\label{e:spheres}
+                         \bigvee_{j=2}^r\Vee S^j
+\end{equation}
+is a wedge summand of $\X$ up to homotopy. If some $k_i=1$,
+or if $r\le4$, it is the entire homotopy type of $\X$.
+For $r=1$ the cover is a tree.
+\end{thm}
+
+Thus $(2,2,64)$ and $(4,4,8)$ give equivalent universal
+covers and isomorphic fundamental groups, even though the
+second Betti numbers downstairs are 69 and 29. For any
+$r\ge2$ one can have infinitely many such different
+spaces over the same group with the same universal cover
+up to homotopy. Keep $b$ and $k_1=1$ and vary a later
+length.
+
+For arbitrary lists of radices the case with two having
+no equal positive powers was treated in
+\cite[Theorem 3.1]{susp}. There the universal cover is
+a wedge of double suspensions of intersections of two
+grid ideals. Together the results say that \emph{all}
+these universal covers are double suspensions, including
+before any additional suspension of the spaces. Choose
+basepoints in the nonempty complexes. Reduced and unreduced
+suspensions here give the same homotopy type, and reduced
+suspension commutes with wedges.
+
+\section{The first and last nonzero letters}
+
+Give the Cayley tree $T$ of the free group on the $b$ digits
+edges oriented by right multiplication by a digit. Height
+$H$ is exponent sum, so each oriented edge raises it by one.
+By \cite[Theorem 1.1]{ex}, vertices of $\X$ can be written
+\[
+              (v,h)\in T^{(0)}\times\Z^r,\qquad H(v)=k(h).
+\]
+Indeed the group is the free group times $\ker k$. Choose a
+vector $z$ with $k(z)=1$ and send $(v,\ell)$ in this product
+to $(v,\ell+H(v)z)$. A cube over the grid cube $[h,S]$
+is a directed tree path from height $k(h)$ to height
+$k(h)+k_S$. It starts at the specified vertex $v$ and reads
+the cube's word. Lower faces trim its end, upper faces its
+beginning, the latter raising $h$ by the corresponding grid
+vector. In particular a doubly infinite directed line gives
+one complete grid in $\X$.
+
+\begin{lem}\label{l:one}
+The subcomplex $D$ of lifted cubes with at most one
+nonzero digit is contractible.
+\end{lem}
+\begin{proof}
+The edges of digit zero partition the tree into directed
+lines. Contract each line to a vertex combinatorially. The
+remaining edges form a tree. In $D$ take one complete grid
+for each zero line. For each remaining edge take the grid
+of the line running through that edge and extended in
+both directions by zeros. This grid meets the two endpoint
+grids in the full half-grids ending at most at the initial
+height, or starting at least at the final height, respectively.
+Both are contractible by coordinatewise contraction of
+compact subsets toward a sufficiently low or high vertex.
+Any overlap of different edge grids lies in the vertex
+grids, since the common paths have no nonzero letter.
+
+Over every finite subtree this is a union of contractible
+complexes, successively glued along contractible subcomplexes.
+Use a leaf to see this one edge and one vertex at a time.
+Every finite set of cells is contained in such a union.
+This proves contractibility by the CW criterion.
+\end{proof}
+
+\section{Using four lines to split a quotient}\label{s:four}
+
+For each directed path $p$ of length $s\ge2$ with nonzero
+first and last edges, let $a$ be its initial height and
+$c=a+s$ its final height. Use two full subcomplexes of the
+grid $B=\R^r$,
+\[
+                 U:\ k(h)>a,\qquad L:\ k(h)<c .
+\]
+They are contractible. Their intersection is a translate of
+$\Sl_{s-2}$ by primitivity of $k$. Thus
+\begin{equation}\label{e:q}
+                Q_p=B/(U\cup L)\simeq\Sigma^2\Sl_{s-2}.
+\end{equation}
+The noncollapsed cells are exactly the grid cubes starting
+at height at most $a$ and ending at height at least $c$.
+There are none for $s>K$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.69cm,>=Stealth,thick]
+\draw[->,sea] (0,1.5)--(1.9,0) node[midway,above right] {$i$};
+\draw[->,ink] (0,-1.5)--(1.9,0) node[midway,below right] {$0$};
+\draw[->,ink] (1.9,0)--(5.7,0) node[midway,above] {the fixed middle};
+\draw[->,rust] (5.7,0)--(7.6,1.5) node[midway,above left] {$j$};
+\draw[->,ink] (5.7,0)--(7.6,-1.5) node[midway,below left] {$0$};
+\foreach \x/\y in {0/1.5,0/-1.5,1.9/0,5.7/0,7.6/1.5,7.6/-1.5}
+\fill[ink] (\x,\y) circle (1.8pt);
+\draw[ink!60,dashed] (0,1.5)--(-.95,1.5) (0,-1.5)--(-.95,-1.5)
+              (7.6,1.5)--(8.55,1.5) (7.6,-1.5)--(8.55,-1.5);
+\end{tikzpicture}
+\caption{Extend each choice at both ends by zero rays.
+The middle can be empty. The four grids map into the same
+cover.}
+\end{figure}
+
+Replace the first edge of $p$ by the zero edge with the
+same terminal vertex, or keep it. Do the analogous thing
+at the last edge with its initial vertex fixed. Extend the
+four resulting paths by zero rays at both ends. Call the
+lines $11,10,01,00$, where one keeps the original edge.
+Take four grids indexed by these bits. Identify the first
+bits over $U$, and the second bits over $L$. These gluing
+rules give a space $B_p$ mapping to $\X$, since the paths
+agree on each specified half-grid.
+
+The union of grids $00,10,01$ in $B_p$ is contractible.
+In that order each new grid meets the previous union in
+one of the two contractible half-grids. The overlap of
+$10$ and $01$ is already in $00$. Collapsing the three
+therefore gives a homotopy equivalence $B_p\to Q_p$.
+On cellular chains its inverse in reduced homology has
+a particularly simple representative. Lift a surviving
+cube by the alternating sum
+\begin{equation}\label{e:difference}
+                             11-10-01+00 .
+\end{equation}
+Faces landing in a glued half-grid cancel. The collapse
+sends the sum back to the original cube. This proves the
+claim about the inverse on homology.
+
+\begin{proof}[Proof of Theorem~\ref{t:split}]
+Use the maps $Q_p\simeq B_p\to\X$ just constructed, making
+them based by paths if necessary. On chains to $(\X,D)$
+the direct sum of \eqref{e:difference} followed by these
+grid maps is a degreewise isomorphism. Indeed every lifted
+cube outside $D$ has a unique segment from its first to its
+last nonzero edge. This selects $p$, and the grid cube
+selects its cell in $Q_p$. Conversely the zero extensions
+of that segment give the unique lifted cube for these
+choices. The $11$ term is exactly that cube. Every other
+term is in $D$ or has strictly shorter span. This is a
+triangular change of basis with diagonal one and a bound
+$K$ on the number of strict decreases, also for the
+infinite direct sums.
+
+Lemma~\ref{l:one} now gives an integral homology isomorphism
+from the wedge to $\X$. Both are simply connected since
+each $\Sl_{s-2}$ is nonempty. Apply Whitehead's theorem.
+There are countably infinitely many tree paths of every
+length $2\le s\le K$ with the required ends. This gives
+\eqref{e:main}.
+\end{proof}
+
+\section{Projection along a shortest step}\label{s:proj}
+
+Order the directions so that $k_1=q=\min_i k_i$.
+Write $y$ for the last $r-1$ coordinates, and $r(y)$ for
+the least nonnegative residue of $\sum_{i>1}k_i y_i$
+modulo $q$. Define $P_w$ in the grid of $\R^{r-1}$ by
+keeping precisely the cubes
+\begin{equation}\label{e:proj}
+            [y,S]\qquad\text{with}\qquad r(y)+k_S\le w .
+\end{equation}
+This is the image of the coordinate projection of the slab.
+At the bottom of the cube the least available height is
+$r(y)$, and then the other coordinates must increase the
+height by $k_S$.
+
+\begin{lem}\label{l:proj}
+The projection $\Sl_w\to P_w$ is a homotopy equivalence.
+\end{lem}
+\begin{proof}
+Over the interior of each projected cube the allowed first
+coordinates form a closed interval with integer endpoints,
+possibly a single point. Passing to a face can only enlarge
+the interval. Thus the preimage of a closed cube contracts
+by sliding the first coordinate into the interval for the
+whole cube and then contracting the cube. The map on face
+posets sending a cube to its projection has these preimages
+as its lower fibers after barycentric subdivision. Apply the
+poset fiber theorem, or glue over successive skeleta using
+the contractible intervals.
+\end{proof}
+
+For every nonempty $S\subseteq\{2,\ldots,r\}$ take
+$w=k_S-1$. This is in the range of \eqref{e:main}. There
+is no cube in $P_w$ containing all the directions of $S$.
+Every cube in a proper subset of the directions of $S$
+is present everywhere, since any omitted weight saves at
+least $q$ and the possible residue costs at most $q-1$.
+It follows that the boundary of a unit cube on $S$ is a
+retract of $P_w$. Project onto those coordinates and clamp
+to the chosen unit intervals. Every point has at least one
+integer coordinate there, so the image lies in the boundary.
+
+After double suspension this gives $S^{|S|+1}$ as a wedge
+summand. Indeed for a based CW retraction with subcomplex
+$A\subset B$, the retraction and quotient after suspension
+give the splitting into $\Sigma A$ and $\Sigma(B/A)$ after
+one further suspension, by homology and simple connectivity.
+Use separate copies of \eqref{e:main} for the different $S$.
+This proves the summand assertion of Theorem~\ref{t:spheres}.
+
+\section{When the smallest step is one}\label{s:one}
+
+Here the residue cost vanishes, so $P_w$ is the union of
+all translates of cubes in the direction sets of the
+threshold complex
+\[
+            \K=\{S\subseteq\{2,\ldots,r\}: k_S\le w\}.
+\]
+This is the polyhedral product of $(\R,\Z)$ on $\K$.
+We give a direct doubled suspension argument in the spirit
+of \cite{bbcg}, including unused directions and infinitely
+many cells.
+
+For each nonempty set $I$ of the directions and each choice
+of an integral unit interval in every direction of $I$,
+project onto those intervals by clamping. Orient them away
+from zero and rescale to $[0,1]$, so the origin maps to the
+point with all coordinates zero. The image is the union
+of \emph{all} faces of the unit cube with free direction
+set in $\K_I$, the induced complex on $I$. Each fixed
+coordinate can be either zero or one independently, since
+every grid translate is present. Collapse the part where
+some coordinate is zero. Denote the resulting based space by
+$R_I$. For instance two allowed singleton directions with
+their pair forbidden give the entire boundary of the square.
+The bottom and left sides collapse and the other two form a
+circle. In general $R_I$ is the unreduced suspension of
+$|\K_I|$ when there is a vertex, and $S^0$ when the only
+face is empty. Indeed in the surviving part the coordinates
+$1-x_i$ have support in $\K_I$. Including their outer
+boundary gives the cone on $|\K_I|$ by normalizing using
+their maximum, and that boundary is collapsed.
+
+The projections together give a homotopy equivalence
+\begin{equation}\label{e:pinch}
+            \Sigma^2 P_w\simeq
+               \bigvee_{I,\ \text{interval choices}}\Sigma^2 R_I .
+\end{equation}
+Here are details to justify using the maps simultaneously.
+On each compact set only finitely many choices give a
+nonbasepoint image, by the outward orientations. Use
+disjoint subintervals of one suspension coordinate to
+pinch to the indicated maps, with the complement at the
+basepoint. Continuity follows on each closed cell and
+hence on the CW complex.
+
+In the cellular chain group of each coordinate take the
+origin and the successive differences of endpoints, using
+the same outward orientations as the edges. This is a free
+basis at degree zero. The boundary of each edge is its
+corresponding difference. In the product, a tensor of
+edges and vertices is present exactly when the edge slots
+form a face. The basis change therefore splits off the
+origin and gives one complex for each set $I$ of nonorigin
+slots and choice of intervals there. A slot in $I$ carries
+the edge or its difference. Under projection to $R_I$ the
+edge and difference become its edge and its endpoint one.
+For any other interval in that slot both are killed. A
+selected origin is killed, and so is an unselected edge
+or difference. These are precisely the reduced cellular
+chains of the indicated quotient, after using the origin
+as basepoint. This proves the homology isomorphism in
+\eqref{e:pinch}. Both sides are simply connected.
+
+Every induced threshold complex with vertices is a wedge
+of spheres up to homotopy, allowing dimension zero. Choose
+a vertex of least weight. Its closed star is contractible.
+Every face outside that star is maximal, and every proper
+subface belongs to the star. Indeed if a face cannot afford
+the chosen vertex it cannot afford any new vertex, and
+removing any member frees at least the necessary weight.
+Collapse the star. Thus the right hand side of
+\eqref{e:pinch} consists of spheres. A face outside the star
+on $I$ has at most $|I|-1$ vertices. Accounting for all
+suspensions, the sphere dimensions are between two and
+$r$. Together with Section~\ref{s:proj} this proves the
+assertion for $q=1$.
+
+\section{Four directions regardless of their lengths}
+
+We include the infinite-complex detail in the dimension
+argument. All chains here have finite support.
+
+\begin{lem}\label{l:low}
+If $A$ is a nonempty subcomplex of the unit cubical grid
+on $\R^n$, then $\HH_j(A;\Z)=0$ for $j\ge n$ and its
+reduced homology in degrees $n-1,n-2$ is free abelian.
+\end{lem}
+\begin{proof}
+Use the relative chains of the grid modulo $A$.
+In top dimension the boundary has the form of the
+coboundary from vertices to edges on the following graph
+with finite support. The vertices are the omitted
+$n$-cubes, the edges the omitted $(n-1)$-cubes. Both
+incident cubes are omitted whenever a face is omitted.
+Consistent orientations give the difference of endpoint
+coefficients. Thus $\HH_{n-1}(A)$ is free as a subgroup
+of a free group. For $n\ge2$, $\HH_{n-2}(A)$ is a subgroup
+of the cokernel of this graph coboundary. Higher vanishing
+is immediate from the relative complex.
+
+That cokernel is free on any countable locally finite
+graph. Work componentwise. On a finite component use a
+spanning tree. On an infinite connected component exhaust
+by finite vertex sets $F$ with no finite complementary
+component, adding all finite islands at each stage.
+There are only finitely many islands, by local finiteness.
+Use the edges meeting $F$ modulo coboundaries of functions
+supported on $F$. This embeds in the required cokernel.
+A finitely supported function whose coboundary is zero
+outside these edges must vanish on every complementary
+component.
+
+For $F\subset F'$ the next quotient uses the new edges
+and the differences from the vertices of $F'\setminus F$.
+Each component of those new vertices connects to the
+outside of $F'$ without entering $F$, since the components
+outside $F$ were infinite. Use one exiting edge and a
+spanning tree per component to get a square minor with
+determinant $\pm1$ for the new relations. Thus each
+successive quotient is free, starting from the empty set.
+These inclusions split, proving the assertion on taking the
+union.
+\end{proof}
+
+For $r\le4$ apply Lemma~\ref{l:low} to $P_w$ in dimension
+$n=r-1$. All reduced homology is free and in degrees
+at most two, using also freeness in degree zero. For
+clarity, these classes give spheres after double suspension.
+For one connected component $C$ the suspension $\Sigma C$
+is simply connected, and the Hurewicz map is an isomorphism
+in degree two and onto in degree three. The latter follows,
+for example, by using a CW model with one vertex and no
+one-cells. The boundary of a cellular three-cycle in the
+two-skeleton is null in $\pi_2$ by Hurewicz there, so the
+relative three-class lifts to a sphere. Thus after another
+suspension we have spherical representatives for both
+groups. For disconnected $P_w$, use these representatives
+from each component and also the $S^2$ from each pair of
+a chosen vertex in a fixed component and a chosen vertex
+in another one. They give a basis on reduced homology.
+Apply Whitehead's theorem to the resulting map from a
+wedge of spheres. The dimensions are at most $r$ by the
+vanishing in the lemma. This completes Theorem~\ref{t:spheres}.
+
+\paragraph{What is left in the slab?}
+For $q>1$ the only possibly missing translates of a
+direction set with $k_S\le w$ have
+\[
+                    w-q+1<k_S\le w.
+\]
+They are facets of the uniform complex since another
+direction costs at least $q$. Which translates survive
+depends just on one residue in \eqref{e:proj}. For $r\ge5$,
+can removing just these open cells create torsion in
+first homology, or a nonzero stable cohomology operation?
+This would distinguish universal covers with the same
+number of alphabets.
+
+\paragraph{Checks.}
+The companion \texttt{check\_forks.py} tests the integral
+four-term change of basis, its faces on finite tree paths,
+the projection inequalities and the missing cube boundaries.
+It also calculates homology in a range of finite projected
+boxes. See \texttt{fork-checks.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{ex} Research program of J.~Gray, with OpenAI Codex,
+\emph{Who Taught the Digits to Count?}, 2026, the group and
+the cube model.
+\bibitem{hear} Same program, \emph{Can You Hear the Bases?},
+2026, integral homology for one base.
+\bibitem{susp} Same program, \emph{A New Base Suspends the
+Universe}, 2026, the independent-base case.
+\bibitem{bbcg} A.~Bahri, M.~Bendersky, F.~R.~Cohen and
+S.~Gitler, \emph{The polyhedral product functor},
+\href{https://arxiv.org/abs/0711.4689}{arXiv:0711.4689}, \S2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,717 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.88in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Why Is the Trace Real?},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\haar}{m_{\T}}
+\newcommand{\st}{^{\!*}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Why Is the Trace Real?\\[2pt]
+\large Three unitary equations and Furstenberg's
+$\times 2,\times 3$ conjecture}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give three polynomial equations over the integers for
+three unitaries. In every finite matrix solution the first
+unitary has real trace. Extending this one identity to traces
+with diffuse spectral distribution is equivalent to
+Furstenberg's measure conjecture. There is also an equivalent
+test entirely in finite matrices, with one exact equation
+and two errors of rank at most $m+6$ in dimension $m^2$.
+Unconditionally, one explicit sequence of exact irreducible
+solutions recovers the universal norm on every element.
+Yet another sequence with operator norm errors tending to zero
+stays at normalized Hilbert--Schmidt distance at least
+$\sqrt{23}/22$ from every exact solution. These last matrices
+use just eleven points of the circle.
+\end{abstract}
+
+\section{The question}
+
+Take three unitaries $T,U,V$. Require
+\begin{equation}\label{e:relations}
+ \boxed{\quad U^*TU=T^2,\qquad V^*TV=T^3,\qquad
+                UV(2-T^*)=VU(2-T).\quad}
+\end{equation}
+Numbers denote scalar multiples of the identity.
+Write $\tr$ for normalized matrix trace. The three equations
+have solutions of arbitrarily large dimension with all three
+matrices noncommuting in pairs.
+
+\begin{thm}\label{t:finite}
+In every finite matrix solution the eigenvalues of $T$,
+with multiplicities, are closed under complex conjugation.
+In particular
+\begin{equation}\label{e:test}
+                           \im\tr(T)=0.
+\end{equation}
+More precisely the possible spectra are exactly the unions
+with multiplicity of finite joint orbits of squaring and
+cubing each of which is itself closed under conjugation.
+Every such single orbit occurs with multiplicity one in
+an irreducible solution.
+\end{thm}
+
+Let $\A$ be the universal unital $C^*$-algebra with these
+unitary generators and relations. For a tracial state $\tau$
+let $\mu_\tau$ be the spectral distribution on the unit
+circle $\T$ of $T$ under $\tau$. We call this distribution
+diffuse if it has no atoms. The adjoints and the order of
+the factors in \eqref{e:relations} are part of the question.
+
+\begin{thm}\label{t:extension}
+The following assertions are equivalent.
+\begin{enumerate}
+\item Every diffuse probability measure on $\T$ invariant
+under both squaring and cubing is Haar measure.
+\item $\im\tau(T)=0$ for every tracial state of $\A$ with
+diffuse $\mu_\tau$.
+\item The same one identity holds for every faithful extreme
+tracial state of $\A$.
+\item Every tracial state with diffuse $\mu_\tau$ is a
+pointwise limit of normalized traces of exact irreducible
+finite matrix solutions.
+\end{enumerate}
+\end{thm}
+
+Item 1 is Furstenberg's $\times 2,\times 3$ measure conjecture
+\cite[Conjecture 1.3]{bg}. We prove the equivalence.
+We leave the truth of the conjecture open. The finite
+equations can also be used without a universal algebra.
+
+\begin{thm}\label{t:finite-test}
+The same conjecture is equivalent to the following assertion.
+In dimensions $m^2$ with $m\to\infty$, take unitary matrices
+satisfying
+\begin{align}
+      UV(2-T^*)&=VU(2-T),\label{e:flat}\\
+      \max\{\rank(U^*TU-T^2),\rank(V^*TV-T^3)\}
+                          &\le m+6. \label{e:errors}
+\end{align}
+If the empirical eigenvalue distributions of $T$ converge
+weakly to a diffuse measure, then $\im\tr(T)\to0$.
+
+One can even restrict the assertion to diagonal $T$ and
+monomial $U,V$ whose permutation parts are the two unit
+shifts on $(\Z/m)^2$.
+\end{thm}
+
+We give two unconditional contrasts in behavior. There are
+irreducible exact models $\pi_j$ of dimensions
+$4\cdot5^{j-1}$ with
+\begin{equation}\label{e:norm}
+              \lim_j\|\pi_j(a)\|=\|a\|\qquad(a\in\A).
+\end{equation}
+On the other hand in dimensions $n=11k$ there are triples
+satisfying the first two equations of \eqref{e:relations}
+exactly and the third to operator norm error at most
+$3\pi/n$, with
+\begin{equation}\label{e:gap}
+                       |\im\tr(T)|=\sqrt{23}/22 .
+\end{equation}
+Thus one sequence measures the entire universal norm,
+while a trace seen by the other sequence cannot even be
+approximated on one generator by exact finite models.
+
+\paragraph{Where the question comes from.}
+The group behind mixed-radix exchange on two and three is
+$\Z[1/6]\rtimes\Z^2$ \cite[Theorem 1.1]{ex}. Its group
+algebra has the first two relations after choosing orientations,
+with $U,V$ commuting. Bruce and Scarparo
+\cite[Proposition 3.5 and Corollary 3.7]{bs} relate
+Furstenberg's conjecture to uniqueness of the faithful
+extreme trace in this untwisted case. Burton and Panangaden
+\cite[Theorems 1.1--1.3]{bp} give equivalent formulations of
+the measure and periodic approximation questions using
+conditional finite dimensionality. Here the third relation
+puts a price on the exchange itself. Its purpose is to
+make an exact matrix trace identity hold by arithmetic and
+to ask about extending that very identity. For context on
+trace approximation and stability, see Hadwin and Shulman
+\cite[Theorem 3.10 and Example 3.11]{hs}. The norm and
+distance assertions here will follow directly from the
+equations.
+
+\section{What a primitive divisor does to a spectrum}\label{s:prime}
+
+Write
+\[
+              f(z)=\frac{2-z}{2-\bar z},\qquad |z|=1 .
+\]
+This has modulus one. The third relation is $UV=VU f(T)$.
+In a finite solution the spectrum of $T$ is permuted by
+squaring and cubing, with constant multiplicities on each
+joint orbit. Indeed $U$ maps the eigenspace at $z$ onto
+the one at $z^2$ and $V$ does the same for $z^3$.
+Every point is a root of unity of order prime to six, by
+periodicity. The sum of the eigenspaces on any one orbit
+is reducing. Taking determinants there gives
+\begin{equation}\label{e:det}
+              \left(\prod_{z\in\OO}f(z)\right)^d=1,
+\end{equation}
+where $d$ is the common multiplicity.
+
+\begin{lem}\label{l:reflection}
+For a finite joint orbit $\OO$ the product in
+\eqref{e:det} is a root of unity exactly when
+$\overline{\OO}=\OO$. In that case it is one.
+\end{lem}
+\begin{proof}
+One direction follows by pairing each point with its
+conjugate. For the other direction take $\zeta\in\OO$
+of order $q>1$. By Zsigmondy's primitive divisor theorem
+\cite{zsig} there is a prime $\ell$ with $2$ of order
+$q$ modulo $\ell$. The exception $q=6$ is excluded.
+Consequently one can reduce $\Z[\zeta]$ into
+$\mathbb F_\ell$ by sending $\zeta$ to $2$. Indeed
+$\ell\nmid q$ and $2$ is a root of the $q$-th cyclotomic
+polynomial in that field. Clear denominators in
+\eqref{e:det} and reduce. The factor $2-\zeta$ kills
+one side. On the other side a factor $2-\bar z$ must
+also vanish. Reduction is injective on the $q$-th roots
+of unity because the order is $q$, so $\bar z=\zeta$.
+This puts the conjugate orbit in the original one.
+The case $q=1$ is immediate.
+\end{proof}
+
+Here is a useful converse that also works on a finite
+cover of an orbit.
+
+\begin{lem}\label{l:curl}
+Let $P,Q$ be commuting permutations generating a transitive
+action on a finite nonempty set $E$. For prescribed numbers
+$f_x\in\T$ there are unitary matrices
+\[
+       U e_x=u_x e_{P x},\qquad V e_x=v_x e_{Q x},
+       \qquad UV=VU\operatorname{diag}(f_x)
+\]
+if and only if $\prod_{x\in E}f_x=1$.
+\end{lem}
+\begin{proof}
+The equations are $v_xu_{Qx}/(u_xv_{Px})=f_x$.
+Each variable transfers a phase between two adjacent
+vertices in the graph of $P,Q$. Starting at leaves of a
+spanning tree, fix the required value at each vertex by
+the edge to its parent. The last equation holds exactly
+when the total product is one.
+\end{proof}
+
+For a conjugation-invariant orbit take $T e_z=z e_z$ and
+apply the lemma with $Pz=z^2,Qz=z^3,f_z=f(z)$.
+The distinct eigenvalues give all diagonal projections,
+and transitivity gives the matrix units. This proves
+irreducibility. Taking direct sums finishes
+Theorem~\ref{t:finite}.
+
+\section{Eleven points and one imaginary part}\label{s:eleven}
+
+Let $H$ be the subgroup generated by $2,3$ modulo 23.
+Direct multiplication gives
+\[
+           H=\{1,2,3,4,6,8,9,12,13,16,18\}.
+\]
+It is the group of nonzero squares and $-1\notin H$.
+Write $\xi=\exp(2\pi\mathrm i/23)$ and
+$\nu=\tfrac1{11}\sum_{a\in H}\delta_{\xi^a}$.
+Then $\nu$ is invariant under squaring and cubing. Its
+first moment is genuinely complex, with
+\begin{equation}\label{e:imag}
+              \int z\,d\nu(z)=\frac{-1\pm\mathrm i\sqrt{23}}{22}.
+\end{equation}
+Indeed the sum over $H$ and its conjugate add to $-1$.
+Each nonzero residue appears five times as an ordered
+difference in $H$. This follows also because multiplication
+by $H$ and reversal of the pair preserve the count and act
+transitively on the nonzero residues. Thus the squared
+modulus of the sum is $11-5=6$, proving \eqref{e:imag}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\foreach \X/\q/\cap in {0/25/{order $25$},6/23/{order $23$}} {
+\begin{scope}[shift={(\X,0)}]
+\draw[black!30] (0,0) circle (1.47);
+\draw[black!25] (-1.72,0)--(1.72,0);
+\node[below,ink] at (0,-1.6) {\cap};
+\end{scope}}
+\foreach \i in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24}{
+\fill[sea] ({360*\i/25}:1.47) circle (2.3pt);}
+\begin{scope}[xshift=6cm]
+\foreach \i in {1,2,3,4,6,8,9,12,13,16,18}{
+\draw[rust,thick] ({-360*\i/23}:1.47) circle (2.3pt);
+\fill[sea] ({360*\i/23}:1.47) circle (2.3pt);}
+\draw[->,ink,thick,>=Stealth] (0,0)--({-1.47/22},{1.47*sqrt(23)/22});
+\end{scope}
+\end{tikzpicture}
+\caption{A whole orbit on the left. On the right the solid
+points form one orbit and the open points are its reflection.
+The arrow gives the mean of the solid points.}
+\end{figure}
+
+\begin{lem}\label{l:one}
+Suppose every diffuse invariant probability on the circle
+has real first moment. Then each one is Haar measure.
+It suffices to assume the assertion for diffuse ergodic
+invariant probabilities.
+\end{lem}
+\begin{proof}
+For the last statement use ergodic decomposition. An invariant
+probability can have atoms only at roots of unity. Indeed
+the forward images under squaring of any atom have mass
+at least its own. There are countably many roots of unity,
+so almost every ergodic component of a diffuse invariant
+probability is diffuse.
+
+Given such a diffuse probability $\mu$ and $l\ge1$, push it
+forward by $z\mapsto z^l$ to get $\mu_l$. This remains diffuse
+and invariant. Its convolution $\mu_l*\nu$ is also diffuse
+and invariant, by the group endomorphism property.
+The first moments of the two measures are
+\[
+          a_l=\int z^l\,d\mu,\qquad
+          a_l\,\frac{-1\pm\mathrm i\sqrt{23}}{22}.
+\]
+If both are real then $a_l=0$. All nonconstant Fourier
+coefficients vanish, giving Haar measure.
+\end{proof}
+
+\subsection*{An exact distance obstruction}
+
+The same orbit yields almost solutions with a fixed positive
+trace gap. Regard $H$ as a transitive $\Z^2$-set with
+stabilizer $J$ of index 11. For any $k\ge1$ take a sublattice
+$J'\subset J$ of index $k$, for instance by multiplying
+one basis vector by $k$. Take the $n=11k$ cosets modulo $J'$,
+let $P,Q$ be the unit shifts and put on each coset $x$
+the eigenvalue $z_x$ of its image on the orbit of $\xi$.
+
+Choose a common $\eta\in\T$ with $|\arg\eta|\le\pi/n$ and
+$\prod_x\eta f(z_x)=1$, using the principal argument.
+Use Lemma~\ref{l:curl} with phases $\eta f(z_x)$.
+This gives exact first and second relations and
+\[
+     UV(2-T^*)=\eta\, VU(2-T),\qquad
+     \|UV(2-T^*)-VU(2-T)\|\le 3\pi/n .
+\]
+The empirical measure is always $\nu$. By
+Theorem~\ref{t:finite} any exact solution of that size with
+first unitary $T'$ satisfies
+\begin{equation}\label{e:distance}
+     \|T-T'\|_{2,\tr}\ \ge\
+        |\tr(T-T')|\ \ge\ \sqrt{23}/22,
+       \qquad \|B\|_{2,\tr}^2=\tr(B^*B).
+\end{equation}
+The same lower bound holds after taking any number of direct
+copies. In particular arbitrarily small errors in operator
+norm need not allow repair even in normalized
+Hilbert--Schmidt norm. The estimate is unconditional.
+
+\section{Testing the conjecture on square matrices}\label{s:square}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite-test}]
+For unitaries $A,B$ in dimension $m^2$,
+\[
+       |\tr(A^j)-\tr(B^j)|
+             \le 2j\,\rank(A-B)/m^2\qquad(j\ge1)
+\]
+by telescoping and the trace-norm bound. Hence
+\eqref{e:errors} makes every weak limit of the empirical
+distributions invariant by squaring and cubing, by testing
+all moments. The conjecture gives the claimed implication.
+
+Conversely take any diffuse ergodic invariant probability
+$\mu$. There are $z_m\in\T$ such that
+\begin{equation}\label{e:square}
+     \frac1{m^2}\sum_{0\le i,j<m}
+                  \delta_{z_m^{2^i3^j}}\ \longrightarrow\ \mu .
+\end{equation}
+Indeed for every continuous function the square averages are
+the product of two commuting Cesàro averages of isometries
+on $L^2(\mu)$. By the mean ergodic theorem these converge
+strongly to the product of the commuting fixed-space
+projections, which is projection onto the constants.
+Apply this to the first finitely many functions in a
+countable dense set, increasing their number sufficiently
+slowly. Some point has the sum of their squared errors
+at most the integral of that sum, giving \eqref{e:square}.
+
+Place the indicated points on the diagonal at $(i,j)$
+modulo $m$. For the two cyclic shifts the dilation identities
+are correct away from the closing row and column. We have
+yet to meet \eqref{e:flat}. For $m\ge2$ replace just three
+diagonal entries, so that the product of all $f$-values
+is one. This is always possible. The arguments of $2-z$
+for $|z|=1$ fill $[-\pi/6,\pi/6]$, by the tangents from
+the origin to the circle of radius one centered at two.
+Thus the arguments of $f$ fill $[-\pi/3,\pi/3]$.
+Three of them sum to any prescribed angle modulo $2\pi$.
+
+Lemma~\ref{l:curl} supplies phases on the two shifts giving
+\eqref{e:flat} exactly. Each changed diagonal entry can
+spoil one incoming and one outgoing comparison per shift,
+giving \eqref{e:errors}. The limit in \eqref{e:square}
+is unchanged. The trace assertion would give a real first
+moment for $\mu$. Apply Lemma~\ref{l:one}.
+\end{proof}
+
+Equivalently one can dispense with a chosen weak limit.
+For each triple let $\omega_m(\delta)$ be the largest
+fraction of eigenvalues of $T$ in any arc of length
+$\delta$. Require
+\[
+               \lim_{\delta\downarrow0}
+                        \limsup_m\omega_m(\delta)=0.
+\]
+This is exactly diffuseness of every subsequential weak
+limit, by compactness of the circle and the closed and open
+set bounds for weak convergence. The theorem with this
+hypothesis is equivalent by subsequence extraction.
+
+\section{The algebra seen by the three generators}\label{s:algebra}
+
+We justify which measures actually give traces and the
+faithfulness needed for the norm assertion. The universal
+norm exists by the unitary bounds on the generators and
+the existence of finite solutions.
+
+\begin{lem}\label{l:five}
+For every $j\ge1$ the primitive $5^j$-th roots form
+one orbit, giving an exact irreducible solution $\pi_j$.
+Their uniform distributions converge to $\haar$.
+\end{lem}
+\begin{proof}
+Two has order four modulo five, and $2^4-1$ has
+5-adic valuation one. The binomial expansion shows that
+raising to the fifth power increases this valuation by
+exactly one at each step. Thus two generates all the units
+modulo $5^j$. The orbit contains the conjugates of all of
+its members, so Theorem~\ref{t:finite} applies. For each
+fixed nonzero integer exponent, the sum of those powers
+over primitive roots is zero for $j$ sufficiently large.
+Subtract the sum over the $5^{j-1}$-th roots from the sum
+over all $5^j$-th roots. This proves convergence.
+\end{proof}
+
+Let $W=UV$ and $T_j=W^j T W^{-j}$, $j\ge0$. We have
+$T_{j+1}^6=T_j$, hence $T_k=T_j^{6^{j-k}}$ for $0\le k\le j$. In particular
+\[
+             \D=\overline{\bigcup_{j\ge0} C^*(T_j)}
+\]
+is commutative, with the identity included. Each $T_j$
+has the full circle as spectrum by Lemma~\ref{l:five} and
+unitary equivalence. Thus $\D=C(\mathcal S_6)$ where
+\[
+                \mathcal S_6=\{(t_0,t_1,\ldots)\in\T^{\N_0}:
+                                      t_{j+1}^6=t_j\}.
+\]
+The coordinate $t_j$ represents $T_j$.
+
+On each $T_j$ conjugation by $U^*$ gives the square,
+and conjugation by $V^*$ gives the cube. To check induction
+write
+\[
+             T_{j+1}=UV T_j V^*U^*=VU T_j U^*V^*
+\]
+using commutation of $T_j$ with $f(T)$. The first expression
+gives $U^*T_{j+1}U=V T_j V^*$. Squaring the second and using
+$U^* T_j U=T_j^2$ gives this same expression. Interchange
+the two to obtain the cube identity. These are automorphisms
+of $\D$ since $T_j=T_{j+1}^6$. In particular the span of
+\[
+                     d\,U^aV^b,\qquad d\in\D,\quad(a,b)\in\Z^2
+\]
+is dense by the exchange relation, which has its factor
+in $\D$. Multiplication of $U,V$ independently by circle
+scalars gives a continuous action of $\T^2$. Averaging
+over this action gives a faithful conditional expectation
+$E:\A\to\D$ picking out the term of degree zero. Faithfulness
+follows since for a positive element each state gives a
+nonnegative continuous function on the acting torus.
+
+\begin{prop}\label{p:extension}
+The spectral distributions of tracial states of $\A$ are
+exactly the invariant probabilities on $\T$. Each diffuse
+invariant probability $\mu$ gives just one such trace.
+It is faithful and is extreme if $\mu$ is ergodic.
+Every faithful extreme tracial state has diffuse distribution.
+\end{prop}
+
+\begin{proof}
+The first two equations give invariance. For the converse
+an invariant probability $\mu$ defines a state on $\D$ by
+integrating a function of any single $T_j$ against $\mu$.
+The definition is consistent by sixth-power invariance
+and gives the unique possible restriction of the trace
+since the $T_j$ are conjugate. Write $\tilde\mu$ for this
+state. It is invariant under the two conjugations, so
+$\tau_\mu=\tilde\mu E$ is tracial. In fact it is invariant
+under conjugation by $U,V$ and all unitaries of $\D$,
+by preservation of the grading and invariance on its
+degree-zero part. These unitaries generate $\A$.
+
+For uniqueness let $S=U^a V^b$ with $(a,b)\ne(0,0)$.
+For any trace extending $\tilde\mu$, the functional
+$d\mapsto \tau(dS)$ on $\D$ is integration against a
+complex measure absolutely continuous with respect to
+$\tilde\mu$, by Cauchy--Schwarz. It is supported on
+the fixed points of the induced automorphism, since for
+$d,h\in\D$,
+\[
+                   \tau(d(h-ShS^*)S)=0 .
+\]
+Indeed functions in a countable separating family suffice
+in this equation. Every fixed point projects onto a root
+of unity at coordinate zero. Separate the positive and
+negative exponents in
+$2^a3^b$ to get equality of distinct positive integral
+powers of that coordinate. Such points have measure zero
+for diffuse $\mu$. Hence $\tau$ vanishes on all nonzero
+degrees, proving uniqueness.
+
+The support of a diffuse invariant probability is infinite,
+closed and forward invariant. By Furstenberg's topological
+theorem \cite{fur,bg} it is the whole circle. Thus
+$\tilde\mu$ has full support, since a basic open condition
+on finitely many coordinates is a condition on one coordinate.
+Faithfulness follows from that of $E$. If $\mu$ is ergodic,
+a convex decomposition of $\tau_\mu$ would first decompose
+$\mu$, then contradict uniqueness.
+
+Finally, an atom must be periodic for both powers. It is
+eventually periodic by the mass argument in
+Lemma~\ref{l:one}, and a finite cycle already accounts
+for all its own preimage mass. Thus the joint orbit $\OO$
+is finite and permuted by both maps. In the tracial GNS
+von Neumann algebra the spectral projection of $T$ on
+$\OO$ is central. Indeed its conjugates under $U^*,V^*$
+dominate it and have the same trace, hence equal it by
+faithfulness of the induced normal trace. This projection
+is nonzero. For an extreme trace it is the identity, since
+a proper central cut would decompose the trace. The GNS
+representation then kills the nonzero polynomial
+$\prod_{z\in\OO}(T-z)$, which precludes faithfulness.
+\end{proof}
+
+In particular the orbit of order 23 gives a trace
+$\tau_\nu$ with the nonreal first moment \eqref{e:imag}.
+It even gives an extreme trace. To see this, let
+$J$ again be the lattice of returns on that orbit. In the
+GNS representation of any trace supported there, the
+diagonal factors through the same finite orbit, since
+six acts on it by a permutation. Compress to the projection
+of a single point. Return operators along a basis of $J$
+generate this corner, since the spanning monomials of other
+degrees compress to zero. These two unitaries commute up
+to the product of $f$ on the orbit or its inverse. Indeed
+compare the two orders around a fundamental parallelogram
+of $J$ in the square grid. One can take a grid boundary:
+for the present orbit two acts transitively, so take the
+basis $(11,0),(-8,1)$ where $3=2^8\bmod 23$. Commuting
+the eleven horizontal steps past the one vertical step
+uses each orbit point once, and the extra horizontal steps
+commute. The product has infinite order by
+Lemma~\ref{l:reflection}. Tracial invariance under the two
+return unitaries makes every nonconstant Laurent monomial
+in the corner have trace zero. Thus the corner trace is
+unique. The translates of the point projection are
+equivalent and sum to one, so the whole trace over $\nu$
+is unique. Ergodicity on the finite orbit gives extremality.
+
+\section{One sequence that sees every norm}\label{s:norm}
+
+\begin{thm}\label{t:norm}
+For \emph{any} choices of the monomial phases in
+Lemma~\ref{l:five}, the normalized traces converge pointwise
+to $\tau_{\haar}$, and \eqref{e:norm} holds for every
+$a\in\A$.
+\end{thm}
+\begin{proof}
+Every weak-star cluster point of the traces has spectral
+distribution $\haar$, hence equals $\tau_{\haar}$ by
+Proposition~\ref{p:extension}. Compactness gives actual
+convergence. For every $l\ge1$ it follows that
+\[
+     \liminf_{j\to\infty}\|\pi_j(a)\|
+            \ \ge\ \tau_{\haar}((a^*a)^l)^{1/(2l)}.
+\]
+As $l\to\infty$ the right side tends to $\|a\|$, since a
+faithful state sees every open neighborhood of the spectral
+maximum of $a^*a$. Contractivity gives the other bound.
+\end{proof}
+
+In particular $\A$ is residually finite-dimensional. These
+same irreducible representations approximate one faithful
+trace. No convex combination of traces of exact matrix
+solutions can approximate $\tau_\nu$ on $T$, by
+\eqref{e:distance}. This example also separates the norm
+and trace tests when the norm test is made on one sequence
+of irreducibles with prescribed dimensions.
+
+\begin{proof}[Proof of Theorem~\ref{t:extension}]
+If item 1 holds, Proposition~\ref{p:extension} and
+Theorem~\ref{t:norm} give item 4, which implies item 2
+by Theorem~\ref{t:finite}. Item 2 implies item 3 by the
+last part of Proposition~\ref{p:extension}. Under item 3,
+each diffuse ergodic invariant probability has real first
+moment by the same proposition. Lemma~\ref{l:one} gives
+item 1.
+\end{proof}
+
+\section{Can the matrices themselves be repaired?}\label{s:repair}
+
+Fix an exact model $B_n$ in each dimension $n$.
+For $n\ge16$ use as many copies as possible of $\pi_j$
+where $4\cdot5^{j-1}$ is the largest such dimension at
+most $\sqrt n$. Fill out the remainder with copies of
+$(1,1,1)$, using those alone for $n<16$.
+The choices of phases in the $\pi_j$ are fixed once and
+for all. The normalized traces converge to $\tau_{\haar}$
+by Theorem~\ref{t:norm}.
+
+The distance between two unitary triples will be the sum
+of the three normalized Hilbert--Schmidt distances.
+Use the same normalized norm for errors in the equations.
+
+\begin{thm}\label{t:repair}
+Each of the following assertions is equivalent to the
+measure conjecture. Take any sequence of unitary triples
+$A_n$ in dimensions tending to infinity, with the three
+errors in \eqref{e:relations} tending to zero and with
+empirical distributions of the first unitary converging
+to a diffuse probability. Index by dimension, allowing
+subsequences and repetitions.
+\begin{enumerate}
+\item The distance from $A_n$ to the set of exact solutions
+in its own dimension tends to zero.
+\item The distance from $A_n$ to the simultaneous unitary
+orbit of the \emph{prescribed} triple $B_n$ tends to zero.
+\end{enumerate}
+Unconditionally, the second conclusion holds if the limiting
+distribution is Haar.
+\end{thm}
+
+\begin{proof}
+First $\A$ is nuclear. With $S_g=U^aV^b$ for $g=(a,b)$
+and $F$ a finite square in $\Z^2$, use the unital completely
+positive maps
+\begin{align*}
+ \A\longrightarrow M_F(\D),&\qquad
+ A\longmapsto [E(S_g^* A S_h)]_{g,h\in F},\\
+ M_F(\D)\longrightarrow\A,&\qquad
+ [d_{gh}]\longmapsto \frac1{|F|}\sum_{g,h\in F}S_g d_{gh}S_h^* .
+\end{align*}
+Complete positivity follows by matrix compression and
+entrywise application of the conditional expectation.
+On an element of degree $k$ the composite is multiplication
+by $|F\cap(k+F)|/|F|$, tending to one as the side length
+increases. Use density and nuclearity of the commutative
+algebra $\D$. Consequently the tracial GNS von Neumann
+algebra of $\tau_{\haar}$ is hyperfinite, by the standard
+nuclearity theorem recalled in \cite[\S3.3]{hs}.
+
+Suppose the limiting distribution is Haar. The normalized
+traces of all $*$-monomials on $A_n$ converge to the
+corresponding values of $\tau_{\haar}$. Indeed one can
+first take any subsequential joint limit of the moments,
+using boundedness and a diagonal argument. It is a trace
+on the universal algebra of three unitaries, by compactness
+of its trace space. Each relation has square norm zero for
+this trace. The trace-null ideal therefore contains the
+relations, so the trace descends to $\A$. Proposition
+\ref{p:extension} gives its uniqueness. This proves
+convergence for the original sequence.
+
+Both triples in the comparison now converge in moments
+to the same triple in a hyperfinite von Neumann algebra
+with faithful normal tracial state. Hadwin's approximate
+unitary equivalence theorem, in the form
+\cite[Theorem 1.1]{hs}, gives simultaneous unitary
+conjugates at distance tending to zero. The target
+algebra at step $n$ is $M_n(\C)$ with its factor trace.
+For each required accuracy the theorem uses only finitely
+many moments. This proves the unconditional assertion.
+
+More generally any limiting distribution under vanishing
+errors is invariant, by the same trace-null ideal argument.
+Thus the measure conjecture implies assertion 2, which
+implies assertion 1. Finally the triples of
+Theorem~\ref{t:finite-test} have vanishing errors in this
+norm, since the two nonzero errors have operator norm at
+most two and normalized rank tending to zero. Under
+assertion 1 their imaginary traces tend to zero, by
+Theorem~\ref{t:finite}. This proves the converse.
+\end{proof}
+
+\paragraph{What to try to prove.}
+The two permutations in Theorem~\ref{t:finite-test} make
+a square torus. The exact comparison on every face sees the
+single total product of all the $f$-values. The rank errors
+live on just a pair of seams and at a bounded number of
+altered points in our construction. Can one force the
+imaginary part of the first moment to be small from a bound
+on the largest mass of a short arc and the two rank errors?
+An estimate tending to zero under the last condition of
+Section~\ref{s:square} would settle the measure question.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{check\_trace.py} uses exact
+cyclotomic arithmetic for the orbit products, also testing
+them by reduction. It verifies the two permutations,
+the phase transfer equations and the defect estimates
+on the two families, and tests the three-entry adjustment
+in the square construction. The transcript
+\texttt{trace-checks.txt} distinguishes exact and numerical
+parts of the calculations.
+
+\begin{thebibliography}{9}
+\bibitem{fur} H.~Furstenberg, Disjointness in ergodic theory,
+minimal sets, and a problem in Diophantine approximation,
+\emph{Math. Systems Theory} \textbf{1} (1967), 1--49.
+\bibitem{bg} C.~Badea and S.~Grivaux, Around Furstenberg's
+times $p$, times $q$ conjecture, \emph{Discrete Analysis}
+2024:10, \href{https://arxiv.org/abs/2303.01089v3}{Theorem 1.1
+and Conjecture 1.3}.
+\bibitem{ex} Research program of J.~Gray, with OpenAI Codex,
+\emph{Who Taught the Digits to Count?}, 2026, the group theorem.
+\bibitem{bs} C.~Bruce and E.~Scarparo, A tracial characterization
+of Furstenberg's $\times p,\times q$ conjecture,
+\emph{Canad. Math. Bull.} \textbf{67} (2024), 244--256,
+\href{https://arxiv.org/abs/2304.04456v2}{Proposition 3.5
+and Corollary 3.7}.
+\bibitem{bp} P.~Burton and J.~Panangaden, Formulations of
+Furstenberg's $\times2\times3$ conjecture in complex analysis
+and operator algebras,
+\href{https://arxiv.org/abs/2410.22701v1}{Theorems 1.1--1.3}.
+\bibitem{hs} D.~Hadwin and T.~Shulman, Tracial stability for
+$C^*$-algebras, \href{https://arxiv.org/abs/1607.04470v2}{Theorem
+3.10 and Example 3.11}.
+\bibitem{zsig} K.~Zsigmondy, Zur Theorie der Potenzreste,
+\emph{Monatshefte für Mathematik und Physik} \textbf{3}
+(1892), 265--284.
+\end{thebibliography}
+\end{document}
