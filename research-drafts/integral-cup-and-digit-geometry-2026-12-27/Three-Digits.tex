@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One Mask for Two Tests},pdfauthor={Jason Gray and Nick Etz},pdfsubject={Eidetic Arithmetic. Research draft with OpenAI Codex assistance.}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}One Mask for Two Tests\\[3pt]\large A quartic in 45 unknowns and a cup test on 104 generators}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Eidetic Arithmetic, with OpenAI Codex assistance}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A polynomial carrying a list of quadratic equations can also
+specify the allowed digits of their witnesses and test the
+products at three consecutive positions. The factor which
+produces the mask gives a signed carry one position later.
+A separate one-position test recovers the unit from a
+bounded witness. Finally we use some of the equations a
+second time to cancel the remaining components of an
+alternating contraction.
+\end{abstract}
+
+\section{Two consequences}\label{s:main}
+
+Let $\mathbb N=\{0,1,\ldots\}$ and let $S_0\subseteq\mathbb N$ be
+computably enumerable.
+\begin{thm}\label{t:quartic}
+There is an integral polynomial of total degree four in $t$
+and $45$ more variables whose zeros with $t\in\mathbb N$ and
+all the other variables unrestricted integers project onto $S_0$.
+\end{thm}
+\begin{thm}\label{t:cup}
+There is a fixed closed connected oriented hyperbolic
+three-manifold with free integral homology and first Betti
+number $104$ on which membership in the set of single integral
+cup products of degree-one classes tests $t\in S_0$ on an
+affine line of primitive degree-two classes, for $t\ge0$.
+One can also use a hyperbolic surface bundle of genus $104$
+and first Betti number $105$ whose primitive fibration class
+annihilates all of first cohomology under the cup product.
+\end{thm}
+
+We use the signed Lucas equations of \cite[Proposition 2.1]{carry}
+and the surgery and bundle constructions of \cite[\S6]{carry}.
+The two-position test of \cite[\S2]{two} uses a large odd
+multiplier on each product. Here we use the same polynomial
+for both masks by making the multiplier depend on the radix.
+We can then start with the product block and substitute its
+quadratic formula directly.
+
+\section{A bounded unit and three digits}\label{s:digits}
+
+Write $\mathbin{\&}$ for binary conjunction. Let $c$ be a power
+of two, $c>1000B_*$, $B_*\ge10$, and let $p=c\delta$ be a
+power of two with $\delta>1000c^2$. Put
+\[
+        A_0=(c/2+1)\delta,\qquad D_0=9\delta-1.
+\]
+In particular $A_0\mathbin{\&}D_0=0$.
+
+\begin{lem}\label{l:digits}
+For an integer $|n|\le B_*\delta^2$, take the first three
+base-$p$ digits of
+\[
+              (1+p+p^2)A_0+(p-c)n.
+\]
+All three are disjoint from $D_0$ in binary if and only if $n=0$.
+The first test alone implies $\delta\mid cn$.
+\end{lem}
+\begin{proof}
+The mask sets every bit below $\delta$. The successive signed
+carries are
+\[
+   k_0=\left\lfloor\frac{A_0-cn}{p}\right\rfloor,\qquad
+   k_1=\left\lfloor\frac{A_0+n+k_0}{p}\right\rfloor .
+\]
+Then $|k_0|\le |n|/\delta+1$ and
+$|k_1|\le B_*\delta/c+B_*/c+2<\delta/8$.
+Thus the third digit is $A_0+k_1$, giving $k_1=0$.
+Now $|n+k_0|<p$, so $|n|<2p$ and $|k_0|<2c+1$.
+The first two tests give $\delta\mid cn$ and
+$\delta\mid n+k_0$. It follows that $\delta\mid c k_0$
+and $k_0=0$. Consequently $|cn|<p$, and $\delta\mid n$
+by the second test. This gives $n=0$. The converse follows
+from the mask identity.
+\end{proof}
+
+\paragraph{The input.}
+Use $T=2(t+1)$ as a letter of weight zero. We will read a
+witness $w$ with
+\[
+              \delta\mid 2c(1-w^2),\qquad
+           0\le w\le V=t+1<\delta/(8c).
+\]
+These imply $w=1$. Indeed $w$ is odd, and of $w-1,w+1$ one
+is exactly divisible by $2$, so $w\equiv\pm1\bmod\delta/(4c)$.
+
+\paragraph{The equations.}
+Use the Davis--Putnam--Robinson--Matiyasevich theorem to
+write the condition on $V=t+1$ as an equality of two
+polynomials with nonnegative integer coefficients evaluated at
+$V$ and nonnegative witnesses. As in \cite[\S3]{carry}, use
+homogeneous quadratic equations with nonnegative witnesses.
+Here is the complete convention. Include
+\[
+ Tw-2Vw=0,\quad U w-2Vw=U w-2V'w=0,\quad
+ VV'-w^2-\sum_{\ell=1}^4 b_\ell^2=0 .
+\]
+For $w\ne0$ they give $V=V'=t+1$ and $w\le V$, and for
+$w=1$ the slack variables exist by the four-square theorem.
+Use $w$ as unit in the two polynomial evaluations.
+To double a wire $x$ use $x'w-2xw=0$ for a fresh $x'$.
+To equate two wires give them a common double. To add them
+use two fresh doubles $x',y'$ and $x'w+y'w-2zw=0$.
+For multiplication use $x'y-2zw=0$, with a fresh $x'$
+and a fresh output $z$. A zero wire follows from two wires
+each double the other. Take $w$ fresh relative to all other
+wires. In particular $w$ can itself be doubled.
+Combine like terms. Each mixed coefficient is $1$ or $-2$.
+The square terms must have coefficient $-1$ for the encoding
+below. When the doubling rule would produce $-2w^2$, instead
+introduce a copy $u$ of $w$ by the equation $uw-w^2=0$,
+and use $u$ as the unit wire in the evaluations, retaining
+$w$ as the multiplier in every linear relation.
+
+Give each of these equations $F_j=0$ its own dummy witness
+of weight $j$, absent from the equations. Include a separate
+polynomial $F_0=-w^2$ for the unit test, with no dummy.
+List all $\nu$ witnesses, dummies first, and use weights
+$n_i=16\cdot5^i$ for $1\le i\le\nu$. Write $\mathcal I$
+for the positive labels. Take
+\[
+ B_*=10(3\nu+2)^2,\qquad c>1000B_*,\qquad a>100c,
+ \qquad \kappa=64a,\qquad \beta=a^M.
+\]
+Here $a,c$ are powers of two. Choose $s=\log_2 a$ a multiple
+of six with $a\equiv1\bmod h_0$, where $h_0$ is the odd part
+of $14(5!)^2$. Fix $\lambda_0\equiv1\bmod 2(5!)^2$
+with $\lambda_0\equiv3\bmod7$. Take $M>4n_\nu+40$ odd,
+$M\equiv\lambda_0\bmod h_0$. These choices are effective.
+
+\paragraph{One code.}
+For a formal variable $v$ use
+\begin{align*}
+ D(v)&=1+\sum_i v^{n_i}+\sum_{j\in\mathcal I}(v^{j+1}+v^{j+2}),\\
+ C_0(v)&=\sum_{j,u\le u'}(1+\mathbf1_{u=u'})
+       [x_u x_{u'}]F_j\,v^{M+j-u-u'},\\
+ J_0(v)&=(v-c)(D(v)+C_0(v)),\\
+ E_0(v)&=J_0(v)+(a/2)\sum_{\ell=0}^{M-1}v^\ell,
+                          \qquad e_0=E_0(a).
+\end{align*}
+Here $x_u$ is the letter of weight $u$.
+All exponents in $C_0$ are distinct. Equality would give equal
+unordered sums of three weights, thus equal multisets by base
+five. Each positive label is distinct from the letters of all
+equations. After cancelling labels the two terms must coincide.
+All terms contain an actual witness, so these exponents lie
+between $M-2n_\nu$ and $M-16$. The supports of $D$ and $C_0$
+are disjoint and all nonzero coefficients are $1,-2$.
+Thus every coefficient of $E_0$ lies in $[0,a)$ and its top
+coefficient is $a/2$. In particular $\beta/2\le e_0<\beta$.
+
+Use two further dummy entries for each positive label and put
+\begin{align*}
+ \xi(v)&=T+\sum_i z_i v^{n_i}
+        +\sum_{j\in\mathcal I}\big(z_{j,1}v^{j+1}+z_{j,2}v^{j+2}\big),\\
+ H(v)&=\xi(v)^2(D(v)+C_0(v))+2v^M .
+\end{align*}
+
+\begin{lem}\label{l:spacing}
+For $l=0$ or a witness weight the coefficient of $H$ at $M+l$
+is $2(1-w^2)$ if $l=0$, $2F_l$ at a positive label, and zero
+otherwise. All coefficients at nonzero offsets of absolute
+value at most five from $M+l$ vanish.
+\end{lem}
+\begin{proof}
+The part from $D$ ends before $M-5$. A contribution from
+$C_0$ at offset $b$ requires $j+r+r'=l+u+u'+b$ for positions
+$r,r'$ in $\xi$. Round the two extra kinds of positions down
+to their dummy weights. The two sums of multiples of $16$
+then differ by at most nine, hence are equal. Thus the
+multisets match. If $j>0$ it must be $l$. If $j=0$ the
+term in question is $w^2$, and $l>0$ is impossible since the
+right would contain three positive weights. After cancelling
+$j=l$ the two positions belong to the actual term and have
+no shifts. Thus $b=0$, and the factor two is supplied by
+the square of $\xi$ or by the definition of $C_0$.
+\end{proof}
+
+\section{The signed list}\label{s:front}
+
+Take the nineteen integer letters
+\[
+        t,u,p,r,q,L,f',e',i,j,k,x,z,O,R,\Sigma,N,Z,Y .
+\]
+Let $d=p/\beta^3$, $\lambda=\lambda_0+14(5!)^2r$, $f=cf'$,
+$e=f+(a/2)\lambda$, $\delta=p/c$, $W_0=(a-1)\lambda$
+and $T=2(t+1)$. Choose $\sigma=1$ if the leading coefficient
+of $C_0$ is negative, and $\sigma=2$ if it is positive.
+For input $t_0\in\mathbb N$ impose thirteen equations
+\begin{gather}
+ t=t_0,\quad d=1+1155(4t+1)(2u+1),\quad q=1+(p-1)\lambda,\\
+ L=q^2,\qquad e-(p-a)e'=e_0,\qquad z=x^2,\\
+ 4(e^2+z^2)+i^2+j^2+k(k+1)=16a^2\lambda^2,\\
+ O=qL,\qquad pR=\kappa L^2,\qquad N=64qR,\\
+ \Sigma=S+T_1,\qquad Z=(\Sigma+1)N+(\Sigma-S)+1,\qquad
+                             \beta Y=N^2,\label{eq:last}
+\end{gather}
+using the quadratic expressions
+\begin{align*}
+ K&=\frac{c/2+1}{c}(q+1)(q-1+\lambda)+zf+2q(p-c),\\
+ S&=K+L(\sigma q/4+x-T)+OW_0+Re+N/64,\\
+ T_1&=\frac{q}{c}\big(8(q-1+\lambda)+f\big)
+       +L\big(q/2-1+(\delta-1)-f/c\big)\\
+    &\hspace{3em}{}+OW_0+N/64-R(1+W_0).
+\end{align*}
+Now append the unchanged $27$ letters and $19$ equations
+of the signed Lucas test \cite[Proposition 2.1]{carry} at
+$X=(N-1)Z$ and $Y$. Both occurrences of $X$ are additive.
+All denominators to clear are constants.
+
+\begin{prop}\label{p:list}
+This system in $46$ variables is soluble if and only if
+$t_0\in S_0$.
+\end{prop}
+\begin{proof}
+We first justify the sizes before using any information
+about binary digits. Put $Q=|q|$. We have
+$|d|\ge1154(4t+1)$ and $Q\ge |p|-2$ since $\lambda$ is odd.
+Thus $|\lambda|<2Q/|p|$ and the slack equation gives
+$|e|,z\le2a|\lambda|$, $|f|\le3a|\lambda|$.
+In particular $|K|<10Q^2$, $|x|,T<Q$.
+The two terms preceding $OW_0$ in $T_1$ have sum of absolute
+values below $10Q^3$. Since $|R|=\kappa Q^4/|p|$, we obtain
+\[
+ \left|\frac{S}{qR}-1\right|,
+ \left|\frac{T_1}{qR}-1\right|
+ \ \le\ \frac{20Q^3+2a Q^4/|p|}{|qR|}
+                     +\frac{1+4a|\lambda|}{Q}<0.01 .
+\]
+Consequently $0.02N^2<Z<0.04N^2$, $Y\ge256$ and
+$3Y\le|X|\le Y^2$, using $|N|>100\beta^2$.
+The Lucas test yields $X>0$ and $Y=2^{\operatorname{wt}(X)}$,
+where $\operatorname{wt}$ counts binary ones.
+
+Therefore $N$ is a positive power of two. By $N=64qR$,
+$q,R$ are signed powers of two. Now $pR=\kappa L^2$
+makes $p$ a signed power of two. The integer $d$ is
+$1\bmod7$, hence is a positive power of two. Thus $p,R,q$
+are positive. The order of $2$ modulo $p-1$ is $\log_2 p$,
+so
+\[
+                   q=p^m,\qquad \lambda=\sum_{\ell=0}^{m-1}p^\ell
+\]
+for some $m\ge1$. Since $p\equiv1\bmod7$, we have
+$m\equiv\lambda\equiv3\bmod7$, hence $m\ge3$.
+We have $\delta>1000c^2$ and
+$t+1<\delta/(8c)$. All these arguments apply also with a
+rational $r$ with $(5!)^2r$ integral.
+
+\paragraph{Read the blocks.}
+The four blocks start at $1,L,O,R$. Put $H_0=R/O=\kappa q/p$.
+The first two entries are $K$ and $q(8(q-1+\lambda)+f)/c$.
+We have
+\[
+                 0.49L<K<0.51L,\qquad
+                 0<q(8(q-1+\lambda)+f)/c<L .
+\]
+Indeed $q-1+\lambda=p\lambda$, $|f|\le3a|\lambda|$,
+$z\le2a\lambda$ and $q\ge p^3$. In particular $2q(p-c)<2L/p^2$.
+The second entries $\sigma q/4+x-T$ and
+$q/2-1+(\delta-1)-f/c$ both lie in $(0,q)$, and
+$0<W_0<H_0/8$. In the last block the entries are
+$q+e$ and $q-1-W_0$ with $|e|<q/8$. Thus $S,T_1$ are
+positive and smaller than $N$.
+
+As in \cite[\S4]{two}, the identity
+\[
+ X=(N-1-T_1)+N(N-1-S)+N^2(S+T_1)
+\]
+shows that the number of binary carries in $S+T_1$, including
+propagated carries, is
+$2\log_2 N-\operatorname{wt}(X)=\log_2\beta=sM$.
+Here $S+T_1<N$. The third block alone forces at least $sm$
+carries since the $m$ runs of $s$ ones in $W_0$ are each
+added to themselves. Hence $m\le M$.
+
+Write $e+\epsilon q=\sum_{\ell<m}d_\ell p^\ell$, where
+$\epsilon=0$ for $e\ge0$ and $\epsilon=1$ otherwise, using
+digits in $[0,p)$. The other summand in the last block has
+each digit $p-a$. A one in any $d_\ell$ in positions
+$s$ through $\log_2 p-sM-1$ would force at least $sM+1$
+carries. Thus
+\[
+          d_\ell=u_\ell+(p/\beta)v_\ell,\qquad
+              0\le u_\ell<a,\quad 0\le v_\ell<\beta .
+\]
+Reducing the equation for $e$ modulo $p-a$ gives
+\[
+ \beta(e_0+\epsilon a^m)
+       \equiv\sum_{\ell<m}(\beta u_\ell+a v_\ell)a^\ell
+                                      \pmod{p-a}.
+\]
+Both sides are nonnegative and below $3\beta^2<p-a$, while
+the left side is at least $\beta^2/2$ and the right is below
+$3\beta a^m$. This gives equality and $m=M$.
+All carries outside the third block vanish. Therefore every
+$d_\ell<a$, and reducing again without the factor $\beta$
+gives $e_0+\epsilon a^M=\sum d_\ell a^\ell$.
+Consequently $\epsilon=0$, $e=E_0(p)$ and $f=J_0(p)$.
+
+\paragraph{Recover the witnesses.}
+Set $\mu=p^{(M+1)/2}$. The second block reduces modulo $\mu$
+to $x-T$ and
+\[
+                 \mu-1-(\delta-1)(D(p)-1).
+\]
+Here $(\delta-1)C_0(p)$ is divisible by $\mu$.
+The second expression is the bitwise complement in this block
+of the indicated disjoint runs of $\log_2\delta$ ones.
+Define $z_i,z_{j,1},z_{j,2}$ now to be the unsigned base-$p$
+digits of the least nonnegative residue of $x-T$ modulo $\mu$
+at the indicated positions. They are not variables of the
+signed system. Disjointness puts each in $[0,\delta)$ and
+forces all remaining digits to be zero. Thus $x-T$ agrees
+modulo $\mu$ with $\xi(p)-T$ for these choices.
+Both this sum and
+$|x-T|$ are below $\mu/2$ since $|x|\le\sqrt{2a\lambda}$ and
+$n_\nu+2<(M-1)/2$. We have $x=\xi(p)$.
+
+\paragraph{Read the products.}
+The two entries in the first block are now
+\[
+  K=A_0\sum_{i=0}^{2M-1}p^i+(p-c)H(p),\qquad
+  q\big(8\delta\lambda+(\delta-1)(D(p)+C_0(p))\big).
+\]
+Write $h_i=[v^i]H$, taking missing coefficients as zero.
+We have $|h_i|\le B_*\delta^2$ and $\deg H<M+2n_\nu+1$.
+Read $K$ with signed carries by using at digit $i$ the
+quantity $A_0+h_{i-1}-c h_i$ plus the incoming carry.
+Every outgoing carry has size at most $2B_*\delta$, by
+induction and division by $p$. If two consecutive $h$'s
+vanish, the second position therefore leaves no carry.
+By Lemma~\ref{l:spacing} the incoming carry at $M+l$
+is zero for every label including zero.
+At a positive label the other entry sets the mask $D_0$
+at all three positions, and $h_{M+l+1}=h_{M+l+2}=0$.
+Lemma~\ref{l:digits} gives $F_l=0$.
+At $M$ the first test gives $\delta\mid2c(1-w^2)$.
+Thus $w\ne0$ and the equations for $V,V'$ and the four
+squares give $w\le t+1$. The bounded unit argument yields
+$w=1$, proving $t_0\in S_0$.
+
+\paragraph{Lift a solution.}
+Choose a fixed satisfying list with $w=1$, taking every
+dummy value zero. Let $d$ be an arbitrarily large power of
+two equal to $1$ modulo $1155(4t_0+1)h_0$, with exponent
+a multiple of six. The quotient of $d-1$ by $1155(4t_0+1)$
+is odd. Put $p=\beta^3d$, $q=p^M$, $x=\xi(p)$ and
+$e=E_0(p)$. Here $c\mid J_0(p)$ and the equation for $e'$
+holds by evaluation at $a$. The congruences on $\lambda$
+follow from $p\equiv1$
+modulo $h_0$ and the fact that $p$ is divisible by the
+two-part of $14(5!)^2$. The slack variables exist since
+$0<e<a\lambda$, $x^2<\lambda$ for large $d$ and every
+nonnegative integer is $i^2+j^2+k(k+1)$ by applying the
+three-square theorem to four times the integer plus one.
+
+All $h_i$ are fixed. Hence for large $d$ the digits of $K$
+are $A_0+h_{i-1}-ch_i$ with perturbation less than $\delta/4$
+and no carries. At positions $M+l$ from $D$ the perturbation
+vanishes by the equations and Lemma~\ref{l:spacing}. At
+positions from $C_0$ it vanishes by degree. Both possible
+masks $9\delta-1,6\delta+2$ are disjoint from $A_0$.
+The mask $8\delta$ elsewhere in the high half is disjoint
+throughout the indicated interval. The first block is
+therefore disjoint. In the second block disjointness below
+$\mu$ follows from the witness digits. Above them the first
+entry uses only $\sigma q/4$. For large $d$ the other
+lies in $[q/2,3q/4)$ if $C_0(p)<0$ and in $[q/4,q/2)$ if
+$C_0(p)>0$. The choice of $\sigma$ gives disjointness.
+The third block gives exactly $sM$ carries and none outgoing.
+The fourth is disjoint by the code digits and the separate
+leading one.
+
+Consequently $Y=2^{\operatorname{wt}(X)}$. The exponents
+of $p,q,R,N,\beta$ are all multiples of six, so
+$3\mid\operatorname{wt}(X)$ and $3\mid N-1$. The signed
+Lucas test supplies the remaining letters.
+\end{proof}
+
+Deleting the input pin and summing the squares of the $31$
+remaining residuals after clearing denominators proves
+Theorem~\ref{t:quartic}.
+
+\section{Cancel the other components}\label{s:topology}
+
+We use the following elementary observation about alternating
+forms. Start with two columns of rows, the first two
+normalized to $(1,0),(0,1)$ by a determinant-one equation.
+Write $u_i$ for the row covectors and $v_s$ for additional
+covectors, one for each equation. The ordinary summands are
+$Q_s\wedge v_s$, where $Q_s$ is a two-form reading the equation
+as a linear combination of row minors. The target is zero on
+row coordinates. It prescribes the right sides at the $v_s$.
+
+\begin{lem}\label{l:cancel}
+Suppose some further summands use rows and designated equation
+coordinates, and their equations hold on a chosen lift.
+Suppose each of the other row components that needs correction
+has an ordinary equation with zero target whose two-form uses
+this row only in one linear term in its entries, with primitive
+integer coefficient pair times a nonzero constant. Allow it
+also to use earlier corrected rows if its correction vanishes
+on them. Assume all previously satisfied components stay
+satisfied in this order. Then one can cancel the errors by
+choosing the rows on the corresponding ordinary coordinates,
+after a common fixed scaling of the designated summands.
+The two initial rows can be left for last if both columns
+annihilate the target.
+\end{lem}
+\begin{proof}
+Setting the row on an ordinary coordinate changes no equation
+component. At the indicated row the change is a fixed nonzero
+multiple of a primitive integer linear form in the two entries
+just set. Clear the fixed factors in advance by multiplying
+the designated summands by the product of all the required
+integer factors after denominator clearing. At each step all
+uncorrected errors remain multiples of the product of the
+remaining factors. At the initial rows the final equations
+follow by evaluating the error covector on the two columns,
+since an alternating contraction vanishes there.
+\end{proof}
+
+\paragraph{Interpolation.}
+Use the Lucas letters of \cite[\S2]{carry}, in particular
+\[
+ C=2\gamma+1,\qquad B=2X+1,\qquad F=13r_E+1 .
+\]
+Use the $30$ path rows $B_i=(a_{i-1},a_i)$, $0\le i\le29$,
+with $a_{-1}=a_{29}=0$. Prescribe these two end zeros and
+the $29$ identifications by linear equations, using minors
+against the normalized rows. Let
+\[
+ D_1(v)=\sum_{i=0}^{28}a_i v^i,\qquad
+ d_v=\prod_{0\le j\le10,\ j\ne v}(v-j).
+\]
+Use the following evaluations $b_v=D_1(v)/d_v$ and
+$b_\infty=a_{28}$.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+v&0&1&2&3&4&5&6&7&8&9&10&\infty\\\hline
+b_v&L&Y&Z'&t&p&r&P_J&A&r_E&N&G&\gamma
+\end{array}
+\]
+Use $a_{11},\ldots,a_{27}$ for
+\[
+         q,f',i,j,k,x,z,R,L',W,J,P_E,E,D,s_1,s_2,s_3 .
+\]
+Every integer assignment lifts to integer coefficients. Subtract
+from the high part its remainder modulo $\prod_{i=0}^{10}(v-i)$,
+then add the sum of the $b_j\prod_{i\ne j}(v-i)$ for the
+finite slopes. All internal products are available by iteration
+of $a_i a_k=a_{i-1}a_{k+1}-\det(B_i,B_{k+1})$ for $i\le k$.
+
+On another row $(h,k)$ use $f_v=vk-h$, $f_\infty=k$.
+The identity
+$\sum_{i=0}^{29}v^i B_i=D_1(v)(v,1)$
+gives $b_v f_v$ by a minor divided by $d_v$,
+and $B_{29}$ gives $b_\infty f_\infty$.
+Use five rows as follows.
+\[
+\begin{array}{c|c|c}
+ (v,v')&(f_v,f_{v'})&\text{quadratic partners}\\\hline
+ (\infty,9)&(T',\Sigma)&(\gamma,N)\\
+ (8,9)&(R',Z)&(r_E,N)\\
+ (2,3)&(k',u)&(Z',t)\\
+ (4,5)&(e',O)&(p,r)\\
+ (6,7)&(r_J,\eta)&(P_J,A)
+\end{array}
+\]
+Each pair consists of independent integer coordinates. The
+only quadratic occurrence of $O$ is with $\lambda$ in $OW_0$.
+Complete the list with the two rows
+$(10P_H-H,P_H),(10H-r_H,H)$ as in \cite[\S5]{carry}.
+One linear equation identifies the two readings of $H$.
+The determinant gives $P_Hr_H-H^2$ and slope ten gives $GH$.
+
+\paragraph{Two shared pairs.}
+For the equations $L'=(2\ell+1)Y$, $W=(7w+2)Y$ use the
+shared term of \cite[\S6]{carry} at slope one. Here $w$ in
+the Lucas equations is independent of the encoded digit $w$
+in Section~\ref{s:digits}. Explicitly let $P$ read $(Y,Y)$
+by the slope sum at one divided by $d_1$. Let $I,I'$ be
+linear combinations of path covectors with second entries
+$L'-Y,W-2Y$. Use
+\[
+          7u_0\wedge I\wedge v_\ell+
+          2u_0\wedge I'\wedge v_w+
+          14 P\wedge v_\ell\wedge v_w .
+\]
+Then $\ell=f_1(v_w)$ and $w=-f_1(v_\ell)$.
+
+For $T'=C(2x'+1)$ and $R'=B-C+Cy'$ take
+two-forms $Q_x,Q_y$ reading $T'-C$ and $2(R'-B+C)$
+from the indicated rows. Let $P_C$ read $(C,0)$ by doubling
+the last path row and adding the first normalized row. Use
+\[
+        Q_x\wedge v_x+Q_y\wedge v_y+
+                         2P_C\wedge v_x\wedge v_y.
+\]
+The two equations now read $x'$ from the second entry of
+$v_y$ and $y'$ from the negative second entry of $v_x$.
+All four designated targets are zero. The remaining $28$
+arithmetic equations are ordinary. Clear denominators and
+scale the designated groups as in Lemma~\ref{l:cancel}.
+
+\paragraph{Integrality.}
+Any integral solution normalizes by an integral change of
+columns of determinant one. The input fixes $t$, so $p$
+is integral and $(5!)^2 r$ is integral by the denominator
+at slope five. This suffices for the proof of
+Proposition~\ref{p:list}. The equations for $L,N,Y$ give
+integers since $q,R$ are single coefficients and
+$pR=\kappa q^4$. Indeed
+$4v_2(q)\ge3v_2(\beta)-v_2(\kappa)>2v_2(\beta)$,
+so $N^2$ is divisible by $\beta$.
+For the other Lucas evaluations, $A,Z',P_J$ are
+integral by their defining equations. The even integer $P_E=AE$
+gives $F^2=(P_E/2)^2-E^2+1$ integral, hence $F$ integral.
+Since $13\nmid d_8$, also $r_E$ is integral, and so is $G$.
+The signed Lucas argument and the block proof therefore apply.
+
+\paragraph{The lift.}
+For an arithmetic solution set the designated rows to
+$(w,0),(-\ell,0),(0,-y'),(0,x')$ in the order just given.
+The first pair contributes no errors away from the normalized
+rows. The second pair can contribute errors on the first two
+rows of the five-row table and on the path. Cancel first on
+the row of $Z$ with its defining equation in \eqref{eq:last}.
+There $Z$ occurs with coefficient one. This may affect the
+rows of $\Sigma$ and $O$. Cancel on the row of $\Sigma$ by
+$\Sigma=S+T_1$, which can still affect $O$. Cancel on the
+row of $O$ by $O=qL$. All three equations have zero targets.
+Explicitly the linear reading $vk-h$ on a row $U=(h,k)$
+is the minor of $v u_0+u_1$ with $U$. Its contribution on
+$U$ for an ordinary equation row $(a',b')$ is $a'-vb'$.
+Before the fixed denominator factors the pivots are
+\[
+\begin{array}{c|c|c|c}
+ \text{row}&\text{residual}&\text{change}&
+               \text{other rows outside path and anchors}\\\hline
+ (R',Z)& Z-(\Sigma+1)N-(\Sigma-S)-1&a'-9b'& (T',\Sigma),(e',O)\\
+ (T',\Sigma)&\Sigma-S-T_1&a'-9b'&(e',O)\\
+ (e',O)&O-qL&a'-5b'&\varnothing
+\end{array}
+\]
+These are the complete lists since $S,T_1$ involve no
+letters outside the path except $O$.
+Only the path and the two normalized rows remain. In order
+from $B_0$ through $B_{28}$ use the identification of its
+second entry with the next first entry, setting the ordinary
+equation row to change the component at the former. Finish
+with the last end zero. The two-form of each identification
+is $u_0\wedge B_i+u_1\wedge B_{i+1}$ in covector notation.
+Its two contributions are $-b'$ and $a'$, respectively.
+One takes $a'=0$ and uses $-b'$ alone, also at the last
+end zero $u_0\wedge B_{29}$. The error on the normalized rows
+vanishes since no ordinary coordinate with a nonzero target
+has been used. This verifies all hypotheses of
+Lemma~\ref{l:cancel}.
+
+We have $2+30+5+2=39$ rows and $1+31+1+32=65$
+equation coordinates. The target is primitive by the unit
+determinant and depends affinely on $t_0$. Realization by
+surgery, integral homology cobordism and the surface bundle
+construction of \cite[\S6]{carry} proves Theorem~\ref{t:cup}.
+
+\paragraph{Checks.}
+The companion \texttt{check\_three\_digits.py} compares all
+equation components symbolically, checks the triangular
+pivots, and contracts the resulting integral form on twenty
+lifts. It also tests signed digits, the spacing lemma and
+the full binary blocks. The short sample uses $w=1$ and
+$Tw=2w^2$. Its extra coefficient $-4$ in $C_0$ yields
+$4\delta+4$, again disjoint from $A_0$. Running with
+\texttt{--emit} gives the sample triple list. The theorem
+uses the general list from Section~\ref{s:digits}.
+
+\begin{thebibliography}{2}
+\bibitem{carry}
+J. Gray, assisted by OpenAI Astra,
+\emph{Counting the Carries}, 27 December 2026,
+\href{https://github.com/Jason1649/Math/blob/d46d78791580f57ad3a8308ea9cef2fda5b5fec8/research/tensor-galois/stupid-questions/Carry.tex}{source and proofs}.
+\bibitem{two}
+J. Gray and N. Etz, with OpenAI Codex assistance,
+\emph{Two Digits for a Signed Product}, 27 December 2026,
+\href{https://github.com/Jason1649/Math/blob/61468044ef2f856dcdbe2201fd55951147ff830a/research/tensor-galois/stupid-questions/Two-Digits.tex}{source and proofs}.
+\end{thebibliography}
+\end{document}

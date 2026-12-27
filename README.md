@@ -100,3 +100,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Integral cup membership at Betti 111 and digital-component spectra — continuation (27 December 2026)](research-drafts/integral-cup-and-digit-geometry-2026-12-27/CONTINUATION-0642.md): eight revised/new credited research drafts with exact source provenance and checker material; unrestricted rank-nine decision remains open.
 
 - [Cup membership bound 108 and cubic commuting-plane family obstruction — continuation (27 December 2026)](research-drafts/integral-cup-and-digit-geometry-2026-12-27/CONTINUATION-0831.md): two further credited drafts, revised upper bound and restricted family theorem; unrestricted rank-nine remains open.
+
+- [Cup membership bound 104 and universal signed quartic in 45 unknowns (27 December 2026)](research-drafts/integral-cup-and-digit-geometry-2026-12-27/CONTINUATION-1042.md): exact original draft and checker; neither bound is claimed optimal.
