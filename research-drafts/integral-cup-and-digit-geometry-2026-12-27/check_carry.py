@@ -160,8 +160,11 @@ def check_expansion(block, coords, terms):
     assert {j: a for j, a in out.items() if a} == terms
 
 
-def construct(uniform):
-    names, equations = system(uniform)
+def construct(uniform, *, two_digits=None):
+    """Use the original two lists or the shortened specialized list in Two-Digits."""
+    cut = int(two_digits is not None)
+    assert not (uniform and cut)
+    names, equations = system(uniform) if not cut else two_digits
     PARTNER = "b Y Zp rE t p O PJ A N G".split()
     if uniform:
         PARTNER[0] = "beta"
@@ -178,7 +181,7 @@ def construct(uniform):
         loose |= {"d", "R"}
     anchored = [a for a in names if a not in loose]
     d = len(anchored)
-    assert len(loose) == 17 + 2 * uniform and d == 31
+    assert len(loose) == 17 + 2 * uniform and d == 31 - cut
     assert set(PARTNER) | {"cc"} <= set(anchored)
     extra = [a for a in anchored if a not in PARTNER + ["cc", "ec", "r"]]
     # Anchored coordinates, with (0,a0), ...,(a_(d-1),0).
@@ -310,7 +313,7 @@ def construct(uniform):
     assert len(tracks) == 1 + 2 * (m - 2) - (len(names) - 2)
     assert set(actual) == set(names) - {"l", "w"}
     # The two divisibility equations are coupled by one alternating term.
-    label_l = m + len(tracks) + 15 + 2 * uniform
+    label_l = m + len(tracks) + 15 + 2 * uniform - cut
     label_w = label_l + 1
     ll, ww = {("l",): 1}, {("w",): 1}
     actual["l"], actual["w"] = ll, ww
@@ -360,7 +363,7 @@ def construct(uniform):
         tracks.append((integral, rhs, scale))
 
     rank = m + len(tracks)
-    assert rank == 111 + 3 * uniform
+    assert rank == 111 + 3 * uniform - 3 * cut
     triples, slots = [], {}
     for k, (block, rhs, scale) in enumerate(tracks, m):
         if rhs:

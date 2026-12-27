@@ -1,0 +1,6 @@
+47 arithmetic variables, 33 equations, 41 rows, 67 equation coordinates, rank 108
+5017 nonzero triples on the sample, all equation and lift identities checked
+Sample slots {'1': [41, 1], 't': [75, 17280], 'e0': [79, 14400]}
+2700 coefficients at and beside the labels, including nonzero shifted dummies
+46383 signed two-digit tests, 8191 nonzero values passing only the low test
+12 complete block tests, including an accepted X of 26272579 bits

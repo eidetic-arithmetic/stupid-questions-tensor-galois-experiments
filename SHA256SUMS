@@ -19,7 +19,7 @@ bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
 71b77928ca82c1b88d2a76f5595906fc238f6d0bed9d7442e22013daf47c239d  ./papers/stupid-questions-tensor-galois-experiments/PROOF-AUDIT.md
 8e3bcf149a4d150961b8a117bb7086ed3b641abddd7e12b35c1d5db19200ee0e  ./papers/stupid-questions-tensor-galois-experiments/Stupid-Questions-Eleven-Arithmetic-Experiments.pdf
 449ea608176348d3b1d47c126c4236288f19effc389f44e036215c8574e5d075  ./papers/stupid-questions-tensor-galois-experiments/Stupid-Questions-Eleven-Arithmetic-Experiments.tex
-e400eff01844bd61516a890908592b3b4105edaacf49de739cea68098e03d357  ./README.md
+03f4687d555949ce11371d72d7b8406e2697b725a4049d55708734d98ffcac8b  ./README.md
 2f91e163ed3fa12a40bc3bfadfd6739fa59f59e3ab263808db363ef700ccddc0  ./research-drafts/exchange-spaces-and-mixed-tables-2026-12-27/atom-checks.txt
 d9e24000019675b67c5b017d823e060ee18bb406501eae3dc4dc785f35f7ae14  ./research-drafts/exchange-spaces-and-mixed-tables-2026-12-27/Atoms.pdf
 082bdd4b84da6b42325a371da24b1262a7fc330bba65bf861a053e991a484b5c  ./research-drafts/exchange-spaces-and-mixed-tables-2026-12-27/Atoms.tex
@@ -79,7 +79,7 @@ a8e85b00be096a477973140c8cdbc5c07e006673ab1e1d8319e579844f5dae49  ./research-dra
 2619231b05706fbcbb0a440adf23c07d0f8e80fee02b3b665c34f6bc1cc397b1  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_addresses.py
 5bdf92d8b728210be2686a179dd4e0d8d9eb3662fcd23af64dacbba4e5d39ad0  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_alcoves.py
 1b497a1dca1234f7901513bd5a477c7c0b2e25601c99ffbf9cd730114f17c225  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_carry_data.py
-9ab7c4cfc3f12d1706dc1f6d3947b232613de2155eb55280170dda6d2e8e654c  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_carry.py
+b21d345b9e112432f00169463368d2d7d9c0900fa81516673c068f62fccb989b  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_carry.py
 2bf421d38e404a684d4081627e36f4fb94c431138ed78db3639c303ae20017ce  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_cartan.py
 1566ea6924d59cebd3ee0bc41d0b9eecd25f2923925823948ef4424e60afc9d2  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_eight.py
 da644842a49d2ce4e6fa4037eb1248b799fc549655b49efc98263172cad3afe9  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_hear.py
@@ -96,12 +96,16 @@ d4aaa63a15014577eb221259b73c0d37ee859923e49910820f48279b363bd735  ./research-dra
 a5c0e2d224f327b30773cee7daedca03e3baa2ac0890037036922f1688a86bb8  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_three_halves.py
 23c9e3cb70d085691295fc4a93328b7bae3bc77a1c0d80ef409b5e84efaa2b08  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_tribonacci.py
 bc1a14df72bdbe2b3df9d7846d982f05aeaf31bb71c88d4e3b85d47e218bf013  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_turns.py
-2f3698877ad5f64a2efed2b8f8314d3b355a1be149d32cff210d3a9f1dd2fe5f  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/CONTINUATION-0642.md
+c40c52531c90583c778ac984a5d335cf408a6db6d5443b345d5868d79393e6ff  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/check_two_digits.py
+f9a707a1ac0955a998c088222886189a141af0af3e44da25d9a396fdeb44d919  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/CONTINUATION-0642.md
+afa86ddf85628811e6a7d2c798f1d84227be309315c23ffa78966187db5d49b5  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/CONTINUATION-0831.md
 30c640f5321235633e56b65f9439c8420dde634302c3c5246232d2fb81b8aeae  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/CREDIT-EDITION-0642.tsv
 de637a27c1b51eb4aadcf94cf14bd15538898e8e488b01b54bd7ba9765568912  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/CREDIT-EDITION.tsv
 e128f96bed0146ce64b4420c0f241bcf53aa39a8f3b8b4b370c3fbae0e2d501d  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/eight-checks.txt
 70aa7f87e2e7ac41b0c9ab53f0acc6caf52b349194991c5835d06fd3afc7290d  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Eight.pdf
 126cd2ad3a0543cce19fa7616db01d2875577d6589138bc00948b02d6495575c  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Eight.tex
+7463b52a46cd4aa6bbe44abc3d397122c6af59100d3b117ac674965e05302a33  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Fibers.pdf
+6f1a657b192f8071dfab564e589003674c8470dabd39195b163f55f052657e30  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Fibers.tex
 eb7e9e8b5af9938ae48307b223088c986d040f333cb28e76715cfd42ab36418a  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/interior-checks.txt
 2f9a4777848af67f5086da72cbfc5332a9ab8e31f833d4c541b7238016cbafde  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Interior.pdf
 d4e608fc7303418b688690b64e9ec12911bc82210b537dbbb5215773c82421cb  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Interior.tex
@@ -115,8 +119,8 @@ e4afdf1409faec751bc18f9a686c4827ae68974dc4848658d502e0ae633d89b7  ./research-dra
 bf8cadb3d25f34c61d519991c75e7b1fcbcff95957db5aec706d114279f071e9  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/rank-two-checks.txt
 b4fa97f1b3a8c4d8cf55245e2ef1c8471b81a6305b39ba1f715565ab6c8f081f  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Rank-Two.pdf
 13f8327d052db1153167492019fa9600cc4a6c7a4aab463356bb4ad78af47d00  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Rank-Two.tex
-7a9dc4a9cf001238704211136b70a63d5c581ead93051f8e642e0b9bbdd1b122  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/README.md
-e041b38e4b6b92dacb73005b8d007a786a6566d065758dbcd009e9ee44048c75  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/SHA256SUMS
+e218e40faea0e784434aae467150e5bfb6efc0a01666f1366064ba0413d92c53  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/README.md
+e4393b54e4a3974e058aed7d335623f234b1d9ab5ad51a97e88805de9312baa1  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/SHA256SUMS
 f062a04070eec5220f9bee413a9f1729645b5cb416f943e91993f88c6f28a9a1  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/slab-checks.txt
 aa12a772ee1488ca54cfda194a301b9f175841703e2f9aef70cafed2f1963a3c  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Slabs.pdf
 7781b1ec6e851a9b0b4257249e5535a41a2167e495a8e1083ebacb51ef17baf2  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Slabs.tex
@@ -126,7 +130,8 @@ d72c9905221661a09de954bc3a60200a9e51412bb04726a2f8470c3f254a458d  ./research-dra
 01a857acbc624f5a65f2bd85d534c56a3f5a29e3539f6e3f6fc4927e75572d1d  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/slots-checks.txt
 af26fb875fecb91ac6c20d97459b4d2845db8c6bf9150a5b5fb00043e018dae7  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Slots.pdf
 6379126a9cade4f90a10717d2ca03029652d7cf0e4bef25c7d28674e9b370fa3  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Slots.tex
-e4e305a164359fac92882e5b7bd922cccf36bac2113ab63e602053351c6a13cb  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/SOURCE-BLOBS.tsv
+9ef97eee1868e4c3c233830c48c71c80ca7ce6ddeb3024cd8db51b3a85459c03  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/SOURCE-BLOBS.tsv
+60e3cf53d9abe0455b15e38b01d74cdeb635d585660ac9c78beb63cc8de0cdf9  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/SOURCE-EDITION-0831.tsv
 4b661a17ab1929891ab7e31f4255d7a4b73b7ad6ebd9a6a540f3b7313b565562  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/spectrum-checks.txt
 84cd42b048965648fd2a844b82952b86dd2a96fc88e0fb926959579170415f3c  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Spectrum.pdf
 135f3c096ea5210d9dd95916df626c7782fe9f8a3f0fecea6f3e825d72e5ad5d  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Spectrum.tex
@@ -144,6 +149,9 @@ d10a55bd4997ca4572974a5763be7e99e62480c808592d59d83f8f1a98647ae0  ./research-dra
 09686177836a7f76d2670b2596db5958fa88f9ed453e0ec784ffa4b8aa7221ae  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/turns-forest.tex
 aa4e6873f66a068cb6b9a9c008726753cbcbf748a47ff66963bb497d46906736  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Turns.pdf
 baf76b4f6e130a202de1f131ad28b1ad58c84b063319c7fd2d9dace610a5debf  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Turns.tex
+8ac48a8c10e714b6a83674a3fa3b77e41b4609efcf2d6a7ab687de8a9e55ebcb  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/two-digits-checks.txt
+e47f7d273f1fd64fe05d4cffc14ea0c89259b45a6ddb6999119d815441b5de81  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Two-Digits.pdf
+31b29a8b800f68b496bec4a45b8c94655768f8ebd78bab2d1db28a4715d9da71  ./research-drafts/integral-cup-and-digit-geometry-2026-12-27/Two-Digits.tex
 aef8daebd2032df5984ef1cbcf1564d5fa6c6cd0acec3ecebb0cd7b1e981bd4f  ./research-drafts/massey-identity-matrix-2026-12-26/CREDIT-EDITION.tsv
 6cb6a4bb69d886d76ce7516fd956cb494b314463433ea86602f87e5981599b3a  ./research-drafts/massey-identity-matrix-2026-12-26/Identity-Matrix.pdf
 2835e10146ee67fd120b27ee6294e1c2763cd880a34cd76f2e712e33c4443743  ./research-drafts/massey-identity-matrix-2026-12-26/Identity-Matrix.tex

@@ -1,5 +1,7 @@
 # Integral cup membership, digit geometry, and phase realizations — research drafts (27 December 2026 UTC)
 
+**08:31 UTC continuation:** [The fixed hyperbolic cup-membership bound is now 108; eight-variable cubic commuting-family obstruction](CONTINUATION-0831.md). Earlier 111 construction and its companion proofs are retained.
+
 **06:42 UTC continuation:** [Eight revised/new manuscripts and exact verification files](CONTINUATION-0642.md), including the updated fixed hyperbolic undecidability upper bound at first Betti number 111 (formerly 136). Prior edition remains pinned.
 
 **Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/stupid-questions-tensor-galois-experiments/tree/a2e6a7638307a5f024738943a5d43b8c4c28dff8/research-drafts/integral-cup-and-digit-geometry-2026-12-27). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.

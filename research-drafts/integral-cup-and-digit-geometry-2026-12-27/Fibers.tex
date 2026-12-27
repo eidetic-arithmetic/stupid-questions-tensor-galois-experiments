@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Eight Variables for a Cubic Family},pdfauthor={Jason Gray and Nick Etz},pdfsubject={Eidetic Arithmetic. Research draft with OpenAI Codex assistance.}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Eight Variables for a Cubic Family\\[3pt]\large Commuting planes, their fibers and the ninth variable}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Eidetic Arithmetic, with OpenAI Codex assistance}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+A homogeneous cubic family of commuting wedges in a division
+form of $\mathfrak{sl}_3$, nonconstant as a family of planes and
+nonvanishing at all nonzero rational inputs, has at most eight
+variables. If it reaches a general Cartan plane it has at most
+eight essential variables even with base points. Both bounds
+are sharp. The proof recovers three linear forms on a fiber
+from the differential of the family. If they were independent,
+the bracket of two matrix units would have to miss its third
+root space.
+\end{abstract}
+
+\section{A possible transfer of the nonary theorem}
+
+Use the division case of \cite[\S1]{cartan}. Thus $J$ consists
+of the traceless elements in a central division algebra of degree
+three over $\Q$, or of the traceless self-adjoint elements of
+such an algebra over a quadratic field with a unitary involution.
+Geometrically $J$ becomes $\mathfrak{sl}_3$, and commutation is
+ordinary matrix commutation. Every nonzero rational element
+generates a separable cubic field over $\Q$ and belongs to just
+one commuting plane, its traceless centralizer. Indeed the
+reduced characteristic polynomial is irreducible over the center
+and in the unitary case has rational coefficients.
+Write $\mathcal C$ for the six-dimensional variety of Cartan planes,
+geometrically the orbit of the traceless diagonal plane.
+
+A family on a rational vector space $V$ is a homogeneous cubic
+map $F:V\to\bigwedge^2 J$ whose nonzero values are decomposable
+wedges of commuting elements. The associated rational map
+$f:\PP(V)\dashrightarrow\mathcal C$ takes the plane of the wedge.
+The generic plane is Cartan by density of rational points.
+Call a direction a vertex if translating by it leaves $F$ unchanged.
+
+\begin{thm}\label{t:eight}
+Suppose that $f$ is nonconstant.
+\begin{enumerate}
+\item If $F(v)\ne0$ for every $v\in V(\Q)\setminus\{0\}$,
+then $\dim V\le8$.
+\item If $f$ is dominant, the quotient of $V$ by the vertex space
+has dimension at most eight. Its nonzero rational inputs give
+nonzero wedges.
+\end{enumerate}
+\end{thm}
+
+The family
+\[
+                  X\longmapsto X\wedge(X^2)^0,\qquad X\in J,
+\]
+where the superscript removes the scalar part, realizes equality.
+In the remaining division problem for integral cup membership
+the measurement $\omega$ has $\omega(X\wedge(X^2)^0)\ne0$ on
+every nonzero rational $X$. In particular a family with anisotropic
+$\omega(F)$ in nine variables, as required to apply
+\cite[Theorem 1.1]{nonary} directly at a nonzero level, would have
+to give just one plane. The theorem concerns polynomial families
+satisfying the wedge equations identically. It allows the use of
+auxiliary equations, division by a varying factor or identities
+only on the measured level in other approaches.
+
+\section{Moving along a fiber}\label{s:fiber}
+
+Take a general rational $x\in V$, and write $C=f(x)$. We use
+the differential on the affine cone, with the value in
+$T_C\mathcal C$. Put $U=\ker df_x\subset V$. On any rational
+projective line through $x$, cancel common factors of the Pl\"ucker
+coordinates. This gives a map to the Grassmannian of degree at
+most three. Its plane bundle on $\PP^1$ is
+$\OO(-a)\oplus\OO(-b)$ with $0\le a\le b$, $a+b\le3$, by splitting
+on the projective line. In particular it has a section in $J$
+of the form $X_0+t X_1$ in a local affine parameter at $x$,
+with $X_0\ne0$. Take the section over $\Q$.
+
+If the line is in $\PP(U)$ then $X_1\in C$, by the zero
+differential. The moving vector stays in $C$ and at every general
+rational parameter determines its plane uniquely. Thus the
+line maps constantly. Density gives
+\begin{equation}\label{e:fiber}
+               F(u)=m(u)c\quad(u\in U),\qquad
+               0\ne c\in\bigwedge^2 C,
+\end{equation}
+with $m$ a rational cubic. We normalize $c$ once for this fiber.
+The same fiber identity at general geometric points follows by
+density on the open set of constant rank, where $U$ varies
+algebraically.
+
+After splitting, write
+\[
+    D_i=\langle e_{jk},e_{kj}\rangle,\qquad
+    \ell^{\,C}_i(X)=X_{jj}-X_{kk},\qquad (i,j,k)\text{ cyclic}.
+\]
+The tangent space of $\mathcal C$ at $C$ is
+$\bigoplus_i D_i$. Under the inclusion in $\operatorname{Hom}(C,J/C)$
+a vector in $D_i$ acts by commutator, thus by the linear form
+$\ell^{\,C}_i$ times a vector in the corresponding off-diagonal
+pair. The three linear forms on the plane are pairwise independent.
+At a rational $C$ the three blocks are permuted transitively by
+Galois, including for the action involving transpose.
+
+The derivative $dF_u(w)$ lies in the affine tangent space at $c$
+for every $u\in U$ and $w\in V$, by \eqref{e:fiber} and continuity.
+Modulo $\langle c\rangle$, identify that tangent space with
+$\bigoplus D_i$ using the chosen $c$. Write its components as
+\[
+ L_i(u)w,\qquad L_i\in
+ \operatorname{Sym}^2 U^*\otimes\operatorname{Hom}(V/U,D_i).
+\]
+When $m(u)\ne0$, the $i$-th component of $df_u$ is $L_i(u)/m(u)$.
+At our general rational $x$ each block is nonzero, by transitivity
+and nonconstancy.
+
+\begin{lem}\label{l:blocks}
+Suppose $m$ has no nonzero rational zero and $\dim U\ge3$.
+Then $\dim U=3$, and over the splitting field one can label
+three independent linear forms $l_i$ so that
+\begin{equation}\label{e:blocks}
+     m=l_1l_2l_3,\qquad
+     L_i(u)=l_j(u)l_k(u)A_i
+\end{equation}
+for constant nonzero linear maps $A_i:V/U\to D_i$.
+\end{lem}
+\begin{proof}
+At $m(u)=0$ the leading coefficient $dF_u(w)$ is decomposable
+or zero for all $w$, by the Pl\"ucker equations along $u+t w$.
+A decomposable vector in the affine tangent space determines
+a map $C\to J/C$ of rank at most one. This follows by taking
+its exterior square, which tests the two by two minors.
+Since the three block images are disjoint and the three
+$\ell^{\,C}_i$ pairwise independent, at most one block can
+occur. The same conclusion holds simultaneously for all $w$,
+by taking a general $w$.
+
+The cubic $m$ is irreducible over $\Q$, since a linear factor
+would have a rational zero. On each geometric component of
+its zero locus at most one $L_i$ is generically nonzero. Absolute
+irreducibility is impossible since nonzero quadratics cannot
+vanish on an irreducible cubic hypersurface. Thus there are
+three conjugate linear factors. Each $L_i$ must survive on
+at least one of the three components, again by degree. This
+gives the bijection and the two required linear divisors of
+each $L_i$. The common kernel of the factors is rational by
+descent and must be zero, proving the dimension and independence.
+\end{proof}
+
+\section{Why the three factors must be dependent}\label{s:bracket}
+
+Suppose the first assertion of Theorem~\ref{t:eight} fails.
+As $\dim\mathcal C=6$, we have $\dim U\ge3$. Lemma~\ref{l:blocks}
+forces $\dim V=9$ and $df_x$ surjective. The combined map
+$A=(A_1,A_2,A_3):V/U\to\bigoplus D_i$ is an isomorphism.
+Choose a rational affine slice of dimension six through $x$
+transverse to $U$. Over $\mathbb C$ it maps locally isomorphically
+to $\mathcal C$. Use it to regard the kernels $U$ as a bundle
+on a neighborhood of $C$ and write
+\[
+             \sigma:T\mathcal C\longrightarrow
+             \operatorname{Hom}(U,V/U)
+\]
+for its differential as a map to the Grassmannian. The
+off-diagonal bundles $D_i$ are defined locally by ordering
+the three eigenspaces.
+
+For a tangent vector $v$ at $C$ and a moving section $u$ of
+$U$, the derivative of $u$ modulo $U$ is $\sigma(v)u$.
+By \eqref{e:fiber}, when $m(u)\ne0$ this derivative maps to
+$v$ by $df_u$. Thus \eqref{e:blocks} gives
+\begin{equation}\label{e:gauss}
+           A_i\big(\sigma(v)u\big)=l_i(u)v_i .
+\end{equation}
+Both sides are linear in $u$, so this holds on all of $U$.
+In particular $\sigma(D_i)U$ spans a two-space $B_i$ in $V/U$,
+and the three two-spaces are complementary. They form local
+subbundles. Indeed the bound of two on these ranks holds at
+all nearby general rational points of the slice by the same
+argument, for every ordering. The minors are holomorphic
+and vanish on a dense subset of a real open set in the slice,
+hence vanish identically. The equality and complementarity
+persist on shrinking.
+
+Take local vector fields $X_i,X_j$ in different blocks $D_i,D_j$.
+Choose $u_0\in U_C$ with $l_i(u_0)=l_j(u_0)=0$ and $l_k(u_0)\ne0$.
+Choose a section $u$ of $U$ through $u_0$ with both $X_i u$ and
+$X_j u$ zero at $C$. This is possible because \eqref{e:gauss}
+already gives zero derivatives modulo $U$, and the first
+derivatives of the coefficients in a frame of $U$ are free.
+Locally $X_j u$ is a section of the inverse image of $B_j$
+in $V$. Since it vanishes at $C$, its derivative $X_iX_j u$
+there belongs to that same inverse image. Interchanging $i,j$
+gives
+\[
+           \sigma([X_i,X_j])u_0\in B_i+B_j .
+\]
+Equation~\eqref{e:gauss} now forces $[X_i,X_j]_k=0$.
+
+But the bracket between these two distributions modulo
+$D_i+D_j$ is the ordinary matrix bracket in the third pair.
+Indeed on the space of ordered frames mapping to $\mathcal C$
+the inverse distribution of $D_i+D_j$ is given by left
+translates of the diagonal and the two indicated pairs.
+Its bracket modulo itself is tensorial, so one can compute
+it on left-invariant fields. For instance
+$[e_{12},e_{23}]=e_{13}$. This contradiction proves the first
+assertion.
+
+\section{Rational base points in a dominant family}\label{s:vertex}
+
+Fix any rational Cartan plane $C$. The endpoints of rational
+curves of Pl\"ucker degree at most two starting at $C$ and
+lying in the commuting planes cannot fill $\mathcal C$.
+For a nonconstant such curve, a constant nonzero rational vector
+in the plane bundle would force the plane to stay fixed. Hence
+the bundle must be $\OO(-1)^2$. In coordinates diagonalizing
+$C$, write the two moving columns as $X+tX',Y+tY'$ with
+$X,Y$ a basis of $C$. The coefficient of $t$ in the commutator
+forces the two projections of $X',Y'$ to each pair
+$\langle e_{jk},e_{kj}\rangle$ to be dependent, since at least
+one of $\ell^{\,C}_i(X),\ell^{\,C}_i(Y)$ is nonzero.
+This condition on the moving plane is proper. For example
+$Z=e_{12}+e_{23}+e_{31}$ and $Z^2$ span a Cartan plane
+projecting onto the full first pair. The same argument applies
+to curves whose special geometric planes are limits of Cartans.
+
+Consequently the coordinates of a dominant $F$ have no common
+nonconstant factor, since otherwise lines from a fixed general
+rational input would give such curves to a dense set of endpoints.
+Now let $a$ be a nonzero rational base point. The image of
+$dF_a$ is a vector space of decomposable commuting wedges, with
+zero allowed. Its dimension is at most one. Indeed any two
+independent wedges in it would have exterior product zero,
+giving distinct rational planes with a nonzero common vector.
+If the dimension is one, lines from $a$ to general rational
+inputs, after cancelling the initial zero, give curves of
+degree at most two from this fixed plane. This again contradicts
+dominance.
+
+It follows that
+\[
+                F(v+t a)=F(v)+t\,Q(v)
+\]
+with $Q$ quadratic. The two coefficients are proportional for
+every rational $v$, by the same vector space argument.
+Since the cubic coordinates have no common factor, $Q=0$.
+Thus every rational base point is a vertex. Descend to the
+quotient by the rational vector space of vertices and apply
+the first assertion. This proves Theorem~\ref{t:eight}.
+
+\begin{thebibliography}{9}
+\bibitem{cartan}
+J.~Gray, assisted by OpenAI Astra, \emph{An Exact Pairing on Commuting Matrices},
+Eidetic Arithmetic, \href{Cartan.pdf}{Cartan.pdf}.
+\bibitem{nonary}
+OpenAI Codex for J.~Gray,
+\emph{Integral zeros of affine cubics with anisotropic nonary leading form},
+\href{../../../papers/10-Signed-Cubic-Equations/affine-nine/affine.tex}{affine.tex}.
+\end{thebibliography}
+\end{document}

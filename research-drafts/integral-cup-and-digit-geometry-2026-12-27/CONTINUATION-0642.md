@@ -1,5 +1,7 @@
 # Integral cup membership and digital geometry — continuation, 27 December 2026 (06:42 UTC)
 
+**Later result:** [Two adjacent digit tests lower the bound to 108](CONTINUATION-0831.md). The 111 construction below remains a separate earlier theorem.
+
 **Research programme: Jason Gray and Nick Etz (Eidetic Arithmetic).** Working research drafts, not independent proof or Lean certification. Source checkpoint `25748f58a23ec076830c06a9d3981af0fd1a87bb`. Original PDF byte prefixes and all page text preserved; title-page credits added incrementally and PDF author metadata updated. TeX author and metadata credit lines retain original assistance. The earlier public [credited edition](https://github.com/eidetic-arithmetic/stupid-questions-tensor-galois-experiments/tree/2175f1bd644513c516916c5b7a6cb06657a06d59/research-drafts/integral-cup-and-digit-geometry-2026-12-27) is unaltered. The [source register](SOURCE-BLOBS.tsv) shows current source identities; [credit register](CREDIT-EDITION-0642.tsv) distinguishes original and updated hashes. This export verified file identity, PDF prefix, all page text and visible credit; original finite-check scripts/transcripts accompany the drafts. No fresh replay, LaTeX rebuild or analytical proof audit is claimed.
 
 ## Integral cup membership
