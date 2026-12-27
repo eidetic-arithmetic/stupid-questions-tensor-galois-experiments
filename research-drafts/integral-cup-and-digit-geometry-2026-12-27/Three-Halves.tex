@@ -1,0 +1,755 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Three Halves on the Rauzy Gasket},pdfauthor={Jason Gray and Nick Etz; Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\operatorname{Leb}}
+\setlength{\emergencystretch}{1em}
+
+
+
+
+\newcommand{\bfone}{\mathbf1}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dimB}{\overline{\dim}_{\mathrm B}}
+\newcommand{\tr}{\mathsf T}
+
+\newcommand{\RR}{\mathcal R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\NUE}{\mathcal N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\diag}{\operatorname{diag}}
+\title{\color{ink}Three Halves on the Rauzy Gasket\\[3pt]
+\large The parameters with two ergodic measures}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The totally irrational parameters for which the
+Arnoux--Rauzy six-interval exchange fails to be
+uniquely ergodic have Hausdorff and packing dimensions
+exactly $3/2$. The equality holds in every open patch
+of the irrational Rauzy gasket. For \emph{any} prescribed
+sequence of run lengths at turns tending to infinity
+we give both dimensions in terms of a single growth
+rate. Double exponential growth lowers the Hausdorff
+dimension while packing dimension stays fixed.
+The formula includes uniquely ergodic families.
+
+The proof uses two-letter blocks.
+At size $Q$ they have two projective contraction
+scales $Q^{-1},Q^{-2}$. Counting the possible
+directions in thin strips after arbitrary prefixes
+gives the lower bound. The same calculation, combined
+with the affinity dimension theorem, shows that the
+whole gasket has strictly larger dimension.
+\end{abstract}
+
+\section{The dimension of the exception}\label{s:theorem}
+
+Use Euclidean distance in the closed simplex
+$\Delta=\{x\in\R_{\ge0}^3:\sum_i x_i=1\}$.
+For a nonnegative invertible matrix $M$ write
+$[M]x=Mx/\|Mx\|_1$. Let
+\[
+          M_i=I+\e_i(\bfone-\e_i)^\tr,
+                    \qquad i=1,2,3 .
+\]
+The Rauzy gasket $\RR$ is the compact attractor
+described by the infinite words of these three
+projective maps. Its totally irrational part
+$\RR_{\rm irr}$ consists of the parameters with
+rationally independent entries. It is homeomorphic
+to the directives in which every letter occurs
+infinitely often, by Dynnikov, Hubert and Skripchenko
+\cite[Proposition 2.1]{dhs}. Each digit specifies
+the coordinate from which one can subtract the
+sum of the others. Use products in word order, so
+the first letter acts last on a tail.
+
+For $x\in\RR_{\rm irr}$ divide the circle of length
+one into three consecutive intervals of lengths
+$x_1,x_2,x_3$. Exchange the two halves of each,
+then rotate by half a turn. Let $\NUE$ be the set
+of parameters for which this interval exchange has
+more than one invariant Borel probability measure.
+
+\begin{thm}\label{t:main}
+In every nonempty relatively open set $U$ of
+$\RR_{\rm irr}$,
+\[
+       \boxed{\displaystyle
+           \dimH(\NUE\cap U)=\dimP(\NUE\cap U)
+                       =\frac32<\dimH\RR .}
+\]
+The same set $\NUE$ is obtained by requiring
+exactly two ergodic probabilities, or almost
+surely two-ended trees in the symmetric three-band
+system, or infinitely many components at almost every
+shift of the critical digital plane of normal
+$(1-x_1,1-x_2,1-x_3)$.
+\end{thm}
+
+The dimensions in the theorem concern \emph{parameters}.
+In the statement about trees the starting point in
+$[0,1)$ is distributed according to length, and the
+system joins $[0,x_i)$ to $[1-x_i,1)$ by translation.
+In the plane statement the shift $\mu$ has Lebesgue
+measure class and the graph consists of lattice points
+$z$ with $0\le\mu+\sum_i(1-x_i)z_i<1$, joined at
+unit distance.
+
+\paragraph{The input about the dynamics.}
+Dynnikov, Hubert and Skripchenko \cite[Theorem 1.2]{dhs}
+give unique ergodicity almost everywhere for the
+natural measure on the gasket and at most two
+ergodic probabilities. Arnoux, Cassaigne, Ferenczi
+and Hubert \cite[Theorem 20]{acfh} give a sufficient
+condition for two measures in terms of their partial
+quotients. We use the following exact criterion from
+\cite[Theorem 1.2]{turns}. Write the directive in
+maximal runs $p_0^{k_0}p_1^{k_1}\cdots$. A turn is
+an $n\ge1$ with $p_{n-1}\ne p_{n+1}$. Then
+\begin{equation}\label{e:turns}
+                  x\in\NUE\quad\Longleftrightarrow\quad
+                   \sum_{n\ \mathrm{a\ turn}}\frac1{k_n}<\infty .
+\end{equation}
+The same theorem gives the equivalences with trees
+and planes. The rest of the dimension calculation
+for $\NUE$ is elementary. We use Jurga's theorem
+\cite[Theorem 1.1]{jurga} only for the strict
+comparison with the full gasket.
+
+There are infinitely many turns, since otherwise
+only two labels recur. Write $\E$ for the parameters
+where the lengths at turns tend to infinity.
+For a sequence of positive integers $\kappa=(\kappa_j)_{j\ge1}$
+write $\E(\kappa)$ for the parameters whose successive
+turns have \emph{exactly} those lengths, in order.
+
+\begin{thm}\label{t:prescribed}
+We have $\dimH\E=\dimP\E=3/2$. For any sequence
+$\kappa_j\to\infty$ put
+\begin{equation}\label{e:rate}
+         \lambda=\limsup_{j\to\infty}
+                       \big(\log(\kappa_j+2)\big)^{1/j}
+                                  \in[1,\infty].
+\end{equation}
+Then
+\begin{equation}\label{e:spectrum}
+           \boxed{\displaystyle
+              \dimH\E(\kappa)=1+\frac1{1+\lambda},
+                    \qquad\dimP\E(\kappa)=\frac32 .}
+\end{equation}
+At $\lambda=\infty$ the Hausdorff dimension is one.
+\end{thm}
+
+For instance $\kappa_j=\lceil\exp(2^j)\rceil$ gives
+dimension $4/3$. Growth with
+$\log\log(\kappa_j+2)=o(j)$ gives $3/2$.
+
+Thus $\kappa_j=j$ and $\kappa_j=j^2$ give two
+sets of the same dimension on opposite sides of
+\eqref{e:turns}. Since a finite prefix acts by a
+bi-Lipschitz projective map of the simplex onto its
+image and affects convergence only finitely, these
+two alternatives occur with dimension $3/2$ in
+every patch. This proves the dimension equality
+of Theorem~\ref{t:main} from Theorem~\ref{t:prescribed}.
+
+\section{A binary matrix inside a triangle}\label{s:binary}
+
+Begin at a run boundary. Read two different labels
+$A,B$ up to, and excluding, the first occurrence
+of the third label $C$. This makes one block.
+Begin the next block at that $C$. Every block ends
+at a turn. In local coordinate order $(A,B,C)$,
+the three-dimensional matrix of a block is
+\begin{equation}\label{e:lift}
+          \widehat D=
+        \begin{pmatrix}
+           a&b&a+b-1\\
+           c&d&c+d-1\\
+           0&0&1
+        \end{pmatrix},
+              \qquad D=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+              \qquad ad-bc=1 .
+\end{equation}
+Indeed on the pair $(x_A+x_C,x_B+x_C)$ the two
+generators act by
+\[
+        A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+        B=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+Use the same symbols for the letters and their
+two-dimensional matrices.
+
+Set $Q=a+b+c+d$. There are at most $6Q$ oriented
+blocks with a given $Q$. For each order of labels
+the positive vector $D(1,1)^\tr$ of sum $Q$
+determines the word by successive subtraction,
+stopping at $(1,1)^\tr$. Also $Q$ is at least
+the length of the last run. We need the bounds
+\begin{equation}\label{e:basic}
+     \|\widehat D\|+\|\mathop{\bigwedge}\nolimits^2
+                   \widehat D\|\ll Q,\qquad
+     \|\widehat D x\|_1\ge (Q-1)/2
+                              \quad(x_C\ge1/2).
+\end{equation}
+For the exterior square bound subtract the sum
+of the first two columns from the third, leaving
+$(-1,-1,1)^\tr$. The second estimate uses the
+sum of the third column. At a block boundary the
+tail starts with the omitted letter, so lies in
+the indicated half of the simplex.
+
+\begin{lem}\label{l:prefix}
+Let $P$ be the product of $n$ consecutive blocks,
+$H$ the product of their $Q$'s. On the half of
+the simplex where the last omitted letter has
+weight at least $1/2$, the projective map $[P]$
+has Lipschitz constant $\le C_0^n/H$ and area
+Jacobian $\le C_0^n/H^3$ for an absolute constant
+$C_0$. For the empty block list use the whole
+simplex.
+\end{lem}
+\begin{proof}
+The image under each block has its first label
+of weight at least $1/2$. Hence \eqref{e:basic}
+applies successively, giving
+$\|Px\|_1\ge 4^{-n}H$ and
+$\|\wedge^2P\|\le C^n H$. For a tangent vector
+$v$ of sum zero, the derivative of the normalized
+map has norm at most a constant times
+$\|Px\wedge Pv\|/\|Px\|_1^2$, by differentiation.
+The area Jacobian is $\det(P)/\|Px\|_1^3$.
+For example take the determinant with the radial
+vector and two tangent vectors before and after
+normalization. This proves both estimates.
+\end{proof}
+
+\section{The upper bound at all radii}\label{s:upper}
+
+A cover of the individual block images gives the
+Hausdorff estimate quickly, but there are arbitrarily
+large blocks even after a fixed prefix. To get the
+packing bound we cover the entire tail of choices
+at once.
+
+Fix $\epsilon>0$. Discard a finite prefix so that
+the last run of each block has length at least
+$K$, to be chosen large depending only on $\epsilon$.
+It suffices by countable stability to bound the upper
+box dimension of the set with this constraint starting
+at the first block. Take $0<\delta<1$ and stop just
+\emph{before} the first block that would give
+$H>\delta^{-1/2}$. For a stopped prefix of $n$ blocks
+write $R=\delta^{-1/2}/H\ge1$.
+The next block has $Q>R$. Its output has the omitted
+coordinate at most $4/R$ by \eqref{e:basic}.
+Thus before applying $[P]$ all continuations lie
+in at most three strips of width $O(1/R)$ along
+the simplex sides, restricted to the half-simplex
+of Lemma~\ref{l:prefix}.
+
+These are convex polygons with a bounded number
+of sides. Their images are again such polygons,
+of total area $\ll C_0^n/(R H^3)$ and perimeter
+$\ll C_0^n/H$. A grid of mesh $\delta$ covers them
+with at most
+\begin{equation}\label{e:upper}
+  C_1^{n+1}\left(\frac1{R H^3\delta^2}
+                       +\frac1{H\delta}+1\right)
+                  \ \ll\ \frac{C_1^{n+1}}{H^2\delta^{3/2}}
+\end{equation}
+squares, by counting interior and boundary squares.
+Use $H^{2\epsilon}\le\delta^{-\epsilon}$. Summing
+over possible prefixes costs at most a constant times
+\[
+       \delta^{-3/2-\epsilon}
+       \sum_{n\ge0}\left(C_1\sum_{Q\ge K}
+                                      6Q\,Q^{-2-2\epsilon}\right)^n .
+\]
+For $K$ sufficiently large this converges.
+It follows that $\dimP\E\le3/2$.
+
+\paragraph{The extra cost of a large jump.}
+Now fix $\kappa$ with $\lambda>1$ in \eqref{e:rate}.
+Take any $1<b<\lambda$. Along every directive in
+$\E(\kappa)$, infinitely many prefixes with block
+product size $H$ have next size
+\begin{equation}\label{e:big}
+                              Q>H^{b-1}.
+\end{equation}
+Indeed the $j$th turn is in one of the first $j$
+blocks, since every block ends at a turn.
+The $Q$ of its block is at least $\kappa_j$
+by positivity of the additions. If \eqref{e:big}
+eventually failed, $\log H$ through $j$ blocks
+would be $O(b^j)$, contradicting \eqref{e:rate}.
+Discarding a finite prefix of whole blocks preserves
+this argument since the turn index changes by at
+most a fixed offset.
+
+Use the same strips with $R=H^{b-1}$ and
+$\delta=H^{-(b+1)}$. By \eqref{e:upper} their images
+are covered by $O(C_1^{n+1}H^b)$ squares.
+At any exponent $a>1+1/(1+b)$ the cost summed
+over all such prefixes is finite, after taking the
+minimum terminal run length $K$ sufficiently large:
+the exponent $b-(b+1)a$ on $H$ is strictly below
+$-2$. The tail of this cover still covers the set
+since there are infinitely many jumps. Letting
+$b$ increase to $\lambda$ gives the claimed
+Hausdorff upper bound.
+
+\section{Many branches with a prescribed last run}\label{s:branches}
+
+For the lower bound keep $B$ fixed throughout,
+alternating the other two labels as $A$ and $C$.
+Each block starts with $A^2B$ and ends with $AB^k$,
+so the next block starts with $C^2B$. Its terminal
+$B$-run is a turn, and these terminal runs are the
+only turns. Indeed the first run of the next block
+has neighbor $B$ on both sides and the remaining
+internal runs alternate between two labels.
+
+\begin{lem}\label{l:many}
+For each sufficiently large integer $k$ and each
+scale $N\ge k^3$ there is a family $\FF(N,k)$
+of at least $c_0 N^2/k^2$ such blocks, for absolute
+$c_0>0$, with the following properties. Write
+\[
+             s=a+c,\qquad t=b+d,\qquad
+             \theta_D=\frac{c+d}{s+t}.
+\]
+Then
+\begin{equation}\label{e:columns}
+  s\asymp N,\qquad t\asymp N/k,\qquad
+       1/4\le\theta_D\le1/3 .
+\end{equation}
+The $\theta_D$ are separated by at least $c_1 k^2/N^2$
+for an absolute $c_1>0$.
+
+\end{lem}
+\begin{proof}
+Take coprime integers $N/k\le u<v\le2N/k$.
+There are $\gg(N/k)^2$ choices. Indeed the
+pairs in the square with a common divisor greater
+than one are at most
+$\sum_{h=2}^{\lfloor2N/k\rfloor}(N/(kh)+1)^2$,
+and $\sum_{h\ge2}h^{-2}<1$.
+The row $(u,v)$ comes uniquely from $(1,1)$ by
+right multiplication by a word $D_0$ in $A,B$,
+by the subtractive Euclidean algorithm. Its last
+letter is $A$ since $v>u$.
+Use
+\[
+              D=A^2 B D_0 B^k .
+\]
+The prefix $A^2 B$ has rows $(3,2),(1,1)$.
+Before the final $B^k$, the two column sums are
+between three and four times $u,v$ respectively.
+The final multiplication adds $k$ times the second
+column to the first. This proves \eqref{e:columns},
+and in particular $s\ge 3N$, $s+t\le24N$.
+For the spacing, look at the second column of
+$D_0$. It determines $D_0$ uniquely, since all
+first columns of determinant one with this second
+column differ by integer multiples of the latter,
+and the first column sum lies strictly between zero
+and the second. Left multiplication by $A^2B$
+preserves distinctness of these second columns.
+Hence the reduced fractions $d/t$ are distinct
+with denominators at most $8N/k$. By determinant
+one, $|d/t-\theta_D|=1/(t(s+t))\ll k/N^2$.
+This is smaller than a quarter of the spacing
+$k^2/(64N^2)$ for sufficiently large $k$.
+\end{proof}
+
+Use coordinates $(y,z)$ for the weight of $B$ and
+the weight of the omitted label in the current
+block's output. The input is in the next block's
+coordinates, so in order $A,B,C$ the input triple
+is $(z,y,1-y-z)$. Define
+\[
+  \alpha=1-y,\quad \beta=1-z,\quad \gamma=1-y-z,
+       \quad D_*=s\alpha+t\beta,\quad H_*=D_*-\gamma .
+\]
+The projective map $F_D:(y,z)\mapsto(y',z')$
+in these charts is given by
+\begin{equation}\label{e:chart}
+ z'=\frac{\gamma}{H_*},\qquad
+ w=\frac{y'+z'}{1+z'}=\frac{c\alpha+d\beta}{D_*},
+                     \qquad y'=w-(1-w)z'.
+\end{equation}
+In the rectangle $\mathcal B=[0,1/2]\times[0,1/4]$
+we have $D_*,H_*\asymp N$ and $0\le z'\le 2/N$.
+The rectangle maps into itself for all large $N$.
+Indeed $1/4\le w\le1/3$ by the prefix $A^2B$, and
+\begin{equation}\label{e:tangent}
+              w-\theta_D=\frac{\beta-\alpha}{D_*(s+t)},
+                \qquad |w-\theta_D|\le N^{-2}.
+\end{equation}
+Thus the images of $\mathcal B$ for distinct chosen
+blocks are separated by $\gg N^{-2}$, since $w$
+is Lipschitz as a function of $(y',z')$.
+
+Two other bounds on the rectangle will be useful.
+For all $u,v\in\mathcal B$,
+\begin{equation}\label{e:lips}
+     c N^{-2}\|u-v\|\le\|F_D(u)-F_D(v)\|
+                          \le C N^{-1}\|u-v\|.
+\end{equation}
+The upper derivative bound follows directly from
+\eqref{e:chart} or \eqref{e:basic}. The determinant
+has modulus $H_*^{-3}\asymp N^{-3}$ by
+Lemma~\ref{l:prefix}. The inverse derivative therefore
+has norm $O(N^2)$ throughout the convex image,
+giving the lower bound.
+
+\section{A strip that can be pulled back repeatedly}\label{s:strip}
+
+The spacing in \eqref{e:tangent} gives two powers of
+$N$ worth of choices. A ball at scale $N^{-2}$ also
+cuts across a long, thin image. We need control
+at the finer scales inside this image after many
+earlier distortions.
+
+\begin{lem}\label{l:strip}
+For $0\le\eta\le1/2$ put $\ell_\eta(y,z)=z+\eta y$.
+At $v\in\mathcal B$ with $z(v)\le1/k$, the preimage
+under $F_D$ of
+\[
+               |\ell_\eta-\ell_\eta(F_D(v))|\le\delta
+\]
+inside $\mathcal B$ is contained in
+\[
+                  |\ell_{\eta'}-\ell_{\eta'}(v)|
+                        \le C N\delta,\qquad
+                  c/k\le\eta'\le C/k\le 1/2 .
+\]
+Here $k$ is sufficiently large and all constants
+are independent of $k,N$ and the branch.
+\end{lem}
+\begin{proof}
+Write $g=\ell_\eta\circ F_D$. Differentiation gives
+\begin{align*}
+ -\partial_y z'&=\frac{s z+t(1-z)}{H_*^2},&
+ -\partial_z z'&=\frac{s(1-y)+t y}{H_*^2},\\
+ \partial_y w&=\frac{\beta}{D_*^2},&
+ \partial_z w&=-\frac{\alpha}{D_*^2}.
+\end{align*}
+In
+\[
+                dg=(1-\eta+\eta w)\,dz'
+                                      +\eta(1+z')\,dw
+\]
+the first coefficient is between $1/2$ and $1$.
+At $v$ we have $-\partial_z g\asymp1/N$ and
+$-\partial_y g\asymp1/(kN)$ by \eqref{e:columns},
+since $z(v)\le1/k$ and $N\ge k^3$. In particular
+$\eta'=\partial_y g(v)/\partial_z g(v)$ has the
+asserted size. These local estimates control the
+whole preimage because $g$ is a ratio of affine
+functions. Exactly,
+\[
+    g(u)-g(v)=\frac{H_*(v)}{H_*(u)}
+                            \nabla g(v)\cdot(u-v).
+\]
+The denominator ratio stays bounded above and below.
+\end{proof}
+
+\paragraph{Choosing the scales.}
+Put $k_j=\kappa_j$ in the remainder of the proof,
+where $j$ now counts blocks. Ignore finitely many
+terms while constructing the measure, restoring them
+by the same alternating blocks with their prescribed
+terminal lengths at the end. Thus all $k_j$ can be
+assumed large. Choose $N_j=\exp(\tau_j)$ increasing
+with $T_n=\sum_{j\le n}\tau_j$ and
+\begin{equation}\label{e:scales}
+    \tau_j\to\infty,\qquad \log k_j=o(\tau_j),
+    \qquad \frac{\tau_{n+1}}{T_n}\longrightarrow\lambda-1 .
+\end{equation}
+For finite $\lambda$ set
+$g_i=\max(0,\log\log(k_i+2)-i\log\lambda)$ and
+\[
+          h_j=\sup_{i\ge1} g_i\min(1,j/i),\qquad
+             \tau_j=\lambda^j\exp(2h_j+\sqrt j).
+\]
+By \eqref{e:rate}, $g_i=o(i)$, so $h_j=o(j)$ and
+$0\le h_{j+1}-h_j\le h_j/j$. Thus
+$\tau_{j+1}/\tau_j\to\lambda$. Comparing the
+preceding terms to geometric series gives
+\eqref{e:scales}, also for $\lambda=1$ by taking
+arbitrarily many preceding terms. At $\lambda=\infty$
+simply require $\tau_j\ge j(1+T_{j-1}+\log k_j)$.
+We can multiply all $\tau_j$ by a common constant
+to ensure $N_j\ge k_j^3$ at every step.
+
+Choose every block independently and uniformly in
+$\FF(N_j,k_j)$. Compose the projective maps in word
+order. By \eqref{e:lips} their nested images of
+$\mathcal B$ shrink to a point, giving a probability
+measure $\nu$ supported on $\E(\kappa)$ after
+restoring the prefix. Each directive indeed visits
+all labels infinitely often. Denote the law beginning
+at block $j$ in its own chart by $\nu_j$. Its support
+has $z\le 2/N_j$. In particular the input to block
+$j$ has $z\le1/k_j$, as needed in Lemma~\ref{l:strip}.
+
+\begin{lem}\label{l:prob}
+For $j=n+1$, a strip
+$|\ell_\eta-b|\le\delta$ with
+$c/k_n\le\eta\le1/2$ and $0<\delta\le1$ has
+\begin{equation}\label{e:stripmass}
+      \nu_j\text{-mass}\le
+                \delta\exp\big(o(T_n+\log(1/\delta))\big)
+\end{equation}
+as $n\to\infty$, uniformly in the width, center
+and direction.
+\end{lem}
+\begin{proof}
+At block $i\ge j$ let the current width parameter
+be $w_i$ and the slope at least $c/k_{i-1}$.
+By \eqref{e:chart} and \eqref{e:tangent},
+a meeting branch has
+$|b-\eta\theta_D|\ll w_i+1/N_i$, using the current
+center and slope. Therefore $\theta_D$ lies in
+an interval of length $O(k_{i-1}(w_i+1/N_i))$.
+Lemma~\ref{l:many} bounds the fraction of meeting
+branches by
+\begin{equation}\label{e:cost}
+       C\left(k_{i-1}(w_i+1/N_i)+k_i^2/N_i^2\right)
+                       \ll k_{i-1}(w_i+1/N_i).
+\end{equation}
+The last estimate uses $N_i\ge k_i^3$.
+For each such branch meeting the support, center
+at an intersection point, at most doubling the
+width. Lemma~\ref{l:strip} gives the next slope
+at least $c/k_i$ and the next width bound
+$w_{i+1}=C_2 N_i w_i$ for fixed $C_2>1$.
+
+Start with $w_j=\delta$. Continue through the largest
+$l\ge n$ with
+\[
+              \sum_{i=j}^l(\tau_i+\log C_2)
+                                   \le \log(1/\delta),
+\]
+allowing the empty sum. At each of these steps
+\eqref{e:cost} costs at most $C_3 k_{i-1}/N_i$.
+At the last, possibly very large, block $l+1$
+use $w_{l+1}>1/(C_2N_{l+1})$. Its conditional
+cost is at most $C_4 k_l w_{l+1}$.
+Multiplying, the $N_i$ cancel and the probability
+is bounded by
+\[
+             \delta\,C_5^{l-n+1}\prod_{i=n}^l k_i .
+\]
+By \eqref{e:scales}, $l+\sum_{i\le l}\log k_i=o(T_l)$,
+and $T_l\le T_n+\log(1/\delta)$. This proves the
+uniform claim. In particular the loss does not
+involve the size of $k_{l+1}$.
+\end{proof}
+
+\section{Inside a ball at the intermediate scales}\label{s:ball}
+
+Work with the law before restoring the fixed prefix.
+By \eqref{e:lips} and separation, different prefixes
+of $n$ blocks give supports separated by at least
+$c_2^n\exp(-2T_n)$, with $0<c_2<1$. For a small
+radius $r$ choose the largest $n$ for which this
+exceeds $2r$. Write
+\[
+      T=T_n,\qquad \tau=\tau_{n+1},\qquad
+      \log(1/r)=2T+D,\qquad 0\le D\le2\tau+O(n).
+\]
+We claim that uniformly over balls,
+\begin{equation}\label{e:ball}
+         -\log \nu(B_r)\ \ge\
+                3T+D+\max(0,D-\tau)-o(T+D).
+\end{equation}
+
+The ball meets at most one prefix of $n$ blocks,
+of probability at most $\exp(-2T+o(T))$ by
+Lemma~\ref{l:many}. Assume it meets the support.
+Center a strip of width parameter $2r$ at a point
+of intersection with initial slope zero. Pull this
+strip back through the prefix along the chosen
+point using Lemma~\ref{l:strip}. The result lies in
+a strip of slope at least $c/k_n$ and width parameter
+\[
+                2r C^n\exp(T)=\exp(-T-D+O(n)).
+\]
+Lemma~\ref{l:prob} bounds the conditional probability
+by $\exp(-T-D+o(T+D))$, proving \eqref{e:ball}
+when $D\le\tau$.
+
+If $D>\tau$, use also the diameter of the pulled
+back ball inside the support. It is at most
+$\exp(-D+O(n))$ by the lower bound in \eqref{e:lips}.
+The coordinate $w$ in \eqref{e:chart} is Lipschitz,
+so by \eqref{e:tangent} and the spacing and count
+of Lemma~\ref{l:many}, at most a fraction
+\[
+        O\!\left(\exp(-D+O(n))+ k_{n+1}^2\exp(-2\tau)\right)
+                                \le \exp(-D+o(T+D))
+\]
+of the next blocks can meet the ball. Use here
+$D\le2\tau+O(n)$ and $\log k_{n+1}=o(\tau)$.
+On each of those branches pull back the previous
+strip once more, recentering at a point of intersection.
+The resulting width parameter is at most
+$\exp(-T-D+\tau+O(n))$. Applying Lemma~\ref{l:prob}
+at depth $n+1$ costs at most
+$\exp(-T-D+\tau+o(T+D))$ since $T_{n+1}=T+\tau$.
+The product with the branch fraction and prefix
+probability proves \eqref{e:ball}.
+
+\begin{proof}[Lower bounds in Theorem~\ref{t:prescribed}]
+Dividing \eqref{e:ball} by $2T+D$ gives the smallest
+lower bound at $D=\tau$. Thus the mass distribution
+principle gives
+\[
+            \dimH\E(\kappa)\ge
+          \liminf_n\frac{3T_n+\tau_{n+1}}{2T_n+\tau_{n+1}}
+                    =1+\frac{1}{1+\lambda}.
+\]
+For the packing dimension take
+$r_n=c_2^n\exp(-2T_n)/3$. Then $D=O(n)$ and
+the mass bound is $\exp(-3T_n+o(T_n))$.
+Every subset of positive outer measure therefore has
+upper box dimension at least $3/2$. In a countable
+cover of the support some member must have positive
+outer measure. The countable-cover characterization
+of packing dimension proves the lower bound $3/2$.
+Restoring any omitted initial blocks preserves both
+dimensions. Together with Section~\ref{s:upper}
+this proves the theorem.
+\end{proof}
+
+\section{The full gasket is strictly larger}\label{s:full}
+
+For comparison we show $\dimH\RR>3/2$.
+Write $\sigma_1\ge\sigma_2\ge\sigma_3$ for the
+singular values of a word matrix. By Jurga
+\cite[Theorem 1.1]{jurga} the Hausdorff dimension
+of the whole gasket equals the projective affinity
+dimension. For $1\le a\le2$ its defining series
+sums over all finite words the weights
+\begin{equation}\label{e:weight}
+       \frac{\sigma_2}{\sigma_1}
+            \left(\frac{\sigma_3}{\sigma_1}\right)^{a-1}
+                 =\sigma_2^{2-a}\sigma_1^{1-2a}.
+\end{equation}
+Thus it suffices to force divergence at some $a>3/2$.
+
+Fix $k$ sufficiently large and allow any scales
+$N_i\ge k^3$ in the block construction of
+Section~\ref{s:branches}, still alternating $A,C$.
+For a product $P$ of $n$ such blocks put $H=\prod_i N_i$.
+We claim
+\begin{equation}\label{e:sing}
+            c^n H\le\sigma_1(P)\le C^n H,\qquad
+                         \sigma_2(P)\ge c^n .
+\end{equation}
+The first estimates follow from \eqref{e:basic}
+and the uniform normalization factors $H_*\asymp N_i$
+on $\mathcal B$. For the second take the last input
+at $y=1/4,z=0$. Every intermediate point lies in the
+rectangle and has $z\le1/k$. In the proof of
+Lemma~\ref{l:strip}, pulling back a covector
+$d\ell_\eta$ multiplies it by a factor of modulus
+at least $c/N_i$ times another covector of the same
+family. Starting with $dz$, the chain rule gives a
+derivative of norm at least $c^n/H$ for the product.
+By the derivative estimate of Lemma~\ref{l:prefix}
+this is at most $C^n\|\wedge^2P\|/H^2$.
+Use $\|\wedge^2P\|=\sigma_1(P)\sigma_2(P)$
+to get \eqref{e:sing} with adjusted constants.
+
+Choose a finite set of scales $\mathcal S$ in a
+geometric progression of ratio $100$, so the ranges
+of $Q$ for different scales are disjoint.
+Concatenations are uniquely decoded by stopping
+before the third letter at each block. The final
+block is read to the end. Distinct words give
+distinct matrices since the interiors of the
+three first-letter triangles are disjoint and
+no nonempty product acts as the identity.
+By \eqref{e:weight}--\eqref{e:sing} the sum
+over $n$-block concatenations is at least
+\[
+            \left(c_2 \sum_{N\in\mathcal S}
+                       |\FF(N,k)|N^{1-2a}\right)^n
+\]
+for a constant $c_2>0$ uniform in $a\in[3/2,2]$.
+At $a=3/2$ each scale contributes at least
+$c_0/k^2$ inside the sum, so sufficiently many
+scales make the base larger than one.
+It stays larger than one for some $a>3/2$ by
+continuity. This proves the strict comparison
+and finishes Theorem~\ref{t:main}.
+
+\paragraph{Checks.}
+\texttt{check\_three\_halves.py} checks block decoding,
+separation, the projective derivative and strip
+identities, and the count of turns across concatenations
+using integer and rational arithmetic. See
+\texttt{three-halves-checks.txt}. The infinite
+measure estimates are proved in Sections~\ref{s:upper}
+and~\ref{s:strip}.
+
+\paragraph{One remaining question.}
+Does the set $\NUE$ have zero, positive finite or
+infinite Hausdorff measure at the critical exponent
+$3/2$? The construction above allows a loss
+subexponential in the logarithmic scale.
+
+\begin{thebibliography}{9}
+\bibitem{acfh}
+P.~Arnoux, J.~Cassaigne, S.~Ferenczi and P.~Hubert,
+\emph{Arnoux--Rauzy interval exchange transformations},
+\href{https://arxiv.org/abs/1906.09408v1}{arXiv:1906.09408v1}.
+\bibitem{dhs}
+I.~Dynnikov, P.~Hubert and A.~Skripchenko,
+\emph{Dynamical systems around the Rauzy gasket and
+their ergodic properties},
+\href{https://arxiv.org/abs/2011.15043v1}{arXiv:2011.15043v1}.
+\bibitem{jurga}
+N.~Jurga, \emph{Hausdorff dimension of the Rauzy gasket},
+\href{https://arxiv.org/abs/2312.04999v1}{arXiv:2312.04999v1}.
+\bibitem{turns}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{Count Only the Turns}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,625 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={An Address for Every Tree},pdfauthor={Jason Gray and Nick Etz; Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\operatorname{Leb}}
+\setlength{\emergencystretch}{1em}
+
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\bfone}{\mathbf 1}
+\newcommand{\ff}{\mathfrak f}
+\title{\color{ink}An Address for Every Tree\\[3pt]
+\large A complete count at critical thickness in all dimensions}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The components of a typical critical slab have one
+integer address per connected group of markers in the
+subtraction algorithm. The integers sum to zero and
+every such address occurs exactly once. This rules
+out any finite number of components other than one,
+gives the exact metric on the set of components, and
+counts the orbits of the translations found in
+\emph{How Many Trees Fit in a Slab?} The key is to
+include $d-1$ shifts together. Shortest vectors between
+different shifts force a whole simplex through every
+tree. Ergodicity puts the projected simplices on a
+common sphere. Reading off their coordinates removes
+the finite ambiguity.
+\end{abstract}
+
+\section{An example with two orbits}\label{s:intro}
+
+Here is one surprise about the four-dimensional
+example of \cite[Corollary 1.2]{slots}. Almost
+every critical slab of that normal has infinitely
+many one-ended trees. The construction there gives
+a particular translation of the set of trees, and
+at most three orbits. The answer is \emph{two}.
+Give one tree address $0$. All the trees have
+addresses in $\Z$, each integer once. The translation
+advances by two, and the squared distance from tree
+$i$ to tree $j$ is
+\[
+                        \left\lceil\frac{3(i-j)^2}2\right\rceil .
+\]
+This distance comes from the lattice coordinates
+of pairs of vertices after repeated contractions.
+
+\paragraph{Data.}
+Take $d\ge2$, $x_i>0$, $L=\sum_i x_i$, $v_i=L-x_i$
+and $G=v\cdot\Z^d$. Assume that subtracting the sum
+of the other lengths from a single length can proceed
+forever, keeping all lengths positive and visiting
+every index infinitely often. We study
+\[
+        \PP_\mu=\{z\in\Z^d:0\le\mu+v\cdot z<L\},
+                      \qquad z\sim z'\iff\|z-z'\|_1=1 .
+\]
+Here $L$ is the critical thickness. The entries of
+$v$ are rationally independent. The graph is a
+forest \cite[Sections 2--3]{turns}.
+
+Write the successive indices in maximal runs
+$p_0^{k_0}p_1^{k_1}\cdots$. Set $m=d-1$. Put one
+of $m$ different markers at each position other
+than $p_0$. After run $n$ move the marker $a_n$
+from $p_{n+1}$ into the empty position $p_n$.
+On the markers join distinct $i,j$ when
+\begin{equation}\label{e:edge}
+          \sum_{\{a_{n-1},a_n\}=\{i,j\},\ n\ge1}
+                                            \frac{1}{k_n}=\infty .
+\end{equation}
+Write $I_1,\ldots,I_c$ for the connected components
+of this graph, $s_b=|I_b|$ and $s=(s_1,\ldots,s_c)$.
+
+\begin{thm}\label{t:answer}
+For Lebesgue almost every shift $\mu$, choosing a
+base tree gives a bijection from the trees of
+$\PP_\mu$ to
+\[
+                 A_{c-1}=\{w\in\Z^c:\ \sum_b w_b=0\}.
+\]
+Changing the base tree translates the addresses.
+In particular $\PP_\mu$ is connected almost surely
+if and only if the marker graph is connected.
+Otherwise it has countably infinitely many components
+almost surely.
+
+The squared distance between trees whose addresses
+differ by $w$ is
+\begin{equation}\label{e:metric}
+ \boxed{\displaystyle
+           \sum_{b=1}^c \left((s_b-r_b)t_b^2+
+                                   r_b(t_b+1)^2\right),\qquad
+                    w_b=s_b t_b+r_b,\quad 0\le r_b<s_b .}
+\end{equation}
+The translations of \cite[Section 4]{slots} act by
+all address changes with $s_b\mid w_b$ for every $b$.
+Their exact number of orbits is
+\[
+                         \frac{\prod_b s_b}{\gcd(s_1,\ldots,s_c)} .
+\]
+\end{thm}
+
+For instance the first example has marker groups
+$\{A,B\},\{C\}$. The address is $(j,-j)$ and the
+translating vector $(1,1,-2)$ on the markers induces
+$(2,-2)$. One obtains this example by moving
+$A,B,C$ cyclically with length one at changes from
+$A$ to $B$ and length $(n+1)^2$ elsewhere.
+All partitions can occur, by \cite[Corollary 1.2]{slots}.
+
+\paragraph{Why add more shifts?}
+Already when $c=1$ the earlier argument allowed up to
+$3^{d-2}$ different trees. Their distances would be
+realizable in the root lattice
+$P=\{z\in\Z^m:\sum_i z_i=0\}$. For example two
+points separated by a root would pass the residue
+test. We will force extra points by working in the
+weight lattice
+\[
+ P^*=\{u\in\R^m:\ \sum_i u_i=0,\quad u_i-u_j\in\Z\}
+      =\left\{z-\frac{\sum_i z_i}{m}\bfone:\ z\in\Z^m\right\}.
+\]
+Every point has a common fractional part in
+$\frac1m\Z/\Z$. The different fractional parts
+come from different shifts of the slab.
+
+\section{A rigidity lemma for the weight lattice}\label{s:geometry}
+
+Use the partition above. Let $V$ be the subspace
+of $\bfone^\perp$ constant on each $I_b$. Write
+$\pi$ for orthogonal projection to $V$, and $\rho$
+for projection to its complement in $\bfone^\perp$.
+Thus $\pi$ takes averages on each block. Define
+\begin{equation}\label{e:address}
+     \omega:P^*\longrightarrow \Z^c/\Z s,\qquad
+     z-\frac{\sum z_i}{m}\bfone \longmapsto
+             \left[\left(\sum_{i\in I_b}z_i\right)_{b=1}^c\right].
+\end{equation}
+This is well defined since $z$ is determined up to
+an integral multiple of $\bfone$. Two points have the
+same address exactly when both their projections by
+$\pi$ and their fractional parts are equal.
+
+\begin{lem}\label{l:sphere}
+Let $K\subset P^*$ contain zero. Assume the following.
+\begin{enumerate}
+\item All points of $\rho K$ lie on a common sphere
+with center $B\in\rho(\bfone^\perp)$, allowing radius zero.
+\item From each $x\in K$, every finite list $u_j\in P^*$
+including zero admits simultaneous lifts $y_j\in K$,
+with zero lifted to $x$, such that
+\begin{equation}\label{e:short}
+        \omega(y_j-x)=\omega(u_j),\qquad
+        \|y_i-y_j\|\le\|u_i-u_j\|.
+\end{equation}
+\end{enumerate}
+Then $\omega$ restricts to a bijection
+$K\to\Z^c/\Z s$. For $x,y\in K$ their difference
+has least Euclidean norm among all vectors of $P^*$
+with address $\omega(y-x)$.
+\end{lem}
+
+\begin{proof}
+Surjectivity follows at once. Fix $x$ and a block
+$I$ of size $a$. List the elements of $I$ in
+any order $i_1,\ldots,i_a$ and request the lifts
+\[
+          u_k=\sum_{\ell=1}^k
+                \left(\e_{i_\ell}-\tfrac1m\bfone\right),
+                     \qquad 0\le k\le a.
+\]
+Write the lifts as $y_0=x,y_1,\ldots,y_a$.
+A vector of fractional part $-j/m$ with $0\le j\le m$
+has squared norm at least $j-j^2/m$. Indeed add
+$j/m$ to all coordinates. The resulting integers
+sum to $j$ and their squares sum to at least $j$,
+with equality exactly for zeros and ones.
+Every difference $u_\ell-u_k$ for $\ell>k$ attains
+the bound for $j=\ell-k$. So all inequalities in
+\eqref{e:short} on this list are equalities.
+
+Consequently
+\[
+        y_k-y_{k-1}=\e_{j_k}-\tfrac1m\bfone ,
+                         \qquad j_k\in I .
+\]
+Block membership follows from the address. Moreover
+the $j_k$ are distinct, by equality for $y_a-y_0$.
+In particular the projected increments are
+$\e_{j_k}-\bfone_I/a$.
+Put $b=\rho x-B$. Consecutive lifted points have
+the same projected distance to $B$. Subtract their
+squared distances and use the distinctness of the
+$j_k$ to obtain
+\[
+       0=2\left(b_{j_k}-\frac{k-1}{a}\right)
+                                +1-\frac1a .
+\]
+Thus the coordinates of $b$ on $I$ in some order
+are exactly
+\begin{equation}\label{e:levels}
+         -\frac{a-1}{2a},\quad
+         -\frac{a-1}{2a}+\frac1a,\quad\ldots,\quad
+                                    \frac{a-1}{2a}.
+\end{equation}
+The crucial point is that this interval has width
+\emph{less than one}, independently of $x$.
+
+If $x,y$ have the same address then $y-x=\rho(y-x)$
+is integral and every coordinate has modulus less
+than one. This proves injectivity. More generally
+write $y-x=z-(\sum z_i)\bfone/m$ and
+$w_b=\sum_{i\in I_b} z_i$.
+On block $I_b$ we have $|z_i-w_b/s_b|<1$ by
+\eqref{e:levels}. Hence the integer entries there
+are the floor and ceiling of the mean. These minimize
+the sum of squares at a prescribed sum. Changing the
+representative $w$ by a multiple of $s$ just translates
+all entries of $z$ by the same integer. The minimum
+norm assertion follows.
+\end{proof}
+
+\section{Measure the gaps across all the shifts}\label{s:joint}
+
+Work with the disjoint union of trees
+\[
+                \CC=\coprod_{\ell=0}^{m-1}
+                         \pi_0(\PP_{\mu+\ell L}).
+\]
+Indeed $L$ has order $m$ modulo $G$, since
+$mL=\sum_i v_i$ and the entries are rationally
+independent. Each shift is a coset of heights in
+$[0,L)$. In what follows a tree is identified by
+its heights, so no choice of lattice origin in an
+individual coset affects it.
+
+\paragraph{Contraction.}
+We give the extension of \cite[Sections 2--3]{slots}
+to this union. At one letter $p$, let $q=v_p$ and
+$L'=L-q=x_p>q$. Contraction replaces the normal by
+$v'_p=q$, $v'_i=v_i-q$ for $i\ne p$. Both $G$ and
+the residue of $L$ modulo $G$ are unchanged.
+Each of the maps
+\[
+             h\longmapsto h-q\1_{\{h\ge b\}},
+                          \qquad b=q\ \text{or}\ L',
+\]
+contracts a matching, and they induce the same
+bijections of trees. For two representatives of
+one tree the iterates for $b=q$ eventually coincide.
+These facts are within individual shifts.
+
+For two heights from anywhere in the union use the
+unique gap vector $z$ with
+\[
+       y-h=v\cdot z,\qquad z_i\in\Z+\ell/m ,
+\]
+where $\ell$ is the second shift index minus the first,
+taken modulo $m$. Put $S=\sum_i z_i$ and
+$Q(z)=\sum_i z_i^2-S^2$. Since $d=m+1$, $S$ has
+the same fractional part as the entries. The identity
+\[
+          (y-h)/L=S-\sum_i(x_i/L)z_i
+\]
+therefore still puts $S$ between the smallest and
+largest entries. In particular $Q\ge0$. If $Q=0$
+there can be at most one nonzero entry, so the
+fractional part is zero and the two points are
+joined by a straight path.
+
+Write $e$ for the difference of the two subtracted
+bits and $A=S-z_p\in\Z$. The update replaces $z_p$
+by $S-e$, so that
+\begin{equation}\label{e:drop}
+               Q(z')-Q(z)=-2A(A-e)\le0.
+\end{equation}
+Thus $Q$ stabilizes even between different shifts.
+With bottom contractions $b=q$ its limit $D(C,C')$
+is independent of the chosen representatives of
+the trees. It is positive for distinct trees.
+Neither cut can lower $Q$ after stabilization, since
+either cut followed by bottom contractions has that
+same limit. Hence if $q\le h<L'$ at a stabilized
+step, $A=0$. Otherwise both choices of cut would
+have to give $e=A=\pm1$, impossible since $h$
+changes its bit.
+
+\paragraph{A simultaneous embedding.}
+Almost every height lies in the overlap $[q,L')$
+at infinitely many run starts
+\cite[Lemma 3.2]{slots}. Impose this at every height
+of our union. We use here and below that the saturation
+of a null set by the countable group $G+\Z L$ is null.
+
+Write $\Lambda=P\cap V$. The translations of
+\cite[Theorem 1.1 and Section 4]{slots} act on each
+of our $m$ sets of trees with finitely many orbits.
+We recall their precise meaning. For $\lambda\in\Lambda$
+the operation $C\mapsto C+\lambda$ is represented at
+all sufficiently late runs by translating the height
+by $v(n)\cdot z^\lambda(n)$. Off the pivot the entries
+of $z^\lambda$ are the coordinates of $\lambda$ in
+the current marker positions. The pivot entry is
+$\lambda_{a_{n-1}}$. Any chosen representative of
+the translated tree eventually has exactly this
+difference from the original bottom orbit.
+
+Choose one representative tree in each of the
+finitely many $\Lambda$-orbits of $\CC$ and one
+height in each. Use the first such height as base.
+At successively later overlaps of the base, read
+each gap from it off the pivot, in marker order.
+Once the gap energies have stabilized these vectors
+are in $P^*$, since the sum off the pivot vanishes.
+Their squared norms and the squared norms of all
+differences are the respective $D$ values. Indeed
+when the sum off the pivot is zero, $Q$ is just the
+sum of the squares off the pivot. Pass to a subsequence
+where all the vectors are constant. There are only
+finitely many possibilities by discreteness and
+bounded norms.
+
+On this same subsequence each translated tree
+eventually has the corresponding vector plus
+$\lambda$. We have therefore embedded $\CC$ into
+$P^*$ as a finite union $K$ of translates of
+$\Lambda$, sending our base to zero. The squared
+distances are $D$, the common fractional parts
+of the differences give the differences of shift
+indices divided by $m$, and the action is literal
+addition. Denote the image of $C$ by $x(C)$.
+
+\section{Why a sphere, and why every lift?}\label{s:proof}
+
+\begin{lem}\label{l:round}
+For almost every shift the points of $\rho K$ lie
+on a common sphere in $\rho(\bfone^\perp)$.
+\end{lem}
+\begin{proof}
+Take the center $B$ to be the mean of the projected
+images of one tree from each $\Lambda$-orbit in
+$\CC$, counting multiplicity. For a tree $C$ let
+\[
+      R(C)=\frac1N\sum_{j=1}^N
+                      \|\rho(x(C)-x(C_j))\|^2
+\]
+using an orbit list $C_1,\ldots,C_N$.
+This is independent of both the list and the chosen
+embedding. Indeed $D$ determines the squared full
+distances, and one recovers the inner products
+with the spanning lattice of $V$ by
+\begin{equation}\label{e:polar}
+   2\langle x(C)-x(C'),\lambda\rangle
+       =D(C,C')+\|\lambda\|^2-D(C,C'+\lambda).
+\end{equation}
+The squared projected distances in the formula for
+$R$ follow by subtraction.
+
+Regard $R$ as a function of the starting height
+$h\in[0,L)$, using the tree of $h$ and the union
+of all shifts $h+G+\Z L$ in that interval.
+It is measurable. One may enumerate this countable
+union by a fixed enumeration of the translation
+group, retaining entries in the interval, and use
+the first tree of each new orbit. Component and
+orbit membership are countable tests by eventual
+coincidence and the translation formulas. Distances
+are limits of measurable functions. None of the
+subsequence choices enter \eqref{e:polar}.
+
+The function is constant on each tree, so is almost
+everywhere constant by ergodicity of the interval
+system \cite[Section 3]{turns}. Saturate the exceptional
+set by $G+\Z L$. Thus at almost every shift the same
+value occurs at every tree of the union. This last
+saturation is important even when one original
+shift has just one tree. By the sum of squares
+identity, $R(C)$ differs from $\|\rho x(C)-B\|^2$
+by a constant independent of $C$.
+\end{proof}
+
+\begin{lem}\label{l:lifts}
+The set $K$ satisfies the simultaneous lift condition
+of Lemma~\ref{l:sphere}.
+\end{lem}
+\begin{proof}
+Fix a tree $C$ with image $x$ and a height with
+bottom iterates $h_n$. At a late run $n$, prescribe
+each requested $u_j\in P^*$ as the entries off the
+pivot of a gap from $h_n$, in marker order.
+Take the pivot entry with the same fractional part.
+It can be adjusted by any integer, changing the new
+height by an integer multiple of $q_n=v_{p_n}(n)$.
+Thus we can always arrange that height to be in the
+slab. Take gap zero for the zero request.
+
+The pivot adjustment costs exactly zero in the
+estimate we need. For a pair of requests the gap
+has off-pivot part $u_j-u_i$ of sum zero. Whatever
+the actual pivot difference $t$ is, its energy is
+\[
+             \|u_j-u_i\|^2+t^2-(0+t)^2=\|u_j-u_i\|^2 .
+\]
+This also applies when one request is replaced by
+any of the translations in $\Lambda$.
+
+The resulting heights belong to the indicated union
+of shifts, since $L_n\equiv L\bmod G$. Transport
+their trees back to the original level. Their squared
+distances are at most $\|u_i-u_j\|^2$ by \eqref{e:drop}.
+Only finitely many tuples are possible since $K$
+is discrete and the distances from $x$ are bounded.
+Choose a recurring tuple and write $y_j$ for its
+images in $K$. Their fractional offsets from $x$
+are the required ones.
+
+It remains to check the projections onto $V$.
+For any fixed $\lambda\in\Lambda$ compare each
+new height with the representative of $C+\lambda$
+at the same sufficiently late run in the recurring
+subsequence. The latter gap from $h_n$ has prescribed
+off-pivot entries $\lambda$. Again \eqref{e:drop}
+gives
+\[
+              \|y_j-x-\lambda\|^2\le\|u_j-\lambda\|^2.
+\]
+This holds for every multiple of either sign of
+each lattice element. Comparing the linear terms
+forces $\pi(y_j-x)=\pi(u_j)$. Together with the
+fractional parts this is \eqref{e:short}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:answer}]
+Take the base in the original shift. Lemma~\ref{l:sphere}
+now identifies the entire union with $\Z^c/\Z s$.
+The original shift corresponds to sums of coordinates
+divisible by $m$, precisely the classes with a unique
+representative of sum zero. The address differences
+are intrinsic by \eqref{e:polar} and the fractional
+parts. The minimum squared norm for a sum-zero
+representative is exactly \eqref{e:metric}.
+
+An integral vector constant on each block and of sum
+zero adds a multiple of $s_b$ to each coordinate $b$,
+and every such change with total zero arises.
+To count orbits, reduce the sum-zero vectors modulo
+the $s_b$. The image is the kernel of the surjection
+\[
+      \bigoplus_b\Z/s_b\Z\ \longrightarrow\
+              \Z/\gcd(s_1,\ldots,s_c)\Z
+\]
+given by summing residues. Indeed one can correct
+a representative to have sum zero by adding multiples
+of the $s_b$ exactly under this condition. The
+order of this kernel is the asserted index.
+\end{proof}
+
+\begin{cor}\label{c:read}
+For almost every shift, take any two heights in
+that slab. At run starts where the first bottom
+iterate is in the overlap, read the lattice gap to
+the second bottom iterate off the pivot in marker
+order. Sum the entries in each marker group.
+The result is the address difference at \emph{every
+sufficiently late such run}.
+\end{cor}
+\begin{proof}
+After stabilization the entries off the pivot sum
+to zero. Compare the gap also with the translates
+of the first tree by a fixed basis of $\Lambda$.
+At every sufficiently late overlap these finitely
+many energies have stabilized too, with the translates
+represented by the actual basis vectors off the pivot.
+Thus \eqref{e:polar} recovers the same block means
+at each such run. Multiplying by the block sizes
+gives the address difference.
+\end{proof}
+This is a limit rule. It supplies no uniform deadline
+for the last change.
+
+\section{The nearest trees}\label{s:graph}
+
+In one shift the least possible positive squared
+distance is two whenever $c\ge2$. By \eqref{e:metric}
+it occurs exactly for an address difference $\e_i-\e_j$
+with $i\ne j$. Thus the graph of adjacent trees is the
+ordinary root lattice graph $A_{c-1}$. One can also
+see this graph directly in the slab. Join different
+trees when some two of their points differ by
+$\e_i-\e_j$ in lattice coordinates. This can only
+give squared distance two by \eqref{e:drop}.
+Conversely any pair at that distance, at a late
+common overlap, has two opposite units off the
+pivot. The pivot entry can be removed by moving
+along a pivot column, provided the remaining
+two heights fit. The following argument shows that
+they fit and explains how to return to the original
+lattice.
+
+Indeed use the overlap of the first height. Changing
+it by a difference of two nonpivot weights changes
+it by less than $q$, so the result lies in $[0,L)$
+at that stage. It is connected by a straight pivot
+path to the second representative. To undo one
+contraction, suppose the two representative heights
+$h,y$ have $y-h=v'_i-v'_j$. Keep both heights if
+the pivot is neither $i$ nor $j$. If it is $i$,
+lift $h$ to $h+q$, keeping $y$. If it is $j$, lift
+$y$ to $y+q$, keeping $h$. These are legal lifts
+into the correct components since the two choices
+of lift differ by a pivot edge. Now the difference
+is $v_i-v_j$. Iterate.
+
+In the enlarged union the squared distance at
+address difference $[w]$ is the expression in
+\eqref{e:metric} minus $(\sum_b w_b)^2/m$.
+For $m>1$ the shortest differences have squared
+norm $(m-1)/m$. They are the images of $\pm\e_b$
+in $\Z^c/\Z s$, by the fractional-part bound in
+Lemma~\ref{l:sphere}. Thus a single extra step
+between shifts can be shorter than any step within
+one shift.
+
+\paragraph{A concrete model.}
+In each block distribute $w_b=s_b t_b+r_b$ by putting
+$t_b+1$ in the first $r_b$ positions and $t_b$ in
+the others. Then subtract $(\sum_b w_b)/m$ from
+every coordinate. This is independent of the
+representative modulo $\Z s$. Any difference of two
+such distributions still has entries differing by
+at most one within each block, because the two
+initial segments are nested. It therefore realizes
+the metric simultaneously for every pair.
+
+In fact every embedding obtained in Section~\ref{s:joint}
+has this form up to permuting markers within blocks.
+Order the coordinates of $-B$ increasingly in each
+block using \eqref{e:levels} at the origin. To remain
+in that same interval after adding $z_i-w_b/s_b$,
+the smallest $r_b$ coordinates must take the ceiling
+when $r_b>0$, and the others the floor. There is
+exactly one allowed integer at each coordinate.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.9,line cap=round,font=\small]
+\foreach \i in {0,...,13} {
+  \draw[ink!45] (\i*.84,{mod(\i,2)*1.454923}) -- ++(1.68,0);
+}
+\foreach \i in {0,...,14} {
+  \draw[ink!45] (\i*.84,{mod(\i,2)*1.454923}) --
+        ({(\i+1)*.84},{mod(\i+1,2)*1.454923});
+}
+\foreach \i in {0,3,...,12}{
+  \draw[ink,very thick] (\i*.84,{mod(\i,2)*1.454923}) --
+        ({(\i+3)*.84},{mod(\i+3,2)*1.454923});
+}
+\foreach \i in {0,...,15} {
+  \pgfmathtruncatemacro{\cc}{mod(\i,3)}
+  \ifcase\cc \def\clr{ink}\or\def\clr{sea}\or\def\clr{rust}\fi
+  \fill[\clr] (\i*.84,{mod(\i,2)*1.454923}) circle (.103);
+}
+\foreach \i in {0,...,5} {
+  \pgfmathtruncatemacro{\id}{\i-2}
+  \node[ink] at (2.52*\i,{mod(\i,2)*2.42-.48}) {$\id$};
+}
+\end{tikzpicture}
+\caption{Marker groups of sizes two and one.
+Each color is a shift. Thin lines join nearest trees
+across shifts, heavy lines join nearest trees within
+the numbered shift. The translation of the earlier
+paper moves six columns to the right.}
+\label{f:strip}
+\end{figure}
+
+For Figure~\ref{f:strip} identify $\Z^2/\Z(2,1)$
+with $\Z$ by $n=w_1-2w_2$. The model above gives
+points $(n/\sqrt6,(n\bmod 2)/\sqrt2)$ in orthonormal
+coordinates, by taking $w=(n,0)$. The original shift
+has $n=3j$.
+
+\paragraph{Checks.}
+The script \texttt{check\_addresses.py} tests the
+fractional gap update, the orbit index by direct
+enumeration, the metric against exhaustive short
+lifts and the simultaneous block model, including
+negative addresses. See \texttt{addresses-checks.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{turns}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{Count Only the Turns}, 2026.
+\bibitem{slots}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{How Many Trees Fit in a Slab?}, 2026.
+\end{thebibliography}
+\end{document}

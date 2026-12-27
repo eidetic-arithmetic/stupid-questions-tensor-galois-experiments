@@ -1,0 +1,666 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How Many Trees Fit in a Slab?},pdfauthor={Jason Gray and Nick Etz; Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\operatorname{Leb}}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Orb}{\mathcal O}
+\title{\color{ink}How Many Trees Fit in a Slab?\\[3pt]
+\large A lattice acting on the components of a critical digital hyperplane}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In three dimensions a typical critical digital plane
+is connected if its trees have one end. In every
+higher dimension there are normals for which almost
+every shift gives infinitely many one-ended trees.
+We give an exact finite-versus-infinite test in every
+dimension. A graph read from the subtraction sequence
+gives a free abelian group acting on the components,
+with a bounded finite number of orbits. For two-ended
+trees this action is simply transitive. A quadratic
+form with one negative square is nonnegative on all
+realized gaps. Its integer values force enough
+components to generate a translation.
+\end{abstract}
+
+\section{Move the letters}\label{s:statement}
+
+Let $d\ge2$, $L=\sum x_i$ and $v_i=L-x_i$, with all
+$x_i>0$. Subtract the sum of the other lengths from
+one length, always keeping it positive. Assume this
+continues forever and visits each index infinitely
+often. Normalize $L=1$ initially. The successive choices
+determine $x$ uniquely, and any word visiting each
+index infinitely often is allowed
+\cite[Lemma 2.1]{turns}. Form the critical slab
+\[
+       \PP_\mu=\{z\in\Z^d:0\le v\cdot z+\mu<L\}
+\]
+with edges of $\ell^1$ length one. Use Lebesgue
+measure on the shifts. Write the word in maximal
+runs $p_0^{k_0}p_1^{k_1}\cdots$.
+
+Place $d-1$ distinct markers on the indices other than
+$p_0$, leaving $p_0$ empty. After run $n$ move the
+marker at $p_{n+1}$ to $p_n$. Denote this marker by
+$a_n$. Thus $p_{n+1}$ becomes the new empty index.
+Every marker moves infinitely often. Conversely
+one can prescribe the sequence of moves $a_n$ with
+each marker occurring infinitely often. The position
+of the requested marker tells us the next index.
+No index can be left out eventually, since the marker
+there would never move again.
+
+Make a graph $\HH$ on the markers. Join distinct
+markers $i,j$ precisely if
+\begin{equation}\label{e:edge}
+      \sum_{\substack{n\ge1\\
+               \{a_{n-1},a_n\}=\{i,j\}}}
+                            \frac1{k_n}=\infty .
+\end{equation}
+Write $c$ for the number of components of $\HH$,
+including isolated vertices. Define the lattice
+\[
+       \Lambda=\{u\in\Z^{d-1}:\sum_i u_i=0,\quad
+                      u_i=u_j\text{ on every edge of }\HH\}.
+\]
+It has rank $c-1$.
+
+\begin{thm}\label{t:main}
+For almost every shift the lattice $\Lambda$ acts
+freely on the set of trees of $\PP_\mu$. There are
+at most $3^{d-1-c}$ orbits. In particular
+\[
+ \boxed{\quad\text{infinitely many trees for almost every shift}
+                      \quad\Longleftrightarrow\quad c>1.\quad}
+\]
+If $\HH$ has no edges the action is simply transitive.
+The number of orbits is constant almost everywhere.
+\end{thm}
+
+The action has a geometric meaning. Contract along
+the successive minimum steps. At all sufficiently
+late levels, a prescribed group element translates
+the height of each chosen representative by a fixed
+linear combination of the lengths at that level.
+The starting level may depend on both the element
+and the representative. Section~\ref{s:action}
+gives the formula and Section~\ref{s:universal}
+shows the group is maximal for this type of action.
+
+\paragraph{One end or two?}
+One has $a_{n-1}\ne a_n$ exactly when
+$p_{n-1}\ne p_{n+1}$. By \cite[Theorem 1.1]{turns}
+the typical trees have two ends exactly when $\HH$
+has no edges. In that case the set of trees is
+a torsor for the root lattice $A_{d-2}$.
+In three dimensions a single edge already connects
+the graph, and the plane then has just one tree for
+almost every shift by \cite[Theorem 1.2]{turns}.
+
+\begin{cor}\label{c:four}
+For every $d\ge4$ there is a normal with countably
+infinitely many one-ended trees for almost every
+shift. In fact every graph on the $d-1$ markers
+occurs as $\HH$.
+\end{cor}
+\begin{proof}
+For $d=4$ move the three markers in order
+$A,B,C,A,B,C,\ldots$. Give the changes from $A$
+to $B$ length one and all others length $(n+1)^2$.
+Only $AB$ is an edge. Thus there are infinitely many
+one-ended trees and at most three orbits under the
+translation generated by $(1,1,-2)$.
+
+In general repeat a finite list of moves containing
+each marker and every ordered pair as consecutive
+moves. Give pairs requested as edges length one and
+all others length $(n+1)^2$. A single edge suffices
+for the first claim. In every example the exceptional
+shift zero still gives a connected tree
+\cite[Corollary 2.4.6]{lab}.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \n/\row in {0/{-,A,B,C},1/{A,-,B,C},2/{A,B,-,C},3/{A,B,C,-},4/{-,B,C,A}} {
+  \foreach \t [count=\i from 0] in \row {
+      \pgfmathsetmacro{\x}{2.82*\n+.54*\i}
+      \if\t-
+      \draw[ink!65,dashed] (\x,0) rectangle ++(.5,.56);
+      \else
+      \def\clr{sea}
+      \if\t C\def\clr{rust}\fi
+      \draw[draw=\clr,fill=\clr!10] (\x,0) rectangle ++(.5,.56);
+      \node[\clr] at (\x+.25,.28) {$\t$};
+      \fi
+  }
+  \ifnum\n<4
+      \draw[->,ink] (2.82*\n+2.19,.28)--++(.55,0);
+  \fi
+}
+\foreach \i/\p in {0/1,1/2,2/3,3/4,4/1}
+ \node[ink] at (2.82*\i+1.06,-.37) {$p_{\i}=\p$};
+\end{tikzpicture}
+\caption{The four-dimensional example. Positions
+are numbered from the left, with the empty one
+dashed. The two green markers have the same value
+in every translation.}
+\end{figure}
+
+\section{A quadratic form that can only decrease}\label{s:gap}
+
+We recall the contractions in \cite[Sections 2--3]{tri}.
+At one letter, $q=v_p=\sum_{i\ne p}x_i$ is the smallest
+step. The new width is $L'=L-q=x_p>q$. The new normal
+keeps $q$ and subtracts $q$ from all other coordinates.
+The additive group $G=v\cdot\Z^d$ is unchanged. Heights
+in a given coset identify vertices by rational
+independence. The two height maps
+\[
+       h\longmapsto h-q\1_{h\ge q},\qquad
+       h\longmapsto h-q\1_{h\ge L'}
+\]
+contract bottom and top matchings respectively and
+give the new graph. They induce the same bijection on
+components, since their two possible values are equal
+or adjacent. The graph is a forest. Under bottom
+contraction a surviving edge keeps the distance of its
+upper endpoint to the upper boundary. As the widths
+tend to zero, every finite path eventually contracts
+to a point. In particular
+\begin{equation}\label{e:meet}
+ \text{two heights are connected exactly when their
+        bottom iterates eventually coincide.}
+\end{equation}
+Here using bottom contraction avoids the special role
+of height zero in top contraction.
+
+For two heights $h,y$ in one coset write their
+unique gap as $y-h=v\cdot z$, $z\in\Z^d$.
+Set $S=\sum_i z_i$ and
+\begin{equation}\label{e:Q}
+               Q(z)=\sum_i z_i^2-S^2 .
+\end{equation}
+Since
+\[
+              (y-h)/L=S-\sum_i x_i z_i/L\in(-1,1),
+\]
+the integer $S$ lies between the least and greatest
+entries of $z$. Thus $Q(z)\ge0$ on all realized gaps,
+and equality forces at most one nonzero coordinate.
+
+At either contraction replace $z_p$ by $S-m$,
+where $m$ is the digit of $y$ minus the digit of $h$,
+a digit being one when the height decreases. This
+follows by expanding $y-h$ using the new normal.
+The new entry rounds $\sum x_i z_i/L$ up or down.
+Indeed when $y>h$ one can only keep $S$ or decrease
+it by one, and similarly for $y<h$. Hence the
+coordinate range never expands. More importantly,
+with $A=S-z_p$,
+\begin{equation}\label{e:loss}
+        Q(z')-Q(z)=-2A(A-m)\le0 .
+\end{equation}
+This uses only integrality and $|m|\le1$.
+
+Along bottom iteration the form stabilizes. Denote
+its limit by $D(C,C')$ for the two components.
+By \eqref{e:meet} the limit is independent of the
+representatives. It is unchanged if we first take
+any finite sequence of the two types of contractions
+and then use bottom iteration, since the induced
+bijections on components agree. It vanishes exactly
+for $C=C'$ by the equality case of \eqref{e:Q}.
+Indeed a gap in one coordinate gives a straight path in the slab.
+In particular, once a pair reaches its limiting value,
+\emph{neither choice of cut can decrease it}.
+
+\begin{lem}\label{l:stable}
+At a step after stabilization either
+$A=0$ or the gap vector remains unchanged.
+If $q\le h<L'$ then $A=0$.
+\end{lem}
+\begin{proof}
+If $A\ne0$ then $A=m$ for either matching.
+Hence $z'_p=z_p$. Also $|A|=1$ and the two digits
+must be different, in the order prescribed by $A$.
+This cannot hold at both cuts if $h$ lies in the
+overlap.
+\end{proof}
+
+\section{What a typical height sees}\label{s:typical}
+
+Index the lengths by runs. Write
+\[
+ X_n=x_{p_n}(n),\quad Y_n=X_{n+1},\quad
+ q_n=L_n-X_n,\quad W_n=x_{p_n}(n+1),\quad
+ X_n=k_nq_n+W_n .
+\]
+The height map $T_n$ of one full run of bottom
+contractions is
+\begin{equation}\label{e:T}
+       T_n(h)=h-j_n(h)q_n,\qquad
+       j_n(h)=\min(k_n,\lfloor h/q_n\rfloor).
+\end{equation}
+Write $h_n$ for the orbit at the start of run $n$.
+We use $X_n>X_{n+1}+X_{n+2}$ and
+\begin{equation}\label{e:size}
+ X_{n+1}\le q_n<2X_{n+1},\qquad
+        k_n q_n<L_n<(k_n+2)q_n .
+\end{equation}
+These follow from the two successive pivots as in
+\cite[Section 2]{turns}. In particular $0<W_n<q_n$.
+
+\begin{lem}\label{l:measure}
+For uniform initial height the distribution of $h_n$
+has density at most $4/L_n$. Conditional on any
+positive-length digit prefix up to the start of run
+$n-1$, the distribution at run $n\ge1$ has density
+at least $1/(3L_n)$ on $[0,X_n)$.
+\end{lem}
+\begin{proof}
+Each digit cylinder maps by translation to a full
+interval $[0,L)$ or to $[0,v_i)$ at its current
+stage. To see the induction at one letter, a zero
+gives $[0,q)=[0,v'_p)$. A one gives $[0,L')$ or
+$[0,v'_i)$ when available. Thus after any given
+prefix the conditional distribution is uniform on
+one of these intervals.
+
+Write $k,q$ for the preceding run. If its starting
+interval is $[0,q)$ then the output is uniform on
+that interval. Every other starting interval has
+length between $kq$ and $(k+2)q$. Its image density
+is at least $k/((k+2)q)$ on $[0,q)$ from the $k$
+whole copies. Everywhere it is at most $(k+1)/(kq)$.
+Now $X_n\le q<L_n<2q$ proves both bounds.
+\end{proof}
+
+\begin{lem}\label{l:events}
+Almost surely the following hold.
+\begin{enumerate}
+\item Infinitely many runs start in the overlap
+$q_n\le h_n<X_n$.
+\item For any fixed deterministic set $E$ of indices
+with $\sum_{n\in E}1/k_n=\infty$, each of
+$j_n(h_n)=0$ and $j_n(h_n)=k_n-1$ occurs infinitely
+often on $E$, even with the extra condition
+$j_{n-1}(h_{n-1})<k_{n-1}$. One may impose this simultaneously for
+any countable list of such sets.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the second assertion the events use intervals
+of length $q_n$ inside $[0,X_n)$, hence have
+conditional probabilities at least $1/(3(k_n+2))$.
+The lower bound uses only whole copies in the preceding
+run, so it already includes the extra condition.
+The events are decided by the end of run $n$. Keep a parity
+of indices on which the sum still diverges. Conditional
+on all trials so far the next bound applies. Products
+of the complementary probability bounds tend to zero,
+also from every later start.
+
+If $k_n\ge2$ infinitely often, use
+$1\le j_n(h_n)<k_n$ at those indices. This gives
+the overlap with a uniform positive lower bound on
+the conditional probability. Otherwise eventually
+all runs have length one. Infinitely often the pivot
+returns within the next $d$ runs. There
+$W_n\ge3^{-d} X_n$ since $X_j<3X_{j+1}$ on this
+tail. The interval $[q_n,X_n)$ has length $W_n$.
+It contains a union of whole digit cylinders of
+total length at least $W_n/2$ using a fixed number
+of further runs. Indeed their lengths are bounded
+by $L_{n+b}$, and $X_j>2X_{j+2}$ allows one fixed
+$b$ with $2L_{n+b}<W_n/2$. Space the trials more
+than $b+1$ runs apart and use Lemma~\ref{l:measure}
+again.
+\end{proof}
+
+In the sequel we use countably many full-measure
+conditions on heights. By translation through the
+countable group $G$, all of them can be required at
+every vertex for almost every shift.
+
+\section{The lattice acts}\label{s:action}
+
+For a marker vector $u$ of sum zero let
+$U_i(n)$ be the value carried at position $i\ne p_n$
+at the start of run $n$. Put $w_n=u_{a_n}$ and,
+for $n\ge1$, form the gap vector and displacement
+\begin{align}
+       z_i^u(n)&=U_i(n)\quad(i\ne p_n),\qquad
+       z^u_{p_n}(n)=w_{n-1},\notag\\
+       \delta_n(u)&=v(n)\cdot z^u(n)
+          =w_{n-1}q_n-\sum_{i\ne p_n}U_i(n)x_i(n).
+                                               \label{e:delta}
+\end{align}
+At the next run the entries of $z^u$ are unchanged
+except at $p_n$, where the new value is $w_n$.
+Since the nonpivot sum is zero, this gives
+\begin{equation}\label{e:jump}
+     \delta_n-\delta_{n+1}=m_n q_n,\qquad
+                        m_n=w_{n-1}-w_n .
+\end{equation}
+We have three equivalent conditions.
+\[
+    u\in\Lambda,\qquad
+       \sum_{m_n\ne0}\frac{1}{k_n}<\infty,\qquad
+       \sum_{n\ge1}\frac{|m_n|}{k_n}<\infty .
+\]
+This follows from the finite list of marker pairs.
+
+\begin{lem}\label{l:transport}
+For $u\in\Lambda$ and almost every $h_0$, for all
+sufficiently large $n$ the height $h_n+\delta_n(u)$
+is in $[0,L_n)$ and
+\[
+          T_n(h_n+\delta_n(u))=h_{n+1}+\delta_{n+1}(u).
+\]
+\end{lem}
+\begin{proof}
+First,
+\begin{equation}\label{e:sum}
+ \sum_{n\ge1}\frac{|\delta_{n+1}|}{q_n}
+ \le \sum_{j\ge2}|m_j| q_j
+               \sum_{1\le n<j} \frac1{q_n}
+ \le 4\sum_{j\ge2}\frac{|m_j|}{k_j}<\infty .
+\end{equation}
+Use \eqref{e:jump}, $\delta_n\to0$,
+$q_n\ge X_{n+1}$, $X_n>2X_{n+2}$ and
+$X_j\ge k_j q_j$. Also
+$\sum_n |\delta_n|/L_n<\infty$.
+
+If $m_n=0$, the two heights follow the same branch
+except possibly on a set of length at most
+$(k_n+2)|\delta_{n+1}|$, including exits at the ends.
+If $m_n\ne0$, ask that both heights belong to
+$[0,k_n q_n)$ and that the residue of $h_n$
+modulo $q_n$, translated by $\delta_{n+1}$, still
+belong to $[0,q_n)$. These conditions suffice by
+\eqref{e:jump}. Their failure costs length at most
+\[
+                   2q_n+2|\delta_n|+k_n|\delta_{n+1}|.
+\]
+The first term pays for the discarded last part of
+$[0,L_n)$. After multiplication by $4/L_n$ as in
+Lemma~\ref{l:measure}, the bounds are summable by
+\eqref{e:sum} and the criterion for $u\in\Lambda$.
+Only finitely many failures occur almost surely.
+\end{proof}
+
+Given a component $C$, start from any of its heights
+$h_0$. At a sufficiently late run take the component
+of $h_n+\delta_n(u)$ and transport that component
+back to the original graph by the inverse component
+bijections. Lemma~\ref{l:transport} makes the answer
+independent of the late run. Equation~\eqref{e:meet}
+makes it independent of the representative. Denote
+it by $C+u$.
+
+In fact every representative of $C+u$ eventually
+has bottom images exactly $h_n+\delta_n(u)$, again
+by \eqref{e:meet}. Thus addition of displacements
+gives a group action. It is free by rational
+independence, since for nonzero $u$ the nonpivot
+vector never vanishes. The construction is measurable
+on representatives. It also gives
+\begin{equation}\label{e:norm}
+                 D(C,C+u)=\sum_i u_i^2 .
+\end{equation}
+
+
+\section{Why use three residues?}\label{s:parity}
+
+Call a run balanced for a given pair of bottom orbits
+if the sum $A$ off its pivot is zero. That sum stays
+fixed through a run. At any sufficiently late overlap
+of the first height, the pair is balanced by
+Lemma~\ref{l:stable}. There are infinitely many such
+runs. The same overlaps work simultaneously from
+the first height to a fixed finite list of other heights.
+
+\begin{lem}\label{l:residue}
+For almost every shift the following holds for all
+pairs. If at some balanced run after stabilization
+all nonpivot entries of the gap vector are multiples
+of three, the two components differ by an element of
+$\Lambda$.
+\end{lem}
+\begin{proof}
+First follow the gap from one balanced run to the
+next. Write $p,r$ for the two pivots. Only entry
+$p$ can change, since the entire vector is frozen
+on every intervening unbalanced run. Let $b$ be the
+value left at $p$ just after the first run.
+
+If $p\ne r$, then $b$ must equal the old value at
+$r$, by the two vanishing sums. Thus every entry
+after the first run is divisible by three. There
+cannot be an intervening unbalanced run, since its
+sum off the pivot would have to be $\pm1$. The move
+is exactly the transfer of the marker value at $r$
+to position $p$.
+
+If $p=r$, all intervening pivots $i$ are different
+from $p$, since the sum off $p$ stays zero until
+another entry changes. On every intervening run
+we must have
+\[
+                              b-z_i=\pm1 .
+\]
+All such $z_i$ are multiples of three, hence have
+one common value. Here parity alone would allow both
+$b-1$ and $b+1$. Every marker moved between the two
+balanced runs, including the move back to $p$, has
+that same value. This gives the same transport of
+the nonpivot entries as in the first case.
+
+Assign the nonpivot values at the starting run to
+their markers, obtaining a vector $u$ of sum zero.
+The preceding argument proves inductively that the
+actual nonpivot entries at \emph{every balanced run}
+are precisely those assigned values in their new
+positions. During each intervening excursion the
+moved values $w_n$ are constant. Therefore any change
+$w_{n-1}\ne w_n$ occurs at a balanced run. There the
+actual pivot entry just before and just after has
+the form
+\[
+                    w_{n-1}+\epsilon,\qquad
+                    w_n+\epsilon',\qquad
+                      \epsilon,\epsilon'\in\{-1,0,1\}.
+\]
+The error is zero on a side with no excursion.
+On the preceding side a nonzero $\epsilon$ equals
+the sum off the pivot in run $n-1$. In particular
+$\epsilon=-1$ forces the first height to take every
+subtraction in run $n-1$, by \eqref{e:loss}.
+
+At a balanced run the difference of the two digit
+counts, second minus first, is
+\[
+         j_n(y_n)-j_n(h_n)
+               = w_{n-1}-w_n+\epsilon-\epsilon' .
+\]
+If the change $w_{n-1}-w_n$ is negative it is at
+most $-3$, so $j_n(h_n)=0$ is impossible. If it is
+positive it is at least $3$. When the preceding
+first count is less than $k_{n-1}$ the right hand
+side is at least two, so $j_n(h_n)=k_n-1$ is
+impossible. Apply Lemma~\ref{l:events} separately
+to the two deterministic sets of changes for $u$.
+Only countably many integer vectors $u$ need to be
+considered, even though the vector was selected from
+a pair of heights. Both reciprocal sums are finite.
+Thus $u\in\Lambda$.
+
+At a sufficiently late balanced run the actual gap
+differs from $z^u(n)$ only at the pivot. The two
+second heights therefore differ by a multiple of the
+pivot step, and both are legal by
+Lemma~\ref{l:transport}. The entire segment in this
+coordinate lies in the slab. This puts the second
+component in the orbit of the first.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Let $P=\{u\in\Z^{d-1}:\sum u_i=0\}$.
+The subgroup $\Lambda$ has rank $c-1$ and is
+saturated in $P$, since it is defined by equalities.
+Thus $P/(3P+\Lambda)$ has order $3^{d-1-c}$.
+
+Choose more components than this bound, with one
+height in each. Include also the translates of the
+chosen components by a fixed finite list in $\Lambda$
+representing $\Lambda/3\Lambda$, including zero.
+Take a common late stage where all pair values have
+stabilized, all these translates are realized exactly
+by \eqref{e:delta}, and the first chosen height is
+in the overlap. We may do this by
+Lemmas~\ref{l:events} and \ref{l:transport} and
+eventual coincidence. All gaps are now balanced,
+by subtraction of their sums off the pivot.
+
+Read the nonpivot entries of the gaps from the first
+height in marker order. Two of the original vectors
+agree modulo $3P+\Lambda$. Translating one of their
+components by a member of the finite list makes the
+two agree modulo $3P$. Lemma~\ref{l:residue} puts the
+original components in the same orbit. This proves
+the bound. If $\HH$ has no edges the bound is one.
+If $c=1$ the lattice is trivial, while if $c>1$
+freeness gives infinitely many components.
+
+The orbit count is measurable. All tests use countably
+many lattice points, finite paths and eventual equality.
+Translation of the shift by $G$ preserves the count.
+A measurable function invariant under this dense
+translation group is almost everywhere constant,
+by continuity of translations in local $L^1$ applied
+to the indicators of its level sets.
+\end{proof}
+
+\section{Which displacements work?}\label{s:universal}
+
+A sequence $\eta_n\in G$ defines an eventual translation
+if, for almost every $h_0$ and every integer $b$,
+the heights $h_n+b\eta_n$ are eventually legal and
+\[
+             T_n(h_n+b\eta_n)=h_{n+1}+b\eta_{n+1}
+\]
+eventually. Identify sequences agreeing on a tail.
+
+\begin{thm}\label{t:universal}
+All eventual translations are exactly the sequences
+$\delta_n(u)$, $u\in\Lambda$. It suffices to test
+$b=1,-1,2$ on a common set of positive measure.
+\end{thm}
+\begin{proof}
+Write $\eta_n=v(n)\cdot z(n)$ uniquely.
+Apply \eqref{e:loss} to the pair separated by
+$2\eta_n$, beginning on a tail where the rule works.
+At the run starts its gap vector is $2z(n)$.
+After stabilization its off-pivot sum is zero, since
+it is even and cannot be $\pm1$. Thus at every late
+run the sum of the nonpivot entries of $z(n)$ is zero.
+
+By the rule for $b=1$, only the pivot entry changes
+through each run. The two successive zero sums force
+that entry to copy the value at the next pivot. Hence
+the nonpivot entries are fixed marker values $u$
+of sum zero, and one run later the whole vector is
+as in \eqref{e:delta}. If $w_{n-1}\ne w_n$, the
+rules for $b=1,-1$ cannot both hold when the first
+digit count is zero. Indeed their required changes
+to that count are opposite nonzero integers, by
+\eqref{e:jump}. Lemma~\ref{l:events} forces
+$u\in\Lambda$. Conversely use Lemma~\ref{l:transport}
+for every multiple of $u$.
+\end{proof}
+
+\begin{cor}\label{c:metric}
+For almost every shift, the component set with squared
+distances $D$ embeds in the Euclidean root lattice
+$P=A_{d-2}$. In this embedding it is a union of
+at most $3^{d-1-c}$ translates of $\Lambda$, with
+the action given by literal vector addition.
+\end{cor}
+\begin{proof}
+Fix a base component and representatives of the
+finitely many orbits, including that base. At
+successively later overlaps of the base height,
+read their gaps off the pivot in marker order.
+By stabilization and \eqref{e:Q} the squared norms
+of all pairwise differences are eventually $D$,
+since the off-pivot sums vanish. Only finitely many
+lists of integer vectors can occur. Take a subsequence
+on which this list is constant. For each translate
+of each representative the vector on the subsequence
+is eventually the original one plus the translating
+element, by Lemma~\ref{l:transport}. Thus the claimed
+map preserves all squared distances, and it is
+injective since $D$ separates components.
+\end{proof}
+
+\paragraph{Checks.}
+The file \texttt{check\_slots.py} enumerates gap
+updates at both cuts, conditional cylinder distributions
+and finite excursions with a return to balance. It
+also compares the translation formula and its failure
+bounds with exact interval calculations. These are
+finite tests of the proof steps. See \texttt{slots-checks.txt}.
+
+\paragraph{What remains?}
+Is there always just one orbit under $\Lambda$? In
+particular, when the marker graph is connected in
+dimension at least four, must almost every slab be
+connected? The residue argument allows a finite
+configuration of distinct components. It puts a
+strong restriction on such a configuration. No
+two of its representatives can occupy the same
+class in $P/(3P+\Lambda)$ in the embedding just
+constructed.
+
+\begin{thebibliography}{9}
+\bibitem{lab}
+B.~Laboureix, \href{https://theses.fr/2024LORR0040/document}{\emph{Hyperplans arithmétiques~: connexité, reconnaissance
+\& transformations}}, Université de Lorraine, 2024.
+\bibitem{tri}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{The Shifts That Split a Plane}, 2026.
+\bibitem{turns}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{Count Only the Turns}, 2026.
+\end{thebibliography}
+\end{document}

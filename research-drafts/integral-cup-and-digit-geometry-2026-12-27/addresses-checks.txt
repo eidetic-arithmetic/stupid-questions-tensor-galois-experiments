@@ -1,0 +1,5 @@
+scaled gap identities 20787
+orbit indices, all integer partitions through size 12 271
+simultaneous metric comparisons 32520
+candidate short lifts, all partitions through size 6 197305
+strip checks 3721

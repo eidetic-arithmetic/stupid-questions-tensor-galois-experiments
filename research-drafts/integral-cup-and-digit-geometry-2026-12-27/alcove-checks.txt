@@ -1,0 +1,5 @@
+endpoint bits, unordered pairs 3344 39503
+frozen two-level lists, convex costs 228 59535
+regions, ordered contact paths, shortest lifts 128 35924 1126
+marker orbit steps, overlaps witnessed 248642 710
+naturally labeled partial orders, ideal pairs 407 73786

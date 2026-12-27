@@ -1,0 +1,6 @@
+Both pencil blocks, exceptional determinant, and scalar factor: OK
+Nonsingular net, projection conic, and restriction of both quadratics: OK
+Residual volume with a two-space block, both ranks and factorization: OK
+Contraction sign on the two-form pencil checked
+Symmetric and incomplete matrices, and ternary isometry: OK
+Cyclic kernel and graphs, and all 56 ruling-change coefficients: OK

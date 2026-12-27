@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={An End at the Boundary, Two in the Interior},pdfauthor={Jason Gray and Nick Etz; Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\operatorname{Leb}}
+\setlength{\emergencystretch}{1em}
+
+
+
+\newcommand{\bfone}{\mathbf 1}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\supp}{\operatorname{supp}}
+\title{\color{ink}An End at the Boundary, Two in the Interior\\[3pt]
+\large Reading the infinite paths of a tree in the neighboring slabs}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For all shifts of a fully subtractive arithmetic
+hyperplane we determine the number of ends of each
+component from its position in the convex region of
+\emph{One Slope, Every Number of Trees}. Interior
+vertices have two ends, boundary vertices one.
+The exceptional subset family has a single tree
+with $d$ ends and all its other trees have one.
+There is also an exact test on an individual edge.
+Take the subset sums of the other lengths at its
+lower endpoint. The edge lies on a doubly infinite
+path exactly when all proper subsets give distinct
+trees. In dimension three this reduces to separation
+of two vertices in the dual plane.
+\end{abstract}
+
+\section{The test on one edge}\label{s:test}
+
+Let $d\ge3$, $m=d-1$, $x_i>0$, $L=\sum_i x_i$
+and $v_i=L-x_i$. Assume that one can repeatedly
+subtract the sum of the other lengths from one of
+the $x_i$, staying positive forever and visiting
+every label infinitely often. Write $G=v\cdot\Z^d$
+and $\widehat G=x\cdot\Z^d=G+\Z L$. At the critical
+thickness use
+\[
+        \PP_\mu=\{z\in\Z^d:0\le\mu+v\cdot z<L\},
+              \qquad z\sim z'\iff\|z-z'\|_1=1.
+\]
+By \cite[Sections 2--3]{turns} this is a forest of
+infinite trees, with all coordinates of $v$ rationally
+independent. Its graph in height coordinates uses
+$(\mu+G)\cap[0,L)$ with the edges of type $i$ from
+$t$ to $t+v_i$ for $0\le t<x_i$. A \emph{core edge}
+is one belonging to a bi-infinite simple path, or
+equivalently having two infinite sides in its tree.
+
+Fix such a type $i$ and lower height $t$, without
+a core assumption. On the $m$ labels $B=[d]\sm\{i\}$
+mark the heights
+\begin{equation}\label{e:cube}
+                h_I=t+\sum_{j\in I}x_j,\qquad I\subseteq B.
+\end{equation}
+All are between the two endpoints of the edge.
+The marks of size $r$ lie in $\PP_{\mu+rL}$ because
+$x_j=L-v_j$. We identify translated copies modulo
+$G$ by their actual height sets. The empty and full
+marks are already connected by the given edge.
+
+\begin{thm}\label{t:edge}
+The edge belongs to the core if and only if
+for each $1\le r<m$ the $\binom mr$ marks of size
+$r$ belong to pairwise different trees.
+\end{thm}
+
+This test uses only finitely many questions about
+connectivity, each within one slab. The order of $L$
+modulo $G$ is $m$, so marks of different sizes between
+zero and $m-1$ are automatically in different slabs.
+
+\paragraph{The region of trees.}
+Recall the precise representation from
+\cite[Theorem 1.2]{alcoves}. Include all $m$ slabs
+with shifts $\mu+rL$, coloring their trees by
+$r\bmod m$. If $\mu\notin\widehat G$, the joint
+trees are the points of the lattice
+\[
+    P^*=\{\overline z:z\in\Z^m\},\qquad
+    \overline z=z-\frac{\sum_i z_i}{m}\bfone
+\]
+in a full-dimensional closed convex region $R$ of
+$E=\bfone^\perp$ cut out by inequalities
+$u_j-u_k\le b_{kj}$ with integral bounds. Color is
+$-\sum z_i\bmod m$. The region may be unbounded.
+An end of a tree means a class of infinite simple
+rays, two rays equivalent if they have a common tail.
+
+\begin{thm}\label{t:ends}
+For every $\mu\notin\widehat G$ each tree has
+\[
+       \boxed{\qquad
+       \begin{cases}
+           2\text{ ends} &\text{at an interior vertex of }R,\\
+           1\text{ end} &\text{at a boundary vertex of }R .
+       \end{cases}\qquad}
+\]
+Equivalently the tree has two ends exactly when
+it has $m$ distinct neighbors in the next color,
+where a neighbor is reached by adding some $x_i$
+to a height on the tree.
+
+In the exceptional family, $\PP_0$ is a single
+tree with $d$ ends. Each of the $\binom dr$ trees
+of $\PP_{rL}$ has one end for $1\le r\le d-2$.
+These statements include all translates modulo $G$.
+\end{thm}
+
+\section{A path cannot keep three edges}\label{s:short}
+
+At an individual letter $p$ write $q=v_p$, $X=x_p$
+and put $L'=L-q=X>q$. The lengths at the next step
+keep the nonpivots and replace $X$ by $X-q$.
+Thus $v'_p=q$ and $v'_i=v_i-q$ otherwise.
+For any threshold $q\le b\le X$ use the map
+\begin{equation}\label{e:cut}
+                     F_b(h)=h-q\1_{\{h\ge b\}}.
+\end{equation}
+It contracts the matching of pivot edges with
+lower endpoints in $[b-q,b)$. All other edges
+correspond bijectively, retaining their type and
+upward orientation. Indeed for the pivot the two
+remaining intervals of lower endpoints map to
+$[0,b-q)$ and $[b-q,X-q)$. Off the pivot every
+edge has lower endpoint below $q$ and upper
+endpoint at least $X$, and its lower endpoint
+does not change. This is a contraction of trees
+with fibers of at most two vertices. It preserves
+components and the core status of every surviving
+edge. We use it at once on all the related slabs
+since the residue of $L$ modulo $G$ stays fixed.
+
+\begin{lem}\label{l:path}
+Under an arbitrary infinite sequence of allowed
+thresholds, a fixed finite simple path eventually
+has at most two edges. If two remain, they share
+the lower endpoint of height zero.
+\end{lem}
+\begin{proof}
+The length is nonincreasing. Once constant, all
+remaining edge labels and orientations stay fixed.
+At each interior vertex take a later pivot different
+from both incident labels, possible since $d\ge3$.
+Both edges then require the lower endpoint to have
+bit zero and the upper endpoint bit one in
+\eqref{e:cut}. Hence the two edges share a lower
+or an upper endpoint, and in particular have distinct
+labels. If there were three consecutive edges, at a
+visit to the middle label the outer two would force
+opposite bits at the ends of the middle edge.
+That edge would collapse.
+
+For two edges sharing a lower endpoint, at least
+one edge is always off the pivot. The lower height
+is therefore unchanged, and must be zero because
+the widths shrink to zero. For a common upper
+endpoint the distance to the excluded upper
+boundary would likewise be unchanged and positive,
+which is impossible.
+\end{proof}
+
+The star at zero does have $d$ infinite arms.
+Use the top threshold $b=X$ at every step.
+Every surviving edge keeps its lower height, and
+all the edges at zero survive. A finite arm would
+eventually be a single edge, since every further
+edge had strictly positive lower height. But at
+a future visit to the label of that arm we have
+the path $0,q,2q$ since $2q<L$. This proves the
+claim.
+
+\section{Follow one edge and all its marks}\label{s:follow}
+
+Here is a deterministic rule. It advances by one
+or two letters at a time and either encounters a
+leaf or continues forever. We give the details of
+the marks because a separate contraction chosen
+for each pair would lose the geometric information.
+
+\begin{enumerate}
+\item If $i\ne p$, contract with $b=q$ and follow
+the same label at the same lower height. Each mark
+containing $p$ is at least $X$ and subtracts $q$.
+The others are below $q$, since $t<x_i$. Thus all
+marks move to the new list with unchanged indices.
+\item If $i=p$ and $t\ge q$, take $b=q$. The edge
+and all marks move down by $q$. If $i=p$, $t<q$
+and $t<X-q$, take $b=X$. The edge and all marks
+remain at their old heights.
+\end{enumerate}
+
+The remaining case is $i=p$ and $W=X-q\le t<q$.
+The next pivot is $r\ne p$. Write
+\[
+       Y=x_r,\quad Z=\sum_{j\ne p,r}x_j,\qquad
+       q=Y+Z,\quad q'=W+Z,\quad Y>q'.
+\]
+If $W\le t<q'$ the upper endpoint is a leaf.
+If $Y\le t<q$ the lower endpoint is a leaf.
+Indeed no further pivot step is available on the
+respective side, and the least nonpivot step has
+length $L-Y$. Stop in these cases.
+
+\paragraph{The two-letter change.}
+Suppose $q'\le t<Y$. At $t$ the only edges are
+$p$ and $r$, both outgoing. Follow the $r$-edge
+instead. It is a core edge exactly when the original
+one is. First use $b=q$ at $p$, then $b=t$ at
+$r$, legal since $q'\le t<Y$. The $r$-edge
+survives both, finishing with lower height $t-q'$.
+In the index set of proper marks replace $r$ by $p$.
+
+For a mark omitting $r$, put $s=\sum_{j\in I}x_j\le Z$.
+For a proper mark containing $r$, put
+$s=\sum_{j\in I\sm\{r\}}x_j<Z$. The successive
+heights are
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+ &\text{old mark}&\text{after }p&\text{after }r\\
+\midrule
+ r\notin I &t+s&t+s&t-q'+s\\
+ r\in I    &t+Y+s&t-Z+s&t-q'+W+s\\
+\bottomrule
+\end{array}
+\]
+In the first row $t+s<q$. In the second row $t-Z+s<t$,
+which is why the middle threshold $b=t$ works.
+The last column is exactly the proper marks for
+the new edge. The full mark is always in the tree
+of the empty one.
+
+\begin{lem}\label{l:forever}
+The rule continues forever exactly on the core.
+\end{lem}
+\begin{proof}
+Core edges cannot run into leaves. Conversely
+suppose the initial edge has a finite side and the
+rule continues forever. Count the vertices of
+that side. Ordinary steps cannot increase the count.
+At a two-letter change, moving from the $p$-edge
+to the $r$-edge removes one vertex if the finite
+side contained $t$. If it did not, the change adds
+$t$ to that side. In the latter case the first
+contraction now collapses the $p$-edge on the
+finite side, canceling the increase. The second
+contraction collapses the edge from $t-q'$ to
+$t$ on that same side, since the followed $r$-edge
+is from $t$ to $t+q'$. Thus each two-letter change
+strictly decreases the count.
+
+Eventually only ordinary steps are used and the
+finite size is constant. If the size is one, the
+endpoint is a leaf forever, impossible at a later
+step when the followed edge is a nonpivot and both
+endpoints have pivot neighbors. Otherwise an
+adjacent edge on the finite side survives along
+with the followed edge. By Lemma~\ref{l:path} they
+meet at zero, where every arm is infinite. This too
+is impossible.
+\end{proof}
+
+\section{A leaf identifies two marks}\label{s:leaf}
+
+\begin{proof}[Proof of Theorem~\ref{t:edge}]
+All proper marks have been transported by the same
+sequence of maps, with a bijection on the index sets
+preserving sizes. Their tree equalities are unchanged
+since the contractions are bijective on components.
+
+If the rule stops at a lower leaf of type $p$ then
+$\max_{j\ne p}x_j\le t<q$. Choose an inclusion-minimal
+set $I\subseteq B$ of sum $s>t$. It has at least
+two members. For each $j\in I$ consider the mark
+indexed by $B\sm(I\sm\{j\})$. Its height is
+$t+q-s+x_j\ge q$. After bottom contraction the
+heights become
+\[
+                         t-s+x_j\in[0,x_j).
+\]
+They all have the common upper neighbor $t-s+L'$
+in the new graph. Thus two different equal-size
+proper marks agree as trees.
+
+At an upper leaf, $Y<X-t\le q$. Choose an
+inclusion-minimal $I\subseteq B$ of sum $s\ge X-t$.
+Again $|I|\ge2$. The marks with indices $I\sm\{j\}$
+for $j\in I$ have heights $t+s-x_j<X$. Under
+top contraction they retain these heights, and
+now have the common lower neighbor $t+s-X$, since
+$v'_j=X-x_j$. The weak and strict comparisons here
+include the case $t=W$.
+
+Conversely suppose the rule continues forever and
+two different proper marks of equal size lie on the
+same tree. Follow a finite path connecting them.
+By Lemma~\ref{l:path} eventually its length is at
+most two. At the end of each complete step the marks
+are still indexed by distinct sets $I,J$ of equal
+size. The coordinate difference of their vertices
+is the difference of their indicators up to sign,
+since their cardinalities agree and $x_j=L-v_j$.
+Consequently the only possibility is a path of
+length two with $I=U\cup\{a\}$, $J=U\cup\{b\}$,
+$a\ne b$ and $a,b\notin U$. Write
+$s=\sum_{j\in U}x_j$. The only possible intermediate
+heights are
+\[
+                 t+s+L,\qquad t+s+x_a+x_b-L .
+\]
+The first is at least $L$ and the second at most
+$t-x_i<0$. This contradiction and Lemma~\ref{l:forever}
+prove the equivalence.
+\end{proof}
+
+\section{The number of ends}\label{s:ends}
+
+\begin{lem}\label{l:degree}
+Away from height zero a vertex is incident to at
+most two core edges, without any exceptional set.
+\end{lem}
+\begin{proof}
+In $[q,X)$ there is just a pivot edge in each
+direction. For a vertex $0<t<q$ all incident edges
+are outgoing. If $t$ is below the next minimum
+$q'$, pass to the next stage at the same height.
+Each nonpivot edge and its core status persist.
+The pivot edge persists under the top contraction
+if $t<X-q$. Otherwise the next pivot changes and
+$t\in[X-q,q')$, where its upper endpoint is a leaf.
+Thus while passing stages no incident core edge
+has been lost. Eventually $t\ge q'$ since the
+minima tend to zero. Here the next pivot changes
+and $q'=W+Z$ as in Section~\ref{s:follow}. Only
+the two labels $p,r$ can be incident.
+
+At $X\le h<L$ put $\epsilon=L-h\in(0,q]$. Incoming
+edges have $x_i\ge\epsilon$. Use bottom contraction
+while $\epsilon\le q'$, preserving $\epsilon$.
+The pivot edge survives if $\epsilon\le X-q$.
+Otherwise $X-q<\epsilon\le q'$ gives a lower leaf
+at $X-\epsilon\in[Y,q)$. At the first
+$\epsilon>q'$ only $p,r$ can be incident.
+\end{proof}
+
+A tree with three distinct ends has a vertex
+incident to three core edges. Thus every tree
+missing zero has one end or two, with two precisely
+when it has a core edge. At zero the $d$ infinite
+arms found in Section~\ref{s:short} each have just
+one end, by Lemma~\ref{l:degree}.
+
+\begin{proof}[Proof of Theorem~\ref{t:ends}]
+In the exceptional family the subset classification
+of \cite[Proposition 3.1]{alcoves} gives one tree
+in color zero. For any other color $r$, the marks
+of size $m-r$ in Theorem~\ref{t:edge} all land in
+that one tree. There are at least two such marks,
+so no edge in that color belongs to the core.
+
+Now let $\mu\notin\widehat G$. Fix a tree at point
+$u\in R$. The next-color neighbors are precisely
+\[
+              u-\overline{\e}_j\in R,\qquad 1\le j\le m
+\]
+by \cite[Section 5]{alcoves}. There are $m$ such
+points exactly in the interior. Indeed all slacks
+there are positive integers, and a tight bound
+$u_j-u_k=b_{kj}$ excludes $u-\overline{\e}_k$.
+An edge on a double ray gives $m$ distinct neighbors
+by the singleton marks of Theorem~\ref{t:edge}.
+
+For the converse an interior point contains its
+whole lattice star in $R$, meaning that
+\[
+            u-\overline{\bfone}_I\in R
+                         \qquad(I\subseteq[m]).
+\]
+Here $\bfone_I$ is the indicator vector and the bar
+denotes projection. In each inequality the change
+is at most one. Use the chart construction of
+\cite[Section 4]{alcoves}. For this finite list and
+our base there are arbitrarily late steps at which
+the bottom iterates have all the indicated differences
+literally as the gap entries off the pivot, in some
+order of those coordinates. Recall that gaps are
+written $y-h=v\cdot z$ with entries in the same
+translate of $\Z$ determined by the color difference.
+
+Move the base height to $0\le t<q$ in its pivot
+column. Take the pivot edge there, legal since
+$2q<L$. Its marks are exactly the listed trees.
+Indeed for a subset of $r$ off-pivot indices the
+height displacement $\sum_{j\in I}x_j$ is
+represented by $z=(r/m)\bfone-\bfone_I$ on the
+$d$ positions, whose off-pivot entries are
+$-\overline{\bfone}_I$ on $m$ positions.
+Any adjustment at the pivot within the color is
+an integer multiple of $q$ and keeps the tree.
+Distinct proper subsets give distinct points.
+Thus Theorem~\ref{t:edge} supplies a core edge
+at this stage. Contractions preserve the number
+of ends, so the original tree has two ends.
+\end{proof}
+
+\begin{cor}\label{c:first}
+Outside $\widehat G$ the test on an individual
+edge only needs the singleton marks.
+\end{cor}
+\begin{proof}
+Suppose the singleton marks are in different trees.
+They realize all $m$ next-color vertices
+$u-\overline{\e}_j$ in some order. Number the
+marks accordingly. Write $r=|I|$ for a proper
+nonempty subset. The mark $I$ has a gap of energy
+$r-r^2/m$ from the base by the same displacement
+calculation. This is minimal in its color, so it
+has that squared distance in the region, by
+\cite[Sections 2 and 4]{alcoves}. Hence it is
+$u-\overline{\bfone}_J$ for some $r$-set $J$.
+To distinguish the actual marks from their images,
+write $j\in I$ for a label after this numbering.
+In the slab, $h_I-h_{\{j\}}$ is the sum of the
+$r-1$ lengths in $I\sm\{j\}$. Thus its initial
+energy is $B=(r-1)-(r-1)^2/m$. The squared distance
+in the region is at most $B$ by monotonicity and
+at least $B$ by the color minimum. Yet in the region
+this squared distance is
+\[
+       \|\bfone_J-\e_j\|^2-(r-1)^2/m
+         = B+2\1_{\{j\notin J\}} .
+\]
+So $j\in J$ for every $j\in I$. This argument makes
+no claim of preserving raw vectors or of equality
+of energies for singleton marks outside $I$.
+Thus $I=J$ and all the proper marks are distinct.
+\end{proof}
+
+\section{Two consequences}\label{s:examples}
+
+\paragraph{All possibilities for a pair of planes.}
+In dimension three the region is an interval with
+alternating colors. Every finite endpoint has one
+end as a tree. Every other vertex has two ends.
+For example, in the nonsingular case the following
+table gives all possible counts up to interchanging
+the planes. The pairs in the last column count
+\emph{one-ended} trees.
+\[
+\begin{array}{@{}lcc@{}}
+\toprule
+ \text{Region}&\text{All trees}&\text{One-ended}\\
+\midrule
+ 2N\text{ vertices},\ N\ge1 &(N,N)&(1,1)\\
+ 2N+1\text{ vertices},\ N\ge1 &(N+1,N)&(2,0)\\
+ \text{Ray}&(\infty,\infty)&(1,0)\\
+ \text{Line}&(\infty,\infty)&(0,0)\\
+\bottomrule
+\end{array}
+\]
+All rows, for every $N$, occur at a single normal
+on sets of shifts of Hausdorff dimension one in
+every open interval by \cite[Theorem 1.3]{alcoves}.
+The same is true of every allowed higher-dimensional
+region with its boundary and interior counts.
+In particular an infinite family of one-ended
+trees and an infinite family of two-ended trees
+can coexist in a single slab in dimension four.
+Use the half-space $u_1-u_2\le0$ in type $A_2$.
+It contains infinitely many points of color zero
+on its boundary and in its interior.
+
+\paragraph{Recover the core even at zero measure.}
+In \cite[Lemma 4.1]{turns} the core indicator on
+each edge interval is expressed as a concatenation
+of pieces from later intervals with two gaps at
+every run. Start instead with ones at a finite
+cutoff, and propagate the rule backwards. As the
+cutoff increases these approximations decrease to
+the exact core indicator \emph{at every point}.
+Indeed the nonpivot, repeated and final pieces
+are the ordinary moves of Section~\ref{s:follow}.
+The two gaps are precisely the leaf stops.
+The middle piece changes to the $r$-edge at
+$t\ge q'$ at the next stage, which then necessarily
+takes the ordinary downward move. Thus survival
+at every cutoff is exactly infinite continuation
+in Lemma~\ref{l:forever}. The half-open intervals therefore determine the
+core even when the limiting set has length zero.
+
+\paragraph{Checks.}
+\texttt{check\_interior.py} checks the subset transports
+and the leaf collisions, including both threshold
+equalities. It also compares the survivor intervals
+against independent finite pruning. See
+\texttt{interior-checks.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{turns} Research program of J.~Gray, with
+OpenAI Codex, \emph{Count Only the Turns}, 2026.
+\bibitem{alcoves} Research program of J.~Gray, with
+OpenAI Codex, \emph{One Slope, Every Number of Trees}, 2026.
+\end{thebibliography}
+\end{document}

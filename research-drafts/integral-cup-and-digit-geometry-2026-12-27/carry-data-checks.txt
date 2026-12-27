@@ -1,0 +1,4 @@
+Contraction rank 111 ambient rank 111
+Rank 111 passed 1326 contraction points, all setup equations and target scales verified
+Contraction rank 114 ambient rank 114
+Rank 114 passed 1431 contraction points, all setup equations and target scales verified

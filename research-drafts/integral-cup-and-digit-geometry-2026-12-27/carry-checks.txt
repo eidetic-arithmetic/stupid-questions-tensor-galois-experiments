@@ -1,5 +1,7 @@
-variables 54 equations 40 rows 51 tracks 85 rank 136 triples 515
-variables 56 equations 42 rows 53 tracks 89 rank 142 triples 560
-uniform target {'1': 53, 'beta': 100, 't': 101, 'e0': 108}
+variables 48 equations 34 rows 42 tracks 69 rank 111 triples 4626
+variables 50 equations 36 rows 43 tracks 71 rank 114 triples 4870
+uniform target {'1': [43, 1], 'beta': [78, 3628800], 't': [79, 17280], 'e0': [85, 471844800]}
 all setup pivots and normalized coefficients checked
-four carry evaluations, four signed Pell tests, two quotients checked
+900 diagonal evaluations and 4095 signed mask perturbations checked
+12 quadratic carry evaluations, including four full X tests
+four signed Pell tests and two quotients checked

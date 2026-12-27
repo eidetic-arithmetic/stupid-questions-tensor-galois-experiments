@@ -1,0 +1,4 @@
+Distinct unordered triple sums checked for 2 through 48 witness positions.
+84 circuit evaluations compared with direct monomials and all marked digits.
+Square program verified at 0, 49 and 50. Code bit lengths 790933 790932
+All malformed test cases rejected.

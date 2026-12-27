@@ -1,0 +1,782 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One Slope, Every Number of Trees},pdfauthor={Jason Gray and Nick Etz; Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\operatorname{Leb}}
+\setlength{\emergencystretch}{1em}
+
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\bfone}{\mathbf 1}
+\newcommand{\ff}{\mathfrak f}
+
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\J}{\mathcal J}
+\newcommand{\W}{\mathcal W}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title{\color{ink}One Slope, Every Number of Trees\\[3pt]
+\large All shifts of a critical slab and convex unions of alcoves}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+There is a single irrational digital plane for which
+almost every shift gives one tree, yet for each
+$N=1,2,\ldots,\infty$ the shifts giving exactly $N$
+trees have Hausdorff dimension one in every interval.
+In all dimensions we classify the possible arrangements
+of trees. One exceptional family is indexed by subsets.
+Everywhere else, taking $d-1$ consecutive shifts together,
+the trees are precisely the vertices in a full-dimensional
+convex union of alcoves of affine type $A_{d-2}$. Every
+such region occurs at one fixed normal in each dimension,
+again on a set of full dimension. In particular the
+distances between trees of a single slab, with one tree
+marked, can encode any finite distributive lattice.
+\end{abstract}
+
+\section{All the shapes at one slope}\label{s:result}
+
+Take $d\ge3$. Start with positive lengths $x_1,\ldots,x_d$
+summing to $L$. At each step subtract from one length
+the sum of all the others, keeping all entries positive.
+Assume this continues forever, visiting each index
+infinitely often. Set
+\[
+        m=d-1,\qquad v_i=L-x_i,\qquad G=v\cdot\Z^d,
+        \qquad \widehat G=x\cdot\Z^d=G+\Z L.
+\]
+For any shift $\mu\in\R$ consider the digital hyperplane
+at critical thickness
+\[
+         \PP_\mu=\{z\in\Z^d:0\le\mu+v\cdot z<L\},
+                   \qquad z\sim z'\iff\|z-z'\|_1=1 .
+\]
+Each component is an infinite tree. Changing $\mu$ by
+an element of $G$ just translates the graph. Critical
+thickness, rational independence and the tree assertion
+are recalled in \cite[Sections 2--3]{turns}.
+By \cite[Theorem 1.1]{addresses}, for a fixed normal,
+almost every shift gives either one tree or countably
+infinitely many, with a test deciding which.
+How many possibilities does that leave on the null set?
+
+\begin{thm}\label{t:plane}
+In each dimension $d\ge3$ there is a single normal
+with $L=1$ such that almost every shift gives one tree
+and, simultaneously, for every positive integer $N$
+and also $N=\infty$, in every nonempty open interval $J$,
+\[
+        \boxed{\displaystyle
+        \dimH\{\mu\in J:\#\pi_0(\PP_\mu)=N\}=1.}
+\]
+\end{thm}
+
+We prove a classification which explains the count.
+The class of $L$ modulo $G$ has order $m$ since
+$mL=\sum_i v_i$ and the entries of $v$ are rationally
+independent. Work in the disjoint union
+\[
+     \CC_\mu=\coprod_{r=0}^{m-1}\pi_0(\PP_{\mu+rL}).
+\]
+Give a tree in the $r$th summand color $r$.
+Between trees use the stabilized gap $D$ of
+\cite[Section 3]{addresses}, defined in
+Section~\ref{s:gap} below. On each single color
+it is a squared Euclidean distance.
+
+In $E=\{u\in\R^m:\sum u_i=0\}$ use the weight lattice
+\[
+      P^*=\{u\in E:u_i-u_j\in\Z\}
+         =\left\{\overline z=z-\frac{\sum_i z_i}{m}\bfone:
+                                               z\in\Z^m\right\}.
+\]
+The color of $\overline z$ is $-\sum_i z_i\bmod m$,
+so its common fractional part is its color divided by
+$m$ modulo one. Cut $E$ by the walls
+$u_j-u_i=k$ for distinct $i,j$ and $k\in\Z$.
+The closed simplices so obtained are called alcoves.
+A \emph{region} below is any full-dimensional intersection
+in $E$ of closed half-spaces bounded by these walls.
+We allow $E$ itself. Equivalently the regions are the
+nonempty convex unions of whole alcoves.
+
+\begin{thm}\label{t:all}
+For every normal as above and \emph{every} shift
+the following hold.
+\begin{enumerate}
+\item If $\mu\notin\widehat G$, the colored trees
+$\CC_\mu$ are the points of $P^*$ in one region,
+with $D$ equal to squared Euclidean distance. A chosen
+tree of color zero can be placed at the origin.
+The region is unique up to permutations of coordinates
+once this tree is fixed.
+\item If $\mu\in\widehat G$, reindex the colors by
+starting at shift zero. In color $r=0,\ldots,d-2$
+the trees correspond to all $r$-subsets of $[d]$.
+For subsets $I,J$,
+\begin{equation}\label{e:subset}
+            D(I,J)=|I\mathbin{\triangle}J|
+                          -\frac{(|I|-|J|)^2}{m}.
+\end{equation}
+In particular $\PP_{rL}$ has exactly $\binom dr$ trees.
+\end{enumerate}
+In one color join trees if some two of their vertices
+differ by $\e_i-\e_j$ in the original lattice. These
+are exactly the pairs with $D=2$. Their graph distance
+is half the $\ell^1$ distance in the region or between
+subset indicators, respectively.
+\end{thm}
+
+\begin{thm}\label{t:real}
+For the normal in Theorem~\ref{t:plane}, \emph{every}
+region containing zero occurs in Theorem~\ref{t:all}(1),
+with the indicated colors, on a set of shifts of
+Hausdorff dimension one in every nonempty open interval.
+\end{thm}
+
+The plane case is a line of vertices of alternating
+colors, cut to any interval containing an edge.
+This includes rays and the whole line. On the exceptional
+cosets the two counts are one and three.
+In every dimension the possible regions form a
+countable list. Each needs at most one integer upper
+bound per ordered pair of coordinates.
+
+\begin{figure}[H]
+\centering
+\input{alcove-figure}
+\caption{Three examples at the same four-dimensional normal.
+Each point is one tree. Its color selects a slab in the
+triple at $\mu,\mu+L,\mu+2L$. Thin edges show nearest
+steps between colors. Heavy edges join neighboring trees
+in the first slab. The triples count trees by color.}
+\label{f:three}
+\end{figure}
+
+\section{A gap with an integer cost of moving}\label{s:gap}
+
+We use individual letters in this section. At pivot
+$p$ set $q=v_p$ and $L'=L-q=x_p>q$. Subtraction
+keeps $v'_p=q$, subtracts $q$ from all other entries
+of $v$, and preserves $G$ and the class of $L$.
+Identify a tree by the heights $h=\mu+rL+v\cdot z$
+of its vertices. The maps
+\[
+            h\longmapsto h-q\1_{\{h\ge b\}},
+                        \qquad b=q\text{ or }L',
+\]
+contract the bottom or top matching in direction $p$.
+They give the same bijection on trees. Indeed their
+two values agree or differ by a pivot edge. The
+remaining edges correspond bijectively to those at the
+next stage. Under bottom contraction any surviving
+edge keeps the distance of its upper endpoint from
+the upper boundary. Since this distance is positive
+and the widths shrink to zero, any finite path
+eventually contracts to a point. Thus two heights
+represent the same tree exactly when their bottom
+iterates eventually agree. See \cite[Section 2]{slots}.
+
+For two heights $h,y$ in the union use the unique
+gap vector $z$ with
+\[
+        y-h=v\cdot z,\qquad z_i\in\Z+r/m ,
+\]
+where $r$ is the color of the second minus that of
+the first. Write $S=\sum_i z_i$. The coordinates
+$a_i=S-z_i$ are integers, and $y-h=x\cdot a$.
+The relation
+\[
+              (y-h)/L=S-\sum_i (x_i/L)z_i
+\]
+puts $S$ between the extreme entries of $z$ since
+it has their common fractional part. Therefore
+\[
+        Q(z)=\sum_i z_i^2-S^2\ge0.
+\]
+Equality forces at most one nonzero entry, so the
+two heights are connected by a straight path.
+If $e$ is the subtracted bit of $y$ minus that of $h$,
+only $z_p$ changes, becoming $S-e$. With $A=S-z_p$
+this gives
+\begin{equation}\label{e:drop}
+                 Q(z')-Q(z)=-2A(A-e)\le0 .
+\end{equation}
+The updated coordinate stays between the old extremes.
+For instance when $y>h$ we have $e=0$ or $1$,
+and $S$ is the strict upper rounding of the displayed
+weighted average to the common translate of $\Z$.
+The other sign follows by exchanging the two heights.
+
+Under bottom iteration $Q$ thus stabilizes. Its
+eventual value $D$ depends only on the two trees by
+eventual coincidence, and is positive for different
+trees. After stabilization, using either cut for one
+step must preserve $Q$, since returning to bottom
+contraction then gives the same eventual value.
+Call a gap \emph{balanced} at a step if $A=0$,
+equivalently its entries off the pivot sum to zero.
+We will use two consequences.
+\begin{enumerate}
+\item If a stabilized gap is unbalanced, $A=e=\pm1$
+at either cut and the vector stays unchanged.
+\item If either height is in the overlap $[q,L')$,
+the stabilized gap is balanced. Indeed that height
+changes its bit between the cuts, so the difference
+cannot be the same nonzero bit at both.
+\end{enumerate}
+
+There is more monotonicity than we need. For every
+convex $\phi$ the quantity $\sum_i\phi(z_i)-\phi(S)$
+also decreases weakly. Its increment is
+\[
+       \phi(S-e)+\phi(S)-\phi(S-A)-\phi(S+A-e)\le0,
+\]
+since the last pair has the same sum and at least
+the spread of the first. All these quantities stabilize
+as soon as $Q$ does.
+
+\section{What can prevent simultaneous balance?}\label{s:balance}
+
+The subset sums $\sum_{i\in I}x_i$ for $|I|\le d-2$
+have a simple behavior. Their bottom bits are one
+precisely at pivots in $I$. Indeed, when the pivot
+is missing, the sum omits at least one other index
+as well, so is strictly below $q$. The iterates are
+therefore the sums on the same subsets of the new
+lengths. Different subsets never meet.
+
+\begin{prop}\label{p:subset}
+The subset sums give precisely the trees of the
+joint system at shift zero.
+\end{prop}
+\begin{proof}
+Take any height in $\widehat G$ and compare it with
+zero. Use the integral coordinates $a_i=S-z_i$
+above, so that $y=x\cdot a$. At every step
+\[
+              a'_p=a_p,\qquad
+              a'_i=a_i+a_p-e\quad(i\ne p).
+\]
+After stabilization, either $a_p=e$ or $a_p=0$.
+Since the lower height is zero, $e\in\{0,1\}$.
+Hence all entries are now nonincreasing. They are
+bounded since the $z_i$ stay between their initial
+extremes. Eventually the vector is constant.
+Then $a_p=e$ always, so it is a zero-one vector
+since every index recurs. Its support cannot be
+all of $[d]$ by the upper endpoint. If it omits
+just one index, at a visit to that index the height
+is $q$, giving bit one at an entry zero. This too is
+impossible. Thus our height eventually meets a listed
+subset sum. Its color is the cardinality modulo $m$
+since $x_i=L-v_i$. For two subsets the difference
+of their indicators is $a$ and
+$Q=\sum_i a_i^2-(\sum_i a_i)^2/m$, giving
+\eqref{e:subset}.
+\end{proof}
+
+In this case the joint $D$ cannot be a squared Euclidean
+distance. Relative to the empty set the Gram matrix on
+the $d$ singletons would be $I-\bfone\bfone^t/m$,
+negative on the constant vector.
+
+\begin{lem}\label{l:common}
+Suppose $\mu\notin\widehat G$. For any finite
+list of heights in the joint system there are
+arbitrarily late steps at which \emph{all} their
+pair gaps are balanced.
+\end{lem}
+\begin{proof}
+Wait for stabilization of every pair. At a step
+when some gap is unbalanced its two endpoints have
+opposite bits. Moreover every gap joining two heights
+of different bits is either balanced or frozen.
+To see what happens to the entire list, fix a base
+and write $A_j$ for the off-pivot sum from the base
+to point $j$. These integers differ pairwise by at
+most one. If they are not all equal, there are two
+levels, and across them the bits must differ in
+the prescribed order. Hence each bit is constant
+on a level. Within a level both $A$ and $e$ are
+zero. Between levels $A=e$. Thus \emph{every gap
+vector is unchanged} at this step.
+
+If simultaneous balance never occurs again, all
+gap vectors are frozen forever. At each pivot $p$
+the two levels, hence all bits, then depend only
+on $p$. For any one height let $I$ be the set of
+labels at which its bit is one. Its value at the
+start of this tail is the sum of the subtracted
+$q$'s over all visits to $I$, since the widths tend
+to zero. But the sum of $q$ over the visits to $i$
+is exactly the length $x_i$ at that stage. The height
+is in $\widehat G$, a contradiction.
+\end{proof}
+
+\section{A retraction of the whole tessellation}\label{s:retract}
+
+Assume $\mu\notin\widehat G$. Enumerate the countably
+many trees, starting with a chosen tree of color zero.
+Choose a height on each. At successively later steps
+where the first $n$ trees have stabilized and are
+simultaneously balanced, read the $m$ off-pivot
+entries of each gap from the first height, in some
+fixed order at that step. The resulting vectors are
+in $P^*$. Their squared norms and squared pair
+distances are exactly the $D$ values, because the
+pivot contribution to $Q$ cancels. For each tree
+there are only finitely many possible vectors of its
+norm. Pass to a diagonal subsequence on which each
+vector is eventually fixed. If the list is finite
+just keep using the entire list. We have a colored
+isometric representation of the joint system in
+$P^*$ with image $K$ containing zero.
+
+\begin{lem}\label{l:retraction}
+There is a color-preserving $1$-Lipschitz retraction
+$P^*\to K$ for Euclidean distance.
+\end{lem}
+\begin{proof}
+At a step of the chosen subsequence ask for an
+arbitrary $u\in P^*$ as off-pivot entries of a gap
+from the first height. Take the pivot entry with
+the same fractional part. Adjusting it by an integer
+changes the new height by a multiple of $q$, so a
+legal height always exists and all choices lie on
+the same tree. Return this tree to the original
+stage by the component bijections, then take its
+point of $K$. This defines a map $f_n:P^*\to K$.
+It preserves colors. The actual gap between two
+requests $u,w$ has energy
+\[
+                 \|u-w\|^2+t^2-(0+t)^2=\|u-w\|^2
+\]
+for \emph{any} pivot difference $t$. By \eqref{e:drop}
+the map is $1$-Lipschitz.
+
+Each $f_n$ fixes the origin. For each $u\in K$ it
+fixes $u$ eventually, by our choice of subsequence
+and the freedom to move along the pivot column.
+For any $u\in P^*$ all outputs lie in the finite
+lattice ball of radius $\|u\|$. A second diagonal
+subsequence gives an eventual value $f(u)$ for
+every $u$. This is the desired retraction.
+\end{proof}
+
+\begin{prop}\label{p:alcoves}
+The image of any such retraction is the set of
+vertices in a convex union of whole alcoves.
+\end{prop}
+\begin{proof}
+In coordinates $u_i-u_m$, $i<m$, the tessellation
+cuts each integral unit cube by ordering its fractional
+coordinates. Thus its vertices are $P^*$ and a typical
+alcove has successive vertices
+\begin{equation}\label{e:chain}
+        w,\quad w+\overline{\e}_{i_1},\quad
+        w+\overline{\e}_{i_1}+\overline{\e}_{i_2},
+        \quad\ldots,\quad
+        w+\sum_{j=1}^{m-1}\overline{\e}_{i_j},
+\end{equation}
+where $i_1,\ldots,i_m$ is a permutation. The omitted
+last step returns to $w$, so one may start at any
+vertex. The colors occur once each.
+
+A difference of common fractional part $-j/m$ for
+$1\le j<m$ has squared norm at least $j-j^2/m$.
+Add $j/m$ to each entry. The resulting integers
+sum to $j$, so the minimum is attained precisely
+when they are zeros and ones. Every pair in
+\eqref{e:chain} attains its minimum. Thus $f$
+preserves \emph{all} distances in the chain.
+Each new step adds a projected unit and the units
+must be distinct by the equality for their full sum.
+The images are the vertices of an alcove as well.
+
+Extend $f$ affinely over each alcove. The extensions
+agree on faces and are isometries on their individual
+simplices. The resulting map on $E$ is $1$-Lipschitz
+by subdividing any segment. It fixes every image
+simplex pointwise, since it fixes its vertices.
+The image is therefore the fixed set of a nonexpanding
+map on Euclidean space, hence convex. Indeed the two
+closed balls centered at fixed endpoints, with radii
+the distances to a point on their segment, meet in
+that point alone. This proves the claim.
+\end{proof}
+
+For clarity, a convex union of whole alcoves is closed
+by local finiteness. It is the intersection of the
+supporting wall half-spaces at its boundary facets.
+For any point outside, a generic segment from an
+interior point to it first exits through such a facet,
+since the union of the faces of codimension at least
+two is locally finite. Convexity puts the whole union
+on the interior side of the wall. Conversely a region
+is a union of whole alcoves, by taking closures of the
+alcoves in its interior.
+
+An isometry of two colored vertex sets as above fixing
+zero extends uniquely to an orthogonal map, since each
+contains a full simplex. It sends an alcove at zero to
+an alcove at zero by the same minimum argument.
+Starting \eqref{e:chain} at zero, the colors prescribe
+the order, so this map permutes the coordinates.
+This proves the uniqueness claim.
+
+\section{Distances one can see in the lattice}\label{s:visible}
+
+First work in a single color. A gap $\e_i-\e_j$
+has $Q=2$. By \eqref{e:drop} such a step between
+distinct trees forces $D=2$, since same-color
+energies are even integers. The converse in the
+subset case follows by taking the actual subset
+sums. In the other case take a late balanced step
+for the pair. Its off-pivot gap is integral of sum
+zero and squared norm two, hence $\e_i-\e_j$ off
+the pivot. Write $\delta=v_i-v_j$ at that stage.
+We have $|\delta|<q$. The interval of legal first
+heights $h$ with $h+\delta$ also legal has length
+$L-|\delta|>q$. Thus we can move the first height
+along its pivot column into this interval, and the
+second along its own column to $h+\delta$.
+
+To go back one contraction, start with the two
+heights at difference $v'_i-v'_j$. Keep them if
+the pivot is neither $i$ nor $j$. If it is $i$,
+add $q$ to the first height. If it is $j$, add $q$
+to the second. Either lift of each height is legal
+and the choices differ by a pivot edge. This gives
+difference $v_i-v_j$ before contraction. Iterating
+proves the converse.
+
+In a region the shortest paths in that graph have
+length $\|u-w\|_1/2$. The lower bound is immediate.
+For the upper bound, at $u$ let an inequality
+$u_i-u_j\le b_{ij}$ be tight if equality holds.
+Direct an arrow $i\to j$ for each tight inequality.
+There is no directed cycle because at an interior
+point every inequality is strict. Among indices
+where $w_i>u_i$, choose one with no outgoing arrow.
+This is possible since a tight arrow out of this
+set would force its other endpoint into the set as
+well. Dually choose an index $j$ with $w_j<u_j$
+and no incoming arrow. Now $u+\e_i-\e_j$ is legal.
+All slacks are integers, and the sole inequality
+that might require two units of slack has those
+units by comparison with $w$. Iterate. For subsets
+just exchange an element at each step. This completes
+Theorem~\ref{t:all}.
+
+Even the steps between successive colors are visible.
+For a region, join a tree in color $r$ to one in
+color $r+1$ if some height of the second equals a
+height of the first plus $x_i$ for some $i$.
+These are exactly the pairs at squared distance
+$1-1/m$. Indeed $x_i=L-v_i$ has that gap energy.
+Conversely a balanced minimal gap off the pivot is
+$-\overline{\e}_i$. Its actual height difference
+is $x_i$ modulo $q$. The same interval argument
+applies since $x_i<q$ off the pivot. To lift back,
+add $q$ to the second height just when the pivot is
+$i$. This realizes the required edge in the original
+height intervals.
+
+\section{Write an inequality into a run}\label{s:write}
+
+Here we construct just one normal for each dimension.
+Write the directive in maximal runs
+$p_0^{k_0}p_1^{k_1}\cdots$, and index by runs.
+At run $n$ put
+\[
+      X_n=x_{p_n}(n),\quad
+      q_n=\sum_{i\ne p_n}x_i(n),\quad
+      W_n=x_{p_n}(n+1),\quad L_n=X_n+q_n .
+\]
+We have
+\begin{equation}\label{e:size}
+       X_n=k_nq_n+W_n,\qquad
+       0<W_n<q_n,\qquad
+       k_{n+1}q_{n+1}<q_n<(k_{n+1}+2)q_{n+1}.
+\end{equation}
+Indeed $X_{n+1}<q_n\le L_{n+1}$ and the new
+pivot dominates all the other lengths combined.
+The run of bottom contractions sends $h$ to
+$h-jq_n$ with count
+\begin{equation}\label{e:digit}
+                  j=\min(k_n,\lfloor h/q_n\rfloor).
+\end{equation}
+
+Place markers $1,\ldots,m$ in the positions other
+than $p_0$. At step $n$ move marker $a_n$ into
+the empty position $p_n$, leaving its old position
+$p_{n+1}$ empty. Choose the moves $a_n$ periodically
+so every ordered pair of distinct markers occurs as
+$(a_{n-1},a_n)$. For example concatenate the pairs in
+lexicographic order and repeat. Set
+\[
+                            k_n=n+12.
+\]
+All positions are emptied infinitely often, since
+each marker is moved infinitely often. The directive
+therefore determines a unique vector of positive
+lengths of sum one by \cite[Lemma 2.1]{turns}.
+Every marker pair has divergent sum of $1/k_n$
+over its occurrences by periodicity, so almost every
+shift has one tree by \cite[Theorem 1.1]{addresses}.
+
+\paragraph{The displacement attached to a lattice point.}
+For $u\in P^*$ write $U_i(n)$ for the entry of $u$
+on the marker at position $i\ne p_n$. Put $w_n=u_{a_n}$.
+For $n\ge1$ take $z^u(n)$ equal to $U_i(n)$ off
+the pivot and $w_{n-1}$ at the pivot. Set
+\begin{align}
+ \delta_n(u)&=v(n)\cdot z^u(n)
+       =w_{n-1}q_n-\sum_{i\ne p_n}U_i(n)x_i(n),\notag\\
+ \delta_n(u)-\delta_{n+1}(u)&=(w_{n-1}-w_n)q_n,\qquad
+ |\delta_n(u)|\le 2\|u\|_\infty q_n .\label{e:shift}
+\end{align}
+The difference identity follows by moving the marker
+at $p_{n+1}$ into $p_n$ and using
+$x_{p_n}(n+1)=W_n$. Its coefficient is integral
+even for fractional $u$. The displacement represents
+the chosen color of $u$ since $L_n\equiv L\bmod G$.
+
+\paragraph{Programming the bounds.}
+Fix a region $R$ containing the origin. Write its
+finite list of defining inequalities as
+\begin{equation}\label{e:bounds}
+                     u_j-u_i\le b_{ij},\qquad
+                     b_{ij}\in\Z_{\ge0}.
+\end{equation}
+For each listed pair mark infinitely many runs with
+$(a_{n-1},a_n)=(i,j)$. Make the joint set of these
+runs sparse, for instance with the $\ell$th marked
+index greater than $2^\ell$, cycling through the list.
+Take the indices sufficiently large that $b_{ij}<k_n/3$.
+If the list is empty mark nothing.
+
+Independently prescribe integers $j_n$ by
+\begin{equation}\label{e:prescribe}
+       \begin{cases}
+          j_n=b_{ij} & \text{on a run marked for }(i,j),\\
+          k_n/3\le j_n\le 2k_n/3 & \text{on every other run}.
+       \end{cases}
+\end{equation}
+Use the height and its tails
+\[
+              \mu=h_0,\qquad h_n=\sum_{t\ge n}j_tq_t .
+\]
+Since $\sum_{t\ge n} k_t q_t=L_n$ by telescoping,
+$0<h_n\le 2L_n/3$. In particular
+$h_{n+1}\le 2L_{n+1}/3<q_n$ by \eqref{e:size}
+and $k_{n+1}\ge12$. Thus \eqref{e:digit} gives
+exactly the prescribed counts. Also $\mu\notin\widehat G$,
+since in that group the bottom orbit eventually
+follows a subset sum, whose counts are all zero or
+the whole run.
+
+\begin{prop}\label{p:onto}
+The joint trees of every prescription
+\eqref{e:prescribe} are exactly $R\cap P^*$,
+with the stated colors and distances.
+\end{prop}
+\begin{proof}
+First take any fixed $u\in R\cap P^*$. At all sufficiently
+late runs its required counts
+\[
+                       j'_n=j_n+w_{n-1}-w_n
+\]
+are nonnegative. This is \eqref{e:bounds} at marked
+runs and follows from $k_n\to\infty$ elsewhere.
+They are at most $3k_n/4$ eventually. By
+\eqref{e:shift} the heights
+\[
+            y_n=h_n+\delta_n(u)=\sum_{t\ge n} j'_t q_t
+\]
+therefore obey $0\le y_n\le 3L_n/4$ on that tail,
+with $y_{n+1}<q_n$ by \eqref{e:size}. They are an
+actual bottom orbit there. Transport its tree back
+to the initial stage using the component bijections.
+Between any two such orbits the off-pivot entries
+are the prescribed difference in marker order and
+sum to zero at every sufficiently late run. Thus
+$D$ is the squared Euclidean distance, proving
+injectivity and the metric assertion.
+
+The main issue is ruling out other trees. We first
+choose a \emph{finite} list of trees already constructed
+so that at every sufficiently late run at least one
+of their heights is in the overlap $[q_n,X_n)$.
+Include $u=0$. It works at all unmarked runs and at
+marks with positive $b_{ij}$, since then $1\le j_n<k_n$.
+For each bound $b_{ij}=0$ take a lattice point of
+$R$ with $u_j-u_i\le-1$. Such a point exists since
+the region is full dimensional and is a union of
+whole alcoves. Some vertex of an alcove meeting the
+strict inequality must satisfy it strictly.
+At a mark for this pair the chosen tree has
+$1\le j'_n<k_n$ eventually, as required.
+
+Now take any tree and an arbitrary starting height
+on it. Wait for all pair energies involving it, the
+finite list and the base to stabilize. At each late
+run the tree in the overlap forces all gaps from
+it to be balanced. Subtracting them shows that the
+gap of our arbitrary tree from the base is balanced
+at \emph{every} late run. Only the pivot entry changes
+in a run. For the off-pivot sums to vanish both
+before and after, this entry must end the run with
+the value at the next pivot. This is exactly marker
+transport. The off-pivot values give one fixed
+$u\in P^*$ in marker order. One run later the whole
+gap vector is $z^u(n)$, hence the actual counts are
+$j_n+w_{n-1}-w_n$. Their nonnegativity at infinitely
+many marks for each pair gives every inequality
+\eqref{e:bounds}. Thus $u\in R$ and the bottom orbit
+agrees on a tail with the one constructed for $u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:real}]
+Give the allowed counts at each run uniform independent
+probabilities. If two sequences first differ at $n$,
+their heights differ by at least
+\[
+               q_n-\tfrac23 L_{n+1}\ \ge\ \tfrac15 q_n ,
+\]
+using $L_{n+1}/q_n<1+2/k_{n+1}$. Write $M_n$ for
+the number of prefixes through $n$. By \eqref{e:size}
+and sparsity,
+\[
+     \log(1/q_n)=\sum_{t=0}^n\log k_t+O(n),\qquad
+     \log M_n=\sum_{t=0}^n\log k_t+O(n+\log^2(n+2)).
+\]
+Indeed at an unmarked run there are between $k_t/4$
+and $k_t$ choices and the marked runs cost at most
+$O(\log^2(n+2))$ in total logarithm.
+Both main terms are asymptotic to $n\log n$.
+An interval of length between $q_{n+1}/6$ and $q_n/6$
+meets at most one prefix through $n$, so has mass
+at most $1/M_n$. For any $s<1$ this is at most
+$(q_{n+1}/6)^s$ eventually. The mass distribution
+bound gives dimension one. Finally the property
+is invariant under translation by $G$. Countably
+many $G$-translates of any nonempty open interval
+cover the line by density, giving the same dimension
+in each interval.
+\end{proof}
+
+\section{How much information fits in one color?}\label{s:ideals}
+
+Use integral coordinates $z_i=u_i-u_m$ for $i<m$,
+and $z_m=0$. Color zero means $\sum z_i\equiv0\bmod m$.
+
+\begin{proof}[Proof of Theorem~\ref{t:plane}]
+For an integer $T\ge1$ use the region
+\[
+                0\le z_1\le T,\qquad
+                1\ge z_2\ge \cdots\ge z_{m-1}\ge0,
+\]
+omitting the chain if $m=2$. The chain contributes a
+string of ones followed by zeros, with sum any one
+of $0,\ldots,m-2$ exactly once. At each integer
+$0\le t=z_1\le T$ there is therefore one tree of
+color zero unless $t\equiv1\bmod m$, in which case
+there is none. At $T=1$ the count is one. Increasing
+$T$ realizes every positive integer. Omitting the
+upper bound gives infinitely many. Apply
+Theorem~\ref{t:real}.
+\end{proof}
+
+\begin{cor}\label{c:poset}
+For any finite partially ordered set on $a\ge1$ elements
+there is a single slab in dimension $a+3$ whose trees
+are its order ideals. If $I,J$ are ideals, then
+\[
+           D(I,J)=|I\mathbin{\triangle}J|+
+                                  (|I|-|J|)^2 .
+\]
+The distances and the tree of the empty ideal determine
+the ideal lattice, and hence the original order.
+All orders of the same size use the same normal.
+\end{cor}
+\begin{proof}
+Use $m=a+2$ and the region
+\[
+  0\le z_i\le1\quad(i\le a),\qquad
+  z_i\ge z_j\quad(i<_{\rm poset}j),\qquad
+  0\le z_{a+1}\le m-1 .
+\]
+It has interior by taking strict values in a linear
+extension. At a vertex the first $a$ coordinates
+give the indicator of an order ideal $I$. In color
+$-a\bmod m$ the last free entry is uniquely
+$a-|I|$. Thus all sums are $a$, giving the
+distance formula by ordinary subtraction. The
+distance squared from the empty ideal is
+$|I|+|I|^2$, determining size. We can now read
+$|I\mathbin{\triangle}J|$, hence inclusion. The
+nonempty ideals which are not unions of two smaller
+ones are exactly the principal ideals, recovering
+the order.
+\end{proof}
+
+In particular every finite distributive lattice occurs
+in this way. Indeed each element is the join of the
+join-irreducibles below it, by finite descent.
+Distributivity makes a join-irreducible below a finite
+join lie below one of the terms, so taking joins
+inverts the passage to order ideals.
+
+\paragraph{Checks.}
+The companion \texttt{check\_alcoves.py} verifies
+the subset counts and metric, the simultaneous
+balance and convex cost rules, the shortest paths
+on finite regions, the marker construction on finite
+tails, and the order ideal encoding. Use \texttt{--figure} to regenerate Figure~\ref{f:three}. See
+\texttt{alcove-checks.txt}. The dimension assertion
+and passage to infinite tails use the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{turns}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{Count Only the Turns}, 2026.
+\bibitem{slots}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{How Many Trees Fit in a Slab?}, 2026.
+\bibitem{addresses}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{An Address for Every Tree}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+signed prefix products 245
+characteristic polynomials 70
+exact interval stages, pieces 300 11186
+two-scale block identities 150
+off-diagonal rational pairs with multiplicity 166650

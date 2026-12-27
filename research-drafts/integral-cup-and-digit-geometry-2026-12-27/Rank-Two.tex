@@ -1,0 +1,2238 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A Rank-Two Contraction and an Exact Pairing},pdfauthor={Jason Gray and Nick Etz; Jason Gray, assisted by OpenAI Astra}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\vol}{\mathrm{vol}}
+\setlength{\emergencystretch}{1.1em}
+\title{\color{ink}A Rank-Two Contraction and an Exact Pairing\\[3pt]
+\large Null planes of singular three-forms in eight variables}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Jason Gray\\[-2pt]\small assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We decide whether a null pair of a rational three-form on an
+eight-dimensional lattice realizes a given nonzero alternating
+pairing and a finite condition on its wedge, provided some rational
+contraction has rank two. Putting one column in the kernel of that
+contraction gives a problem with a residual three-form on five
+coordinates. In the case of support five, the second column moves
+on a quadric. A divisor where the last linear equation loses rank
+often forces the measurement to factor. For smaller residual support
+we use binary forms, including a cubic with a free linear term, and
+two pencils of rectangular pairings. This treats the corresponding
+infinite-order targets in the integral cup problem at first Betti
+number nine.
+\end{abstract}
+
+\section{Statement and reduction}\label{s:problem}
+
+Let $\Gamma$ be a free abelian group of rank eight. Let $\tau$ be
+a rational alternating three-form on $\Gamma\otimes\Q$ and let
+$\Omega$ be a rational alternating two-form. Prescribe $d\in\Q$,
+$d\ne0$, and an arbitrary set of allowed residues of
+$\bigwedge^2\Gamma$ modulo a positive integer. The problem is to find
+\begin{equation}\label{e:problem}
+       x,y\in\Gamma,\qquad \tau(x,y,-)=0,\qquad
+       \Omega(x,y)=d,\qquad x\wedge y\text{ allowed}.
+\end{equation}
+This includes prescribing the image of the wedge under a homomorphism
+to a finite abelian group.
+
+\begin{thm}\label{t:main}
+If some rational vector $e$ gives a contraction $\iota_e\tau$
+of rank two, there is a uniform algorithm deciding \eqref{e:problem}.
+\end{thm}
+
+If the radical of $\tau$ is nonzero the exact-pairing theorem
+of \cite[\S6]{eight} already applies. Throughout the proof we
+therefore assume full support, meaning zero radical. In this case
+the rank-two hypothesis is decidable by \cite[\S7]{eight}. In the integral cup problem with a
+nonzero free target, take the restriction of the triple form to
+the kernel of the primitive target functional as in
+\cite[\S1]{eight}. This gives \eqref{e:problem} on a lattice of
+rank eight at first Betti number nine, with all torsion data
+retained by the finite condition. Other cases at this rank,
+including the open geometric orbit, are outside the assertion here.
+
+Find $e$ by enumeration and write $\iota_e\tau=a b$. Choose
+coordinates $\epsilon,a,b$ dual to $e$ and two complementary
+directions, leaving a five-space $W$. Absorb any term containing
+$a b$ into $\epsilon$. Testing the null equations on $e$ gives
+dependent $(a,b)$ projections. In integral coordinates we may
+therefore put the second projection zero by an integral change
+of columns of determinant one. Writing $\delta$ for the restriction
+to $W$, we get the three possibilities
+$\delta=0$, a volume on a three-dimensional quotient, or a
+one-form times a symplectic form on four coordinates, by dualizing
+a three-form on $W$ to a bivector. We treat these in
+Sections~\ref{s:pencils}, \ref{s:volume}--\ref{s:mixed} and
+\ref{s:symplectic}--\ref{s:etale}, \ref{s:degenerate},
+respectively. A few reductions change the distinguished rank-two
+vector explicitly. Their destination cases have independent proofs.
+
+\subsection{Arithmetic conventions}
+
+All changes of coordinates are rational. As in \cite[\S1]{eight},
+after a common scaling embed the actual lattice in the displayed
+standard lattice, record all index and finite conditions as a finite
+list of column residues, and clear denominators to obtain an integral
+measurement of level $D\ne0$. First fix a single allowed global wedge residue, before separating
+the primes. Make the determinant-one changes before choosing any
+column residues over that wedge. When using opposite unit scaling
+at a local place retain the entire fiber of the chosen wedge
+residue in the original lattice there.
+In particular neither the lattice nor the index can be discarded.
+Adding contractions of $\tau$ to $\Omega$ is harmless. Use
+$K=\ker(a,b)$ and
+\[
+          \tau=\epsilon a b+a\sigma+b\rho+\delta,\qquad \dim W=5.
+\]
+Products of covectors and forms denote wedges. Write
+$x=(r,p,w)$ and $y=(s,0,z)$ where $p=(p_1,p_2)$. With
+$C_p=p_1\sigma+p_2\rho$ the equations for a null pair are
+\[
+ \iota_z(C_p+\iota_w\delta)=0,\quad
+ \sigma(w,z)+s p_2=\rho(w,z)-s p_1=0 .
+\]
+Use the contractions of the first two coordinate directions of $p$
+to remove the two coefficients of the measurement between $\epsilon$
+and $p$ when convenient. Put $\lambda=\Omega(e,-)|_W$.
+
+We use the following algorithms. Linear systems with residues are
+solved by Smith reduction, one integral quadratic equation with
+residues by \cite{gs}, and finite local tests by the decision
+theorem for $p$-adic fields with their valuation rings \cite{padic}.
+We use the following results of \cite[\S\S2,4]{eight}.
+\begin{itemize}
+\item For a list of integral polynomials with common zero set of
+geometric codimension at least two, outside a fixed computable
+finite set one can avoid simultaneous divisibility by any prime
+while imposing arbitrary residue boxes inside the exceptional
+set or any finite enlargement. One may preserve a further
+nonempty Zariski open condition by the same resultant argument.
+\item For $A(t)x=(0,\ldots,0,D)^t$ on free integral parameters
+$t$, suppose the upper rank is at most $r$ and the rank after
+adjoining the last row is $r+1$ off codimension at least two.
+The affine pivot lemma decides existence at full augmented rank,
+with finite conditions. It uses local lifting on a nonzero minor,
+avoidance on the minors and a final Smith reduction. The cone
+version applies to smooth parameters on a homogeneous quadric of
+rank at least three with homogeneous linear rows and conditions
+invariant under opposite unit scaling of the columns.
+\item A rectangular bilinear equation of rank at least three
+with target zero, together with a second bilinear equation with
+nonzero target, is decidable with residues. So are up to two
+alternating equations whose nonzero geometric combinations have
+rank at least four, with a further alternating equation of nonzero
+target whose coefficients have degree at most two in free integral
+parameters, when the upper rows are independent at the first
+column. The scalar variant allows one linear row with degree at
+most two in free parameters and nonzero target.
+\end{itemize}
+All codimensions below are geometric. In applications of a pivot
+we verify its rank hypothesis at the solutions being covered.
+It does no harm to include other genuine pairs in a test.
+Whenever a factor is prescribed a divisor value, clear all fixed
+denominators first and include both signs. Each application treats
+all given finite conditions on the columns by pulling them back
+to the parameters, retaining local open conditions explicitly
+when a division has variable denominator.
+
+\section{Two binary tools}\label{s:binary}
+
+
+
+A primitive integral pair $t$ can be chosen in any finitely many specified
+primitive local classes by \cite[Lemma 2.1]{eight} on its two coordinates (or CRT
+twice). It can avoid finitely many rational directions. For homogeneous
+binary forms with no common projective zero, the values at a primitive pair
+therefore generate the unit ideal outside an effectively fixed finite set
+of primes, by the two univariate Bezout identities in the projective charts.
+For a nonzero homogeneous binary $h$ of degree at most three the equation
+$h(t)=a\ne0$ with congruences and primitive $t$ is decidable. For
+a constant check equality and the primitive residue condition above.
+In positive degree primitivity only needs the primes of $a$
+after clearing denominators. Use linear
+algebra, the one-quadratic decision, or effective Thue \cite{baker} for an irreducible
+cubic. In the reducible cubic case enumerate the nonzero divisor represented
+by a linear factor and substitute its linear equation in the remaining
+factor. This leaves a polynomial of degree at most two on a line.
+For the exclusion of finitely many projective directions only the
+indefinite binary quadratic case needs further comment. A nonsingular indefinite
+nonsplit binary quadratic with one integral point in the required residues
+has infinitely many, by a power of a nontrivial integral Pell automorphism
+trivial on the residues. Definite or split forms with nonzero target give
+a finite list, and the singular case reduces to lines.
+
+We will use a scalar equation with free integral columns $X$ and $Y$
+\[\sum_i X_i \sum_j H_{ij}(t)Y_j=D.\]
+Here each nonzero entry is a homogeneous binary form of degree at most
+three. Assume either the degrees have the form $d_i+e_j$ on all nonzero
+entries or that at most one row or one column is used. In particular all minors are homogeneous.
+Reject an identically zero matrix. Take out their common binary gcd and enumerate its
+signed divisor value on $t$ if nonconstant. Denote the residual matrix by
+$H'$ and the residual target by $D'$. The entries of $H'$ have no common
+projective zero. Away from a fixed set of primes of the data, $H'(t)$ has
+a unit entry for every primitive $t$. At the remaining primes feasibility
+for the two free columns in specified residues depends on $H'(t)$ modulo a
+fixed power only. Indeed at a solution $H'(t)Y$ has an entry of valuation
+at most $v_p(D')$, so fixing $Y$ and adjusting that coordinate of $X$
+absorbs any sufficiently small change of matrix. One can use precision
+$v_p(D')+$ the required column precision $+1$. The local tests are
+decidable by the theory of $\mathbb Q_p$. With those residues fixed,
+choose $t$ by the preceding paragraph. For the fixed matrix, if its rank
+is at least two, choose $Y$ retaining the local boxes and making $H'Y$
+primitive elsewhere, by \cite[Lemma 2.1]{eight}. More explicitly handle first
+the additional primes dividing a nonzero order-two minor by choosing
+$Y$ with a unit entry in $H'Y$ locally. Then solve linearly for $X$.
+In rank one, however, simultaneous local tests need not suffice for a
+bilinear equation with column congruences. Handle generic rank one in
+advance by factoring $H'=L(t)R(t)^t$ over $\mathbb Q[t]$ with primitive
+polynomial columns (Gauss). Each column has homogeneous entries as is
+seen by factoring any nonzero entry and taking gcds down one column.
+Enumerate the two signed divisor targets after clearing denominators.
+The two resulting scalar equations are linear with primitive polynomial
+coefficient lists, so the same finite-precision argument and Smith
+reduction suffice. For generic rank at least two, exclude the finitely
+many exceptional projective directions of rank one, using the preceding
+paragraph, and test each primitive representative of each rational one
+separately by one quadratic. These arguments allow arbitrary finite
+conditions on all the variables. Throughout the binary parameter $t$ is
+primitive.
+
+Another useful binary problem is
+\[F(t)+s\,l(t)=C\ne0\]
+with $t$ primitive, $F$ an integral homogeneous binary cubic, $l$ integral
+linear, and finite congruences on $(t,s)$, possibly also
+$t\cdot v=k s$ for a free two-vector $v$ in fixed residues and a fixed
+integer $k$. In the extra equation only residue primes matter by
+primitivity, and at them the conditions reduce to a finite test by
+solving on a unit entry of $t$. For $l=0$ use the preceding Thue test.
+Otherwise take $l=aT$ in unimodular coordinates $(T,R)$. Put
+$f=F(0,1)$. If $f=0$, $T$ divides $C$. For each such nonzero fixed
+$T$, integrality and all residues of $s=(C-F(T,R))/(aT)$ and primitivity
+of $t$ are finite tests on $R$. Suppose $f\ne0$. Test local solubility
+with primitive $t$ at all primes of the data, including the residue
+primes and those of $3afC$. At any successful place we can take
+$T_p\ne0$, since at $T_p=0$ the derivative in $R$ is $3fR_p^2\ne0$.
+Choose $T$ equal to the product of the prescribed prime powers times
+one fresh prime $q$, simultaneously close to these $T_p$. We can demand
+that $f R^3=C$ have a solution modulo $q$. In fact each cyclotomic
+residue class prime to the modulus admits infinitely many such primes.
+If $X^3-C/f$ has a rational root this is immediate. Otherwise its
+splitting group is $S_3$ (negative nonsquare discriminant), whose only
+proper nontrivial abelian quotient is the sign. The identity and a
+transposition both fix a root and realize both signs. Thus the requested
+cyclotomic class and a root-fixing permutation can be made compatible
+on the intersection, and Chebotarev applies to the compositum. Choose
+$R$ close to the specified $R_p$ and equal to a nonzero root modulo $q$.
+Then $s=(C-F)/(aT)$ is integral everywhere in the required classes and
+$t$ is primitive. This proves the test including the optional row.
+
+\section{Zero residual three-form}\label{s:pencils}
+
+Assume $\delta=0$ and full support. There is no common radical of
+$\sigma,\rho$ on $W$. The generic pencil member has rank four, since two
+decomposables with wedge zero share a factor. The signed order-four
+Pfaffians of $C_t$ give a homogeneous quadratic kernel vector. Divide by
+the binary gcd, obtaining a primitive vector of degree one or two, since
+a constant kernel is excluded. In degree two its three coefficients are
+linearly independent. Otherwise the vector is a pair of coprime quadratics
+on a fixed two-space and has no nontrivial linear syzygy. Applying $C_t$
+would put the whole two-space in the common radical. In degree one the two
+coefficients are likewise independent.
+
+In degree two take coordinates $U$ on their three-space with kernel
+vector $Z=(t_1^2,t_1t_2,t_2^2)$. Comparing coefficients of $C_t Z=0$
+shows $U$ is isotropic for both forms. The two remaining row covectors
+are independent by absence of common radical, and vanish on $U$ by skew
+symmetry. In complementary coordinates $V$ dual to them one gets
+\[ C_t(u,v)=(-t_1u_2+t_2u_1)v_1+(-t_1u_3+t_2u_2)v_2.\]
+Here the displayed block pairs $U$ with $V$. Terms on $V^2$ can be
+removed by adding $U$ vectors to the chosen lifts of $V$, using $u_1$
+and $u_3$ independently. In degree one the identical comparison gives
+$U$ of dimension two with kernel $t$ and one paired coordinate $v$.
+On the remaining two-space $H$ the pencil is $\ell(t)\det_H$ with a
+nonzero linear form $\ell$ by the generic rank. Adding $U$-vectors to
+the lifts of $H$ clears both mixed terms between $v$ and $H$. Thus
+\[ C_t(u,v)=(-t_1u_2+t_2u_1)v,\qquad C_t|_H=\ell(t)\det_H.\]
+
+First take $p=0$. Only $\sigma,\rho$ must vanish on $w,z$. In degree
+two use the alternating family lemma of \cite{eight} with $k=2$, including
+the free $r,s$. In degree two the rows are dependent exactly on vectors in $U$
+on the cone $Z$, or zero. If both columns have dependent rows then
+both $W$ parts lie in $U$, where any pair works, so use one quadratic.
+In degree one the exceptional pencil member is decomposable. Put the
+second column in its radical by a determinant-one change. The other
+member pairs the full space with this radical in rank three, since the
+two kernels are disjoint. Apply the rectangular lemma of \cite{eight}.
+
+For $p\ne0$ take $p=-m t$ with $t$ primitive, $m\ne0$. In degree one,
+at the unique exceptional direction $\ell(t)=0$ let
+$z=(n t,0,h')$, $w=(u,v,h)$ in $U\oplus\mathbb Q\oplus H$.
+The remaining row has the form $m s=n v+c\det(h,h')$ with a fixed
+nonzero rational $c$, by the pencil equations. This is rectangular
+of rank four and the rectangular lemma applies with the measurement,
+allowing $m=0$ as well. Away from it $z=(nt,0,0)$ and $ms=nv$.
+In degree two $z=(nZ,0)$ and $ms=n t\cdot v$.
+In both cases first divide $y$ by its content, a signed divisor of
+$D$, changing the target and pulling back residues. The primitive
+generator $Z$ (or $t$) has content one, so $\gcd(s,n)=1$ and
+$m=n k$. From now on drop the coprimality and all nonvanishing tests
+whenever the formulas automatically give null pairs. For coverage
+$n\ne0$ since $m\ne0$.
+
+In degree one set $T=nt$, $v=k s$. The columns become
+\[x=(r,-kT,u,k s,h),\qquad y=(s,0,T,0,0).\]
+The equation is linear in $(r,u,h,k)$ with coefficients of degree
+at most two in $(s,T)$. Apply the scalar variant in \cite[\S4]{eight}.
+
+In degree two keep the row $t\cdot v=s k$. The measurement is
+\[
+ n\lambda_U(Z)r+
+ \big(n G_U(t)-s\lambda_U\big)u+
+ \big(n G_V(t)-s\lambda_V\big)v+n^2 k f(t)=D .
+\]
+The $G$ entries have degree two, $G_U(t)$ is a fixed alternating block
+contracted with $Z$, and $f$ has degree three. All displayed forms are
+homogeneous. Clear constants in this expression.
+
+If $\lambda_U\ne0$ the two rows in $(r,u,v,k)$ are independent off
+codimension at least two in $(t,n,s)$. The first row can vanish only
+for $t=s=0$. Any bad divisor divides $n\lambda_U(Z)$, but on $n=0$
+or a direction $\lambda_U(Z)=0$ the $u$ group is nonzero for general
+$s$. Apply the linear last-column lemma of \cite{eight}. Its rank requirement
+at original solutions is automatic since $t$ is primitive.
+
+If $\lambda_U=0$ and $\lambda_V\ne0$, the same argument works when
+$G_U\ne0$. Along any bad divisor one must have $nG_U=0$ and
+\[
+ -s^2\lambda_V+n s G_V+n^2 f t=0
+\]
+from the minors of $v,k$, impossible on a parameter direction or
+$n=0$. When $G_U=0$, the last vector identity is the test on $s\ne0$.
+A divisor on $s=0$ requires for generic $t,n$ both
+$f=0$ and $G_V$ proportional to $t$ there. In that exceptional identity
+case take $q=0$ below. Any other bad divisor is nonvertical by the same
+leading coefficient. Wedge with $t$ to get $s=n q(t)$ for a rational
+homogeneous function $q$ of degree two, determined by
+$\det(t,G_V)/\det(t,\lambda_V)$. Substitution in the vector identity
+forces $q$ polynomial since it satisfies a monic quadratic over the
+polynomial ring. Then $G_V=q\lambda_V+l t$ with $l$ linear, and
+$f=-q l$. Conversely whenever these identities hold use
+\[
+ (s-n q)(-\lambda_V v+n l k)=D .
+\]
+Enumerate the two nonzero divisor values (clear constants). After
+$s=n q+D_1$ the remaining two rows on $v,k$ can drop rank only when
+$t$ and $\lambda_V$ are proportional and $D_1=n$ times a scalar
+depending on $t$. This has codimension at least two, so the pivot
+lemma applies. If the identities fail use that lemma on the original rows.
+
+Finally $\lambda=0$ gives $n\mid D$, so fix $n$. If $G_U=0$ and
+$G_V=l t$, the row makes the equation $n k(n f+s l)=D$. Enumerate
+$k$ and apply the second binary tool. Otherwise take out the common
+binary gcd of $G_U,G_V,n f$, enumerating its divisor value if
+nonconstant. Write $U',V',f'$ for the residual coefficient list and
+$D'$ for the residual target. Test
+\[
+ t\cdot v=s k,\qquad U'(t)u+V'(t)v+f'(t)k=D'
+\]
+at the fixed primes including those of all residues and of the two
+Bezout identities of the residual list. For primitive local $t$ the
+upper row has a unit entry, and at solutions some two-row minor has
+valuation at most $v_p(D')$, by eliminating on that unit entry.
+Thus existence with $s$ free depends on a fixed precision of $t$,
+as before. Exclude the finitely many directions where both $U'=0$
+and $\det(t,V')=0$ in characteristic zero. At any fixed primitive
+representative of these directions the equations are one linear
+and one quadratic with congruences. Choose any other primitive $t$
+meeting the gcd target and fixed residues by the first binary tool.
+At almost all remaining primes the two rows are independent
+modulo $p$ for every $s$. At any exceptional new prime $t$ is
+primitive and the residual list contains a unit, so at most one
+residue of $s$ makes the two rows dependent. Indeed this requires
+$U'=0$, $V'=c t$ and $f'=-c s$, with $c\ne0$ if dependence is
+possible. Choose $s$ by CRT, and solve the two rows by Smith reduction.
+This completes the zero residual case.
+
+\section{Residual form of support five}\label{s:symplectic}
+
+Use the conventions of Section~\ref{s:problem}. Write $\delta=c\omega$ with $\omega$
+symplectic on a four-space $S$. A shift of the four $S$ coordinates by
+multiples of $a,b$ removes the $c$-mixed parts of $\sigma,\rho$, since
+$\omega$ is invertible. Absorb the remaining terms containing $a b$ into
+$\epsilon$. By shifting $c$ remove the traces in
+$\alpha=\omega(A\cdot,\cdot)$, $\beta=\omega(B\cdot,\cdot)$, the
+resulting forms on $S$. Thus
+\[\tau=\epsilon a b+a\alpha+b\beta+c\omega.\]
+The operators $A,B$ are traceless and self-adjoint for $\omega$. Each
+traceless self-adjoint operator on this four-space has scalar square
+(\cite[\S5]{eight}), hence $AB+BA$ is scalar too. Let $U$ be their span equipped
+with the square quadratic form. Write
+\[x=(r,u,v,k,w),\qquad y=(s,0,0,h,t),\qquad M=kI+uA+vB.\]
+The equations are
+\[ M t=h w,\quad
+ \alpha(w,t)+s v=\beta(w,t)-s u=\omega(w,t)=0 .\]
+In particular for $(u,v)\ne0$ one must have $sh=Q(t)$ with
+$Q(t)=-\omega(ABt,t)$. This follows by multiplying the last equations
+by $h$. With $h\ne0$ the cone and $w=Mt/h$ suffice.
+
+\subsection{Both pencil projections zero}
+
+Choose $h=0$ by another integral column change. If $k\ne0$, then $t=0$,
+so one column lies on $e$ and only one quadratic remains. For $k=0$
+test the simultaneous vanishing of the forms in
+$\langle\omega,\alpha,\beta\rangle$ on the two $S$ columns, with the
+two $\epsilon$ coordinates also free. If the net has dimension one use
+the alternating family lemma in \cite[\S4]{eight} (dependent or zero columns are
+also immediate). For dimension two, its equations are precisely the
+vanishing of the determinant in two coordinates over a quadratic algebra
+by \cite[\S5]{eight}, including dual numbers, where the dual-number argument works
+unchanged with two coordinates. For dimension three with nonsingular
+Pfaffian use \cite[\S6]{eight}, the net case. In the anisotropic case projections
+are dependent. In the split case independent columns lie in $E\otimes d$
+in tensor coordinates for a primitive two-vector $d$. The pulled-back
+measurement has degree at most two in $d$ and no remaining upper row,
+so use the alternating family lemma. Dependent $S$ columns permit a
+column on $e$ in all cases.
+
+For a degenerate Pfaffian on the three-dimensional net $H$, take its
+annihilator in $\bigwedge^2 S$. Under the volume identification this is
+the orthogonal complement for the wedge pairing. Its Pfaffian is
+degenerate too, since the radicals are the same intersection. The
+decomposable locus in the complementary three-space is therefore a union
+of linear spaces over a quadratic extension, allowing the whole space.
+Pass to the rational vectors on each. A two-dimensional space of
+decomposable bivectors has a common factor and is contained in
+$\ell\wedge T$ for a line $\ell$ in a three-space $T$ (the two basis
+planes meet). In dimension one choose either factor. In dimension three
+such a space is either all $\bigwedge^2 T$ for a three-space or
+$\ell\wedge S$. In fact a third basis plane either contains the common
+line of the first two, or meets them in distinct lines and is contained
+in their span. All spaces and factors used here can be taken rationally.
+In the common factor case place the second $S$ column on $\ell$ by an
+integral column change and keep both in the indicated ambient space.
+For $\bigwedge^2 T$ keep both in $T$. A single quadratic with finite
+conditions suffices.
+
+\subsection{Nonsingular plane of operators}
+
+Assume now $\dim U=2$ and the square on $U$ nonsingular. Over the
+algebraic closure choose an orthonormal basis $A,B$ of $U$ by changing
+$a,b$ and rescaling $\epsilon$. The two eigenspaces of $A$ are symplectic
+two-spaces and $B$ interchanges them isometrically. Thus
+\[
+ S=E\otimes F,\quad \omega=I_E\otimes\det_F,\quad
+ A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ B=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+on the rows, and $Q$ is a nonzero multiple of the two-by-two determinant.
+In particular the cone $X: sh=Q(t)$ has rank six over the ground field.
+The contraction rows at $y$ have rank at most four on $X$ by the free
+coordinates $r,u,v,k$ when $h\ne0$, and hence by closure everywhere.
+The rank is four whenever $t\ne0$ or $h\ne0$. At $h=0$ a nonzero $t$
+on the cone is of the form $d\otimes j$. Then
+$t,At,Bt$ span the two-space $E\otimes j$, giving a cross block of
+rank two already. At $t=h=0$ the kernel is contained in $K$ for nonzero
+$y$, a case treated above.
+
+Write the measurement, after subtracting contractions to remove its
+$c$-$S$ part, as
+\[
+ r\lambda(y)-s\big(m k+L(w)\big)
+   +u l_1(y)+v l_2(y)+\psi(w,t),\qquad \lambda=m h+L(t).
+\]
+Here the $l_i$ are arbitrary linear forms on $K$ and $\psi$ is alternating
+on $S$. We can remove the net span from $\psi$ by changing the $s$
+coefficients of $l_1,l_2$, using the null equations. In tensor coordinates
+the remaining space can be taken to be
+\[\psi(w,t)=H(w_1,t_2)-H(w_2,t_1)\]
+for a symmetric binary form $H$ on $F$. This splitting is only needed
+geometrically. Membership in the net span and any removal of that span
+are rational linear calculations.
+
+We claim that the augmented contraction system has rank five away from
+codimension at least two on $X$, unless the measurement on these pairs
+equals
+\[
+               P(u,v)\ l(y)
+\]
+for some linear forms $P,l$, allowing the zero form. First work on
+$h\ne0$, so $w=Mt/h$. If $L\ne0$ any bad divisor must be
+$m h+L(t)=0$. The two coefficients of $u,v$ must vanish there as
+well. Multiply them by $h^2$, substitute $sh=Q(t)$ and specialize to
+$h=0$, $L(t)=0$ in the resulting polynomial identities. This gives
+$Q(t)L(At)=Q(t)L(Bt)=0$ on that hyperplane. Since $Q$ is irreducible,
+$L$ is a common left eigenvector, impossible by anticommutation and
+invertibility. For $L=0$, $m\ne0$ the $r$ coefficient is already nonzero.
+
+If $\lambda=0$, multiply the two coefficients by $h$ and substitute
+$sh=Q(t)$. These are homogeneous quadratics in $h,t$. At $h=0$ their
+restrictions to $t=d\otimes j$ are
+\[
+ H(j,j)\big(2 d_1d_2,\ d_2^2-d_1^2\big)
+\]
+up to harmless simultaneous signs. If $H\ne0$ no common factor of
+positive degree is possible. Indeed any such factor restricts to a
+nonzero polynomial of equal positive bidegrees in $d,j$, which cannot
+divide the displayed pair. If $H=0$, the two original coefficients
+are just $l_1,l_2$. Two independent linear forms vanish together in
+codimension at least two on $X$, since a rank-six quadric contains no
+linear subspace of codimension two in the ambient space. Dependence
+gives the claimed product, rational by linear algebra.
+
+It remains to check the irreducible divisor $h=0$. A nonzero $L$
+already suffices there. With $L=0$, $H\ne0$ take $x$ with $w\in
+E\otimes j$ and zero other coordinates, so $\psi(w,t)$ is generically
+nonzero. In the remaining case $L=H=0$, the possible projections
+$(u,v,k)$ span the line on which $M d=0$. Every vector on this line
+lifts to some $w$ because the only relation among the rows for $w$ is exactly
+$(u,v,k)$ and the prescribed values $(-s v,s u,0)$ respect it.
+A generating triple is
+\[ (d_2^2-d_1^2,-2d_1d_2,d_1^2+d_2^2) \]
+up to scaling. If $u l_1+v l_2-m s k$ vanishes identically there, the
+coefficient of $s$ forces $m=0$ and both $s$ coefficients zero by
+independence of these three quadratics. The terms of degree one in
+$j$ force both $t$ coefficients zero, since the first two quadratics
+are coprime and have no linear syzygy. This again gives a product.
+This proves the claim.
+
+Outside the product case apply the cone pivot lemma in \cite[\S2]{eight}. It
+covers every possible pair with $(u,v)\ne0$, since its $y$ has rank
+four and the nonzero measurement forces rank five. The same test is
+allowed to produce additional genuine pairs. For the product case
+reject a zero product on this branch. Otherwise clear constants and
+enumerate the signed divisor values
+\[ P(u,v)=a\ne0,\qquad l(y)=b\ne0 .\]
+It remains to require the contraction equations and the one prescribed
+row $P$ on $x$ for $y$ on the affine quadric $X_b=X\cap\{l=b\}$.
+The locus of insufficient rank still has codimension at least two there. Indeed for
+$h\ne0$ the row $P$ is always free, and for $h=0$ it is generically
+nonzero on the conic of projection directions just computed. Thus
+upstairs in $X$ the bad set has codimension at least two. It is
+homogeneous, so each nonzero $l$ slice has that same codimension or
+better. The next argument applies. This completes the nonsingular plane.
+
+\subsection{Affine slice pivot}
+
+Let $X$ be a nonsingular quadratic form of rank six with a rational
+hyperbolic plane, and $X_b$ a slice of its zero cone by one rational
+linear equation $l=b\ne0$. On this slice let the upper linear system
+in $x$ have rank at most $r$, and suppose after adjoining one row of
+nonzero prescribed level the rank is $r+1$ off codimension at least two.
+Coefficients may be polynomial on $X_b$. With arbitrary fixed congruences
+there is an algorithm for integral solutions of full augmented rank.
+
+Work in rational coordinates with the usual fixed denominator and
+lattice exceptions. If $l$ is isotropic for the inverse form, $X_b$
+is the graph of a polynomial on four free variables with fixed
+denominators, and the affine pivot of \cite{eight} applies. Otherwise it
+is a nonzero level of a nonsingular form of rank five after a rational
+translation. A definite form permits finite enumeration. An indefinite
+one contains a rational hyperbolic plane by Meyer's theorem, so use
+\[
+                  u v+q(w)=N,\quad \dim w=3,\quad N\ne0
+\]
+with $q$ nonsingular. Denote the bad locus by $Z$. On $u\ne0$ clear
+powers of $u$ in its defining minors after setting
+$v=(N-q(w))/u$. This gives a list of polynomials in $u,w$ with no
+bad fiber equal to a whole $w$-space at any nonzero geometric $u$,
+since such a fiber would be a divisor. Their coefficients in $w$
+therefore generate the unit ideal in $\mathbb Q[u,u^{-1}]$ and still
+do so outside effectively finitely many primes. In particular for
+each such prime large enough and each nonzero residue of $u$ there
+is $w$ with a unit minor, by the degree bound.
+
+We can decide the full-rank branch without computing uniform estimates.
+Run an integral search in parallel with testing at every finite prime
+for a local solution of full rank in the fixed class, using the
+$p$-adic decision theorem. Suppose all these tests succeed. Take $S$
+large enough for the assertions above, all fixed exceptions and the
+following observation. At every sufficiently large prime there is a
+smooth point on the divisor $u=0$, $q(w)=N$ outside $Z$ modulo the
+prime, smooth also on that divisor. Indeed this is a nonempty open in
+a geometrically integral threefold (a smooth affine quadric times a
+line), so this follows by Lang--Weil and spreading out. Alternatively
+the quadric has on the order of $p^2$ points and its proper intersection
+with a fixed nonzero polynomial on it has $O(p)$ points, followed by
+the free $v$ coordinate. Such a good point lifts for every specified
+$u$ divisible by that prime by adjusting a coordinate of $w$.
+
+At $S$ choose local solutions with $u\ne0$, possible by smoothness of
+the slice and the linear pivot on $x$. Choose an integral nonzero $u$
+close to all of them such that $Z$ on this fixed fiber has codimension
+at least two in $w$. Only finitely many $u$ must be avoided by the
+fiber dimension theorem. At the fresh primes of $u$ choose the lifts
+just described. For the resulting polynomials in $w$ alone apply the
+avoidance lemma of \cite{eight}. Its extra finite exceptions may depend on
+$u$, but at each such prime outside $S$ not dividing $u$ we have
+already seen there is a good residue. Use all these boxes in the
+avoidance step. Now $v=(N-q(w))/u$ is integral wherever required by
+the choice of boxes, and elsewhere automatically. The remaining
+linear solve for $x$ is locally integral everywhere with the requested
+residues, hence globally soluble by Smith reduction. This proves the
+algorithm. When standard coordinates impose a fixed denominator on
+$u,w$ at primes in $S$, first rescale these coordinates by a fixed
+common multiple to make them integral there, rescaling $v,q,N$ as
+well. This costs only fixed primes.
+
+\section{A net of dimension at most two}\label{s:etale}
+
+For $\dim U=0$ the form is the direct sum $\epsilon a b+c\omega$.
+The three-space projections are dependent. When the $c$ projection
+is nonzero the $(c,S)$ projections are dependent as well. For two
+blocks of dependent projections write each block as one arbitrary
+integral vector times its row of two integral coefficients. The
+measurement is the product of the determinant of the two rows and
+a bilinear pairing between the two vectors. Enumerate divisor values
+and solve two separate quadratics with fixed residues. For both $c$
+coordinates zero put the second three-space projection zero by a
+column change. The one remaining row $\omega$ is rectangular of
+rank four.
+
+For $\dim U=1$ take $B=0$, $A\ne0$. When both $a$ projections are
+zero the equations are $\alpha-\epsilon b=0$ on the two columns and
+the null condition on $c\omega$. For a nonzero $c$ projection the
+same two-block calculation applies. When both $c$ projections vanish
+use the alternating family lemma for the two rows $\alpha-\epsilon b$
+and $\omega$ on the six-space. All geometric pencil members have
+rank at least four. If the row rank is not two on any vector of a
+solution plane, the plane is contained in one of finitely many
+pencil radicals. Indeed it is covered by them, and the generic
+member is invertible because $\omega$ is nonsingular on $S$ and
+the $\epsilon b$ coefficient is independent. One can therefore
+place a column of row rank two first by an integral shear unless
+the plane is such a radical. Each exceptional radical has dimension
+at most two, so take the rational vectors and test whether both
+forms vanish on them, then one quadratic.
+
+For $A^2=0$ there is a change to the volume case treated below.
+Indeed $L=\im A=\ker A$ is a Lagrangian plane. In adapted symplectic
+coordinates one has
+\[
+ \tau=\epsilon a b+a y_1 y_2+c(x_1 y_1+x_2 y_2)
+\]
+after rescaling. Take the vector dual to $x_1$. Its contraction is
+$\pm c y_1$. The restriction to the kernel of this contraction,
+modulo the chosen vector, is the residual volume $\epsilon a b$
+on a five-space. The two remaining coordinates are $x_2,y_2$.
+The forms multiplying $c,y_1$ are $x_2 y_2$ and $\pm a y_2$.
+Thus use the volume case with a nonsingular two-space block and
+mixed rank one, independently of the present argument.
+
+\subsection{The étale line}
+
+Let $A^2\ne0$ and the $a$ projection be nonzero. Scale $A$ if
+necessary so its scalar square is integral, with inverse change
+of $a$ and compensating rescaling of $\epsilon$. Put the second $a$
+coordinate zero. Testing on $b,\epsilon$ forces the second
+$\epsilon,b$ coordinates zero too. The first $\epsilon,b$
+coordinates $r,v$ are free. On the other six coordinates the
+condition is a null pair for $a\alpha+c\omega$. This identifies the
+six-space with $E^3$ and the condition with vanishing of its two-row
+minors over the quadratic étale algebra $E=\Q[\eta]/(\eta^2-A^2)$,
+writing $A^2$ as its scalar \cite[\S5]{eight}. In the first $E$
+coordinate use $c+\eta a$.
+
+Use the finite list of coefficient lattices $I$ of \cite[\S5]{eight}.
+For each of them the projected columns have the form $m z,n' z$
+where $m,n'\in I$, $z\in E^3$, $Iz$ contained in the standard lattice.
+Work with fixed bases of these lattices. The functional $i\mapsto a(i z)$
+on $I$ has integral coordinates $T\in\Z^2$, depending invertibly over
+$\Q$ on the first $E$ coordinate of $z$. This follows from the perfect
+coefficient-of-$\eta$ pairing. In split coordinates clear one fixed
+denominator also in this functional. Thus write $z=(T,Z)$ in these
+coordinates, with finite index recorded as congruences, and $Z$ in
+four further integral coordinates. For coverage $T\ne0$. Write
+$T=g t$ with $t$ primitive, and $n'=n(-t_2,t_1)$. Put $k=t\cdot m$,
+so the determinant of the two coefficient columns is $n k$. The
+measurement becomes
+\begin{equation}\label{e:familyE}
+ n\big(r H_1(t;g,Z)+v H_2(t;g,Z)+k\,Q_0(g t,Z)\big)=D .
+\end{equation}
+The $H_i$ are the two mixed linear functionals evaluated at
+$(-t_2,t_1) z$, and $Q_0(z)$ is the alternating measurement of
+the two vectors given by the chosen basis of $I$ acting on $z$.
+In particular $Q_0(d z)=\operatorname{Norm}_{E/\Q}(d)Q_0(z)$,
+so this quadratic is Hermitian up to a scalar by polarization.
+The $H_i$ are homogeneous linear in $W=(g,Z)$ with binary
+coefficient forms of degree one or two. The coefficients of
+$Q_0(g t,Z)$ in $W$ have degrees zero, one or two. Enumerate
+$n\mid D$. For primitive $t$, prescribed residues on $m$ and
+$k=t\cdot m$ ask only that this equation hold modulo the residue
+modulus, by Bezout. Allow $g=0$ whenever using this parametrization,
+since all pairs produced really are null.
+
+\subsection{A linear coefficient survives}
+
+Suppose at least one $H_i$ is nonzero. Factor from the three
+polynomials their common binary content, using all coefficients in
+$W$, and prescribe its signed divisor value if nonconstant. Denote
+the residual forms by $A_1,A_2,F$ of degrees one, one and two in $W$
+and the target by $D'$. Omit zero forms. There are only finitely
+many exceptional projective directions of $t$ at which a nonzero
+$A_i$ disappears, or the following generic ranks or divisibilities
+over $\Q(t)$ change. These directions are found by minors or polynomial
+division. For a rational exceptional direction use its two primitive
+representatives and the scalar variant in \cite[\S4]{eight}, since
+$W$ is free and all degrees are at most two.
+
+Off these exceptions, first suppose the residual forms have no
+common polynomial factor in $W$ over $\Q(t)$. This remains
+true geometrically, since at least one is linear. It is still true
+for each nonexceptional $t$. Indeed two independent linear forms
+suffice, and otherwise it says that a quadratic does not vanish
+on the hyperplane of the single linear form. These tests can be made
+homogeneously in $t$ because replacing $t$ by $d t$ amounts to replacing
+$g$ by $d g$ and multiplying each whole form by a nonzero scalar.
+For primitive $t$ outside fixed primes some residual coefficient
+in $W$ is a unit, by the binary Bezout identities. Thus for each
+such prime larger than two some $W$ gives a unit value. At the fixed
+primes test local solubility in the required residues. At solutions
+some value $A_i,F$ has valuation at most $v_p(D')$. Therefore these
+conditions depend on a fixed finite precision of $t$ by adjusting the
+corresponding last scalar variable. Choose a primitive $t$ in these
+classes with the content target by the binary test. For this fixed
+$t$ use avoidance in $W$, choosing the good residues also at any
+additional exceptional primes required by the avoidance lemma.
+Smith reduction gives $r,v,k$.
+
+Otherwise the common factor must be linear in $W$. Take a primitive
+polynomial row $H(t;W)$ proportional to a nonzero $A_i$ by removing
+its binary content. By Gauss the residual forms are
+$H a_1(t), H a_2(t), H L(t;W)$ with $L$ linear in $W$.
+The coefficients of $H$ and those of the remaining list
+$(a_1,a_2,L)$ respectively have no common projective zero, and are
+homogeneous binary forms individually. For the latter assertion
+give $t$ weight one, $g$ weight minus one and $Z$ weight zero in
+the products. After clearing constants prescribe
+\[
+ H(t;W)=C,\qquad a_1r+a_2v+L(t;W) k=C'
+\]
+for nonzero divisor targets. Again at the fixed primes existence
+depends on finite precision of $t$. Adjust a coordinate of $W$
+on a coefficient of $H$ of valuation at most $v_p(C)$ and then a
+coordinate of the last three scalars on a coefficient of valuation
+at most $v_p(C')$. Choose $t$ as before, excluding directions
+where both $a_i$ vanish. Solve the first linear equation by Smith
+reduction with the following additional finite boxes. At a new
+prime dividing both $a_i(t)$ the row $H$ has a unit coefficient,
+$C$ is a unit and $L$ is a nonzero row modulo the prime. Somewhere
+on $H=C$ the value of $L$ is nonzero modulo that prime, even when
+the two rows are proportional. Lift that choice. Now the second
+equation is soluble locally everywhere and Smith reduction finishes.
+
+\subsection{Only the Hermitian value survives}
+
+Suppose both $H_i$ vanish identically. Enumerate $k$ too and solve
+\[
+                         Q_0(T,Z)=C\ne0.
+\]
+The only extra condition is the following at a fixed finite set of
+primes. For $T\ne0$ take its local primitive direction, allowing
+multiplication by any local unit, and ask that some $m$, $r,v$ in
+the local lattice give the required pair of the form above, with
+$t\cdot m=k$. This is a decidable open test on $(T,Z)$ away from
+$T=0$, by solving on a unit entry. The allowance of units is exact.
+If the primitive direction is multiplied by a unit, multiply $m,r,v$
+by its inverse. The full wedge, both column lattice conditions and
+the equation for $k$ are unchanged. Once a global $(T,Z)$ is chosen,
+take its global primitive direction and use this observation to lift
+the remaining local columns by Smith reduction and CRT. This is why
+one keeps the original wedge condition at this step, without fixing
+the individual column residues. For coverage it suffices to consider
+$T\ne0$.
+
+Split off the integral radical of $Q_0$, using a direct summand of
+the coordinate lattice. Its nonsingular rank is even. If it is at
+least four and indefinite, use the indefinite quadratic approximation
+lemma of \cite[\S4]{cartan} at the nonzero level. A parallel
+search for an integral solution and for a local failure therefore
+decides the problem. Require $T\ne0$ also at one specified prime.
+For a definite quotient enumerate the finite list of integral
+quotient points. The same is possible for a split binary quotient
+at a nonzero level. At a fixed quotient point the radical coordinates
+are free, and the open local tests including $T\ne0$ can be imposed by
+CRT. The remaining possibility is rank two and a real quadratic field.
+The radical is $E$-linear by polarization of the norm identity.
+If its projection to $T$ is nonzero it surjects onto the first
+$E$ coordinate. For a fixed quotient point, whether the free radical
+coordinates can meet the local conditions now depends only on a
+fixed residue of that quotient point. Indeed after changing it by
+a sufficiently divisible vector, a small integral radical correction
+restores $T$ exactly by a fixed rational linear section, and the other
+coordinates stay close. Thus use the ordinary one-quadratic test
+with these residues. If the radical projects trivially, the quotient
+identifies with the first $E$ coordinate, and the binary equation
+is a fixed nonzero norm of this coordinate. In particular the content
+of $T$ divides a fixed integer by the homogeneous equation in $T$
+after clearing constants. The local primitive-direction conditions
+reduce again to finitely many residues, hence one quadratic suffices.
+
+\section{A residual volume}\label{s:volume}
+
+Write $W=P\oplus V$ with dimensions three and two and $\delta$
+a volume on $P$. Shifting the $P$ coordinates by multiples of $a,b$
+kills both pure $P$ blocks of the remaining forms by contraction
+with $\delta$. All terms with $a b$ go into $\epsilon$. If the
+two $V$ blocks are not both zero, take the first to be a volume,
+the second zero. A shift of $V$ by $P$ clears the first mixed
+block, after which one clears the pure $P$ blocks again. Thus in
+this case we have
+\[
+       \tau=\epsilon a b+a\det_V+b G+\delta ,
+ \qquad G((W,U),(Z,V'))=G_0(W,V')-G_0(Z,U)
+\]
+for a rectangular pairing $G_0$ between the three- and two-spaces.
+When $G_0=0$ use the direct sum case of Section~\ref{s:etale}.
+
+\subsection{Both projections zero}
+
+For either type of $V$ blocks, when both $a,b$ projections vanish,
+the $P$ projections are dependent. We take columns of the form
+\[
+       x=(r,0,0,W,U),\qquad y=(s,0,0,0,n z)
+\]
+with $z$ a primitive pair. For a zero second $V$ component only a
+quadratic remains. For a nonzero component and a nonsingular $V$
+block in the first form take $U=l z$ and require $G_0(W,z)=0$.
+For both $V$ blocks zero, $U$ is free and $W$ is killed by the two
+mixed rows at $z$. There are thus at most two rows linear in $z$
+on the three-space of $W$.
+
+Here and below the kernels of such rows have the following integral
+parametrization. On the open of generic rank two take the cross
+product divided by its binary gcd. The resulting vector is homogeneous
+of degree at most two. Its content at primitive $z$ divides a fixed
+integer by the binary Bezout identities. Thus a free integer times
+this vector divided by that fixed integer covers the integral kernel,
+with integrality imposed by residues. For generic rank one use a
+single nonzero row, treating exceptional directions separately. If
+its coefficient span has dimension two it becomes $(z_1,z_2,0)$
+in rational coordinates and the kernel is generated by
+$(-z_2,z_1,0)$ and the third axis. If the span has dimension one the
+kernel is fixed. Fixed coordinate denominators only change the
+residue conditions. Zero or exceptional rows at finitely many rational
+directions give fixed linear spaces. The measurement is now a
+bilinear pairing between the free coefficients of $x$ and $(s,n)$,
+with homogeneous binary entries of degree at most three in $z$.
+Use the binary bilinear test of Section~\ref{s:binary}. The entry degrees
+have the required additive form since each free coefficient of $x$
+multiplies a vector homogeneous in $z$ and the two terms of $y$
+have degrees zero and one.
+
+\subsection{A nonsingular two-space block and mixed rank two}
+
+Write $P$ as a line and a pair, and take $G_0(W,V')=\det(W,V')$
+on the pair. The coordinates in order will be
+$\epsilon,a,b$, the line of $P$, the pair of $P$ and $V$.
+Write
+\[
+       x=(r,a,b,h,W,U),\qquad y=(s,0,0,w,Z,V').
+\]
+Here $a,b$ also denote the actual coordinates of the first column.
+The null equations are
+\[
+\begin{split}
+ aV'+bZ=0,\quad bV'+h Z-wW=0,\quad \det(W,Z)=0,\\
+ \det(U,V')+s b=0,\quad
+ \det(W,V')+\det(U,Z)-s a=0 .
+\end{split}
+\]
+We cover $(a,b)\ne0$. Thus $Z,V'$ are proportional. If both are
+zero then $s=0$, and a nonzero $w$ forces $W=0$, leaving one
+quadratic. Otherwise take $Z=n z$, $V'=m z$ with $z$ a primitive
+pair. Necessarily $W=l z$, by the determinant equation when
+$n\ne0$, the vector equation when $n=0,w\ne0$, and the last
+scalar equation otherwise. Put $T=\det(U,z)$. The remaining
+conditions are
+\begin{equation}\label{e:voltwo}
+ (a,b,T)\ \parallel\ (n,-m,s),\qquad
+                    n h-w l+b m=0 .
+\end{equation}
+These are linear rows on the free variables of $x$, taking $W=l z$
+and retaining $U$ itself. Parallelism always means all the two-row
+minors vanish.
+
+We apply the pivot lemma first in the free parameters $s,w,n,m,z$.
+For $z\ne0$ and $(n,m)\ne0$ the upper rank is three.
+Indeed the proportionality uses two rows and the last row has $h$
+or $l$ unless $n=w=0$, in which case it reads $b m=0$ and $b$
+is free in the proportionality. The rank is at most three everywhere by closure.
+Again remove the measurement coefficients on $\epsilon a,\epsilon b$
+by contractions. Subtracting a contraction by a vector of the $P$
+pair also removes its mixed coefficients with the $P$ line. Using
+$a m=-b n$, the measurement on these pairs can be written
+\begin{equation}\label{e:volmeas}
+\begin{split}
+ r\lambda-s\big(L_0 h+l L(z)+M(U)\big)
+ &+m h C(z)-w C(U) +n K(U,z)-m l K(z,z)\\
+ &+a\big(A w+n F(z)\big)
+ +b\big(B w+n G(z)+m H(z)-c s\big).
+\end{split}
+\end{equation}
+Here $\lambda=L_0 w+n L(z)+m M(z)$, $L,M,C,F,G,H$ are linear
+forms in two coordinates, $K$ a bilinear form, and the other letters
+scalars. The last term $-c s b$ stands for the alternating block
+$c\det(U,m z)$, because $m T=-s b$. Any terms on the $P$ pair
+alone vanish. In the following divisor calculation take a local
+vector $z^*$ with $\det(z^*,z)=1$.
+
+\begin{lem}\label{l:volfactor}
+Unless $L_0=L=M=C=0$ and $K$ is alternating, either the augmented rank drops only in
+codimension at least two, or there is a rational linear form $J$ on
+the pair such that
+\[
+ L_0=M=C=A=B=c=0,\qquad
+ L,F,G,H\in\langle J\rangle,\qquad K(U,z)=K_1(U)J(z).
+\]
+In the latter case at least one of $L,K_1$ is nonzero.
+\end{lem}
+\begin{proof}
+On $n\ne0$ the kernel is given by
+\[
+ a=n p,\quad b=-m p,\quad U=p s z^*+q z,\quad
+ h=(w l+m^2 p)/n .
+\]
+The free variables are $r,q,l,p$. A divisor of insufficient rank must kill the
+coefficients of $r,q$, that is
+\[
+ \lambda=0,\qquad -s M(z)-w C(z)+n K(z,z)=0 .
+\]
+Suppose first $\lambda\ne0$ as a polynomial. Along a component of its
+zero set $s$ is free, so $M(z)=0$. The coefficient of $s^2 p$ is
+$-M(z^*)$, forcing $M=0$. If $L_0\ne0$ substitute
+$w=-nL(z)/L_0$. The coefficient of $m^2 s p$ is then $-L_0/n$,
+a contradiction. Thus this divisor is $L(z)=0$.
+If $\lambda$ is identically zero, the second displayed equation
+is independent of $m$. Unless it too is identically zero, the
+coefficient of $m^3 p$ now forces $C(z)=0$. If both equations
+are identically zero then $C=0$ and $K$ is alternating, and only
+the coefficient of $p$ remains. In that case absorb $K$ into the
+$a s$ coefficient using $n T=s a$. This gives the last scalar
+case below, with an additional constant multiple of $a s$.
+
+In all other cases still under consideration a bad divisor on
+$n\ne0$ is a fixed direction of $z$. On it $m,s,w,n$ are free.
+The coefficient of $m^3 p$ gives $C(z)=0$ and that of $s w p$
+gives $C(z^*)=0$. Thus $C=0$. The coefficient of $q$ yields
+$K(z,z)=0$ and that of $s p$ gives $K(z^*,z)=c=0$. The rest of
+the coefficient of $p$ is
+\[
+ n A w-m B w+n^2 F(z)-n m G(z)-m^2 H(z).
+\]
+This gives the divisibilities claimed, and the direction is rational
+because it is the kernel of $L$ or of a nonzero row of $K$.
+
+On $n=0$ take general $s,w,m,z$ with $wm\ne0$. The coefficients of
+$r,h$ force $L_0=M=C=0$ for identical vanishing. Here
+$a=0$, $l=b m/w$ and $T=-s b/m$. The coefficient of $b$ is
+\[
+ -s m L(z)/w-m^2 K(z,z)/w + B w+m H(z)-c s .
+\]
+Identical vanishing requires $L=0$ and $K$ alternating, the
+separate scalar case. This exhausts divisors.
+\end{proof}
+
+Outside the two exceptions use the affine pivot lemma. In the
+$J$ case enumerate the nonzero divisor $J(z)$ and impose its
+affine equation, then divide the entire measurement by $J(z)$.
+In this affine slice the same calculation leaves no bad divisor.
+Indeed on $n\ne0$ the $r$ coefficient after division is $n$ times
+the constant $L/J$. If $L=0$ then $K_1\ne0$ and the coefficients
+of $q,s p$ would require $K_1(z)=K_1(z^*)=0$ at a bad direction.
+The first of these conditions is already independent of $s$, and
+the two are incompatible. On $n=0$ the coefficient of $b$ in the
+proof is generically nonzero after division. The upper rank is three
+off codimension two as before. Thus the affine pivot lemma applies,
+with no need to enforce primitivity in its output. The prescribed
+nonzero level ensures the augmented rank at original solutions.
+
+\subsection{The remaining scalar equation}\label{s:scalar}
+
+Here $L_0=L=M=C=0$ and $K$ is alternating, so that the only terms
+of \eqref{e:volmeas} are
+\[
+        a\big(Aw+nF(z)+c' s\big)+
+        b\big(Bw+nG(z)+mH(z)-c s\big).
+\]
+Write $(n,m)=g(i,j)$, $(a,b)=q(i,-j)$ with $(i,j)$ primitive.
+For coverage $g,q\ne0$. In particular $q\mid D$. Fix that divisor.
+The proportionality says $gT=q s$. Put $d=\gcd(g,w)$, positive.
+Multiplying the measurement by $q$ shows $d\mid qD$.
+Write $g=d t,w=d w'$ with $\gcd(t,w')=1$. The last row
+of \eqref{e:voltwo} implies $t\mid l$, so put $l=t l'$.
+Then $s=d t T/q$. After clearing constants the problem is
+\begin{equation}\label{e:lastscalar}
+ L(i,j)w'+t\big(R_1(i,j)z_1+R_2(i,j)z_2+R_3(i,j)T\big)=D',
+ \qquad i h=w' l'+q j^2 .
+\end{equation}
+Here $L$ is linear, $R_1,R_2$ binary quadratics and $R_3$ linear.
+The level $D'$ is nonzero. Keep $(i,j),z$ primitive, dropping
+$\gcd(t,w')=1$ and $t\ne0$ for sufficiency, since the formulas
+still give null pairs. Integrality of $s$ and the other conditions
+are finite tests. The equation $T=\det(U,z)$ too is just a finite
+test on residues, since primitive $z$ allows the exact lift.
+
+We give the elementary decision for \eqref{e:lastscalar}.
+For $L=0$ first reject an identically zero row, then fix $t\mid D'$ and take the common binary content of
+the $R_i$, enumerating its divisor value if nonconstant, and reducing
+the remaining target and coefficient list accordingly. For $i=0$
+take $j=\pm1$, $w'l'=-q$, and solve the remaining linear row on
+$(z,T)$ as below. For $i\ne0$ choose a primitive $(i,j)$ for the
+content target and the required residues. At the fixed primes,
+including those of $q$ and the reduced target and the binary Bezout
+exceptions, we require a local solution in the prescribed classes
+with $z$ primitive. Feasibility depends only on a fixed precision
+of $(i,j)$. In the linear row some coefficient has valuation bounded
+by that of the reduced target. In the last equation one of $i,w'$
+has valuation at most $v_p(q)$ because $i,j$ are primitive. Adjust
+$h$ or $l'$ on this coefficient. These two corrections justify the
+finite test. After $(i,j)$ is chosen, take $w'$ a unit at all new
+primes of $i$, as well as close to the local choices. Smith reduction
+then supplies $h,l'$.
+
+To solve the linear row on $(z,T)$ for fixed $(i,j)$, the three
+reduced coefficients generate the unit ideal outside the fixed primes.
+When the last is nonzero, take local primitive $z$ at its extra prime
+divisors, using a unit among the first two coefficients, and choose
+global primitive $z$ close enough to solve for $T$ everywhere by
+division. At all other primes the denominator is a unit. If the last
+coefficient vanishes, solve the linear row on $z$ by Smith reduction
+with the fixed local residues. All extra primes have primitive $z$
+automatically since the right side is a unit.
+
+Suppose $L\ne0$. If $L$ divides every $R_i$ over $\Q$, take out
+a primitive integral factor proportional to $L$, enumerate its
+nonzero divisor value, and impose this linear equation on $(i,j)$.
+The residual coefficient of $w'$ is then a nonzero constant.
+Otherwise use \eqref{e:lastscalar} unchanged. Denote the resulting
+coefficient of $w'$ by $E$ and the remaining row by $R$. In either
+case $E,R_1,R_2,R_3$ have no common projective zero and the fixed
+prime set includes the binary Bezout exceptions, the primes of all
+fixed nonzero constants and all residues.
+
+At each fixed prime test the resulting equations locally, including
+the imposed linear equation in the division case, with both required
+primitive pairs. We may take $i E\ne0$ in these tests without losing
+coverage. Indeed the last equation can be maintained by adjusting
+$h$ or $l'$ since $i=w'=0$ is impossible. In the first equation one
+can adjust $w'$ or $t$ because the level is nonzero. Thus perturb
+$(i,j)$ in its plane or its prescribed affine line. The latter,
+when present, is not contained in $i=0$ because its level is nonzero.
+Choose a global primitive $(i,j)$ close to these local choices with
+$i E\ne0$. With a fixed nonzero linear value this follows by CRT
+on the line because only primes of that value can divide both
+coordinates.
+
+At each new prime of $i$ or $E$ require $w'$ a unit. If $E$ is
+a unit use $t=0$. Otherwise choose $z$ primitive and $T$ with $R$
+a unit, which is possible by the Bezout property. Choose $w'$ a
+unit and solve for $t$. In either case the last equation can be
+solved locally on $l'$. Choose global primitive $z$ and integral
+$T,t$ close to all prescribed values. Division by $E$ now gives
+integral $w'$ close to all its specified values. Finally solve
+$i h-w'l'=q j^2$ by Smith reduction. The local choices persist
+by continuity on the pivots and at other primes $i$ is a unit.
+This completes the mixed rank-two calculation.
+
+\subsection{A nonsingular two-space block and mixed rank one}
+
+Take
+\[
+             \tau=\epsilon a b+a u v+b p v+p d_1 d_2
+\]
+in coordinates ordered $\epsilon,a,b,(p,d_1,d_2),u,v$.
+Again use the coordinate letters also for their values on the first
+column. Write
+\[
+ x=(r,a,b,W,u,v),\quad y=(s,0,0,Z,z,v'),\quad
+ W=(p,W'),\quad Z=(N,Z').
+\]
+If $a=0$ and $b\ne0$, testing on $v$ gives $N=0$. If $Z\ne0$,
+testing on the $d_i$ gives $p=0$. Test all pairs in the six-space
+$a=p=0$ by the two rows $-\epsilon b+u v$ and
+$-b v+d_1 d_2$.
+Each geometric pencil member has rank at least four and the general
+one has rank six. Use the alternating family lemma and the same
+exceptional-radical argument as in Section~\ref{s:etale}. If $Z=0$,
+testing on $p$ gives $v'=0$ and only $s b=v z$ remains. Parametrize
+the two proportional pairs $(s,z),(v,b)$ by multiples of a primitive
+pair. The multiple for $(s,z)$ divides the target.
+For fixed such multiple the measurement is linear in the other one
+and the free coordinates of $x$, with coefficients of degree at most
+two in the primitive pair. Apply the scalar variant, dropping
+primitivity in the output.
+
+For $a\ne0$ we have $v'=0$ by testing on $u$, and the remaining
+equations say exactly
+\begin{equation}\label{e:twotriples}
+            W\parallel Z,\qquad (a,b,v)\parallel Y=(N,-z,-s).
+\end{equation}
+Here $Z\ne0$, since $N=0$ implies $s=z=0$ and $y$ must be nonzero.
+In particular $N=0$ is possible only when $Y=0$. In that event
+$Z'$ is nonzero and $p=0$, and the only requirement is
+$W'\parallel Z'$. Write both as multiples of one primitive pair
+and proceed by the same scalar variant. For coverage from now on
+$N\ne0$.
+
+The equations \eqref{e:twotriples} are linear on $x$, of upper rank
+four off codimension three in the five variables $N,Z',s,z$.
+On $Y,Z\ne0$ their kernel is given by $W=l Z$ and
+$(a,b,v)=k Y$, with $r,u$ free. Define linear forms
+$\lambda=\Omega(e,y)$ and $\mu=\Omega(e_u,y)$, where $e_u$ is dual
+to $u$. The measurement there is
+\begin{equation}\label{e:twomeas}
+                  r\lambda+u\mu-l(s\lambda+z\mu)+k R(y).
+\end{equation}
+The $l$ coefficient follows by taking $x=y$, and $R$ is a homogeneous
+quadratic vanishing identically on $Y=0$. Thus if $\lambda,\mu$ are
+independent or if they span a line whose generator does not divide
+$R$, use the affine pivot lemma. The exact nonzero measurement gives
+the required rank at all pairs to be covered.
+
+Suppose $\lambda,\mu$ span one line and write
+$\lambda=A L,\ \mu=B L$. Skew symmetry on $\langle e,e_u\rangle$
+shows $L$ involves only $Z$, since a nonzero two-by-two alternating
+block would give two independent forms. Put $J(s,z)=A s+B z$,
+$r'=A r+B u$. Suppose $R=L L'$. If $L$ is not proportional to $N$,
+then $L'$ is linear in $Y$ since $R$ vanishes on $Y=0$. Absorb
+$k L'$ into $r'$ by adding that same linear form on $(a,b,v)$.
+This is an invertible rational change among the free first-column
+coordinates. Write $Z=d T,\ W=l' T$ with $T$ an integral triple.
+The measurement has become
+\[
+                   L(T)(d r'-l' J(s,z))=D .
+\]
+Enumerate the two signed divisor values. We have one linear equation
+on $T$ and a separate determinant equation of rank four and nonzero
+level on $(d,r',l',s,z)$, with one redundant coordinate. At the fixed
+primes require local solutions in the residue classes with $N=d T_1\ne0$
+and a lift of the second proportionality in \eqref{e:twotriples}.
+This is an open condition relative to the two equations. The linear
+equation satisfies ordinary integral approximation by Smith reduction.
+The determinant equation satisfies it by \cite[\S4]{cartan}, including
+the free radical coordinate. Thus testing all primes in parallel with
+integral search decides this branch. Keep $N\ne0$ also at one chosen
+place. For fixed global choices close to the local ones, the second
+proportionality lifts by Smith reduction since its linear rows are
+locally soluble, using zero at all other primes.
+
+If $L$ is proportional to $N$, rescale to $L=N$. In $k R=a L'$
+the part of $L'$ involving $Y$ again goes into $r'$ by the same
+operation. The remaining measurement is
+\[
+          N r'-p J(s,z)+a H(Z')
+\]
+for a linear form $H$ on the pair. Write $Z=d T,\ W=l' T$ and
+$Y=g t,\ (a,b,v)=k' t$ with $t,T$ integral triples. Let
+$t_1=c i$, $T_1=c j$ with $i,j$ coprime. Since $N\ne0$,
+$d T_1=g t_1$ gives $g=h j,\ d=h i$ with $h$ integral.
+In these variables the equation is
+\[
+      h c\left(i j r'-l' j^2 J(-t_3,-t_2)+k' i^2 H(T')\right)=D .
+\]
+Enumerate $h c$ and its two factors. If $H\ne0$ the coefficient
+list in $r',l',k'$ is coprime in the free parameters $i,j,t',T'$,
+so apply the affine pivot lemma with no upper rows. For $H=0$ take
+out $j$, enumerate its nonzero divisor value and apply the same
+lemma to the remaining coprime list. Coprimality of $i,j$ and
+primitivity of the triples are unnecessary for sufficiency.
+The formulas reconstruct $d,g,t_1,T_1$ by products. Both
+proportionalities and the displayed measurement are polynomial
+identities extending to $i j=0$.
+
+\subsection{Two triples with a purely quadratic coefficient}
+
+Finally let $\lambda=\mu=0$ in \eqref{e:twomeas}. Write $Y=g t$,
+$(a,b,v)=k' t$ as above. Then
+\begin{equation}\label{e:triplerow}
+          k'\big(g R_0(t)+H_1(t)Z'_1+H_2(t)Z'_2\big)=D,\qquad
+                          N=g t_1 ,
+\end{equation}
+where $R_0$ is quadratic and the $H_i$ linear. This follows directly
+by pairing the $(a,b,v)$ block with $y$. Enumerate $k'\mid D$.
+The condition $W\parallel Z$ is linear in $W$, soluble near every
+specified local solution for every sufficiently nearby $Z$ with
+$N\ne0$, and soluble by zero outside the specified primes.
+
+If one $H_i$ is nonzero, divide out the common polynomial gcd and
+prescribe its nonzero divisor value if nonconstant. In that event
+it is linear, giving an affine space in $t$ and a remaining coefficient
+that is a nonzero constant. Otherwise the coefficients already vanish
+only in codimension at least two. Apply the affine pivot proof on
+$t$ to the row on $g,Z'$. In this application $N\ne0$ and the local
+lifting of $W$ are included in the open boxes at the specified primes,
+including one arbitrary prime. To be explicit, after choosing $t$
+by avoidance, solve the remaining row in $g,Z'$ by Smith reduction
+retaining the indicated boxes. Then obtain $W$ by Smith reduction
+as above. This argument does not require primitive $t$.
+
+If $H_1=H_2=0$, enumerate $g$ too. Solve $R_0(t)=C\ne0$
+with congruences and $t_1\ne0$. We justify that the remaining
+conditions really are congruences. We need $Z=(g t_1,Z')$ in
+specified classes and $W\parallel Z$ also in its classes. At a
+fixed prime this means
+\[
+                 Z=d T,\quad W=l' T,\quad d T_1=g t_1
+\]
+with integral local parameters. After specifying their residues
+modulo $p^a$, $a\ge1$, existence for the product of $d,T_1$ depends
+only on $g t_1$ modulo $p^{2a}$. If both factors vanish modulo $p^a$
+it is just divisibility by $p^{2a}$. Otherwise adjust one factor
+on the other with valuation less than $a$. Conversely after $t$
+is fixed take global $d$ the product of the specified prime powers
+with the valuations of the chosen local $d$, so $d\mid g t_1$.
+Multiplying the local $d,l'$ by the corresponding unit and $T$
+by the inverse unit does not alter $Z,W$. Now $T_1=g t_1/d$
+is fixed and $T',l'$ can be chosen by CRT. The use of parameters
+here keeps just the original conditions on the columns.
+
+For the quadratic with $t_1\ne0$ split off the integral radical.
+If the coordinate varies along it, solve with the congruences and
+then vary by a multiple of the modulus. Otherwise it descends to
+the nonsingular quotient. For definite or split binary quotients
+enumerate all solutions. In an indefinite nonsplit binary quotient
+use a power of a Pell automorphism preserving the residues, whose
+orbit on a nonzero level is infinite. A line meets that level in
+at most two points. In indefinite rank three an arithmetic subgroup
+of the special orthogonal group preserving the residues is Zariski
+dense by the Borel density theorem, since the real identity component
+has no compact factors. The orbit of a nonzero-level point is thus
+Zariski dense in the corresponding quadric, so again the ordinary
+one-quadratic decision suffices. This completes the mixed rank-one
+case.
+
+\section{Two mixed rows and a four-space of alternating forms}\label{s:mixed}
+
+Suppose the two blocks on $V$ in Section~\ref{s:volume} both vanish.
+The remaining mixed terms are specified by
+\[
+       P\longrightarrow\operatorname{Mat}_{2\times2},\qquad
+       Z\longmapsto M_Z ,
+\]
+using rows $a,b$ and columns the two coordinates on $V$. Write $j$
+for the rank of this map. When $j\le2$ take $P$ coordinates $p,q,r$
+with $M$ using just $p,q$. The form now has only terms with one
+coordinate in $B_0=\langle\epsilon,r,V\rangle$ and two in
+$C=\langle a,b,p,q\rangle$, writing coordinates for the corresponding
+axes. Contraction embeds $B_0$ as a four-space
+$H\subset\bigwedge^2C^*$ by full support. We treat any such four-space.
+
+If its Pfaffian is degenerate, take a rational nonzero vector of its
+radical. Its form is decomposable and its wedge with every member of
+$H$ is zero. The corresponding vector of $B_0$ thus has contraction
+of rank two, on whose kernel the entire three-form vanishes. This
+is the zero residual case already treated. Otherwise the orthogonal
+complement of $H$ for the wedge pairing has nonsingular binary
+Pfaffian. Use the four-dimensional pencil calculation
+\cite[\S5]{eight} on this complement. Over the algebraic closure it
+consists of the two volumes on complementary two-spaces, since the
+two singular members have nonzero wedge. The field description is
+$C=E^2$ over the quadratic étale algebra $E$ of their two directions.
+Under this identification $H$ is precisely the Hermitian two-by-two
+matrices over $E$ acting by
+\[
+          \alpha_M(x,y)=\operatorname{Tr}_{E/\Q}
+                      (\theta\,\bar x^t M y),
+\]
+with $\bar\theta=-\theta$ an invertible element. This follows by
+splitting $E$, when these are all the mixed blocks between the two
+two-spaces. Equivalently one can choose a basis on one conjugate
+two-space and use its conjugate on the other.
+
+If the $C$ projections are independent, their wedge lies in the
+annihilator of $H$. This gives at most two rational planes, in the
+split case the two coordinate planes just described. For either
+one, restrict both columns to its sum with $B_0$. The only remaining
+rows are the two alternating forms obtained by testing on the other
+plane. Each geometric combination is of rank four because evaluation
+of an arbitrary mixed matrix on a fixed nonzero vector gives all
+covectors of the first plane. At a column projecting nontrivially
+onto the first plane the two rows are independent for the same reason.
+Use the alternating family lemma.
+
+Otherwise put $y$ in $B_0$ by a column change. If both projections
+vanish only one quadratic remains. Else $0\ne y=M$ has rank one as
+a Hermitian matrix and $x_C$ is in its kernel. Such matrices and
+vectors are
+\[
+               M=n z\bar z^t,\qquad x_C=\gamma J\bar z,\qquad
+        J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+with $z\in E^2$, $\gamma\in E$, $n\in\Q$. Indeed decompose the
+rank-one matrix by image and row, then use Hermitian symmetry. In
+the split case decompose one matrix factor into column and row and
+use their transposes in the other.
+
+Use standard coordinates in the maximal order $\mathcal O$, keeping
+the fixed lattice exceptions. In the field choose integral $z$ on
+its line with coordinate ideal in a fixed finite list, by scaling the
+fractional ideal of any representative to an integral representative
+of its ideal class. One can use the bounded-index argument in
+\cite[\S5]{eight}, since the inverse coordinate ideal is the lattice
+of scalars preserving integrality and, after a shortest-vector scaling,
+contains $\mathcal O$ with bounded index. In the split case choose the
+two columns separately primitive. Thus $\gamma$ and $n$ have bounded
+denominators. For $\gamma$ use the inverse conjugate coordinate ideal.
+For $n$ observe that the entries of $z\bar z^t$ generate the product
+of the coordinate ideal with its conjugate. After clearing these fixed
+constants use free integral variables with the actual integrality
+tests imposed by congruences. The formulas always give null pairs,
+even when the coordinate ideal is larger or smaller than the one used
+for coverage. The scalar $n$ in integral coordinates divides the
+target and can be enumerated.
+
+For fixed $n$ the remaining equation is linear in $x_{B_0},\gamma$
+with coefficients on $z$ given by
+\[
+        \Omega(-,z\bar z^t)|_{B_0},\qquad
+                     \Omega(\gamma J\bar z,z\bar z^t).
+\]
+In the second expression read the two coefficients of $\gamma$.
+The first group consists of quadratics. In split geometric coordinates
+$z=(u,v)$ the second consists, after a constant basis change, of two
+cubics of bidegrees $(2,1),(1,2)$, possibly zero. Thus if the first
+group is nonzero it contains at least two independent polynomials
+because the matrices $z\bar z^t$ span $B_0$ and a nonzero alternating block
+has rank at least two. If all coefficients vanish reject.
+
+Take the common polynomial gcd. With constant gcd apply the affine
+pivot lemma in $z$. With linear gcd enumerate its signed divisor
+value and substitute, then apply the scalar degree-two variant
+\cite[\S4]{eight}. For larger gcd the quadratic group must vanish.
+If only one geometric cubic is nonzero, $E$ is split and the
+measurement is a scalar variable times a polynomial of bidegree
+$(2,1)$ up to interchange. Enumerate the scalar and use the same
+degree-two variant on the variables of the degree-one block with
+the other block as parameters.
+
+When both cubics survive a common factor of degree at least two
+must have bidegree $(1,1)$, since factors are bihomogeneous. Call
+the rational gcd $h$. Its two residual linear coefficients span a
+rational two-space, geometrically one linear form in each of $u,v$.
+We must solve
+\[
+             h(z)=a,\qquad \gamma_1 L_1(z)+\gamma_2 L_2(z)=b
+\]
+for prescribed nonzero divisor targets after clearing constants.
+The rational form $h$ is Hermitian, since the bidegree gives the
+norm identity. If nonsingular definite enumerate $z$. If nonsingular
+indefinite, the locus $L_1=L_2=0$ has codimension at least two on
+$h=a$, since the nonzero homogeneous level on a plane has dimension
+at most one. By Cao--Huang--Zhang \cite[Theorem 1.2]{chz} this affine
+quadric satisfies arithmetic purity of strong approximation off
+infinity. In detail, the dimension of the nonsingular quadratic
+form is four, the level is nonzero and the real form is isotropic.
+Given local integral solutions at every finite prime, at the specified
+primes take boxes preserving solubility of the linear row by pivoting
+on a nonzero coefficient. At all but finitely many primes the local
+row forces some unit coefficient since $b$ is a unit. Strong
+approximation on the complement of the indicated locus gives integral
+$z$ in the boxes with the unit condition elsewhere, enlarging the
+finite set for all model exceptions. Smith reduction supplies
+$\gamma$. Thus searching for an integral solution and testing local
+solubility prime by prime in parallel decides existence.
+
+In rank two the split case is a product of two rational linear forms.
+Fix both divisor values, leaving a single quadratic after linear
+substitution. For a quadratic field the radical is an $E$-line, and
+the two residual coefficients together are a rational isomorphism
+of an $E$-linear functional to a pair of rational coordinates. This
+follows by conjugating the two split linear factors. If the functional
+is independent of the one defining $h$ as a scalar norm, the two
+equations separate in rational coordinates and are two independent
+quadratics after fixing residues. Otherwise $h$ is a binary norm
+in $L_1,L_2$, so their common content divides a fixed integer at
+level $a$. Existence for the linear row with residues is now a
+finite congruence condition because outside the fixed primes some entry
+is a unit and at those primes the valuation of the best entry is
+bounded. This leaves one quadratic and finishes the four-space case.
+
+\subsection{A hyperplane with invertible normal}
+
+It remains to take $j=3$. Changes of the two row and two column
+coordinates put the normal to the image hyperplane of $P$ in rank
+one or two normal form. To normalize the pure volume,
+rescale $V$ and the entire three-form as necessary, readjusting
+$\epsilon$. For an invertible normal use
+\[
+        \tau=\epsilon a b+p q r+a(p u+q v)+b(q u+r v).
+\]
+Identify the $P$ coordinates $p,q,r$ with a symmetric two-by-two
+matrix. Use $x=(R,a,b,W,U)$ and $y=(s,0,0,Z,t)$ in the groups
+$\epsilon,(a,b),P,V$. Testing on $V$ gives $Z(a,b)^t=0$. Thus
+for a nonzero $(a,b)$ we need $Z=n z z^t$, $z$ a primitive pair.
+Here $Z$ cannot vanish. Otherwise the $P$ equations say the symmetric
+product of $(a,b)$ and $t$ is zero, forcing $t=0$, then $s=0$.
+The stated representation of integral $Z$ follows by taking the
+primitive image line. Set $D_z=z z^t$ and use $(a,b)^t=m Jz$,
+where $J(z_1,z_2)=(z_2,-z_1)$. The other equations become
+\begin{equation}\label{e:symm}
+             nW Jz=-m Jt,\qquad Wt=z(n z^tU+m s).
+\end{equation}
+Indeed the three $P$ equations are the two components of the first
+row times $z_1,z_2$ and their mixed combination. Conversely they
+imply the first row when $z\ne0$. These identities give rank four
+for the contraction at $y$ on $n z\ne0$. The first equation
+determines $W$ modulo $D_z$, and implies $Wt$ is a multiple of $z$.
+The second determines $z^t U$. Thus on the free parameter space
+$(s,n,z,t)$ the upper rank is at most four everywhere by closure.
+
+Subtract contractions to remove the measurement on
+$\epsilon$ against $a,b$, and on $P$ against $P$ using the volume.
+On the solutions of \eqref{e:symm} it has the shape
+\begin{equation}\label{e:symmmeas}
+\begin{split}
+ R(n L(D_z)+M(t))-s L(W)-s M(U)&+K(W,t)-n K(D_z,U)
+                    +c\det(U,t)\\
+                 &+m\big(n F(z)+G(z,t)\big),
+\end{split}
+\end{equation}
+with $L,M$ linear, $K,G$ bilinear and $F$ a binary cubic.
+We show that the augmented rank drops only in codimension at least
+two unless
+\begin{equation}\label{e:symmexception}
+            L=M=c=0,\qquad f(z):=K(D_z,Jz)\equiv0.
+\end{equation}
+
+On $n z\ne0$, vanishing on the whole kernel implies
+\[
+            n L(D_z)+M(t)=0,\qquad
+            -s M(Jz)-n f(z)+c z^t t=0,
+\]
+by varying $R$ and the free component of $U$. If $M\ne0$, the
+first equation is independent of $s$ and determines one coordinate
+of $t$, so a common divisor would require $M(Jz)$ identically zero,
+impossible. If $M=0$ and $L\ne0$ a bad divisor fixes a direction of
+$z$ and forces $c=0$, $K(D_z,-)=h z^t$ there. From
+$Wt=l z$ we have $n z^t U=l-m s$. Thus the coefficient of $s$
+in the remaining measurement is $-L(W)+m h$. At $m=1$ all $W$
+occur as $t$ varies by the first equation in \eqref{e:symm}. This
+contradicts $L\ne0$.
+
+If $M=L=0$, $c\ne0$, a bad divisor would be
+$c z^t t=n f(z)$. It is irreducible on $z\ne0$, where it is a
+linear bundle equation in $t$. On it the functional
+$-nK(D_z,U)+c\det(U,t)$ of $U$ is a multiple of $z^t U$, and
+the multiple is generically nonzero, as is seen by varying $t$
+along $Jz$. At $m=1$ the coefficient of $s$ after solving the
+last equation of \eqref{e:symm} is therefore nonzero.
+
+Finally if $L=M=c=0$ but $f\ne0$, a bad divisor again fixes a
+direction with $K(D_z,-)=h z^t$. The coefficient of $s$ forces
+$h=0$. At $m=1$, $W$ modulo $D_z$ is linear in $t$. The
+quadratic term in $t$ in the measurement must vanish identically.
+Since $K(D_z,-)=0$, write $K(W,t)=(W Jz)^t B_1 t$ with a fixed
+matrix $B_1$ for this direction. Vanishing says
+$(Jt)^t B_1 t=0$ for all $t$, so $B_1$ is scalar. Then
+$K(W,t)=d\,t^t W Jz$ for all $W,t$, which forces $f$ identically
+zero even on varying the direction. This is a contradiction.
+
+On the remaining possible divisor $n=0$, a general $t$ is nonzero.
+The original contraction equations give $(a,b)=0$, $Wt=0$ and
+free $R,U$, of upper rank four. Vanishing of the measurement on
+this kernel forces $M=c=0$, and using $W=(Jt)(Jt)^t$ then
+$L=f=0$. This proves the assertion. In its nonexceptional case
+apply the affine pivot lemma with the original contraction matrix.
+
+In \eqref{e:symmexception}, $K(D_z,-)$ is proportional to $z^t$ for
+all $z$, hence equal to $l(z)z^t$ for a fixed linear $l$ by
+coprimality. Since the $D_z$ span the symmetric matrices,
+$K(W,t)=l(Wt)$. A contraction by an $a,b$ vector removes this
+block and may add an $s$ coefficient. The equation is now
+\[
+                  m\big(n F(z)+G(z,t)+s H(z)\big)=D
+\]
+for a linear $H$. Fix $m\mid D$. The first row of
+\eqref{e:symm} shows $n\mid m t$ coordinatewise. Therefore
+$n\mid m l'$ for $Wt=l' z$ by primitivity, and
+$n\mid m^2 s$ by the second row. Hence $n\mid mD$, so fix $n$ too.
+
+For primitive $z$ the linear lifts of \eqref{e:symm} now require
+only finite tests. The map $W\mapsto W Jz$ from integral symmetric
+matrices onto integral pairs is surjective by completing $Jz$ to
+a basis. Thus we can lift any required residue of $W$ satisfying
+the first equation modulo $n$ times the modulus. To keep $l'$
+modulo $n$ times the modulus as well, first choose the residue
+of $W$ to this extra precision. Then the second equation lifts
+by primitivity, since $Wt$ is already proportional to $z$. The
+residue of $l'$ is read by the primitive pair $z$. The remaining
+linear coefficient forms in $t,s$ are linear in $z$. If they span
+two dimensions their values at primitive $z$ have bounded common
+content by the binary Bezout identities. Use the finite residue
+tests, choosing $z$ primitive and solving the row by Smith reduction.
+If they span at most one dimension, a unimodular change of the free
+variables and the binary cubic test of Section~\ref{s:binary}
+finish the decision.
+
+\subsection{A hyperplane with rank-one normal}\label{s:singhyp}
+
+Here use
+\[
+            \tau=\epsilon a b+p q r+a(p u+q v)+b r u .
+\]
+Let $x=(R,a,b,P,Q,W,U,V)$ and $y=(s,0,0,z,q',w,t,n)$.
+For $a=0,b\ne0$ one has $w=0$. If $(z,q')\ne0$ then $W=0$
+by the $p,q$ equations. Test all pairs with $a=r=0$ by the two
+alternating rows $-\epsilon b+p u+q v$ and $p q-b u$ on
+the remaining six-space. Every combination involving the first
+row is invertible, as seen by wedging three times. The other has
+rank four, so use the alternating family lemma and the exceptional
+radical as before. For $z=q'=0$ one also has $t=0$ and just
+$s b+Q n=0$, handled by the proportional pairs and scalar variant
+as in the mixed rank-one case of Section~\ref{s:volume}.
+
+For $a\ne0$ one has $q'=0$. The remaining equations are
+\[
+\begin{gathered}
+ a z+b w=0,\quad Qw=a t,\quad -Qz=b t,\\
+ Wz-Pw=a n,\quad Wt-wU=s a,\quad Pt-zU=-Q n-s b .
+\end{gathered}
+\]
+In particular $w\ne0$ since $y\ne0$. Put
+\[
+       D_0=(w,z,t),\quad Y=(0,n,s),\quad X=(W,P,U).
+\]
+For all $D_0\ne0$ the equations are exactly
+\begin{equation}\label{e:singhyp}
+          (a,-b,Q)=k D_0,\qquad X=l D_0-kY
+\end{equation}
+with rational $k,l$ and free $R,V$. Indeed the first three
+equations give proportionality and the rest are the three
+minors for $X+kY$ and $D_0$. The contraction has rank four
+on this open and at most four everywhere on the five parameters
+$D_0,n,s$. As in \eqref{e:twomeas}, the measurement has the form
+\[
+       R\lambda+V\mu-l(s\lambda+n\mu)+k P_0(D_0,Y),
+\]
+where $\lambda,\mu$ are the evaluations against the two free
+coordinate vectors and $P_0$ is quadratic. If the two linear forms
+are independent or their one-dimensional span does not divide
+$P_0$, use the affine pivot lemma.
+
+Suppose $\lambda=A L,\mu=B L$ span one dimension, and $P_0=L L'$.
+Again $L$ depends only on $D_0$ by alternation. The restriction of
+$P_0$ to $D_0=0$ is $(A s+B n)L(Y)$, since the $k$ vector there
+has $X=-Y$. Thus $L$ is proportional to $w$ and we normalize to $L=w$.
+In
+\[
+                  w(A R+B V)-W(A s+B n)+a L'(D_0,Y)
+\]
+absorb the part of $a L'$ involving $D_0$ into the first term,
+using $a D_0=w(a,-b,Q)$. For the rest use $aY=W D_0-w X$,
+absorbing the $X$ term in the same way. After an invertible rational
+change in the free coordinates the equation is
+\[
+              w R'-W H(z,t,n,s)=D
+\]
+where the restriction of $H$ to $z=t=0$ is nonzero. In the chart
+$w\ne0$ the only other conditions are integrality and residues of
+\[
+        (-b,Q)=a(z,t)/w,\qquad
+         (P,U)=\big(W(z,t)-a(n,s)\big)/w .
+\]
+Test local solubility in this chart at the fixed primes, including
+those of the constants and the indicated nonzero restriction of $H$.
+Choose integral $w\ne0$ near the local values. For all new prime
+powers in $w$ take $W=1$, $a=z=t=0$ and solve $H=-D$ locally on
+$n,s$. Choose the free variables by CRT near all these choices and
+the original local values. Division now gives all the remaining
+integral variables with the required residues. This settles the
+linear-factor case.
+
+\subsection{A ternary quadratic with a variable coefficient}\label{s:ternary}
+
+Finally let $\lambda=\mu=0$. For coverage divide the second column
+by its content as in Section~\ref{s:pencils}. Write $D_0=g T$
+with $T$ a primitive triple. Then $k=m/g$ for $m\in\Z$, and
+$X=(d T-mY)/g$ with $d\in\Z$ by primitivity. The restriction of
+$P_0$ to $D_0=0$ is zero. Therefore the problem takes the form
+\begin{equation}\label{e:variable}
+\begin{split}
+ m\big(g Q_0(T)+H_0(T,Y)\big)&=D,\\
+ D_0=g T,\qquad (a,-b,Q)=mT,\qquad
+ X&=(d T-mY)/g ,
+\end{split}
+\end{equation}
+where $H_0$ is bilinear and $Q_0$ quadratic. Fix $m\mid D$ and
+put $C=D/m$. As before clear all fixed denominators. For sufficiency
+we require $g\ne0$ and integrality and the prescribed residues in
+\eqref{e:variable}, dropping primitivity and $a\ne0$, since the
+formulas still give null pairs.
+
+Let $P$ here denote the plane $T_1=0$ and identify $Y$ with a point
+of this plane. Suppose first that $H_0(Y,Y)$ vanishes identically
+on $P$. Then $g\mid D$ in any pair needed for coverage. Indeed
+at a prime with $v_p(g)=j>v_p(m)=i$ the primitive second column
+makes $Y$ primitive locally. From $d T\equiv mY\bmod p^j$ and
+primitive $T$ it follows that $v_p(d)=i$ and $T$ is proportional
+to $Y$ modulo $p^{j-i}$. Thus $H_0(T,Y)$ is divisible by $p^{j-i}$.
+All primes of $g$ now have the asserted bound by the first equation.
+For fixed $g$ one quadratic and congruences suffice.
+
+Assume next that $H_0(Y,Y)$ is not identically zero on $P$. For
+$g\ne0$ consider
+\[
+                 g Q_0(T)+H_0(T,Y)=C .
+\]
+Its nonsingular part is indefinite, since one mixed term is nonzero.
+If $H_0$ has rank two the rank is at least four. Otherwise write
+$H_0(T,Y)=h(T)b(Y)$ with nonzero linear factors. Complete the
+mixed term by writing $Q_0(T)=h(T)L(T)+Q_1(T)$ where $Q_1$ is
+quadratic on complementary coordinates to $h$. Thus the rank
+is $2+\rk Q_1$, independent of nonzero $g$. In rank two prescribe
+the two signed divisor values of
+\[
+                  h(T)\big(b(Y)+g L(T)\big)=C
+\]
+after clearing fixed constants, so for fixed $g$ the problem is
+linear. In rank three write $Q_1=c f^2$ for a rational nonzero
+$c$ and linear $f$ independent of $h$.
+
+At the fixed primes $S$ test local solutions of
+\eqref{e:variable} with $g\ne0$, including the two prescribed values
+in rank two. Include $2$, all lattice and coordinate exceptions,
+primes of the constants and of the chosen splittings, and enough
+small primes that the nonzero polynomial $H_0(Y,Y)$ takes a unit
+value modulo every remaining prime. We can perturb $g$ freely near
+these local choices. In rank two simply solve for $b(Y)$. Otherwise
+one can first take $H_0(T,-)\ne0$ by smoothness and geometric
+irreducibility of the nonzero quadratic level, keeping $g$ fixed.
+The nonempty smooth local boxes are Zariski dense. Then solve on
+a nonzero coefficient of $Y$ for nearby $g$. All conditions on $X$
+are open since $g\ne0$.
+
+Choose global $g$ close to the local values with just one extra
+prime $p$ to the first power, using the product of the prescribed
+valuations and Dirichlet's theorem. At $p$ choose $T$ modulo $p$
+in $P$ with $H_0(T,T)\ne0$ and choose $Y$ a scalar multiple of
+$T$ so $H_0(T,Y)=C$. In rank two first scale $T$ to meet the
+prescribed unit value of $h$. Lift using a nonzero
+mixed coefficient to adjust $Y$, and in rank two lift $h(T)$ first.
+Choose $d$ so $d T=mY$ modulo $p$. This is the whole integrality
+condition there since $v_p(g)=1$. At any other new prime there is
+no such condition. The mixed row has a unit coefficient, so choose
+$T$ giving a unit pivot on $Y$, observing the prescribed values in
+rank two. We thus have integral local solutions everywhere.
+
+Rank two now follows by Smith reduction and rank at least four by
+\cite[\S4]{cartan}. For precision we give the small modification
+of that proof needed for rank three. The three nonsingular coordinates
+are $x_0=h(T)$, $y_0=b(Y)+gL(T)$, $z_0=f(T)$, with
+\[
+                    x_0 y_0+g c z_0^2=C .
+\]
+At the fresh odd prime $p$, $g c$ has valuation one while $C$
+is a unit. We may vary the chosen local point by a proper isometry
+of either unit spinor norm class while still meeting the additional
+conditions at $p$. First use
+$(x_0,y_0,z_0)\mapsto(u x_0,u^{-1}y_0,z_0)$ with $u$ a unit.
+Its spinor norm is $u$ modulo squares, by two reflections on the
+hyperbolic pair. Next apply
+\[
+ (x,y,z)\longmapsto
+       (x,\ y-g c(2v z+v^2x),\ z+v x).
+\]
+This has trivial spinor norm since the additive parameter can be
+halved. As $x$ is a unit choose $v$ integral so the last coordinate
+becomes $u z_0$ modulo $p$. Choose the free radical coordinates
+to get $T$ multiplied by $u$ and $Y$ multiplied by $u^{-1}$ modulo
+$p$. The first two nonsingular coordinates agree with this since
+$g$ vanishes modulo $p$. Changing $d$ by $u^{-2}$ modulo $p$
+then preserves the divisibility condition for $X$.
+
+In the spinor proof of \cite[\S4]{cartan} the extra prime is used
+only to choose the sign of the local Hilbert symbol with
+$\Delta=-C\det Q_{\rm ns}$, where $Q_{\rm ns}$ is the ternary
+quadratic part. Here $v_p(\Delta)=1$ so the preceding variation
+does exactly this. The rest of that proof applies unchanged.
+In detail take a rational point by Hasse--Minkowski and proper
+local isometries taking it to the prescribed local points. Keep
+the identity almost everywhere. Enlarge the finite set to contain
+all their exceptions and those of $\Delta$ and the rational point,
+then use the variation at $p$ to make the product of the indicated
+symbols one. Choose a positive rational scalar with these local
+spinor square classes and just one new prime to odd order by
+Dirichlet. By reciprocity $\Delta$ is square there, so the orthogonal
+complement of the rational point is hyperbolic there and its
+stabilizer realizes the required class. A global proper isometry
+with the chosen scalar as spinor norm exists by two reflections
+and Meyer's theorem on the difference of the ternary form and its
+scalar multiple. At any remaining prime where that isometry is not
+integral, two integral reflections on a good unimodular binary
+summand realize its unit square class. Thus the adjusted local
+isometries divided by the global isometry lift to the spin group,
+and strong approximation off infinity gives a rational point in
+the integral boxes, exactly as in the cited proof. Radical coordinates
+can be chosen by CRT in the integral splitting. Finally choose $d$
+and the unused variables by CRT, retaining the conditions at $S$
+and $p$. This proves the decision in the last hyperplane case.
+
+\section{The degenerate net}\label{s:degenerate}
+
+It remains to treat $\dim U=2$ with the square form degenerate,
+in the notation of Section~\ref{s:symplectic}. First, if the
+square on $U$ is identically zero the two corresponding decomposable
+two-forms on $S$ have a common factor $y$. In symplectic coordinates
+one can take them to be $y x_1,y x_2$ and
+$\omega=y z+x_1 x_2$. Indeed primitivity for $\omega$ puts the
+other factors in the symplectic perpendicular of $y$ for the
+inverse form, independent modulo $y$. Complete this basis, rescaling
+the two pencil coordinates as needed. The vector dual to $z$ has
+contraction $\pm c y$. In the new rank-two coordinates, the residual
+form is the volume $\epsilon a b$, the $c$ row has the nonsingular
+block $x_1 x_2$ and the $y$ row has mixed rank two. This was treated
+in Section~\ref{s:volume}.
+
+\subsection{One nonsingular operator}
+
+In the remaining case take $A^2=d_0 I$ with $d_0\ne0$ and $B^2=0$,
+$AB+BA=0$. Put $L=\ker B=\im B$, a Lagrangian plane preserved
+by $A$. On $L$ the restriction $P$ of $A$ is traceless because
+the action on $S/L$ is its transpose. A symplectic splitting
+$S=L\oplus L^*$ can be taken $A$-stable. In fact in any such
+splitting the upper right block of $A$ is skew, and changing
+the splitting by a symmetric two-by-two matrix changes that block
+by $P D-DP^t$. The map onto the one-dimensional skew space is
+nonzero since $P$ is nonscalar. Then
+\[
+             A=(P,P^t),\qquad B(p,q)=(Jq,0)
+\]
+after a rescaling. The cone of possible second columns is now
+\begin{equation}\label{e:rankfourcone}
+            sh=Q(q),\qquad y=(s,0,0,h,p,q),\quad
+                       (p,q)\in L\oplus L^* .
+\end{equation}
+Here $Q(q)=-q^t P J q$ is a nonsingular binary form. Its two
+factors are rational or conjugate over $\Q(\sqrt{d_0})$. The
+coordinates $p$ are free.
+
+Keep the earlier test for two zero $(a,b)$ projections. In treating
+the rest we may treat the rational rank-two lines separately.
+On any such line take one column on the line, the other in its
+fixed contraction kernel and solve one quadratic. We explain below
+which lines suffice. When $s=h=q=0$ and $p,Pp$ are independent,
+the equations in Section~\ref{s:symplectic} force $u=k=0$ and
+$w\in L$ for the first column. Conversely all these choices with
+$v,r$ arbitrary give null pairs, tested by one quadratic. When $p$
+is an eigenvector take the fixed rational lines if present. Thus
+for coverage in the cone arguments we may suppose $(s,h,q)\ne0$.
+
+Over a splitting field, the two eigenvalues of $P$ are opposite.
+In an eigenbasis, rescaling coordinates puts the form into
+\begin{equation}\label{e:cyclic}
+        \tau=\sum_{i=1}^3 h_i u_i v_i+v_1 v_2 v_3,
+                  \qquad h_1+h_2+h_3=0 .
+\end{equation}
+Indeed after rescaling the eigenvalues to $1,-1$, the three
+covectors in the first sum are proportional to $a,c+a,c-a$,
+with $v_1=b$, $v_2,v_3$ the two $q$ coordinates, up to scalars.
+Take the second column in $h_1=v_1=0$, writing
+\[
+ (h_2,u_1,u_2,u_3,v_2,v_3)(y)=(h,s,p_2,p_3,i,j).
+\]
+Thus $sh=ij$. Testing on $u_2,u_3,v_2,v_3$ gives, for
+$h_1(x)=a,\ h_2(x)=b,\ v_1(x)=d$,
+\begin{equation}\label{e:splitkernel}
+ \begin{split}
+ h v_2(x)&=b i,\qquad h v_3(x)=(a+b)j,\\
+ h u_2(x)&=b p_2-d j,\qquad
+ h u_3(x)=(a+b)p_3-d i .
+ \end{split}
+\end{equation}
+For $h\ne0$ these suffice on the cone. This follows either by
+substitution or from the earlier net equations. The contraction
+has rank at most four everywhere on the cone and exactly four
+off the three coordinate lines $u_1,u_2,u_3$. To check this, for
+$h=0$, $j\ne0$ we have $i=0$, and the cross block from $h_1,h_2,v_1$
+to the four-space of $u_2,u_3,v_2,v_3$ has rank two. Its kernel in
+the first three coordinates is the line
+\[
+                         b=-a,\qquad d j=-a p_2 .
+\]
+Every vector on it lifts, since the alternating block restricted
+to the line is zero. Similarly for $i\ne0$, $j=0$ the line is
+$b=0$, $d i=a p_3$. For $h=i=j=0$ the contraction is the sum of
+the two-forms $-s h_1 v_1,-p_2 h_2 v_2,-p_3 h_3 v_3$, of rank
+four exactly when at least two coefficients are nonzero. This
+also identifies the exceptional lines. In the nonsplit case the
+last two are conjugate and have no rational nonzero points.
+
+\subsection{A divisor test}
+
+Write the measurement as in the nonsingular plane argument with
+$\lambda=m h+L(t)$, now $t=(p,q)$, and subtract the same contraction
+terms. If $L$ is nonzero and does not divide $Q$ over the algebraic
+closure, the earlier proof on $h\ne0$ still applies. In fact it
+would force $L$ to be a common left eigenvector of $A,B$, hence
+an eigenvector annihilating $\im B=L_{\rm plane}$, where
+$L_{\rm plane}$ denotes the Lagrangian plane called $L$ above.
+Such covectors are exactly the two factors of $Q$. On $h=0$ a
+divisor must be one of the two components $i=0$ or $j=0$, but the
+$r$ coefficient is generically nonzero on both. Thus the cone
+pivot applies in this case.
+
+Consider first the nonsplit case. Any nonzero rational $L$ has the
+property just used, so assume $L=0$. In eigenbasis coordinates the
+part $\psi$ on the four-space, after removing the net, is
+\[
+              D\,dp_2\,dp_3+C\,dp_2\,dj+F\,dp_3\,di ,
+\]
+where $dp_2,dp_3,di,dj$ denote the coordinate covectors. Here
+either both $C,F$ vanish or both are nonzero by conjugation. On
+$h=0,i=0$ varying the free $u_2$ coordinate of $x$ reads
+$D p_3+C j$, and the other component has the analogous test.
+Thus if $\psi\ne0$ neither is a bad divisor. On $h\ne0$, $m\ne0$
+already suffices by varying the free $u_1$ coordinate. If $m=0$
+the two remaining coefficients multiplied by $h$, with $sh=Q$
+substituted, are homogeneous quadratics as before. Restricted to
+$h=0$ in the polynomial variables $h,p,q$, they are
+\[
+     \psi(At,t)+c_1 Q(q),\qquad \psi(Bt,t)+c_2 Q(q).
+\]
+When $D\ne0$ the second has invertible mixed block between $p,q$
+and no $p^2$ term, and the first has a nonzero $p_2p_3$ term.
+When $D=0$, $C F\ne0$, the first has invertible mixed block
+and the second is a nonzero form in $q$ alone with nonzero square
+terms. Hence these restrictions are coprime in either case and
+so are the two quadratics. Again apply the cone pivot.
+
+The remaining nonsplit case has $\psi=L=0$. In the split coordinates
+the measurement is then
+\[
+ m'(u_1(x)h-s b)+a\,l_1(y)+d\,l_2(y)
+\]
+for linear forms $l_1,l_2$ and a scalar $m'$ vanishing exactly for
+$m=0$. This follows by choosing $h_2$ as the complementary $h$
+coordinate, absorbing any $h_1$ term into $l_1$. On $h\ne0$
+the earlier rank test applies unless $m'=0$ and $l_1,l_2$ are
+dependent. Indeed independent linear forms vanish in codimension
+two unless their common kernel is a four-space contained in the
+rank-four cone. In that exceptional event both involve only $s,h,i,j$
+and the common kernel modulo the vertex is a totally isotropic
+two-plane. There is no such rational plane for the nonsplit form
+$sh-Q$, whose Witt index is one. On $h=0$ either both components
+are bad or neither, by rationality. The projection lines above give
+the identities
+\[
+ j(l_1+m' s)-p_2 l_2=0\quad(h=i=0),\qquad
+ i l_1+p_3 l_2=0\quad(h=j=0).
+\]
+The $s$ coefficients imply $m'=0$ and both $s$ coefficients vanish.
+Then the $p_2,p_3$ coefficients of $l_1$ vanish by using both
+identities, and $l_2$ and $l_1$ must both be multiples of $h$.
+Thus the only remaining measurement has the product form
+\begin{equation}\label{e:degproduct}
+                     P_0(u,v)\,l(y)
+\end{equation}
+in the original rational notation of Section~\ref{s:symplectic}.
+Rationality of this factorization follows from rank one of a
+rational matrix of coefficients.
+
+\subsection{Three rational lines}
+
+Suppose \eqref{e:cyclic} is rational. We may use any of the three
+cyclic choices as first index, running the two-zero-projections
+test for that choice. If the measurement on the $u$ three-space is
+nonzero, choose an index where its row is nonzero. The functional
+$L$ of the divisor test then involves the other $u$ coordinates,
+so the cone pivot applies. Hence suppose this whole block vanishes.
+
+We give an auxiliary graph argument. For a null plane projecting
+isomorphically onto the $h$ plane the equations are precisely
+\begin{equation}\label{e:graphs}
+        v_i=t_i h_i,\qquad u_i=b_i h_i-t_j t_k h_j
+                    \qquad(i,j,k\ \text{cyclic}).
+\end{equation}
+Testing on the $u_i$ and the $v_i$ gives these conditions, and the
+three $u_i\wedge v_i$ then coincide on the plane as required by the
+remaining equations. Use $h_1,h_2$ as coordinates of the graph and
+denote the wedge of its two basis columns by $W(t,b)$. Its measurement
+is
+\[
+                     F(t)+\sum_i \gamma_i(t)b_i ,
+\]
+where $\gamma_i$ is affine linear in the two $t_j$ with $j\ne i$,
+by vanishing of the $u$ block. The linear coefficients are up to
+sign exactly the off-diagonal $u_i,v_j$ entries. The constant is
+the pairing of $u_i$ against the line $h_i=0$ in the $h$ plane,
+with a fixed choice of generator.
+
+Suppose the common zero locus of these three affine coefficients
+has codimension at least two, possibly empty. Then we decide the
+graph problem by local graph tests with a nonzero multiplier
+$c$ of $W$ and level $c\Omega(W)=D$. These are also necessary for
+any solution still to be covered. Indeed choose the first index
+and $y$ as in \eqref{e:splitkernel}. At a rank-four $y$ smooth on
+the cone, local perturbation makes $h\ne0$, with $x$ lifted nearby
+by the linear pivot. Then perturb in its kernel to get $a\ne0$,
+using \eqref{e:splitkernel}. Restore the exact level by a scalar
+near one on $x$. The excluded singular vertex and rank-two lines
+were already treated. All given local wedge conditions are open.
+
+For sufficiency fix a finite set of primes including all lattice and
+coefficient exceptions, all residue conditions and the primes of $D$.
+At these primes perturb the graph parameters so some $\gamma_i$
+is nonzero, adjusting the local multiplier by the nonzero level.
+Take a single nonzero integer $c$ close to the local multipliers
+(integral in the standard lattice by the $h$ minor). Put $B_i=c b_i$.
+The last row is
+\[
+                   \sum_i\gamma_i(t) B_i=D-cF(t).
+\]
+Near the given solutions at the specified primes the linear pivot
+preserves all conditions. At any fresh prime of $c$ choose integral
+$t$ with one $\gamma_i$ a unit and solve with only that $B_i$
+nonzero. The wedge $cW$ is integral since its only possible terms
+with denominator $c$ are the cross products $B_i B_j/c$ for
+distinct indices. At these finitely many primes too we may keep
+solutions in sufficiently small boxes. Choose global $t$ by polynomial
+avoidance on the affine coefficients with denominators supported
+in the original set. In detail, if the affine equations are
+inconsistent then their span contains a nonzero constant. Otherwise
+use two independent linear parts. After multiplying the parameters
+by a common denominator supported on the specified primes, their
+linear parts stay fixed on clearing that denominator. By taking
+a nonzero two-row minor as an exception, the two affine coefficients
+can therefore be made coprime outside the prescribed set by the
+avoidance proof of \cite[\S2]{eight}. Equivalently choose the first
+of these coefficients nonzero in integral affine coordinates, then
+the second a unit at its new primes, retaining the prescribed boxes.
+Now solve for the $B_i$ by Smith reduction with fixed local
+denominators. This supplies the required integral wedge. A nonzero
+decomposable wedge in the actual exterior lattice is realized by two
+lattice vectors, by taking a basis of its saturated plane and putting
+the integral coefficient on one column.
+
+It remains to treat $\gamma=0$ or all nonzero $\gamma_i$ proportional
+to one nonconstant affine polynomial. If it involves two variables
+only one row is possible. Choosing its index first makes $L$ involve both
+$i,j$ in the cone notation and the earlier divisor test applies.
+Otherwise, when the common affine polynomial involves just one
+variable choose its index first. For $\gamma=0$ any first index
+suffices. In either case $\gamma_1=0$ and the two off-diagonal
+entries between the second and third groups vanish. In particular
+$\lambda=\psi=0$ after removing the net and mixed terms, and modulo
+contractions the measurement is
+\begin{equation}\label{e:splitmeasure}
+                  h_1\wedge l_1+v_1\wedge l_2
+\end{equation}
+for linear forms on $h,s,i,j,p_2,p_3$. Indeed the $p_2,i$ and
+$p_3,j$ diagonal terms and the $i,j$ term are the three net
+directions. Removing them leaves the $h$-mixed terms, removable
+by contractions on the four-space. The $h_1,v_1$ block itself is
+a contraction. If $l_1,l_2$ are dependent use the product
+\eqref{e:degproduct}.
+
+Suppose the forms independent. On $h=0,i=0$ a bad divisor would
+require $j l_1-p_2 l_2=0$ there. Thus on this space
+$l_1=t p_2,\ l_2=t j$ for some scalar $t$. In particular $l_2$
+has no $p_2,p_3$ terms anywhere. This forces all $\gamma_i$
+constant by \eqref{e:splitmeasure}, hence zero in the remaining
+case. Then $l_1$ too has no $p_2,p_3$ terms and both $l_1,l_2$
+are in the span of $h,i$. The measurement involves only
+$h_1,v_1,h_2,v_2$. Modulo contractions it is $h_3$ wedged with
+a linear form. To check this, the $h_1,v_1$ and $h_2,v_2$ pairs
+are contractions, $h_1+h_2=-h_3$, and $v_1 v_2$ is congruent to
+$-h_3 u_3$ modulo the $v_3$ contraction. Choose index three
+first and use the product test. The case $h=j=0$ is identical
+with the other two indices exchanged.
+
+On $h\ne0$ the only possible bad divisor is the common zero
+of $l_1,l_2$ if its linear four-space is contained in the cone.
+Such a four-space contains the vertex and projects to a ruling
+plane of $sh=ij$, since the nonsingular quotient has Witt index
+two. On $h\ne0$ a ruling fixes one of $i/h$ and $j/h$.
+For $i/h=t$ the two forms thus span $i-t h,s-t j$.
+Make the rational coordinate change
+\[
+ v'_2=v_2-t h_2,\qquad u'_1=u_1-t v_3,\qquad
+                    u'_3=u_3+t v_1 .
+\]
+It preserves \eqref{e:cyclic} by $h_1+h_2+h_3=0$. Hence in the
+new coordinates \eqref{e:splitmeasure} pairs $h_1,v_1$ against
+$v'_2,u'_1$. Modulo contractions this is $v'_2$ wedged with one
+linear form since $h_1 u'_1$ is congruent to $-v'_2 v_3$, and $u'_1 v_1$
+to $u_2 v'_2$ by testing on the $h$ plane. Choose index two
+first and use the product test. For the other ruling exchange
+indices two and three and reverse the signs of all $u_i,v_i$
+in one group to keep the volume sign. This completes the reduction
+to the product or the cone pivot. Whenever an index is changed
+one repeats the elementary tests for its excluded projections,
+vertex and rank-two lines.
+
+\subsection{Two prescribed factors on the rank-four cone}
+\label{s:product}
+
+Reject a zero product in \eqref{e:degproduct} on this branch.
+Otherwise prescribe the two nonzero signed divisor values
+\[
+                P_0(u,v)=a_0,\qquad l(y)=b_0 .
+\]
+In this paragraph $u,v$ are the first two coordinates of the
+projection of $x$ in the net notation. In the cyclic notation
+they correspond to $a,d$ up to invertible changes of scale.
+For $y$ on the cone the upper contraction rank is at most four.
+The system augmented by $P_0$ has rank five outside a set $Z$
+of geometric codimension at least two. Indeed this is automatic
+for $h\ne0$, and on each of the two components of $h=0$ the
+projection lines computed after \eqref{e:splitkernel} vary, so
+a nonzero fixed row does not kill the general one. The same
+codimension holds on the slice $l=b_0$ by homogeneity. We need
+only the full-rank solutions with $(s,h,q)\ne0$.
+
+In the split case parametrize the matrix
+$\left(\begin{smallmatrix}h&i\\j&s\end{smallmatrix}\right)$
+as a column times a row, both integral pairs in standard lattice
+coordinates. Every integral matrix of rank one is so obtained
+by a primitive column. If $l$ uses a free $p$ coordinate solve
+for it over $\Q$ with fixed denominator. The base is affine space.
+Otherwise $l=b_0$ becomes a single bilinear level in the pairs,
+times the free $p$ plane. In rank one prescribe its two linear
+divisor values and obtain affine spaces. In rank two it is an
+indefinite nonsingular quaternary level. In each case the bad set
+pulls back in codimension at least two because on nonzero matrices the
+fibers are one-dimensional scalings, or finite on fixing two
+linear values. The zero matrix costs codimension two when it
+can occur. In the affine cases apply the affine pivot lemma.
+
+We record how to treat a free affine factor in the quaternary
+case and below. There the bad locus projects into $h=0$ on the
+quadratic base. Remove from the base the closed locus on which
+all the augmented minors vanish identically in the free variables.
+It has codimension at least two by the dimension bound just proved.
+This definition uses the coefficients of the minors as polynomials
+in the free variables. By \cite[Theorem 1.2]{chz} the complement
+on the nonzero quaternary level satisfies strong approximation
+off infinity, since the form is indefinite and all local points exist
+when the tests pass. Use local full-rank solutions with $h\ne0$
+at the specified places, possible by the linear pivot and density
+on the smooth base. At all sufficiently large primes some local
+solution can be taken with $h$ a unit. For a bilinear level in
+two pairs of rank two take both first coordinates nonzero, solving
+on a nonzero remaining entry of the row as the first pair varies.
+Thus the local data can be imposed on this complement. This proves
+sufficiency of testing local full-rank solutions at all finite primes,
+which can be done in parallel with integral search. After approximation
+the chosen global quadratic point has $h\ne0$ and at each fresh
+prime dividing it at least one minor is not the zero polynomial
+in the free variables modulo the prime. For primes larger than
+the fixed degrees choose a residue where it is a unit. The small
+primes were included from the start. Choose the free coordinates
+by CRT and use Smith reduction on $x$.
+
+Now suppose the two factors of $Q$ are conjugate over the quadratic
+field $E=\Q(\sqrt{d_0})$. After a rational coordinate change write
+$sh=N(q)$ where $q\in E$ and $N$ is its norm. Continue to use
+$p\in L$ for the free pair. We first handle $l$ involving $p$.
+Eliminate one such coordinate. Include in the fixed set $S$ all
+ramified primes, $2$, the fixed denominators and residue primes,
+all primes of the targets and all coordinate exceptions. Include
+also primes where either nonzero coefficient in $P_0=A u+B v$ or
+one chosen nonzero $p$ coefficient of $l$ fails to be a unit. At $S$
+test local full-rank solutions with $h\ne0$, which may be imposed
+by perturbing the smooth cone off its vertex. The linear solve
+for $x$ persists under perturbation. Write $P_0(u,v)=A u+B v$.
+
+If $B=0$ require also
+\begin{equation}\label{e:sign}
+       \prod_{\ell\in S} (h_\ell,d_0)_\ell
+             \quad\text{to be attainable by }(h_\infty,d_0)_\infty
+             \text{ for some real }h_\infty\ne0 .
+\end{equation}
+This is a finite local test using Hilbert symbols. To see necessity,
+at every unlisted inert prime a solution has $(s,h,q)$ primitive
+locally. Otherwise modulo the prime $p$ is nonzero since $l(y)$
+is a unit. The equation $M t=h w$ of the net then says
+$(kI+uP)p=0$, impossible for unit $u$ because $P$ has nonsplit
+eigenvalues there. If $h$ is divisible at that prime, the norm
+equation forces $q$ divisible and $s$ a unit. Hence the valuation
+of $h$ is even. At a rational solution with $B=0$ also $h\ne0$
+in characteristic zero, since otherwise $q=0$ and $p=0$ by the same
+eigenvalue argument, leaving just the excluded line through $e$.
+Hilbert reciprocity proves \eqref{e:sign}.
+
+Choose an integer $n$ close to the local $h_\ell$ at $S$, of the
+specified real sign if necessary, with just one fresh prime $r$
+to the first power by Dirichlet. Take the approximation close
+enough for $h_\ell/n$ to be a local square. If $B=0$, reciprocity
+and \eqref{e:sign} imply that $r$ splits in $E$, since an odd
+valuation is not a norm at an unramified inert prime. Use the
+parametrization
+\begin{equation}\label{e:normparam}
+ h=n N(z_1),\qquad s=n N(z_2),\qquad q=n z_1\overline{z_2},
+                         \qquad z_1,z_2\in E .
+\end{equation}
+It represents the selected local points at $S$, allowing fixed
+local denominators there. At a split $r$ it represents a point
+with $h=1$ and $q=s=0$ using local denominators, so all equations
+have integral solutions there by solving on $h$. At an inert $r$
+we have $B\ne0$. Use $z_1=z_2=0$ and choose $p$ by $l(y)=b_0$.
+It is nonzero modulo $r$, hence independent of $Pp$ there. At
+this vertex the contraction has rank four and $v$ is free,
+giving a unit pivot for the last row. In either case use an open
+box near this choice.
+
+Over the algebraic closure \eqref{e:normparam} is the product
+parametrization of the split cone, so the augmented minors pull
+back with bad locus of codimension at least two including any
+exceptional fibers over the vertex. Apply avoidance in the four
+parameters and the remaining free coordinate of $p$, allowing
+the fixed local denominators at $S,r$. At any additional prime
+required for this use of avoidance take $z_1=1,z_2=0$, so $h$
+is a unit. This supplies an integral $y$ with solutions locally
+everywhere for the last linear system. Smith reduction finishes
+this case.
+
+\subsection{A ternary level with two free coordinates}
+
+It remains in the nonsplit case that $l$ is independent of $p$.
+The slice $l=b_0$ on the four-variable cone is either an affine
+graph with fixed denominators (isotropic dual covector), or after
+translation a nonzero level of a nonsingular ternary form $Q_3$.
+In the graph case the affine pivot applies. For a definite form
+enumerate the finitely many integral possibilities for $(s,h,q)$.
+When $h\ne0$ one only needs finitely many local tests with $p$
+free, since outside the fixed primes and those of $h$, the row $P_0$
+can be assigned by solving on $h$. At the remaining places a
+successful solution permits nearby $p$ by the pivot. Then use
+CRT and Smith reduction.
+
+For one of the finitely many possibilities with $h=0$ we have
+$q=0$, $s\ne0$ fixed and $p\ne0$ for the desired rank. Thus
+$u=k=0$ by nonsplit eigenvalues. The last row fixes $v$ to a
+nonzero value or is impossible. Write $w=(w_1,w_2)$ in
+$L\oplus L^*$. The equations reduce to
+\[
+                w_2(p)=0,\qquad w_2(Pp)=s v .
+\]
+Indeed $\alpha(w,t)=-w_2(Pp)$ here. Put $p=d z$ with $z$
+a primitive pair and $w_2=e' Jz$ in dual coordinates. The second
+equation fixes the product of $d,e'$ and a binary quadratic at a
+nonzero level. Enumerate the divisor values and use one quadratic.
+
+For indefinite $Q_3$ we give details of a useful purity argument.
+As in the quaternary case remove from the ternary level the locus
+$Z_0$ where all the minors vanish identically in $p$. It has
+codimension at least two and is contained in $h=0$. At the fixed
+primes require local solutions with full rank and $h\ne0$, again
+possible by perturbation. At all other sufficiently large primes
+the ternary slice has a point with $h$ a unit, smooth modulo the
+prime, since the ternary nonzero level has order $\ell^2$ points and the
+proper $h=0$ section has $O(\ell)$ points. This also follows by
+uniform elementary counts for a hyperbolic plane plus one square
+over the finite field, and the degree bound on the section.
+These exclusions are effective. Exclude primes making the ternary
+part or the level singular or the rational coordinate transformations
+noninvertible, and those where $h$ becomes identically zero.
+A proper plane section has at most $2\ell$ points, while the
+hyperbolic chart gives at least $\ell(\ell-1)$.
+
+At the fixed primes split the integral base coordinates into
+finitely many classes sufficiently fine that any two points of
+the level in a class are related locally by the spin group. This
+can be done effectively. For level $C\ne0$ and close points $y,y'$
+the product of the reflections in $y+y'$ and $y'$ takes $y$ to
+$y'$ and has spinor norm $Q_3(y+y')C$, a square since close to
+$4C^2$. Fixed valuations of the level, form coefficients and
+lattice denominators give the precision. Require in each selected
+class both the stated local feasibility and a simultaneous integral
+base point $y_0$, by the one-quadratic decision with congruences.
+These are necessary tests, since a local perturbation can stay
+in its class.
+
+To see sufficiency act on $y_0$ by the ternary spin group. This
+is the norm-one group of the even Clifford quaternion algebra,
+an affine level of a nonsingular quaternary norm form indefinite
+over $\mathbb R$ since the ternary form is indefinite. The orbit
+map to the ternary level is smooth and onto geometrically by Witt's
+theorem and the spin covering. Thus the inverse image of $Z_0$
+has codimension at least two. At each fixed prime choose the local
+spin element moving $y_0$ to the selected point in its class.
+At each other good prime one may move to a point with $h$ a unit
+by an integral spin element. Here is the integral check.
+For two integral vectors of the same unit norm over an odd good
+prime at least one of their sum and difference has unit norm.
+Its reflection, followed by a sign correction or a reflection in
+the orthogonal complement as necessary, gives an integral proper
+isometry taking one vector to the other. The complement is a
+unimodular binary lattice, representing every unit by reduction
+and Hensel lifting. Two reflections there adjust the spinor norm
+to a square. The corresponding product of unit vectors in the
+Clifford algebra, normalized by the square root of the product
+of their norms, gives an integral spin lift. All these models
+agree with fixed coordinates away from finitely many primes.
+
+Apply \cite[Theorem 1.2]{chz} to this open subset of the norm-one
+quadric. The identity gives a rational point of the quadric, the
+form has rank four and is isotropic at infinity. We obtain an
+integral point of the ternary level arbitrarily near the chosen
+points at the fixed primes and avoiding $Z_0$ modulo every other
+prime, since the orbit map is integral there. Impose $h\ne0$ at
+one fixed place. As before, at the new primes of $h$ choose $p$
+so a minor is a unit. After CRT, Smith reduction gives $x$.
+This completes the last net and the proof of the decision.
+
+\section{Conclusion}
+
+The reductions above exhaust the three forms on the residual
+five-space. Each test consists of a finite algorithm, or of an
+integral search run in parallel with decidable local tests whose
+joint success has been proved sufficient. A positive decision can
+always be followed by enumeration for a witness. This proves
+Theorem~\ref{t:main}.
+
+\paragraph{Checks.}
+The exact symbolic calculations in \texttt{check\_rank\_two.py}
+verify the pencil identities, both types of net, the equations for
+the two mixed rows, the graph and ruling changes and the isometry
+used at the additional prime. The separate
+\texttt{check\_rank\_charts.py} compares the direct contraction
+matrices with the kernel equations in Sections~6--8 over the fields
+of three and five elements. This includes the projections on the
+boundary of the split cone and the counts of rank-two points in
+the nonsplit case. These are finite controls on the algebra.
+
+\begin{thebibliography}{9}
+\bibitem{eight}
+J. Gray, assisted by OpenAI Astra,
+\emph{An Exact Pairing on a Null Plane}, 27 December 2026.
+\bibitem{cartan}
+J. Gray, assisted by OpenAI Astra,
+\emph{An Exact Pairing on Commuting Matrices}, 27 December 2026.
+\bibitem{gs}
+F. J. Grunewald and D. Segal,
+\emph{How to solve a quadratic equation in integers},
+Math. Proc. Cambridge Philos. Soc. \textbf{89} (1981), 1--5.
+\bibitem{padic}
+D. P. Dubhashi,
+\emph{Quantifier elimination in $p$-adic fields},
+Comput. J. \textbf{36} (1993), 419--426.
+\bibitem{baker}
+A. Baker, \emph{Contributions to the theory of Diophantine
+equations. I. On the representation of integers by binary forms},
+Philos. Trans. Roy. Soc. London Ser. A \textbf{263} (1968), 173--191.
+\bibitem{chz}
+Y. Cao, Z. Huang and R. Zhang,
+\emph{Effective equidistribution, arithmetic purity of strong
+approximation, and geometric sieve for affine quadrics},
+\href{https://arxiv.org/abs/2509.23320}{arXiv:2509.23320},
+Definition 1.1 and Theorem 1.2.
+\end{thebibliography}
+\end{document}

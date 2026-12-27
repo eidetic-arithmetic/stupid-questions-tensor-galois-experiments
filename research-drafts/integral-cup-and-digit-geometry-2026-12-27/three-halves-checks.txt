@@ -1,0 +1,4 @@
+coprime words and separated directions 107268
+successive prescribed turns 2400
+exact strip, denominator and Jacobian tests 3200
+intermediate radius exponents 26071

@@ -1,0 +1,12 @@
+F 3 volume2 576
+F 3 volume1 226
+F 3 symmetric 432
+F 3 incomplete 234
+F 3 cyclic {0: 1, 2: 6, 4: 290}
+F 3 nonsplit {0: 1, 4: 186, 2: 2}
+F 5 volume2 14400
+F 5 volume1 3076
+F 5 symmetric 12000
+F 5 incomplete 3100
+F 5 cyclic {0: 1, 2: 12, 4: 3612}
+F 5 nonsplit {0: 1, 4: 2620, 2: 4}

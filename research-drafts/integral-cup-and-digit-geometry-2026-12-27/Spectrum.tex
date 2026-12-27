@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Dimension Triangle},pdfauthor={Jason Gray and Nick Etz; Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\operatorname{Leb}}
+\setlength{\emergencystretch}{1em}
+
+
+
+
+\newcommand{\bfone}{\mathbf1}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dimB}{\overline{\dim}_{\mathrm B}}
+\newcommand{\tr}{\mathsf T}
+\title{\color{ink}The Dimension Triangle\\[3pt]
+\large Every Hausdorff and packing dimension of the shifts that split a plane}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At the connecting thickness of a fully subtractive
+digital plane the disconnected shifts can have
+Hausdorff dimension zero. Then their packing dimension
+must be one. The possible pairs $(s,t)$ are precisely
+$0\le s\le t\le1$ with $s+t\ge1$, locally in every
+interval, even if the plane must be connected at almost
+every shift. The unsigned matrix counting pieces of
+the exceptional set has a signed version containing the
+inverse transpose of the matrix defining the slope.
+This gives the lower bound via a measure on nested
+intervals. To attain the whole triangle we separate
+two large runs by one letter. A branch that takes
+the first split has to miss the second.
+\end{abstract}
+
+\section{What can the exceptional set look like?}\label{s:main}
+
+Let $d\ge3$ and take $x_i>0$ of sum $L=1$.
+Assume one can subtract the sum of all other entries
+from a single entry forever, keeping all lengths
+positive and visiting every label infinitely often.
+Put $v_i=L-x_i$, $G=v\cdot\Z^d$, and use
+\[
+     \PP_\mu=\{z\in\Z^d:0\le\mu+v\cdot z<L\},
+                 \qquad z\sim w\iff\|z-w\|_1=1.
+\]
+This is the critical thickness. In three dimensions
+write
+\[
+                 \DD=\{\mu\in\R:\PP_\mu
+                                    \text{ is disconnected}\}.
+\]
+
+\begin{thm}\label{t:tri}
+As the normal varies in dimension three, the possible
+pairs in every nonempty open interval $J$ are exactly
+\[
+   \boxed{\displaystyle
+        (s,t)=(\dimH(\DD\cap J),\dimP(\DD\cap J)),
+        \qquad 0\le s\le t\le1,\quad s+t\ge1 .}
+\]
+Every pair is attained with $\DD$ of Lebesgue measure
+zero and with the successive \emph{run labels} repeating
+$123$. The lengths of those runs need not be periodic.
+For periodic directives the pairs lie on the open
+diagonal $1/2<s=t<1$ and are dense in it.
+\end{thm}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=4.15cm,y=4.15cm,font=\small,>=Stealth]
+\draw[ink!35] (0,0) rectangle (1,1);
+\filldraw[fill=sea!12,draw=sea,thick] (0,1)--(1,1)--(.5,.5)--cycle;
+\draw[ink,very thick] (.5,.5)--(1,1);
+\draw[->,ink] (0,0)--(1.16,0) node[right] {$s$};
+\draw[->,ink] (0,0)--(0,1.13) node[above] {$t$};
+\foreach \x/\a in {0/0,.5/{1/2},1/1}{
+ \draw[ink] (\x,0)--++(0,-.018) node[below] {$\a$};
+}
+\foreach \y/\a in {.5/{1/2},1/1}{
+ \draw[ink] (0,\y)--++(-.018,0) node[left] {$\a$};
+}
+\draw[gray,dashed] (.5,0)--(.5,.5)--(0,.5);
+\foreach \x/\y in {0/1,1/1,.5/.5}{\fill[sea] (\x,\y) circle(2pt);}
+\fill[rust] (.546682,.546682) circle(2pt);
+\draw[rust] (.546682,.546682)--(.99,.38)--(1.18,.38)
+    node[right,align=left] {Tribonacci\\$s=t=0.546682\ldots$};
+\node[sea] at (.48,.85) {all pairs};
+\node[ink,rotate=45] at (.89,.76) {periodic};
+\draw[sea] (0,1)--(.11,1.12)--(.38,1.12)
+       node[right] {zero Hausdorff dimension};
+\end{tikzpicture}
+\caption{Both boundary segments meeting at $(1/2,1/2)$
+are attained, including their endpoints. The upper
+horizontal edge is attained as well.}
+\end{figure}
+
+In every dimension let $\CC$ be the shifts for which
+some tree of $\PP_\mu$ contains a doubly infinite simple
+path. Call the edges on such paths the \emph{core}.
+In three dimensions
+\begin{equation}\label{e:dual}
+                        \DD=\CC-L .
+\end{equation}
+Indeed the planar complement after projecting out
+a coordinate is the same projected forest at shift
+$\mu+L$, by \cite[Section 7]{turns}. The original
+plane is disconnected exactly when some missing bond
+has endpoints in different trees. The crossing dual
+bond must then be a core edge, and conversely.
+Projecting finite columns preserves ends.
+Equivalently use the interval classification in
+\cite[Section 6]{interior}, including its exceptional
+cosets. We will study $\CC$.
+
+\begin{thm}\label{t:general}
+In every dimension $d\ge3$, write $s=\dimH\CC$ and
+$t=\dimP\CC$. These dimensions are the same in
+every nonempty open interval and satisfy
+\begin{equation}\label{e:general}
+             \boxed{\displaystyle s+(d-2)t\ge1.}
+\end{equation}
+The packing dimension is the explicit matrix limsup
+in \eqref{e:pack}. Every pair of Theorem~\ref{t:tri}
+is attained for $\CC$ in each such dimension.
+\end{thm}
+
+In particular $t\ge1/(d-1)$. In dimension three
+knowing the growth at all uniform scales will give
+$t$, yet may overestimate $s$ by one. Even if the
+uniform growth exponent has a large lower limit, a
+cover using two different scales can be much cheaper.
+
+\section{Counting the remaining intervals}\label{s:count}
+
+Compress the subtraction directive into runs
+$p_n^{k_n}$, $n=0,1,\ldots$. At the start of run
+$n$ use lengths $x_i(n)$ and abbreviate
+\[
+  p=p_n,\quad r=p_{n+1},\quad
+  X_n=x_p(n),\quad Y_n=X_{n+1}=x_r(n),\quad
+  W_n=x_p(n+1),\quad Z_n=\sum_{i\ne p,r}x_i(n).
+\]
+Without subscripts for the current run, we have
+\begin{equation}\label{e:lengths}
+ q=Y+Z,\quad q_{n+1}=W+Z<Y,\quad X=kq+W,\quad
+ Y<q<2Y,\quad kY<X<3kY .
+\end{equation}
+Also $X_n>X_{n+1}+X_{n+2}$, so $X_n>2X_{n+2}$.
+Every such infinite directive visiting each label
+infinitely often determines exactly one normalized
+length vector, by \cite[Lemma 2.1]{turns}.
+
+\paragraph{The two kinds of intervals.}
+At stage $n$ there are $d$ full types $i$ of length
+$x_i(n)$, parametrizing the lower heights of edges
+of label $i$, and one extra type $*$ of length
+$X-q$. The latter is the pivot interval with the
+first $q$ removed. Nonpivot types continue unchanged.
+Use $R$ for the new full type $p$ of length $W$
+and $V$ for the new $*$ of length $Y-W-Z$.
+A zero denotes a gap of the indicated length.
+The substitution into intervals of the next stage
+is
+\begin{equation}\label{e:word}
+    D=R\,0_Z\,V\,0_Z,\qquad
+    p\longmapsto D^{(k)}R,\qquad
+    *\longmapsto D^{(k-1)}R .
+\end{equation}
+Here powers mean concatenation and $D$ has length $q$.
+By \cite[Lemma 4.1]{turns} and
+\cite[Section 6]{interior} the core edges are
+exactly the points retained forever by this rule,
+with half-open intervals. Use closed intervals for
+all retained pieces from now on. This affects only
+the countably many endpoints. Every retained interval
+has surviving points, including its left endpoint.
+
+Take disjoint copies of the $d$ initial full
+intervals and let $K$ be the compact set which
+remains in them. The set $\CC$ is the union over
+the full types of the original core heights and
+all their $G$-translates, since height on that
+coset is a graph isomorphism. Thus $K$ and $\CC$
+have the same Hausdorff and packing dimensions by
+countable stability. The group $G$ is dense by
+rational independence. Countably many translates
+of any open interval suffice to cover the line,
+proving the local assertions.
+
+\paragraph{Two matrix products.}
+With $\bfone$ the all-ones column, put
+\begin{align}
+ M_p(k)&=I+k\e_p(\bfone-\e_p)^{\tr},&
+ P_n&=M_{p_0}(k_0)\cdots M_{p_{n-1}}(k_{n-1}),\notag\\
+ C_p(k)\big|_{p,*}&=
+       \begin{pmatrix}k+1&k\\k&k-1\end{pmatrix},&
+ H_n&=C_{p_0}(k_0)\cdots C_{p_{n-1}}(k_{n-1}).
+                                                     \label{e:mat}
+\end{align}
+Each $C_p(k)$ is identity on the remaining $d-1$
+positions. The first product sends $x(n)$ to
+$x(0)$. The second counts the copies in \eqref{e:word},
+with source on rows. For any fixed matrix norm,
+\begin{equation}\label{e:size}
+                \|P_n\|\asymp_d X_n^{-1} .
+\end{equation}
+Indeed the largest column sum is at most twice the
+sum in column $p_n$, and the latter times $X_n$
+is in $[1/4,1]$ by \cite[Lemma 2.2]{turns}.
+
+\begin{prop}\label{p:box}
+The upper box and packing dimensions of $K$ equal
+\begin{equation}\label{e:pack}
+   \boxed{\displaystyle
+        t=\limsup_{n\to\infty}
+              \frac{\log\|H_n\|}{\log\|P_n\|}.}
+\end{equation}
+\end{prop}
+\begin{proof}
+Let $(h_1,\ldots,h_d,u)=(1,\ldots,1,0)H_n$ count
+pieces at stage $n$ and let $S_n=\sum_i h_i+u$.
+Since every $h_i$ stays positive and $u$ is positive
+after one run, $S_n\asymp\|H_n\|$ with a constant
+depending on the first run. In fact the extra initial
+row selects the subinterval of the initial pivot,
+so is dominated entrywise after one step.
+Denote new counts by primes. The rule gives
+\begin{equation}\label{e:count}
+        u'=k h_p+(k-1)u,\qquad h'_p=h_p+u+u',
+        \qquad S_{n+1}=S_n+2u'.
+\end{equation}
+
+Let $N(a)$ be the least number of intervals of
+length $a$ needed to cover $K$. At run $n$ the
+$u'$ copies of $D$ have disjoint interiors and length
+$q_n$. Their left endpoints survive. They are
+separated by at least $q_n>X_{n+1}$.
+Thus $N(X_n)\ge(S_n-d)/(2n)$ by applying the estimate
+to each earlier run. This proves the lower bound
+for the upper box dimension since $\log(1/X_n)$
+grows at least linearly.
+
+For $X_{n+1}\le a\le X_n$ the unchanged full
+types have length at most $X_{n+1}$. Each expanding
+parent consists of its periods of length $q_n$ and
+a final interval of length $W_n<X_{n+1}$. Therefore
+\[
+          N(a)\ \ll\ S_n+u'\frac{X_{n+1}}a .
+\]
+Indeed if $q_n<a$, cover the contiguous string of
+periods in one parent together, allowing one extra
+interval per parent. For any $t<\theta<1$, using
+$S_n\ll X_n^{-\theta}$ and
+$u'\le S_{n+1}\ll X_{n+1}^{-\theta}$ gives
+$N(a)\ll a^{-\theta}$. If $t=1$ the upper bound
+is automatic.
+
+Finally every retained interval contains a copy
+with this same upper box dimension. Starting with a
+single type, all its counts are positive after finitely
+many runs. A positive full coordinate persists, and
+at a visit to that coordinate it sends a copy to $*$,
+hence to the following pivot. In detail, the set of
+positive full coordinates eventually stops growing.
+From then on no transition can go from this set to
+its complement. Every label recurs, so the complement
+is empty. A starting $*$ creates a full coordinate
+at once. Thus the eventual counts dominate a fixed
+positive multiple of those from the whole list.
+Every relatively open piece of $K$ contains a retained
+cylinder since the mesh shrinks. By the countable
+upper-box cover characterization of packing dimension,
+$\dimP K=t$. Indeed pass to closures in any countable
+cover of $K$ and apply Baire's theorem. One closure
+contains a relatively open piece.
+\end{proof}
+
+\section{A signed copy of the inverse transpose}\label{s:lower}
+
+First record a measure estimate. Use the symbolic
+tree of intervals from \eqref{e:word}, with mass
+on nodes adding up from children. Push forward to
+$K$ by taking the single point in each infinite
+nested sequence. The total mass should be finite
+and positive.
+
+\begin{lem}\label{l:mass}
+Suppose every node of length $\ell$ has mass at
+most $A\ell^\alpha$, where $0<\alpha\le1$, and
+within each parent all copies of a given child
+type have equal mass. Then $\dimH K\ge\alpha$.
+\end{lem}
+\begin{proof}
+Take an interval $J$ of small length $a$. Stop a
+path at its first node of length at most $a$.
+A parent of such nodes has length $\ell>a$.
+At any one depth at most three such parents can
+meet $J$, by disjoint interiors. Only $O(\log(1/a))$
+depths occur by \eqref{e:lengths}.
+
+Fix one such parent. It expands as $D^{(b)}R$ with
+$b=k$ or $k-1$. If $q>a$ only a bounded number of
+children can meet $J$, since the starts of each
+type are $q$ apart. Stopped children thus contribute
+$O(Aa^\alpha)$. If $q\le a$, we have $b\ge1$ since
+$W<q$. Each child type occurs at least $b$ times,
+and at most $a/q+2$ copies meet $J$. Their mass is
+at most a constant times
+\[
+          \frac{a}{bq} A\ell^\alpha
+                   \le 2A a\ell^{\alpha-1}\le2A a^\alpha .
+\]
+Summing gives an upper bound $O(A a^\alpha\log(1/a))$
+on the mass in $J$. This proves the claim by the
+mass distribution principle with every smaller
+positive exponent.
+\end{proof}
+
+\paragraph{Change the signs of the shortened copies.}
+Let $\widetilde C_p(k)$ be $C_p(k)$ with the last
+column negated. Write
+\[
+     \iota(f)=(f_1,\ldots,f_d,\textstyle\sum f_i)^{\tr},
+       \qquad B=\bfone\bfone^{\tr}-I .
+\]
+The key identities are
+\begin{equation}\label{e:signed}
+   \widetilde C_p(k)\iota(f)=\iota(M_p(k)^{-1}f),
+       \qquad B M_p(k)=M_p(k)^{\tr}B .
+\end{equation}
+The first follows by substituting $\sum f_i$ in
+the last column. The two changing entries are
+$f_p-k\sum_{i\ne p}f_i$ and the new sum.
+The second holds since $B\e_p=\bfone-\e_p$.
+In particular the signed product contains on an
+invariant subspace a conjugate of $P_n^{-\tr}$,
+\emph{in the original order of the runs}.
+Taking absolute values gives
+\begin{equation}\label{e:inverse}
+                   \|P_n^{-1}\|\ll_d\|H_n\|.
+\end{equation}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{t:general}]
+Use Euclidean operator norms. Fix a unit vector
+$a$ perpendicular to $x(0)$ and take
+\[
+                      f(n)=B^{-1}P_n^{\tr}a.
+\]
+By \eqref{e:signed} these give coherent signed
+masses, $\iota(f(n))=\widetilde C_{p_n}(k_n)
+\iota(f(n+1))$. Their sizes obey
+\begin{align}
+ \|f(n)\|&\ll_d X_n\|\mathop{\bigwedge}\nolimits^2 P_n\|
+              \le X_n\,O_d(\|P_n^{-1}\|^{d-2})
+              \ll_d X_n\|H_n\|^{d-2}.                 \label{e:area}
+\end{align}
+Indeed for a unit $b$,
+\[
+ |a^{\tr}P_n b|
+ \le \frac{\|P_n b\wedge x(0)\|}{\|x(0)\|}
+ =\frac{\|P_n b\wedge P_n x(n)\|}{\|x(0)\|}.
+\]
+Now $\|x(n)\|\le 2X_n$. The two largest singular
+values of $P_n$ have product at most
+$\|P_n^{-1}\|^{d-2}$ since $\det P_n=1$.
+
+Suppose $1-(d-2)t>0$. For any
+$0<\alpha<1-(d-2)t$, \eqref{e:pack} and
+\eqref{e:area} bound all the signed masses at depth
+$n$ by $O(X_n^\alpha)$. In fact each is
+$O(\ell^\alpha)$ for its own interval length $\ell$.
+A smaller full type keeps the same signed mass until
+its next pivot, when it has length $X$ at that stage.
+At depth $n$ the shortened type $*_n$ has length
+$\ell_n=X_n-q_n=(k_n-1)q_n+W_n$.
+If $k_n\ge2$, this is at least $X_n/2$. If $k_n=1$,
+the entire interval is the single full type $p_n$
+at stage $n+1$, with the same signed mass and length
+$W_n$. In particular a very short child $V$ of
+\eqref{e:word} is $*_{n+1}$ of length
+$Y_n-W_n-Z_n$. Apply the same argument to it with
+$k_{n+1}$, irrespective of the value of $k_n$.
+
+Start with absolute values of the full masses,
+not all zero. At each node divide its actual mass
+among its children in proportion to the absolute
+values of their signed masses. If all vanish,
+the parent mass is already zero. By the triangle
+inequality each actual mass is at most the absolute
+value of the corresponding signed mass. Copies of
+the same type receive equal shares. Lemma~\ref{l:mass}
+now gives $s\ge\alpha$, as required.
+\end{proof}
+
+\section{Periodic slopes}\label{s:periodic}
+
+Suppose that the run data have period $b$, with
+every label occurring. Write $\rho$ for spectral
+radius. In every dimension,
+\begin{equation}\label{e:period}
+     \frac1{d-1}<
+       \dimH\CC=\dimP\CC=\frac{\log\rho(H_b)}
+                                      {\log\rho(P_b)} <1 .
+\end{equation}
+Indeed $H_b$ is primitive by the positivity argument
+of Proposition~\ref{p:box}, and $P_b$ is positive.
+Every stage after a period repeats with a common
+length multiplier $\rho(P_b)^{-1}$ by uniqueness
+of the normalized length vector. The packing
+formula follows immediately. For the Hausdorff
+lower bound take the positive right Perron vector
+of $H_b$ at the start of the period, scaling it
+by $\rho(H_b)^{-1}$ each period. Fill intermediate
+stages backwards by the unsigned $C$ matrices.
+These masses obey Lemma~\ref{l:mass} at the displayed
+exponent since there are only finitely many stages
+up to scaling. The upper strict inequality follows
+by applying $H_b$ to the positive vector of initial
+interval lengths. The gaps in \eqref{e:word} give
+$H_b\ell\le\rho(P_b)\ell$ with at least one strict
+entry. Pair with a positive left Perron vector.
+
+To see strictness at the other end, use the signed
+product $\widetilde H_b$. It contains the eigenvalues
+of $P_b^{-\tr}$. The $d-1$ reciprocals associated with
+the non-Perron eigenvalues of $P_b$ have product of
+moduli $\rho(P_b)$. They each have modulus at most
+$\rho(H_b)$ by entrywise domination. Equality in
+the lower bound of \eqref{e:period} would require
+all $d-1$ to have modulus $\rho(H_b)$. But a complex
+matrix dominated in modulus by a primitive matrix
+has at most one eigenvalue of that modulus, counting
+multiplicity. Indeed if there is one, the modulus
+of an eigenvector satisfies the Perron inequality
+with equality by pairing with a positive left
+eigenvector. Equality in each triangle inequality
+then makes the matrix diagonally conjugate to a
+unit scalar times the primitive matrix. This proves
+strictness since $d-1\ge2$.
+
+\paragraph{One algebraic example in every dimension.}
+Repeat the labels $1,\ldots,d$ in that order with
+every run of length $k$. Then the ratio in
+\eqref{e:period} is $\log\lambda/\log\beta$ where
+the roots greater than one are given by
+\begin{equation}\label{e:cyclic}
+ \begin{split}
+       \beta^d &= k(\beta^{d-1}+\cdots+\beta)+1,\\
+       \lambda^{d+1} &=(k-1)\lambda^d+(k+1)\lambda+1 .
+ \end{split}
+\end{equation}
+By cyclic symmetry $X_n$ scales by $\beta^{-n}$
+relative to $X_0$. Substitute $W_n=X_{n+d}$ and
+$q_n=X_{n+1}+\cdots+X_{n+d-1}$ in \eqref{e:lengths}.
+Similarly take masses of a full pivot and a shortened
+interval at run $n$ to be $a\lambda^{-n}$ and
+$b\lambda^{-n}$ respectively. The equations
+\[
+       a=(k+1)a\lambda^{-d}+k b\lambda^{-1},\qquad
+       b=k a\lambda^{-d}+(k-1)b\lambda^{-1}
+\]
+give the second polynomial and a positive solution,
+which extends to all full types by their next visits.
+For $d=3,k=1$ this recovers the exponent of
+\cite[Theorem 1.1]{trib}. The next construction
+goes below it even for periodic directives.
+
+\section{Make the first split exclude the second}\label{s:attain}
+
+Use cycles of runs
+\begin{equation}\label{e:cycle}
+                 1^{K_j}\ 2\ 3^{J_j}\ 4\ \cdots\ d
+                       \qquad(j=1,2,\ldots),
+\end{equation}
+ending at label $3$ when $d=3$. For positive real
+weights $A_j,B_j$ take
+$K_j=\lceil\exp A_j\rceil$, $J_j=\lceil\exp B_j\rceil$,
+also allowing weight zero. Set
+\[
+             T_j=\sum_{i\le j}(A_i+B_i),\qquad
+             U_j=\sum_{i\le j}\max(A_i,B_i).
+\]
+We use $T_j/j\to\infty$, so bounded logarithmic
+costs per cycle disappear. At the end of cycle $j$
+the logarithm of the inverse scale $1/X$ is
+$T_j+O_d(j)$ by \eqref{e:lengths}. Just after the
+first run of the cycle it is $T_{j-1}+A_j+O_d(j)$.
+
+\paragraph{Three estimates on a cycle.}
+At the start call types $1,*$ active and the rest
+inactive. The inactive types do not expand at the
+first run. The active types give copies of full
+type $1$ and of $*$ at label $2$. Since the latter
+run has length one, its shortened type gives just
+one full type $2$. Both full types $1,2$ pass
+through the run at label $3$ unchanged. Therefore
+no descendant of an active type takes the second
+large split. This gives the following estimates.
+\begin{enumerate}
+\item The logarithm of the total number of pieces
+through cycle $j$ is at most $U_j+O_d(j)$.
+Indeed the count matrix of one cycle has row sums
+$O_d(K_j+J_j)$. Through the first run the analogous
+bound is $U_{j-1}+A_j+O_d(j)$, also valid through
+label $2$. After label $3$ the first bound applies.
+\item There is a cover with two sizes at each cycle
+$j$. Cover inactive parents after run $1$ and
+active parents' descendants after run $3$.
+The logarithms of the counts and of the inverse
+diameter bounds are the following, allowing
+$O_d(j)$ in each entry and using upper bounds on
+counts.
+\begin{equation}\label{e:table}
+\begin{array}{@{}lcc@{}}
+\toprule
+ &\text{Log count}&\text{Log inverse scale}\\
+\midrule
+ \text{Inactive} & U_{j-1} &T_{j-1}+A_j\\
+ \text{Active} & U_{j-1}+A_j &T_{j-1}+A_j+B_j\\
+\bottomrule
+\end{array}
+\end{equation}
+\item Keep only full type $1$ from the initial
+interval of that type. This gives $K_j+1$ copies
+per parent at cycle $j$, all carried unchanged to
+the next cycle. Give them equal masses. Their length
+after the first run already equals the next cycle's
+starting pivot length. Thus Lemma~\ref{l:mass} gives
+\begin{equation}\label{e:one}
+      \dimH K\ge\liminf_j \frac{\sum_{i\le j}A_i}{T_j}.
+\end{equation}
+For each smaller exponent the mass bound holds at
+every intermediate node, including the long wait.
+Also the product of $K_i+1$ through the first run of
+cycle $j$ is a lower bound on the count there, usable
+in \eqref{e:pack}.
+\end{enumerate}
+
+For constant integer choices $K_j=K_0$, $J_j=J_0$
+one has $\rho(H_d)\asymp_d\max(K_0,J_0)$ by the
+row bound and the two diagonal entries coming from
+the full types $1,3$. Also $\rho(P_d)\asymp_d K_0 J_0$
+by \eqref{e:lengths} repeated over periods.
+Taking $K_0=\lceil e^{ra}\rceil$,
+$J_0=\lceil e^{(1-r)a}\rceil$ and sending $a\to\infty$
+proves the periodic density assertion for
+$1/2\le r\le1$.
+
+\paragraph{All diagonal points.}
+Fix $s=t\in[1/2,1]$. Choose
+$A_j=sj$ and $B_j=(1-s)j$. Then $U_j=sT_j$ and
+a single cycle costs $o(T_j)$. The first estimate
+and \eqref{e:pack} bound packing dimension by $s$.
+The third estimate gives the opposite Hausdorff
+bound.
+
+\paragraph{All points above the diagonal with $s>0$.}
+Take $s<t\le1$ and $s+t\ge1$. The three constants
+we need are
+\begin{equation}\label{e:params}
+        r=\frac{s}{1-t+s},\qquad
+        a=\frac{t-s}{1-t+s},\qquad b=\frac as .
+\end{equation}
+In particular $1/2\le r\le t$ and $0<a\le b$.
+Use ordinary cycles with $A_j=rj$, $B_j=(1-r)j$,
+except at the indices $j=2^{2^\ell}$, $\ell\ge1$.
+At an exceptional index set
+\[
+                  A_j=a T_{j-1},\qquad B_j=b T_{j-1}.
+\]
+Just before each such cycle the previous exceptional
+contributions are negligible, so
+\begin{equation}\label{e:reset}
+ T_{j-1}\sim j^2/2,\qquad
+ U_{j-1}\sim\sum_{i<j}A_i\sim rT_{j-1}.
+\end{equation}
+Indeed the preceding exceptional index is $\sqrt j$
+and the total weight through that index is $O(j)$.
+This last bound follows by induction on the exceptional
+indices, since each exceptional cycle multiplies the
+previous total by the fixed factor $1+a+b$.
+
+For a concrete example $s=1/3,t=3/4$ gives
+$r=4/7$, $a=5/7$, $b=15/7$. The ordinary cycles keep
+returning the ratio to $4/7$. The first large split
+raises the count exponent to $3/4$, while the two
+rows of the mixed cover each cost exponent $1/3$.
+
+In general the two ratios of log count to log inverse
+scale in \eqref{e:table} tend, at the exceptional
+cycles, to
+\[
+                  \frac r{1+a}=s,\qquad
+                  \frac{r+a}{1+a+b}=s .
+\]
+Consequently the Hausdorff dimension is at most $s$.
+The ratio in \eqref{e:one} tends to $s$ along the
+same indices and moves toward $r$ on ordinary cycles,
+so the lower bound matches.
+
+Through the first run of an exceptional cycle the
+ratio in \eqref{e:pack} tends to
+\[
+                              \frac{r+a}{1+a}=t
+\]
+by the upper count and the full type $1$ lower bound.
+At the end of the cycle it is at most
+\[
+                          \frac{r+b}{1+a+b}+o(1)\le t+o(1).
+\]
+The inequality is equivalent to $s+t\ge1$ for
+$s<t$. Between exceptional cycles the cumulative
+upper ratio $U_j/T_j$ moves toward $r\le t$ and
+ordinary single-cycle costs are negligible. This
+proves the desired packing dimension.
+
+\paragraph{The corner $(0,1)$.}
+Take $A_j=j(1+T_{j-1})$ and $B_j=A_j^2$.
+Both ratios in \eqref{e:table} tend to zero.
+The first run by itself gives packing dimension one.
+
+In all constructions \eqref{e:cycle} the sum of the
+reciprocals of run lengths at turns diverges, since
+the letter $2$ always has different neighbors.
+By \cite[Theorem 1.1]{turns} the core occurs only
+on a null set of shifts. In dimension three
+\eqref{e:dual} transfers all results to $\DD$.
+This proves Theorems~\ref{t:tri} and~\ref{t:general}.
+
+\paragraph{Checks and a question.}
+\texttt{check\_spectrum.py} tests the signed products,
+the copy counts and two-size covers, the cyclic
+polynomials, and the complete rational parameter
+calculation on a finite grid. See
+\texttt{spectrum-checks.txt}. In dimensions above
+three the lower bound \eqref{e:general} and the
+realized triangle leave room between them. What
+is the exact spectrum there?
+
+\begin{thebibliography}{9}
+\bibitem{turns}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{Count Only the Turns}, 2026.
+\bibitem{interior}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{An End at the Boundary, Two in the Interior}, 2026.
+\bibitem{trib}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{The Shifts That Split a Plane}, 2026.
+\end{thebibliography}
+\end{document}

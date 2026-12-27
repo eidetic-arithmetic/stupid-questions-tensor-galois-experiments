@@ -1,0 +1,10 @@
+dimensions 3 through 6
+down 14148
+edge checks 73116
+length triples 2160
+lower leaf 7668
+other 29484
+proper marks 1509516
+stay 11988
+switch 2160
+upper leaf 7668
