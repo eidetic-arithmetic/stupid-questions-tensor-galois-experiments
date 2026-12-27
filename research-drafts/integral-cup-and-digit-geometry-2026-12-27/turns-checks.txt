@@ -1,0 +1,8 @@
+common projected patch 910 bonds after 5 copies of 123
+d, finite graphs at initial stage, largest height count
+2 128 577
+3 2880 841
+4 2304 481
+5 1920 649
+dual face tests 41160
+integer product tests 240 directives of 160 runs through d=9

@@ -1,0 +1,770 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Rank That Survives Every Word},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\wh}{\widehat}
+\newcommand{\win}{\mathcal W}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\la}{\lambda}
+\newcommand{\ga}{\gamma}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\zz}{\mathbf 0}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}The Rank That Survives Every Word\\[3pt]
+\large A period--index theorem from cycles in a distance graph}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A string of bits can be cut into blocks in several orders.
+Attach a phase to each interchange of two blocks.
+Which rules admit complex matrices for which no word vanishes?
+The obstruction is torsion after allowing a bounded memory.
+We compute the exact minimum rank of a word and show that
+every multiple occurs even among simple realizations.
+For fixed block lengths and fixed period we determine all possible
+indices. The answer uses the degrees of the generators of a
+module of polynomial relations, the same numbers that determine
+the Betti numbers of the exchange space.
+\end{abstract}
+
+\section{Seven ways to read bits}
+
+Give seven names to each of two letters. There are fourteen
+matrices. Interchanging the names on any two successive
+letters may change the sign of the product. Suppose the signs
+are consistent on triples. Keep every product nonzero, however
+long the word. How large a rank can the signs force even the
+\emph{smallest} product to have?
+
+The answer is $16$. Now let the first name still read one bit
+and each of the six others read three bits at a time.
+Interchange the block lengths, keeping all bits in place.
+The answer jumps to $64$. Both presentations have the same
+universal group after forgetting the signs, a free group on
+two generators times $\Z^6$ \cite[Theorem 1.1]{ex}.
+
+Fix a base $b\ge2$ and $r\ge2$ species with block lengths
+$\kk=(k_1,\ldots,k_r)$, positive with gcd one. Each species
+$i$ has one letter for each string of length $k_i$ on
+$0,\ldots,b-1$. For $i\ne j$ write $xy=zt$ for the same
+string cut after $k_i$ and after $k_j$. With
+$\T=\R/\Z$ and $e(a)=\exp(2\pi\mathrm i a)$ require
+\begin{equation}\label{e:relation}
+              A_{i,x}A_{j,y}
+        =e(\theta_{ij}(xy)) A_{j,z}A_{i,t}.
+\end{equation}
+Take opposite phases on reversal and require equal phase sums
+on the two three-step reversals of every triple of distinct
+species. Matrices act on rows. A realization here is finite
+dimensional over $\C$ and satisfies $A_w\ne0$ on every word.
+We call $\min_w\rank A_w$ its minimum word rank.
+
+A \emph{machine} starts in one of finitely many states. At
+each letter it adds a cost in $\T$ and changes state, both
+determined by that letter and the old state. In every surrounding
+word the total before the exchange minus the total afterwards
+must be the specified phase. For a \emph{window} the cost can
+look back a bounded number of letters, with separate rules for
+shorter histories. The period of $\theta$ is the least positive
+$m$ for which $m\theta$ can be paid by a window, or infinity.
+
+\begin{thm}\label{t:first}
+The following conditions are equivalent.
+\begin{enumerate}
+\item The period is finite.
+\item A machine exists.
+\item A realization exists.
+\item A realization exists with all word norms bounded above
+and bounded away from zero, in Hilbert operator norm.
+\end{enumerate}
+In this case there is an integer $D$, the index of $\theta$,
+such that the possible minimum word ranks are precisely the
+positive multiples of $D$. All occur even among simple
+realizations satisfying part 4. The smallest possible image
+of a word acting on the states of a machine has size $D$.
+\end{thm}
+
+Here simple means that no proper nonzero subspace is invariant
+under every letter. We will compute $D$ for each individual
+table in Theorem~\ref{t:individual}. It is important to allow
+singular letters. Even for two names for each digit, minimizing
+the \emph{total} number of states can instead lead to the finite
+field Kakeya problem \cite{ka}. For lists containing two
+multiplicatively independent radices the role of finite
+memory changes substantially \cite{st}.
+
+\paragraph{Which indices can one force?}
+Put $l=r-1$. At width $w\ge0$ draw the graph on $0,\ldots,w$
+with every step $a\to a+k_i$ that fits, retaining parallel
+edges. Let $z_w$ be its cycle rank, zero for $w<0$.
+Form an increasing list, with repetitions,
+\begin{equation}\label{e:width}
+      d_1\le\cdots\le d_l,\qquad
+      \text{multiplicity of }w=z_w-2z_{w-1}+z_{w-2}.
+\end{equation}
+These are the degrees of the free generators of the first
+Koszul cycles on $x^{k_i}-y^{k_i}$ \cite[Lemma 3.1]{hear}.
+They sum to $\sum_i k_i-1$. Define
+\begin{equation}\label{e:g}
+    g_j=1+(b-1)b^{d_j},\qquad
+    g=\min\big(\{l\}\cup\{g_j+l-j:1\le j\le l\}\big).
+\end{equation}
+
+\begin{thm}\label{t:range}
+On these fixed alphabets at any finite period $m$, the indices
+are exactly the integers in the range
+\[
+             \boxed{\qquad m\mid D\mid m^{\lfloor(l+g)/2\rfloor}.\qquad}
+\]
+Every value is realized with all phases in $\frac1m\Z/\Z$.
+\end{thm}
+
+If $k_1=1$, the steps of length $k_1$ form a tree and
+$\dd$ is the sorted list of remaining lengths. For the
+seven names above, $l=6$ and $g$ is first $3$ and then $6$.
+A sign rule can have period one or two. Thus the full lists
+of indices are $1,2,4,8,16$ and $1,2,4,8,16,32,64$.
+
+The mechanism will be a return to the same past. An arbitrary
+word of least rank can be planted on an infinite tape. It
+turns the many singular letter maps near a later cut into
+invertible maps between spaces at different cuts. To make a
+unit step on this tape, even if no letter has length one,
+we must use inverse maps. Returning with a different intervening
+string forces a symmetry of the central characters on the
+space at the cut.
+
+\section{An alternating form and a list of characters}\label{s:data}
+
+Write $k:\Z^r\to\Z$ for the row of lengths and
+$\Lambda=\ker k$. We use a basis $\ga_j$ of $\Lambda$
+specified below and $\wh\Lambda=\Hom(\Lambda,\T)$.
+A function of a left-infinite tape is called local if it
+reads only finitely many final digits. Write $T$ for the
+operation on such functions that omits the last digit before
+evaluation. Use the two rows of polynomials
+\[
+       P_i=1+T+\cdots+T^{k_i-1},\qquad
+       B_i=1-T^{k_i}=(1-T)P_i.
+\]
+Read $\theta_{ij}$ at the end of a tape. In alternating
+notation, with $(B\wedge F)_{ij}=B_i F_j-B_j F_i$,
+the triple rule is
+\begin{equation}\label{e:cube}
+                      B\wedge\theta=0 .
+\end{equation}
+Indeed the two occurrences of a given pair in the reversals
+are on the string with the third block cut off at one end
+or the other.
+
+The subgroup $\win$ of tables payable by a window consists
+precisely of the $B\wedge F$ for local $F_i$, with $F_i$
+evaluated at the end of block $i$. The term with $T^{k_j}$
+is the cost of $i$ paid before $j$. Such costs work by
+padding the initial tape with zeros. For the converse,
+compare the same exchange with and without a last appended
+letter. Its increment is unchanged by all exchanges in the
+prefix. Sorting species therefore makes the increment
+independent of the order of the prefix species at fixed
+multiplicities and digit string. For any two lists of $s$
+preceding species used by a window of size $s$, compare the
+two concatenations in opposite orders on the same tape.
+The two suffix rules agree on every tape, giving local
+functions of the digits alone. Evaluate an exchange after a
+long prefix to obtain the assertion. This is the one-base
+argument of \cite[Lemma 2.1]{mem}.
+
+\paragraph{The coordinates.}
+On a single digit use the integral basis of functions
+consisting of $1$ and the indicators of individual nonzero
+values. A \emph{core} $a$ of length $s$ is a product of these
+functions on $s$ consecutive digits with both ends nonconstant.
+Evaluate it at the end of the tape, writing the function as
+$u_a$. There are $b-1$ cores of length one and
+$(b-1)^2 b^{s-2}$ of length $s\ge2$. Also set $u_\emptyset=1$.
+Every local function with values in an abelian group has a
+unique finite expansion in the constant and the
+$T^n u_a$, $n\ge0$, for nonempty cores $a$. This follows by
+taking the tensor basis on a sufficiently long suffix. Longer
+suffixes keep all the old terms.
+
+\begin{thm}\label{t:data}
+The group of tables satisfying the triple rule modulo $\win$
+has independent coordinates
+\begin{align}
+ c&:\Lambda\times\Lambda\longrightarrow\T
+                       &&\text{alternating and bilinear},\notag\\
+ \la_a&\in\wh\Lambda,\qquad
+     \la_a(\ga_j)=0\quad\text{if } |a|>d_j+1
+                       &&\text{for all cores, including }\emptyset .
+                       \label{e:data}
+\end{align}
+In particular there are $g_j$ allowed entries in direction $j$.
+All the formulas producing a table from these coordinates
+use integer linear combinations.
+\end{thm}
+
+Let $H\subseteq\wh\Lambda$ be the group generated by all
+$\la_a$. Its exponent is one if it is trivial. When the order
+of $c$ is finite, set
+\[
+ R=\rad c=\{h\in\Lambda:c(h,\Lambda)=0\},\qquad
+ H_R=\{\la|_R:\la\in H\}.
+\]
+We use infinite order and exponent where necessary.
+
+\begin{thm}\label{t:individual}
+The period and, when finite, the index are
+\[
+       \boxed{\quad m=\operatorname{lcm}(\operatorname{ord} c,
+                               \exp H),\qquad
+        D=\sqrt{[\Lambda:R]}\ |H_R|.\quad}
+\]
+\end{thm}
+
+There is also a formula using only finite subgroups of the
+character group. Put $C=c(\Lambda,-)$. Then
+\[
+               D=\frac{|H+C|}{\sqrt{|C|}} .
+\]
+Indeed $C$ consists of all characters trivial on $R$ by
+duality on the finite quotient, so $|H_R|=|H+C|/|C|$.
+
+For instance $(2,2,3)$ and $(1,2,4)$ as lists of lengths
+both give $\dd=(2,4)$. The first list has parallel edges
+at width two and its first cycle using both lengths at
+width four. Thus both lists have identical coordinates
+\eqref{e:data}, periods and indices. For $b=2$ their
+exchange spaces have different second Betti numbers,
+$29$ and $23$ by \cite[Theorem 1.2]{hear}. More generally
+one can replace \emph{every} list by $(1,d_1,\ldots,d_l)$
+without changing the problem of minimum word ranks modulo
+windows.
+
+\section{Why the cutoffs are exact}\label{s:cuts}
+
+There is a column $v(T)$ over $\Z[T]$ with $P v=1$.
+Subtract $T^{a-b}(1+\cdots+T^{b-1})$ from
+$1+\cdots+T^{a-1}$ for $a>b$ and use the Euclidean algorithm
+on lengths. Complete this column to a basis
+\[
+               Q=[\,v(T),\ga_1(T),\ldots,\ga_l(T)\,]
+\]
+with $P\ga_j(T)=0$ and
+\begin{equation}\label{e:degree}
+                     \deg\ga_{ij}(T)\le d_j-k_i ,
+\end{equation}
+a negative bound meaning zero. To see this, take the
+homogeneous generators of \cite[Lemma 3.1]{hear} and put
+$x=T,y=1$. Briefly, graph cycles of width $w$ are the
+homogeneous relations in degree $w$. The cycles coming from
+the two shorter intervals intersect in the cycles on the
+overlap, over every field. This gives the second differences
+in \eqref{e:width} and makes the integral successive quotients
+free by reduction modulo primes. Lifts of bases generate
+by induction and are free by the same rank count. At large
+width the graph is connected by the gcd assumption, so
+$z_w=l(w+1)-\sum_i k_i+1$ there. This gives the number
+and degree sum of the generators. Every relation on the
+$P_i$ homogenizes, after multiplying by $T-1$, to a relation
+on $x^{k_i}-y^{k_i}$. Homogenizing a dependence in a common
+degree also proves independence after $y=1$. This proves
+the asserted basis property.
+
+The first row of $Q^{-1}$ is $P$. Write the other rows as
+$\beta_j(T)$. From now on $v=v(1)$, $\ga_j=\ga_j(1)$ and
+$h_i=e_i-k_i v$. These $\ga_j$ are the promised basis
+of $\Lambda$. For the constant part of $\theta$ take its
+restriction $c$ to $\Lambda$ and its values on $(v,\ga_j)$
+as $\la_\emptyset(\ga_j)$. In particular its $ij$ entry is
+\[
+     c(h_i,h_j)+k_i\la_\emptyset(h_j)-k_j\la_\emptyset(h_i).
+\]
+
+Fix a nonempty core $a$ of length $s$. Its coefficient
+in $\theta$ is a polynomial alternating matrix $M(T)$ with
+coefficients in $\T$ and
+$\deg M_{ij}\le k_i+k_j-s$. Multiplication by $1-T$
+is injective on finite polynomials even with these
+coefficients. Thus \eqref{e:cube} gives $P\wedge M=0$.
+In the basis $Q$ the only possible entries are
+$L_j=M(v(T),\ga_j(T))$, so
+\begin{equation}\label{e:cofactor}
+             M=\sum_j L_j\,P\wedge\beta_j,\qquad
+                       \deg L_j\le d_j+1-s .
+\end{equation}
+Indeed $M\ga_j(T)$ has $i$th entry $P_i L_j$, of degree
+at most $k_i+d_j-s$ by \eqref{e:degree}. The leading
+coefficient of $P_i$ is one.
+
+Conversely \emph{every} list within these bounds works.
+The $in$ entry of $P\wedge\beta_j$ for $i\ne n$ is up
+to sign a complementary minor of $Q$ since $\det Q=\pm1$.
+Only the columns $\ga_t(T)$ for $t\ne j$ occur.
+Its degree is at most
+\[
+        \sum_{t\ne j}d_t-\sum_{z\notin\{i,n\}}k_z
+                               =k_i+k_n-1-d_j .
+\]
+This is exactly the bound needed for $M_{in}$.
+
+Take $\la_a(\ga_j)=L_j(1)$. Subtracting $B\wedge F$
+for local $F$ leaves these values unchanged and does not
+affect the constant. Conversely put
+\[
+                  f=\sum_a u_a\la_a,\qquad f_i=f(h_i).
+\]
+For every nonempty core the $i$th entry of $\sum_j L_j\beta_j$
+evaluates at one to $\la_a(h_i)$. The difference from
+this constant is divisible by $1-T$. Consequently the
+original table has the exact local expression
+\begin{equation}\label{e:local}
+         \theta_{ij}=c(h_i,h_j)+
+                     (P\wedge(f_i)_i)_{ij}+(B\wedge F)_{ij}.
+\end{equation}
+The separate terms need only be local. Their sum reads
+exactly the prescribed pair of blocks. To realize given
+coordinates in an actual table take the $L_j$ constant
+in \eqref{e:cofactor}. Counting the cores of lengths at most
+$d_j+1$ and the empty one gives $g_j$. This proves
+Theorem~\ref{t:data} and the period formula.
+
+\section{Return to a word of least rank}\label{s:return}
+
+Take a graph of histories of length $M$, at least as large
+as the memory needed for $f$ and all $F_i$. From each vertex
+append any digit and keep the last $M$. On this directed
+edge record the value of $f$ at its end.
+\begin{lem}\label{l:loop}
+Sums on directed loops based at the all-zero history
+generate exactly $H$.
+\end{lem}
+\begin{proof}
+All edge values are sums of the coordinates $\la_a$.
+Conversely quotient $\wh\Lambda$ by the subgroup generated
+by the loop sums. The resulting edge function is a gradient.
+Indeed paths from the base to a given vertex have equal sums,
+as they can be closed by a common return. Thus $f=(1-T)u$
+in this quotient for a local function $u$ on vertices.
+The constant coefficient is zero and the polynomial at
+each nonempty core evaluates to zero at one. These are
+exactly the asserted coordinates.
+\end{proof}
+
+\paragraph{The spaces at the cuts.}
+Fix a realization of minimum word rank $d$ and a nonempty
+word $W$ attaining it. If necessary append a letter.
+Use a two-sided digit tape with infinitely many occurrences
+of the string of $W$ to the left. The cut $n$ comes just
+after digit $n$. At every cut $n$ some word ending there on
+this tape has rank $d$. Indeed any sufficiently long gap
+after an earlier $W$ can be filled by blocks, since the
+lengths have gcd one. For example choose a nonnegative sum
+in each residue modulo $k_1$ and then add copies of $k_1$.
+
+Every minimum word ending at $n$ has the same image $V_n$.
+Take two such words. Increase their multiplicity vectors to
+a common one by prepending blocks from the tape. Neither
+image can shrink. The longer products differ by a scalar
+since sorting the species now gives identical words.
+Further, every block of species $i$ ending at $n$ acts by
+an isomorphism $V_{n-k_i}\to V_n$. Append it to any minimum
+word at the earlier cut.
+
+\paragraph{A unit step.}
+Choose $\Phi(n)\in\wh\Lambda$ with
+$\Phi(n)-\Phi(n-1)=f(n)$, evaluating all local functions
+at the indicated cuts. On the algebraic direct sum of
+the $V_n$ let $U_i$ be the block isomorphisms above
+multiplied at their target by
+\[
+                         e(-F_i(n)-\Phi(n)(h_i)).
+\]
+They are invertible. By \eqref{e:local} and telescoping,
+\[
+               U_i U_j=e(c(h_i,h_j))U_j U_i .
+\]
+For any $a\in\Z^r$ use ordered products $U^a$, including
+negative powers. Put $L=U^v$. It shifts by one and
+commutes with all the $U_i$ since $\sum_i v_i h_i=0$.
+
+On $V_n$ take generators
+\begin{equation}\label{e:C}
+         C_j(n)=e(\Phi(n)(\ga_j))\, U^{\ga_j}|_{V_n}.
+\end{equation}
+Their commutators are $e(c(\ga_j,\ga_t))$ and
+\begin{equation}\label{e:transport}
+ L|_{V_n}\ C_j(n+1)=e(f(n+1)(\ga_j))\, C_j(n)\ L|_{V_n}.
+\end{equation}
+Importantly the operators in \eqref{e:C} are independent
+of the chosen primitive. Adding a constant to $\Phi$ is
+cancelled by the outside factor, as
+$\sum_i\ga_{ij}(1)h_i=\ga_j$. Thus only nearby increments
+of $\Phi$ are needed. The finitely many products in
+\eqref{e:C} visit a bounded interval of cuts about $n$,
+independent of the tape.
+
+\paragraph{Reset.}
+Write a copy of $W$ followed by $2N$ zero digits. Mark the
+cut in the middle of these zeros. For large enough $N$, the
+space $V_n$ and the operators $C_j(n)$ at this mark are
+identical at every copy, as actual subspaces and operators
+in the ambient matrix space. For each nearby cut in the
+preceding paragraph one can extend this copy of $W$ by
+zeros to reach that cut. Its image gives the space there.
+All blocks, inverse restrictions and local functions needed
+for \eqref{e:C} are then determined. Enlarge $N$ also to
+exceed $M$.
+
+Use two such marked copies with any directed loop at the
+zero history between the copies. Transport along the tape
+from mark to mark. By \eqref{e:transport} the simultaneous
+similarity class of the tuple $(C_j)$ at the mark is
+unchanged by multiplying its entries by the character
+given by the intervening sum of $f$. The same is true with
+the loop omitted. The difference of the two sums is exactly
+the loop sum. By Lemma~\ref{l:loop} the tuple is therefore
+simultaneously similar to
+\begin{equation}\label{e:sym}
+                  \big(e(\la(\ga_j)) C_j\big)_j
+                         \qquad(\la\in H).
+\end{equation}
+
+\paragraph{The central characters.}
+Taking determinants of the commutators and of \eqref{e:sym}
+gives $dc=0$ and $dH=0$. In particular the period is finite.
+Here are the finite dimensional representation facts we need.
+Use symbols $u_h$, $h\in\Lambda$, with multiplication
+\[
+  u_hu_z=e(\alpha(h,z))u_{h+z},\qquad
+    \alpha(h,z)=\sum_{i<j}c(\ga_i,\ga_j)h'_i z'_j ,
+\]
+where primes denote coordinates in the basis $\ga$.
+The tuple defines a module by $u_{\ga_j}\mapsto C_j$.
+The $u_h$ for $h\in R$ are central and act by scalars
+on each simple factor. Two such lists of scalars have
+ratio a character of $R$.
+
+Each simple factor has dimension $d_0=\sqrt{[\Lambda:R]}$.
+Indeed $\Lambda/R$ is a finite group with a perfect alternating
+pairing. Take a maximal isotropic subgroup and let $J$
+be its inverse image. It is its own perpendicular by
+maximality, so $[\Lambda:J]=[J:R]=d_0$ by character
+duality. Choose a common eigenvector for the commuting
+$u_h$, $h\in J$. Its translates indexed by $\Lambda/J$
+give eigenlines with distinct eigenvalues as tuples, since
+the ratios are commutators with $J$. They span by simplicity.
+Conversely an example is obtained by assigning value one
+to the symbols of a basis of $J$ and inducing this
+one-dimensional module to $\Lambda$. This is well defined
+since the commuting basis symbols freely generate a Laurent
+polynomial algebra. Coset lines give monomial unitary
+matrices with root-of-unity entries and the preceding
+eigenvalue argument gives simplicity.
+
+The multiset of central characters of the simple factors
+of the tuple is invariant, by \eqref{e:sym}, under
+multiplication by $H_R$. This action is free on the possible
+characters. Their number with multiplicity is $d/d_0$.
+It follows that $D=d_0|H_R|$ divides $d$.
+
+\paragraph{Machines.}
+Discard unreachable states. Identify states whose future
+cost totals agree on all words. Costs on single letters
+agree, and then the successor states are identified as
+well. From any remaining state both sides of an exchange
+lead to the same state by comparing the exchange with
+and without an arbitrary suffix. Write each transition
+as a row with a single nonzero entry, $e(\text{cost})$,
+in the successor column. These matrices satisfy
+\eqref{e:relation}, and the rank of each word is its
+image size on this quotient. Passing to the quotient
+can only have decreased that size. This proves the machine
+lower bound and the necessity of finite period.
+
+\section{Build every multiple}\label{s:build}
+
+Suppose the period is finite. Start with the simple
+monomial example of dimension $d_0$ just constructed.
+For each $\chi\in H_R$ choose a lift $\tilde\chi\in H$
+and take the copy twisted by $e(\tilde\chi(h))$ on
+$u_h$. Write $C_h$ for the resulting direct sum on
+a space $E$ of dimension $D$.
+
+For each $\la\in H$ choose a monomial unitary $L_\la$
+with root-of-unity entries such that
+\begin{equation}\label{e:move}
+               L_\la C_h=e(\la(h)) C_h L_\la .
+\end{equation}
+It sends the copy $\chi$ to $\chi+\la|_R$. On this
+pair of copies the discrepancy between the chosen twists
+and $\la$ is a character trivial on $R$. It is given
+by pairing with an element of $\Lambda/R$, by perfection.
+Thus a monomial from the original representation provides
+the needed intertwiner.
+
+Put a copy of $E$ at each history vertex. On a digit edge
+use $L_\la$ for its value $\la=f$.
+For block $i$ take the product on its $k_i$ edges,
+followed by $C_{h_i}$ and the scalar $e(F_i)$ at the
+end. Moving the first $C$ past the second path in the two
+orders of an exchange contributes
+$-P_j f_i+P_i f_j$. The commutator contributes $c(h_i,h_j)$.
+Together with the last scalars this is \eqref{e:local},
+as required.
+
+Every word takes each summand unitarily onto a summand,
+and a string of at least $M$ digits sends them all to the
+same one. The word norms lie in $[1,\sqrt{b^M}]$ and the
+minimum word rank is $D$. Each row has just one entry
+of modulus one and all others zero. Reading its phase
+and column gives a machine starting at any row.
+This proves attainment of both minima.
+
+\paragraph{Simple realizations.}
+Fix a positive integer $a$. Tensor the preceding digit
+edge maps with unitary matrices of size $a$ depending
+only on the digit, leaving block-end maps unchanged on
+this extra factor. Since the digit string stays fixed,
+the relations persist. We choose these extra matrices to
+make the return words at the all-zero vertex act irreducibly
+on $E\otimes\C^a$.
+
+Choose $t\ge M+1$ a multiple of $k_1$, and take the
+two strings $0^t$ and $1\,0^{t-1}$ cut entirely into
+species $1$. On $E$ both return maps, up to scalars,
+have powers equal to the identity since they are monomial
+with root-of-unity entries after removing the $F_i$.
+Use a common such power $N$. Choose unitaries $U,V$
+such that $U^N,V^N$ generate the full matrix algebra
+in dimension $a$. For example use unitary $N$th roots
+of a diagonal unitary with distinct eigenvalues and
+the normalized Fourier matrix. The latter has no zero
+entry, so the diagonal projections isolate all matrix
+units. Take the auxiliary map at zero to be a unitary
+$t$th root $Z$ of $U$ and at one take $VZ^{1-t}$,
+with identity elsewhere. The two return words raised
+to $N$ now give, up to scalars, $1\otimes U^N$ and
+$1\otimes V^N$.
+
+Thus the algebra of returns contains $1\otimes M_a(\C)$.
+In particular it contains each original return on $E$
+tensored with the identity. It contains their inverses
+by Cayley--Hamilton. For any $h\in\Lambda$ write
+$h=h^+-h^-$ with nonnegative vectors. Compare two all-zero
+strings with these multiplicities. They have the same
+length. Moving all the $C$'s to the end by
+\eqref{e:move} leaves identical digit maps. The inverse
+of the first return times the second therefore supplies
+$C_{-h}$ up to a scalar. Consequently an invariant subspace
+on $E$ is a sum of some of the simple summands, which
+have distinct central characters. The returns permute
+these summands transitively. Indeed their translations
+are the restrictions of loop sums. Every digit loop at
+zero can be padded by zero digits to a realizable length,
+and we can take the same padding alone of realizable
+length, by the gcd condition. Subtract its translation.
+Lemma~\ref{l:loop} now gives transitivity. This proves
+the desired irreducibility on the zero vertex.
+
+Take a composition series of the entire representation.
+Intersecting it with the zero-vertex summand gives
+return-invariant spaces. There is a simple factor into
+which this entire summand injects at its first appearance.
+Any word can be followed by sufficiently many zero blocks
+to give a return from this vertex. Every such return is
+unitary on it. Thus every word on the factor has rank at
+least $aD$, with equality on all sufficiently long words
+by the rank bound upstairs. The quotient Hilbert norm
+bounds its norms above by $\sqrt{b^M}$. On the embedded
+space the quotient norm is equivalent to its original
+norm, uniformly for all returns. The upper bound on the
+appended zero blocks thus gives a uniform positive lower
+bound on all word norms as well. This finishes
+Theorems~\ref{t:first} and~\ref{t:individual}.
+
+\section{All the indices at one period}\label{s:range}
+
+Order the characters as columns, starting with the empty
+core and continuing by increasing length. In row $j$ only
+the first $g_j$ columns can be nonzero. Among these allowed
+positions the largest number with distinct rows and columns
+is $g$ in \eqref{e:g}. Indeed the first $j$ rows use at
+most $g_j$ columns. Conversely match the last $g$ rows
+in order to columns $1,\ldots,g$, using $g_{l-g+i}\ge i$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.52cm,y=.44cm,font=\small]
+\foreach \u/\v/\j in {0/3/3,4/9/6}{
+ \begin{scope}[xshift=\u cm]
+ \foreach \y in {1,...,6}{
+   \foreach \x in {1,...,\v}{
+     \filldraw[draw=white,fill=ink!12]
+               (\x-1,-\y+1) rectangle (\x,-\y);}
+   \node[left=1pt] at (0,-\y+.5) {$\y$};}
+ \foreach \x in {1,...,\j}{
+    \fill[sea] (\x-.5,-6+\j-\x+.5) circle (3pt);}
+ \node[above=2pt,ink] at (.5*\v,0) {$g=\j$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{The seven-name examples. Rows are directions in the
+return lattice. Columns are the constant and the allowed
+cores. Dots give independent character entries. Unused rows
+can still contribute in pairs through the alternating form.}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{t:range}]
+First $m\mid D$. The order of $c$ is the exponent of the
+group $\Lambda/R$ and divides $d_0$ by the elementary
+divisor decomposition of a perfect alternating pairing.
+Indeed take an element of maximal order, find a partner
+pairing to that order, and split off their nondegenerate
+plane by orthogonal projection. Repeat. Moreover
+$(\operatorname{ord}c)\Lambda\subset R$ gives
+$\exp H\mid(\operatorname{ord}c)\exp H_R$.
+
+Work prime by prime with $p^e$ exactly dividing $m$.
+The $p$-part of $H$ has at most $g$ generators. Its
+projection to the first $j$ coordinates needs at most
+$g_j$ generators, and the kernel needs at most $l-j$
+since it is a subgroup in that many cyclic coordinates.
+Write $p^{a_i}$ for the $p$-parts of the invariant
+factors of $\Lambda/R$, padded with ones and listed with
+\[
+                e\ge a_1\ge\cdots\ge a_l\ge0.
+\]
+Positive entries occur in equal pairs by the decomposition
+above. In Smith coordinates for $R\subset\Lambda$ the
+restriction of \emph{all} characters killed by $p^e$
+has cyclic orders $p^{e-a_i}$. A subgroup with at most
+$g$ generators has order at most the product of the
+$g$ largest orders, by elementary divisors. Therefore
+\begin{align*}
+ v_p(D)&\le \tfrac12\sum_i a_i+
+                        \sum_{i>l-g}(e-a_i)\\
+       &=eg+\tfrac12\left(\sum_{i\le l-g}a_i-
+                                    \sum_{i>l-g}a_i\right)
+          \ \le\ e\left(g+\left\lfloor\frac{l-g}{2}\right\rfloor\right).
+\end{align*}
+If the cut splits a pair, its two contributions cancel.
+This proves the upper divisibility, including for odd $l-g$.
+
+For attainment use the $g$ matched positions and pair up
+the first $l-g$ unused directions as far as possible.
+In each matched position put a character coordinate of
+order any divisor of $m$. On each unused pair put a
+commutator of any such order, with all other coordinates
+zero. The index is the product of these orders. Put an entry of order $m$
+at one matched position, which
+exists since $l\ge1$. Distribute the remaining prime
+exponents of the desired product among the other positions
+and pairs, up to $v_p(m)$ each. This gives exactly the
+requested period and index. Theorem~\ref{t:data} gives
+the tables over $\frac1m\Z/\Z$.
+\end{proof}
+
+\paragraph{How much did singular letters buy?}
+Call a change of individual letter costs a gauge. The next
+result uses this smaller equivalence.
+
+\begin{cor}\label{c:invert}
+An invertible realization exists precisely when the period
+is finite and the original table is, up to gauge,
+\begin{equation}\label{e:inv}
+           c(h_i,h_j)+P_i f_j-P_j f_i
+\end{equation}
+for a function $f$ of the single last digit.
+Here $f_i=f(h_i)$ as before. In that case the minimum
+total dimension equals $D$ and every multiple occurs
+by simple unitary realizations. On the fixed alphabets,
+the range in Theorem~\ref{t:range} for these tables holds
+with $g$ replaced by $\min(l,b)$.
+\end{cor}
+\begin{proof}
+Projectivize the invertible matrices. By the group theorem
+\cite[Theorem 1.1]{ex}, the letter $(i,x)$ must be, up
+to a scalar, the product of lifts of the free generators
+spelling $x$, followed by a lift of $h_i\in\Lambda$.
+Choose the latter lifts as ordered products of basis lifts.
+Their mutual commutators give $c$. A digit lift commutes
+with the lattice lifts up to a scalar character. Take its
+phase for $f$. Taking phases of the whole exchange gives
+\eqref{e:inv} and the letter scalars give a gauge. This
+argument also allows nonunitary lifts since the phase is
+multiplicative.
+
+Conversely the construction of Section~\ref{s:build}
+now needs just a single vertex with $b$ edges, with $f$
+read on the edge. The gauge is paid on the block.
+The return argument, including the auxiliary unitaries,
+therefore gives simple unitaries in every indicated
+dimension. Only the constant and the $b-1$ cores of
+length one occur, with no restrictions on any row.
+Conversely they are all realized by \eqref{e:inv}.
+This gives the claimed range by the same proof.
+\end{proof}
+
+In the second seven-name example the largest index
+for signs admitting invertible realizations is thus
+$2^{(6+2)/2}=16$, whereas $64$ occurs with singular
+letters. A table of the latter index can use one
+character for each direction, without any alternating
+form. In the basis $e_i-k_i e_1$ for $i=2,\ldots,7$,
+choose six distinct cores of length at most four,
+including the empty one if desired. Set $f(h_i)$
+equal to half the corresponding indicator or constant,
+with $f(h_1)=0$. Then $P_i f_j-P_j f_i$ fits in the
+two blocks, and the character group has order $64$.
+
+\paragraph{Checks and a question.}
+The accompanying \texttt{check\_powers.py} tests the
+coordinates by direct linear algebra on raw exchanges,
+and the index range by enumerating alternating forms
+and character subgroups. See \texttt{power-checks.txt}.
+Can one recover the minimum \emph{total} dimension from
+the same return spaces by allowing them to overlap?
+Even when $c=0$ and all lengths are one this entails
+minimizing the rank of a matrix with a prescribed support
+\cite[Theorem 2.1]{ka}. The index fixes the rank after
+a sufficiently informative string. It leaves room for
+many different positions of the images of such strings.
+
+\begin{thebibliography}{9}
+\bibitem{ex} Research program of J.~Gray, with OpenAI Codex,
+\emph{Who Taught the Digits to Count?}, 2026,
+the universal group for powers of one base.
+\bibitem{hear} Same program, \emph{Can You Hear the Bases?},
+2026, the graph cycles and Betti numbers.
+\bibitem{mem} Same program, \emph{How Long Is the Past of a
+Digit?}, 2026, dependence on the common history.
+\bibitem{ka} Same program, \emph{The Machine That Had to
+Contain a Kakeya Set}, 2026, two minimization problems.
+\bibitem{st} Same program, \emph{A Question Mark in a
+Word of Digits}, 2026, realizations with two
+multiplicatively independent radices.
+\end{thebibliography}
+\end{document}

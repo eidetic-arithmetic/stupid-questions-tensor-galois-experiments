@@ -1,0 +1,875 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Shifts That Split a Plane},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\la}{\lambda}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pmin}{p}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}The Shifts That Split a Plane\\[3pt]
+\large Critical connectivity, a Rauzy arc and a dynamical zeta function}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Slide an infinite digital plane while keeping its thickness
+exactly at the threshold of connectivity. For the Tribonacci
+normal, the plane is connected at almost every shift. The
+exceptional shifts have Hausdorff dimension $0.546682\ldots$
+in every open interval. There are two components on this set
+except on one countable coset with three. A return map for
+two points that never meet gives the three similarities of
+a boundary arc of the Rauzy fractal by algebraic conjugation.
+The arc detects pure periodicity. We count the exceptional periodic cosets. In all dimensions,
+bounded gaps in the fully subtractive directive give an
+exceptional set of dimension strictly less than one.
+\end{abstract}
+
+\section{Start with half a unit}
+
+Let $\al$ be the positive root of $\al+\al^2+\al^3=1$ and
+$\be=1/\al$ the Tribonacci number. Set
+\[
+   v=(\al,\al+\al^2,1),\qquad
+   L=\frac{\al}{1-\al}=\frac{1}{\be-1}
+                  =\frac{\be^2-1}{2},\qquad
+   G=v\cdot\Z^3=\Z[\be].
+\]
+For any real shift $\mu$ form the graph
+\begin{equation}\label{e:P}
+       \PP(v,\mu,L)=\{z\in\Z^3:0\le v\cdot z+\mu<L\},
+       \qquad z\sim z'\ \Longleftrightarrow\
+                           \|z-z'\|_1=1 .
+\end{equation}
+Use the inclusive lower and strict upper endpoint throughout.
+$L$ is exactly the connecting thickness, the infimum of
+thicknesses giving a connected graph. At $L$ a small shift
+can change the answer.
+
+Berthé, Domenjoud, Jamet and Provençal \cite[Conjecture 5.2]{bdjp}
+asked whether the connected shifts were precisely $G$.
+Already $\mu=1/2$ gives a connected tree and lies outside
+$G$. We give a short finite check in Section~\ref{s:half}.
+In fact the disconnected shifts form the smaller set in
+the sense of Lebesgue measure.
+
+Take the three similarities
+\begin{equation}\label{e:IFS}
+ f_0(t)=\frac{t+\be}{\be^3},\qquad
+ f_1(t)=\frac{t+2\be+1}{\be^4},\qquad
+ f_2(t)=\frac{t+\be+1}{\be^3}.
+\end{equation}
+In what follows $K$ is the unique nonempty compact set with
+$K=f_0(K)\cup f_1(K)\cup f_2(K)$.
+
+\begin{thm}\label{t:trib}
+All components of the graph \eqref{e:P} are trees.
+The set of shifts where it is disconnected is
+\[
+           \boxed{\displaystyle
+               \DD=\left(\bigcup_{n\ge0}(\al^n K+G)\right)
+                              \setminus G .}
+\]
+There are three components for $\mu\in L+G$ and two on
+the rest of $\DD$. In every nonempty open interval $J$,
+\[
+ \dimH(\DD\cap J)=\frac{\log\la}{\log\be}
+             =0.546682\ldots,\qquad
+               \la>1,\quad\la^4=2\la+1 .
+\]
+Both the connected and disconnected shifts are dense.
+\end{thm}
+
+\paragraph{Why this dimension?}
+Let $c$ be the root in the upper half-plane conjugate to
+$\be$. In the normalization of Messaoudi \cite{mes},
+the Rauzy fractal and one boundary arc are
+\[
+ E=\left\{\sum_{n\ge3}e_nc^n:
+             e_n\in\{0,1\},\ e_ne_{n+1}e_{n+2}=0\right\},
+                          \qquad X=E\cap(E+c).
+\]
+
+\begin{thm}\label{t:arc}
+The three inverse branches $T_i=f_i^{-1}$ of the
+similarities in \eqref{e:IFS} are the forward branches
+of a first return on pairs of points in the plane.
+Replace $\be$ by $c$ in $T_i$, writing $T_i^*$ for
+the result. Then the maps
+\[
+                         g_i(z)=-c^3 T_i^*(-z/c^3)
+\]
+are exactly Messaoudi's three similarities for $X$.
+Reading the same infinite address gives a surjection
+$K\to X$ which is Hölder of exponent $1/2$. No larger
+exponent is possible for any surjection.
+\end{thm}
+
+We will also count the cosets in $\DD/G$ fixed by
+multiplication by $\be^n$. These numbers have a rational
+dynamical zeta function, with a correction forced by the
+three-component case.
+
+\paragraph{Which measure on the shifts?}
+There is substantial work on shifts after \cite{bdjp}.
+Domenjoud, Laboureix and Vuillon \cite{dlv} study
+connectivity through expansions of the shift.
+Laboureix \cite[Theorems 2.4.13, 2.4.17 and 2.5.4]{lab}
+gives the interior pattern criterion and an automaton
+in the ultimately periodic case. Theorem 2.5.5 there
+gives probability one for independent fair binary digits
+in the periodic case. Expansions can be highly nonunique,
+and pushing that probability forward to the line need
+not give length measure. Conjecture 2.5.6 on page 30 of
+\cite{lab}, as printed, calls the connected shifts
+Lebesgue-null. The discussion immediately below asks
+about almost-everywhere connectivity. We prove the
+latter for the whole periodic class and more.
+The argument acts on intervals of shifts directly.
+
+\section{A gap between two lattice points}\label{s:gap}
+
+Use \eqref{e:P} in dimension $d\ge2$ with a positive
+normal $v$ with rationally independent entries. In the
+fully subtractive algorithm choose the least entry
+$q=v_p$, keep it and subtract it from every other
+entry. Iterate with the coordinates in their original
+positions. The sequence of chosen indices is called
+the directive. Assume each index occurs infinitely often.
+Put
+\[
+                  L=\frac{\sum_i v_i}{d-1},\qquad x_i=L-v_i .
+\]
+We use primes for the next stage and a subscript $n$ on
+$L,q$ for the stage after $n$ subtractions when needed.
+The height of a point is $h=v\cdot z+\mu$.
+
+\begin{thm}\label{t:general}
+The connecting thickness is $L$ for every shift. At $L$
+every component is a tree. If every block of $b$ successive
+directive letters contains every index, then the disconnected
+shifts have Hausdorff dimension strictly less than one,
+with a bound depending only on $b,d$. In particular this
+applies to periodic directives using every index.
+\end{thm}
+
+The thickness computation agrees with the fully subtractive
+formula of \cite[Section 2]{bdjp}. We include an argument
+to fix the endpoint conventions. We have $L'=L-q$,
+so the minima are summable. Every coordinate decreases
+to zero, since it equals a minimum infinitely often, and
+$L_n\to0$. Each $x_i$ is unchanged until its index is
+chosen, when its value before the step is the next $L$.
+In particular $x_i>0$ at every stage by the future visit to $i$. Applying this to $x'_p=x_p-q$ gives
+\begin{equation}\label{e:overlap}
+             \sum_i x_i=L,\qquad x_p=L-q>q,\qquad
+                       \sum_{i\ne p}x_i=q .
+\end{equation}
+
+\paragraph{The threshold.}
+For thickness $\omega>0$, project away coordinate $p$.
+Over a projected lattice point the legal coordinates form
+an interval of integers. At a bottom point $y$ in the
+remaining coordinates let $\rho(y)$ be the unique residue
+of its shifted height in $[0,q)$ modulo $q$. The projected
+graph has that vertex if $\rho(y)<\omega$ and has the
+positive edge in direction $i$ out of it if
+$\rho(y)+v_i<\omega$. These tests use the smallest
+admissible height. Connectivity is preserved because each
+fiber is connected. Compare the reduced problem projected
+along the same axis with thickness $\omega-q$. The
+residues and edge sets agree. The old graph can have
+additional isolated vertices, but no others. This is
+the dimension-one instance of the cell delay of \cite{slab}.
+
+If $\omega>L$, successive reductions keep the excess
+$\omega-L$ fixed. No isolated vertices are added since
+$L'>q$. Eventually the projected grid is full. If
+$0<\omega<L$, eventually one reaches a positive thickness
+at most the current minimum, with infinitely many vertices
+by density and no edges. Disconnectedness propagates back.
+This proves the threshold assertion.
+
+\paragraph{The exact graph at the threshold.}
+Change the $p$th lattice coordinate to $\sum_i z_i$ and
+leave all others unchanged. The new heights with respect
+to $v'$ are the old ones. Where $h\ge L'$ additionally
+subtract one in coordinate $p$, bringing $h$ down to
+$h-q$. This contracts a matching of $p$-edges. Every
+$p$-edge in the new graph comes from the same
+low edge in the old graph. An old edge along $i\ne p$
+starts at $h<x_i\le q$ and ends at height at least $L'$.
+It becomes the new $i$-edge starting at the same height,
+and conversely every new $i$-edge arises this way, since
+$L'-v'_i=x_i$. Thus the quotient by the matching is
+exactly the next graph. Components correspond bijectively.
+
+In these contractions a surviving edge keeps its lower
+height. On any finite cycle all edges of strictly positive
+lower height must eventually have disappeared since
+$L_n\to0$. Edges of lower height zero form at most a star
+by rational independence. A contraction of a matching
+with the remaining edges in bijection preserves a nonzero
+cycle, a contradiction. This proves the forest assertion.
+It also shows that if $\mu\notin v\cdot\Z^d$ then
+\begin{equation}\label{e:coalesce}
+  \text{two points are connected exactly when
+          their images eventually coincide.}
+\end{equation}
+Every edge of a finite path must disappear. When the
+height zero is present its incident edges need separate
+attention.
+
+\section{A hole in every interval of bad shifts}\label{s:measure}
+
+\paragraph{Choose where to cut.}
+We can use any threshold $q\le u\le L'$ in the rule
+\[
+     z'_p=\sum_i z_i-\one_{h\ge u},\qquad
+     h'=h-q\one_{h\ge u}.
+\]
+The new point has height in $[0,L')$ and represents the
+same component as under the original rule. Indeed in
+the overlap the two possible representatives differ
+by a $p$-edge in the new graph. We always use one
+threshold on the two points we are comparing.
+
+For two old points of heights $h,y$ let $z$ now denote
+the second point minus the first, and write
+\[
+       S=\sum_i z_i,\quad M=\frac{\sum_i x_i z_i}{L},
+       \quad \delta=y-h=L(S-M).
+\]
+The new gap has just one updated entry
+\begin{equation}\label{e:round}
+                z'_p=S-\one_{y\ge u}+\one_{h\ge u}.
+\end{equation}
+It equals either $\lfloor M\rfloor$ or $\lceil M\rceil$.
+In fact $|S-M|<1$, and when $S>M$ the change to $S$
+is zero or $-1$. When $S<M$ it is zero or $1$, and
+when $S=M$ it is zero. As $M$ is a convex combination,
+\[
+       z\in\{-1,0,1\}^d\quad\Longrightarrow\quad
+                                 z'\in\{-1,0,1\}^d .
+\]
+
+\begin{lem}\label{l:clear}
+Suppose $z\in\{-1,0,1\}^d$. If
+\begin{equation}\label{e:tiny}
+                         h<\min(q,L-2q)
+\end{equation}
+holds at each step through $d$ successive blocks each
+visiting every index, then the two points are connected.
+Here the first height is kept fixed throughout.
+\end{lem}
+\begin{proof}
+At each step take threshold $u=q+h$. This is allowed
+by \eqref{e:tiny}, leaves $h$ fixed and replaces $z_p$
+by $S-\one_{\delta\ge q}$. We show the only possible
+change is erasure of a nonzero entry. Since $|M|\le1$
+we have $S\in\{-1,0,1\}$.
+
+If $S=-1$ then $\delta\le0$ and $\delta\ge-h>-q$
+implies $\sum x_i z_i<-(L-q)$. This requires $z_p=-1$.
+If $S=0$ and $z_p\ge0$, we have $\delta<q$.
+For $z_p=1$ this follows from $x_p>q$. For $z_p=0$,
+equality in the upper bound $q$ would require every
+other entry to be $-1$, contrary to $S=0$.
+If $S=0$ and $z_p=-1$ either allowed update works.
+Finally if $S=1$, the case $z_p=-1$ would give
+$\delta>L$. When $z_p=0$ we have $\delta\ge L-q>q$.
+When $z_p=1$ the update is again zero or one.
+
+A nonzero gap cannot stay unchanged through a complete
+visit to all indices. At sum $-1$ every visited entry
+would have to be $-1$. At sum zero any positive entry
+is erased on its visit. At sum one no entry could be
+negative, and a single positive entry is erased at its
+visit since then $\delta=q$. This proves the lemma.
+\end{proof}
+
+To test connectivity it suffices to connect every pair
+of vertices with gap in $\{-1,0,1\}^d$. In each column parallel to a
+largest weight take the point of least nonnegative
+height. It exists since this weight is below $L$.
+Consecutive columns in any other direction give chosen
+points with every coordinate difference at most one.
+All points in a column join its chosen one.
+
+\begin{proof}[Proof of the dimension bound in Theorem~\ref{t:general}]
+Call $h\in[0,L)$ bad if at shift $h$ the origin misses
+some vertex with gap in $\{-1,0,1\}^d$. Write $E_0$
+for these heights. By the preceding column argument,
+all disconnected shifts belong to
+$E_0+v\cdot\Z^d$.
+
+With the gap bound $b$ on the directive, each present
+weight is at most $bq$ by looking forward to its next
+visit and using that the minima do not increase.
+Thus $q\ge L/(2b)$. Moreover $L-2q=x'_p$ equals the
+width just after the next visit to $p$, and is at least
+$2^{-b-1}L$ since each step keeps more than half the
+width. Hence at any starting stage the first fraction
+\[
+                       \eps=2^{-db-b-3}
+\]
+of its height interval satisfies Lemma~\ref{l:clear}
+through the next $db$ steps.
+
+At any depth $n$ the intervals
+\begin{equation}\label{e:cyl}
+          \sum_{i=0}^{n-1}\eps_i q_i+[0,L_n),
+                       \qquad\eps_i\in\{0,1\},
+\end{equation}
+cover $[0,L)$ by \eqref{e:overlap}. For a height given
+by one such expansion, choose the threshold $L_{i+1}$
+for a zero and $q_i$ for a one. The updates implement
+exactly that expansion on the first point. During these
+steps \eqref{e:round} preserves the small-gap condition.
+Thus the initial fraction $\eps$ of \emph{each} interval
+in \eqref{e:cyl} is disjoint from $E_0$.
+
+Every open interval of length $s$ inside $[0,L)$
+contains a cylinder of length in $(s/8,s/4]$. Use its
+midpoint and the first depth at which $L_n\le s/4$.
+This leaves an open hole of length at least $\eps s/8$.
+Divide into $m>32/\eps$ equal parts. At least one
+whole closed part can be discarded, also at each
+successive subdivision of every retained part. Thus
+$\dimH E_0\le\log(m-1)/\log m<1$. Countably many
+translates have the same bound.
+\end{proof}
+
+\paragraph{Beyond bounded gaps.}
+For Lebesgue measure alone it suffices to have arbitrarily
+late blocks of length $(d+1)b$ split into $d+1$ consecutive
+blocks of length $b$ each containing every index. Use
+the same estimates on the first $db$ steps, allowing $2b$
+for the next visit and $d$ complete visits in all. At
+the corresponding initial depths the cylinder holes
+preclude density one at any point of $E_0$. Apply the
+Lebesgue density theorem.
+
+\section{Four distances in a never-meeting pair}\label{s:four}
+
+Return to $v=(\al,\al+\al^2,1)$. One subtraction and a
+cyclic permutation give $\al v$. Write
+\[
+     a=L-1,\qquad
+     A=\al^3,\quad B=\al^2,\quad C=1-\al=A+B,\quad D=1-B .
+\]
+Use the contraction of Section~\ref{s:gap} with the
+uppermost threshold $L'=L-\al=a+C$. Rescale heights
+by $\be$ after each step. The map is
+\begin{equation}\label{e:F}
+        F(h)=\be h-\one_{h\ge a+C},\qquad 0\le h<L .
+\end{equation}
+Each height identifies its vertex since the entries of
+$v$ are rationally independent. A shift means a coset
+of $G$ intersected with this height interval. The new
+coset is multiplied by $\be$, a unit in $G$.
+On every positive orbit $h$ eventually enters $[a,L)$
+and then stays there. In that interval, with $x=h-a$,
+\begin{equation}\label{e:U}
+            F(h)-a=U(x)=\be x+A-\one_{x\ge C},
+                             \qquad 0\le x<1 .
+\end{equation}
+
+\begin{lem}\label{l:four}
+Take two positive heights in the same coset of $G$.
+If their forward orbits never meet at equal time, then
+eventually their absolute differences follow the graph
+in Figure~\ref{f:four}. The two arrows from $A$ to $B$
+distinguish the sides of the cut.
+\end{lem}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1cm,>=Stealth,thick,
+     nodecircle/.style={circle,draw=ink,fill=ink!6,minimum size=8mm}]
+  \node[nodecircle] (B) at (0,0) {$B$};
+  \node[nodecircle] (C) at (2,1.12) {$C$};
+  \node[nodecircle] (A) at (4,0) {$A$};
+  \node[nodecircle] (D) at (2,-1.25) {$D$};
+  \draw[->,sea] (B) -- (C);
+  \draw[->,sea] (C) -- (A);
+  \draw[->,rust] (A) to[bend right=11] (B);
+  \draw[->,rust] (A) to[bend left=11] (B);
+  \draw[->,sea] (A) -- (D);
+  \draw[->,sea] (D) -- (B);
+  \node[anchor=west,align=left,font=\small] at (5.1,.15)
+    {Three first returns to $B$\\[4pt]
+     \textcolor{rust}{Two of length three}\\[2pt]
+     \textcolor{sea}{One of length four}};
+\end{tikzpicture}
+\caption{A green arrow crosses the cut, with lower digit
+zero and upper digit one. On a red arrow both digits
+are zero or both are one.}\label{f:four}
+\end{figure}
+
+\begin{proof}
+After entry in $[a,L)$ any positive distance $z$ is
+in $G$ and less than one. The next distance is $\be z$
+or $|\be z-1|$. Under the embedding $\be\mapsto c$,
+the absolute value of the conjugate therefore satisfies
+\[
+                  |z_{\rm new}^*|\le |c||z^*|+1 .
+\]
+As $|c|=\sqrt\al<3/4$, eventually $|z^*|<4$.
+The same estimate holds for the height of a single
+point when it belongs to $G$.
+
+For clarity here is the entire enumeration. Use
+$z=u+v_1\be+w\be^2$ with integer coefficients. Even
+allowing $0<z<L$, each of the three traces
+$\Tr(\be^i z)$ for $i=0,1,2$ has absolute value at
+most ten by the conjugate bounds. The matrix taking
+the coefficients to the traces and its inverse are
+\[
+    \begin{pmatrix}3&1&3\\1&3&7\\3&7&11\end{pmatrix},
+    \qquad\frac1{44}
+    \begin{pmatrix}16&-10&2\\-10&-24&18\\2&18&-8\end{pmatrix}.
+\]
+Thus coefficients of absolute value at most $12$ suffice.
+Keep $0<z<L$ and $\operatorname{Norm}(z)<16z$,
+equivalent here to the conjugate bound.
+The middle column of arrows keeps positive distances below
+one. The last uses \eqref{e:F} on single heights.
+\begin{center}
+\begin{tabular}{@{}rccl@{}}
+\toprule
+row & $(u,v_1,w)$ & distance successors & height successor\\
+\midrule
+ 1&$(-3,-2,2)$&$3,12$&3\\
+ 2&$(-2,3,-1)$&$4,11$&4\\
+ 3&$(2,-1,0)$&$5,10$&5\quad($A$ in row 3)\\
+ 4&$(-1,-3,2)$&$7,8$&7\\
+ 5&$(0,2,-1)$&$8,7$&8\quad($B$ in row 5)\\
+ 6&$(-3,0,1)$&$10,5$&10\\
+ 7&$(2,1,-1)$&$12,3$&12\quad($C$ in row 7)\\
+ 8&$(-1,-1,1)$&$\varnothing$&13\\
+ 9&$(0,4,-2)$&$1$&14\\
+ 10&$(1,-2,1)$&$5$&5\quad($D$ in row 10)\\
+ 11&$(2,3,-2)$&$6$&6\\
+ 12&$(-1,1,0)$&$8$&8\\
+\midrule
+ 13&$(1,0,0)$&---&12\\
+ 14&$(-2,-2,2)$&---&13\\
+ 15&$(-1,3,-1)$&---&14\\
+ 16&$(3,-1,0)$&---&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite comparisons use just $\be^3=1+\be+\be^2$.
+The script \texttt{check\_tribonacci.py} reproduces
+them with integer and rational arithmetic.
+The only recurrent distance rows are $3,5,7,10$,
+with precisely the transitions in the figure.
+\end{proof}
+
+\paragraph{The zero shift.}
+In the last column every row goes to the three-cycle
+\[
+                    \al\ \longmapsto\ 1\
+                             \longmapsto\ \be-1\
+                             \longmapsto\ \al .
+\]
+All three points are neighbors of zero in the graph,
+as $\be-1=\al+\al^2$. This also proves the known
+connectivity at shift zero \cite[Theorem 3.8]{bdjp}.
+It illustrates the exception in \eqref{e:coalesce}.
+The three positive heights never coalesce with one
+another. They remain joined through the origin.
+
+\section{The first-return set}\label{s:first}
+
+Order two heights at each step and use $x$ for the smaller
+one minus $a$. For distance $z$ the admissible range is
+$0\le x<1-z$. The following table is obtained by applying
+$U$ to $x$ and $x+z$, reordering, and retaining only the
+arrows of Figure~\ref{f:four}.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+distance & range of $x$ & new distance & new lower coordinate\\
+\midrule
+ $B$ & $[A,C)$ & $C$ & $\be(x-A)$\\
+ $C$ & $[0,C)$ & $A$ & $\be x$\\
+ $A$ & $[0,B)$ & $B$ & $\be x+A$\\
+ $A$ & $[B,C)$ & $D$ & $\be(x-B)$\\
+ $A$ & $[C,1-A)$ & $B$ & $\be(x-C)$\\
+ $D$ & $[0,B)$ & $B$ & $\be x+A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the $B,C$ steps take the starting
+$x\in[A,A+\al C)$ to $x_A=\be^2(x-A)\in[0,1-A)$.
+The three choices at $A$ now divide this interval.
+Returning to the actual lower height $h=a+x$, the
+three first returns at distance $B$ are
+\begin{equation}\label{e:T}
+        T_0(h)=\be^3 h-\be,\qquad
+        T_1(h)=\be^4 h-(2\be+1),\qquad
+        T_2(h)=\be^3 h-(\be+1).
+\end{equation}
+For example the middle choice passes through $D$.
+The two points exchange order three times on that
+return, and twice on either shorter return.
+
+\begin{lem}\label{l:real}
+The set of lower heights of pairs that start at $B$ and
+stay in the displayed graph forever is precisely $K$.
+Every infinite sequence of the three returns occurs
+at a unique such height.
+\end{lem}
+\begin{proof}
+The three ranges at the next $B$, in lower coordinate,
+are $[A,D)$, $[A,D)$ and $[0,D)$ respectively. All
+contain $[A,A+\al C)$, the entire domain for continuing.
+Thus any finite prescription can be pulled back.
+More precisely let
+\[
+                   I=[a+A,\al]=[B/(1-A),\al].
+\]
+Its translated interval $I-a$ is contained in
+$[A,A+\al C)$. The three maps $f_i$ are the inverses
+in \eqref{e:T}. Their images of $I$ are contained in
+$I$, disjoint and in increasing order, with left and right
+extremes fixed by $f_0,f_2$. For instance the four inner
+endpoints lie respectively in
+\[
+ (.382,.384),\quad(.439,.441),\quad
+ (.456,.457),\quad(.512,.514)
+\]
+by direct substitution using $1.83928<\be<1.83929$.
+Consequently every address in the three contractions
+gives a valid orbit, including the left endpoint at
+the cut. Conversely the orbit of any surviving pair
+is bounded, so composing its successive inverse branches
+recovers the unique limit with the given address.
+\end{proof}
+
+\paragraph{Which shifts split?}
+For $\mu\notin G$, disconnection is equivalent to the
+existence of two noncoalescing heights in the coset.
+After finitely many steps their distance follows the
+graph and then reaches $B$. The new lower height lies
+in $K$ and is congruent to $\be^n\mu$ modulo $G$.
+Conversely take $h\in K$. The heights
+$\al^n h,\al^n(h+B)$ have difference in $G$ and
+their first $n$ iterates use only the lower branch.
+They reach $h,h+B$ and never coalesce. This proves
+the set formula of Theorem~\ref{t:trib}.
+
+\paragraph{Why three?}
+For three or more pairwise noncoalescing points wait
+until every pair is in the four-distance graph. The
+only addition among $A,B,C,D$ is $A+B=C$ up to order.
+Thus four points are impossible, and three have consecutive
+gaps $A,B$ or $B,A$.
+
+In the first case $0\le x<B$, since the $B$ pair must
+cross the cut and the $A$ pair must go to $B$.
+The new gaps are again $A,B$ and the new minimum is
+$\be x$ in lower coordinates. This forces $x=0$.
+In the second case $A\le x<C$, the gaps stay $B,A$,
+and the minimum becomes $\be(x-A)$. Boundedness forces
+$x=B/(\be-1)=\al-a$. The actual minimum is therefore
+$a$ or $\al$. The former lies in $L+G$, the latter in
+$G$. Both cosets are invariant under multiplication by
+$\be$ since $(\be-1)L=1$. They are distinct since
+$L=(\be^2-1)/2\notin G$.
+
+The coset $G$ has already been treated. In $L+G$ the
+three heights $a,a+A,a+C$ are cyclically permuted by
+$F$. This gives exactly three components. In particular
+equality at $a+C$ in \eqref{e:F} matters. The three
+components here also follow by reflecting the punctured
+zero-shift tree of \cite[Corollary 4.6]{bdjp}.
+
+\paragraph{Dimension.}
+The contractions on the real line have disjoint images
+on $I$. The similarity dimension theorem \cite{hut}
+gives $\dimH K=s$ with
+\[
+                       2\al^{3s}+\al^{4s}=1.
+\]
+Thus $\be^s=\la$. The countable union and deletion
+in the set formula give the upper bound in every
+interval. Conversely a sufficiently small $\al^n K$
+can be translated into any open interval by an element
+of the dense group $G$, and removing countably many
+points preserves its positive dimension. This completes
+Theorem~\ref{t:trib}.
+
+\section{An explicit shift and the two codings}\label{s:half}
+
+\paragraph{Half a unit.}
+We have $1/2\notin G$ and $F^4(1/2)=1/2$.
+If there is another component, compare one of its
+heights with $1/2$. After a sufficiently large multiple
+of four the signed difference must have absolute value
+$A,B,C$ or $D$, and the second point must be in $[a,L)$.
+These are all the possibilities and the times until
+the two heights meet, obtained from \eqref{e:F}.
+\[
+\begin{array}{c|rrrrr}
+  \text{difference from }1/2 & A & B & C & -A & -B\\
+  \hline
+  \text{steps to coincidence}&9&5&9&5&2
+\end{array}
+\]
+This proves the explicit example.
+
+\paragraph{An arc in the complex plane.}
+In \eqref{e:T} replace $\be$ with $c$ and change the
+coordinate by $z\mapsto -c^3z$. The resulting maps are
+\[
+  g_0(z)=c^3 z+c^4,\quad
+  g_1(z)=c^4 z+c+c^3+c^5,\quad
+  g_2(z)=c^3 z+c^3+c^4 ,
+\]
+since $c^3(2c+1)=c+c^3+c^5$. These are the three maps
+in \cite[Lemma 3, p.~204]{mes}. They cover $X$ and
+meet consecutively only at the joining points.
+In particular the return along the extra step through
+$D$ is the middle piece of the arc.
+
+\begin{proof}[Proof of Theorem~\ref{t:arc}]
+Give a real point of $K$ its unique coding by $f_i$
+and take the point of $X$ given by the same coding
+in the $g_i$. Every point of $X$ has such a coding.
+If two addresses first differ after a common prefix
+of total return time $n$, their real points are
+separated by at least $\eta\al^n$, for $\eta>0$
+the smallest gap between the three first-level
+intervals. Their images are at distance at most
+$\operatorname{diam}(X)|c|^n$. This gives exponent
+$1/2$. By \cite[Proposition 3 and pp.~210--211]{mes}
+the dimension of $X$ is $2s$. The usual Hausdorff
+dimension bound for Hölder images now proves optimality.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{tribonacci-figure}
+\caption{Two adjacent tiles and their common arc.
+On the right, three stages of the real set and the
+same code on the arc, rotated and magnified.
+The middle part of the arc runs backwards. The six
+sides on the left use \cite[Lemma 2]{mes}.}\label{f:arc}
+\end{figure}
+
+\paragraph{The two kinds of junction.}
+Write $P=c^4/(1-c^3)$ and $Q=-c^2$ for the fixed points
+of $g_0$ and $g_2$. Then
+\[
+           g_0(Q)=g_1(Q),\qquad g_1(P)=g_2(P).
+\]
+By the intersection rule and injectivity, the only
+identifications are therefore the following, with an
+arbitrary common finite prefix.
+\[
+       0\,2^\infty\sim 1\,2^\infty,\qquad
+       1\,0^\infty\sim 2\,0^\infty .
+\]
+Indeed $P,Q$ lie only on their respective extreme pieces,
+so each has just one address. These junctions preserve
+the shift coset. More precisely, the addresses eventually
+constant at $2$ are exactly $K\cap G$, and those eventually
+constant at $0$ are exactly $K\cap(L+G)$, identifying
+addresses with their real points. In one direction use
+the fixed endpoints $\al$ and $a+A$ and the invariance
+of the cosets under each $f_i$. In the other direction,
+the two heights in either coset eventually enter its
+three-cycle. There is just one pair at distance $B$
+on that cycle, giving the indicated endpoint on each
+subsequent return.
+
+\begin{thm}\label{t:period}
+For $h\in K$, its return code is eventually periodic
+if and only if $h\in\Q(\be)$. In that field one has
+\[
+        \boxed{\quad\text{purely periodic return code}
+                     \quad\Longleftrightarrow\quad
+                    -c^3 h^*\in X.\quad}
+\]
+For a repeating word $w$, the conjugate point $-c^3 h^*$
+on the arc reads the reversed word repeated indefinitely.
+\end{thm}
+\begin{proof}
+A periodic code gives a fixed point of an affine
+composition over $\Q(\be)$ with multiplier different
+from one. A finite prefix preserves this field.
+Conversely write $h\in m^{-1}G$ and put $J(h)=-c^3h^*$.
+All iterates under the first return stay in $m^{-1}G$.
+The real coordinate stays in $K$. The complex coordinate
+stays bounded because $J(T_i h)=g_i(J(h))$ and all
+$g_i$ contract. The image of $m^{-1}G$ under $(1,J)$
+is a lattice in $\R\times\C$ by the nonsingularity
+of the embedding matrix. Thus the orbit is finite.
+
+For a periodic point, applying the $g_i$ in chronological
+order fixes $J(h)$ and gives the reversed word on $X$.
+Conversely if $J(h)\in X$, choose $i$ with
+$J(h)\in g_i(X)$. A predecessor $f_i(h)\in K$ has
+complex coordinate $g_i^{-1}(J(h))\in X$ and remains
+in $m^{-1}G$ since $\be$ is a unit. Repeat indefinitely.
+The same lattice now gives a repetition in the past.
+The forward return is a function, so $h$ itself lies
+on that cycle.
+\end{proof}
+
+For example $h=(2\be+1)/(\be^4-1)$ reads $1^\infty$.
+Its shift has exactly two components, interchanged
+by four steps. The half-unit shift above is fixed by
+the same four steps and gives one component.
+
+\section{Count exceptional periodic shifts}\label{s:zeta}
+
+Translation by $G$ preserves the graph up to isomorphism.
+Use the quotient $\R/G$ as a group, with no separation
+assumption on its quotient topology. Multiplication by
+$\be$ is an automorphism, and \eqref{e:F} induces a
+bijection on component sets between successive cosets.
+Call this automorphism $T$. The fixed points of $T^n$
+are $(\be^n-1)^{-1}G/G$, a finite group. Write $e_n$
+for the number of these cosets giving a disconnected
+graph.
+
+\begin{thm}\label{t:zeta}
+With $M$ the adjacency matrix of the directed multigraph
+in Figure~\ref{f:four},
+\begin{equation}\label{e:z}
+      e_n=1+\tr(M^n)-6\one_{3\mid n},\qquad
+      \boxed{\displaystyle
+        \exp\left(\sum_{n\ge1}e_n\frac{t^n}{n}\right)
+          =\frac{(1-t^3)^2}{(1-t)(1-2t^3-t^4)} .}
+\end{equation}
+In particular $e_n\sim\la^n$. The proportion of fixed
+cosets giving a disconnected graph is asymptotic to
+$(\la/\be)^n$.
+\end{thm}
+
+\begin{proof}
+Count unordered pairs of distinct heights in $[a,L)$
+in the same coset, fixed as a pair by $F^n$.
+Each such pair gives a closed walk of length $n$ with
+a marked start in the distance graph. There are no
+transient steps by periodicity. Conversely every such
+walk gives exactly one pair. Read the repeated walk
+from a visit to $B$ and apply Lemma~\ref{l:real}.
+The complete returns give a periodic point there.
+Move forward around the walk to the marked start.
+A pair at the start is unique since all the branches
+on the lower coordinate along the walk are injective.
+The two heights belong to one coset since the distance
+belongs to $G$, and the coset is fixed by $T^n$.
+This proves the count $\tr(M^n)$.
+
+Consider a fixed coset other than $G$ and $L+G$.
+If connected, it gives no such pair by \eqref{e:coalesce}.
+If disconnected it gives exactly one. Indeed $F^n$
+permutes the two components. Start with a representative
+of each. Its image pair under $F^n$ agrees component by
+component with the original pair after reordering.
+After finitely many further steps the matched heights
+coalesce. Take this number of steps to be a multiple
+of $n$ and sufficiently large to be in $[a,L)$.
+The resulting pair is fixed by $F^n$. Two such fixed
+pairs would likewise have to coalesce after a multiple
+of $n$, proving uniqueness.
+
+The coset $L+G$ has three components represented by
+a single three-cycle. In $G$ the same is true of
+positive heights for the equivalence relation of
+eventual coincidence, by the single-height column of
+the table. The point zero is outside the interval
+being counted. Hence these two cosets together supplied
+six pairs when $3\mid n$ and none otherwise. Exactly
+one of the two cosets is disconnected for every $n$.
+This gives the first formula.
+
+The directed cycles give
+$\det(1-tM)=1-2t^3-t^4$. Apply the formal logarithm
+of the determinant to obtain the second formula.
+The graph is strongly connected with periods three
+and four, so its Perron root $\la$ dominates all
+other eigenvalues in modulus. The total fixed count
+is $|\operatorname{Norm}(\be^n-1)|\sim\be^n$ since
+$|c|<1$. This proves the asymptotics.
+\end{proof}
+
+\paragraph{Checks.}
+The file \texttt{check\_tribonacci.py} enumerates the
+distance and height transitions and tests the return
+identities and the half-unit shift. It also counts periodic
+cosets independently from the cycles of single
+heights, with comparisons in the cubic field. See
+\texttt{tribonacci-checks.txt}.
+
+\paragraph{Questions.}
+For a general periodic directive, is the set of bad shifts
+always described by return maps whose other embeddings
+give the boundary of a tiling? In dimension three the
+closed-interval system of partial isometries in
+\cite[Section 7, (13)]{dhs} arises by normalizing the
+interval and taking lengths $(L-v_i)/L$. Density of
+orbits there is a different question from the number
+of components inside a given additive coset here. For
+directives with unbounded gaps, can disconnected shifts
+have full measure even though shift zero is connected?
+
+\begin{thebibliography}{9}
+\bibitem{bdjp}
+V.~Berthé, É.~Domenjoud, D.~Jamet and X.~Provençal,
+\href{https://xprov.org/articles/Berthe_Domenjoud_Jamet_Provencal--Fully_substractive_algorithm_tribonacci_numeration_and_connectedness_of_discrete_planes--2013.pdf}{\emph{Fully subtractive algorithm, Tribonacci numeration and
+connectedness of discrete planes}}, Theorem 3.8,
+Corollary 4.6 and Conjecture 5.2.
+\bibitem{dlv} É.~Domenjoud, B.~Laboureix and L.~Vuillon,
+\href{https://doi.org/10.1007/978-3-030-14085-4_4}{Facet connectedness
+of arithmetic discrete hyperplanes with non-zero shift},
+DGCI 2019, 38--50.
+\bibitem{lab} B.~Laboureix,
+\href{https://theses.fr/2024LORR0040/document}{\emph{Hyperplans arithmétiques~: connexité, reconnaissance \& transformations}},
+Université de Lorraine, 2024, Chapter 2, pp.~23--30.
+\bibitem{mes} A.~Messaoudi,
+\href{https://bibliotekanauki.pl/articles/1206765.pdf}{Frontière du
+fractal de Rauzy et système de numération complexe},
+\emph{Acta Arithmetica} 95 (2000), 195--224.
+\bibitem{hut} J.~E.~Hutchinson, Fractals and self similarity,
+\emph{Indiana Univ. Math. J.} 30 (1981), 713--747.
+\bibitem{dhs} I.~Dynnikov, P.~Hubert and A.~Skripchenko,
+\emph{Dynamical systems around the Rauzy gasket and their
+ergodic properties}, \href{https://arxiv.org/abs/2011.15043v1}{arXiv:2011.15043}.
+\bibitem{slab} Research program of J.~Gray, with OpenAI Codex,
+\emph{The Shortest Lives Remember Everything}, 2026,
+Section 3.
+\end{thebibliography}
+\end{document}

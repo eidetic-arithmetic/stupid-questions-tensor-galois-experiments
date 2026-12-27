@@ -1,0 +1,1362 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={An Exact Pairing on Commuting Matrices},pdfauthor={Jason Gray, assisted by OpenAI Astra}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Trd}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\so}{\operatorname{SO}}
+\newcommand{\spin}{\operatorname{Spin}}
+\newcommand{\slie}{\mathfrak{sl}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}An Exact Pairing on Commuting Matrices\\[3pt]
+\large Cartan three-forms in the integral cup problem at rank nine}
+\author{Jason Gray\\[-2pt]\small assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On any full lattice in the traceless three-by-three matrices
+we prescribe a nonzero alternating pairing of two commuting
+elements. Integral solutions exist exactly when there are
+solutions over every ring of $p$-adic integers. We can also
+prescribe a finite quotient of the wedge. The theorem holds
+for self-adjoint matrices over quadratic fields of either
+signature. A fixed three-space of matrices turns a cubic into
+a family of ternary quadratics. We choose one member with a
+prime at which both spinor signs are available. For degree-three
+division algebras we obtain the same result when the measurement
+on commuting pairs has a representative of rank at most four.
+Cubic subfields force the rank needed for this extension.
+For a full congruence class of other
+measurements the cubic at infinity is anisotropic at one prime.
+We solve a subfamily of these cases by varying the middle
+coefficient of a reduced characteristic polynomial.
+\end{abstract}
+
+\section{The question at nine generators}\label{s:problem}
+
+Let $A$ be a central simple algebra of degree three over $\Q$,
+or over a quadratic field $K$ with an involution $*$ inducing
+the nonidentity automorphism of $K/\Q$. In the first case put
+$\mathcal J=A$. In the second put $\mathcal J=\{X\in A:X^*=X\}$,
+the rational space of self-adjoint elements. Write $\Tr$ for
+reduced trace, ordinary trace for matrices. It takes rational
+values on $\mathcal J$. Put
+\[
+      J=\{X\in\mathcal J:\Tr X=0\},\qquad
+      X^0=X-\tfrac13(\Tr X)I.
+\]
+After extension to an algebraic closure these are the spaces
+of all three-by-three matrices and of traceless matrices.
+Projection to one matrix factor gives this identification in
+the involution case. In particular $\dim_{\Q}J=8$. We call
+$A$ a matrix algebra if it is split over its center. Otherwise
+it is a division algebra, since its degree is prime.
+
+Take a full lattice $\Gamma$ in $J$, a rational alternating
+form $\omega$ on $J$, a homomorphism
+$B\colon\bigwedge^2\Gamma\to F_0$ to a finite abelian group
+and targets $d\in\Q\setminus\{0\}$, $b_0\in F_0$. We ask for
+\begin{equation}\label{e:problem}
+      X,Y\in\Gamma,\qquad [X,Y]=0,\qquad
+      \omega(X,Y)=d,\qquad B(X\wedge Y)=b_0 .
+\end{equation}
+A local test uses $\Gamma\otimes\Z_p$ and the $p$-primary part
+of the finite condition. We may replace $\omega$ by any
+alternating form having the same values on commuting pairs.
+
+\begin{thm}\label{t:main}
+In either of the following cases, \eqref{e:problem} has an
+integral solution if and only if it has a solution at every
+finite prime.
+\begin{enumerate}
+\item $A$ is a matrix algebra, with arbitrary $\omega$.
+\item $A$ is a division algebra and $\omega$ agrees on
+commuting pairs with an alternating form of rank at most four.
+\end{enumerate}
+In particular there is a uniform decision under either hypothesis.
+At any finite set of primes one can approximate prescribed local
+solution wedges to arbitrary precision.
+\end{thm}
+
+For the decision, clear all denominators and run two searches.
+One looks for integral pairs and the other for a failure modulo
+a prime power. Compactness gives such a failure at any insoluble
+prime. A finite list of additional congruences on the wedge can
+be included in the finite target. Thus the approximation
+assertion follows from the same local criterion. The searches
+do not need a presentation of a low-rank representative.
+
+A regular traceless matrix $X$ has a two-dimensional
+traceless centralizer. Its wedge with the traceless part
+of $X^2$ is cubic in $X$. A local integral basis of the
+plane can have a different wedge by an arbitrary factor.
+We choose one denominator for all the specified primes,
+then use a subspace on which the cubic vanishes to solve
+exactly for its prescribed multiple. The geometry of that
+subspace is different for matrices and division algebras.
+
+\subsection{The connection with a three-form}
+
+For center $\Q$ the Cartan form is
+$\tau(X,Y,Z)=\Tr([X,Y]Z)$. In the involution case multiply
+this expression by a fixed nonzero trace-zero element of $K$.
+The product is rational since conjugation negates the trace
+of the commutator times $Z$. Equivalently transport the Lie
+algebra of traceless skew-adjoint matrices to $J$ by a
+trace-zero scalar. In both cases nondegeneracy of the trace
+pairing after scalar extension gives
+\begin{equation}\label{e:commute}
+           \tau(X,Y,-)=0 \quad\Longleftrightarrow\quad
+           [X,Y]=0.
+\end{equation}
+
+For a three-form $T$ on a free abelian group $V$, an equation
+$T(x,y,-)=d z_0$ with $z_0$ primitive and $d\ne0$ forces
+$x,y\in\ker z_0$. On this kernel it is equivalent to
+\[
+      \tau(x,y,-)=0,\qquad \omega(x,y)=d,\qquad
+      \tau=T|_{\ker z_0},\qquad \omega=T(-,-,h)|_{\ker z_0},
+      \quad z_0(h)=1.
+\]
+Changing $h$ adds a contraction of $\tau$ and preserves
+the measurement on null pairs. For degree-one products on
+a closed oriented three-manifold the free coordinate is
+given by the triple cup form, and the remaining condition
+has the form $B(x\wedge y)=b_0$ by integral duality
+\cite[\S1]{eight}. At first Betti number nine the kernel
+has rank eight. Theorem~\ref{t:main} gives a local criterion
+when the rational restriction has the indicated Cartan form,
+with the stated condition on the measurement in the division
+case. We also allow extra radical coordinates in
+Section~\ref{s:radical}.
+
+\subsection{Which geometric orbit is this?}
+
+The Cartan form of $\slie_3$ has open orbit in the space
+of alternating three-forms on an eight-space over
+$\overline\Q$. Here is a reproducible check together with
+the rational descent. Take the two diagonal differences
+$E_{11}-E_{22},E_{22}-E_{33}$ followed by the six $E_{ij}$
+with $i\ne j$ in lexicographic order as a basis $e_i$.
+Write $T_{ijk}=\tr([e_i,e_j]e_k)$. The infinitesimal action
+has 56 rows indexed by increasing triples and 64 columns
+indexed by ordered pairs. The column $(a,b)$ replaces $e_b$
+by $e_a$ in each position of the triple and sums the
+resulting terms, with a zero contribution in positions
+different from $e_b$. With indices from one and both lists
+in lexicographic order, deleting the eight columns
+\[
+    (6,2),(6,5),(7,7),(7,8),(8,2),(8,3),(8,7),(8,8)
+\]
+gives determinant $-4\cdot 3^{22}$ by integer elimination.
+The calculation is included in \texttt{check\_cartan.py}.
+Thus the stabilizer Lie algebra has dimension eight and is
+the adjoint $\slie_3$ by invariance. For a rational member of
+this geometric orbit compute its stabilizer Lie algebra by
+the same linear equations. Its action on the original space
+and its adjoint action have a one-dimensional space of
+intertwiners over $\overline\Q$, by simplicity and Schur's
+lemma. Linear algebra gives a nonzero rational intertwiner,
+necessarily invertible. In split coordinates it differs from
+the original identification by a scalar, so it transports
+the form to a rational multiple of the Cartan form defined
+using the Killing pairing. The usual classification of forms
+of type $A_2$ gives exactly the degree-three algebras and
+unitary involutions used above \cite[\S26]{kmrt}. The proofs
+of the local criteria only require the given algebra models.
+
+\section{The two cubics of a measurement}\label{s:cubics}
+
+We use a fixed rank-eight lattice of coordinates outside a
+finite set of primes. By enlarging that set we can use integral
+coefficients there for every polynomial map under consideration
+and identify this coordinate lattice with $\Gamma$ locally.
+At the omitted primes we keep the original lattice and finite
+condition without any change of index.
+
+A nonzero rational decomposable wedge $W\in\bigwedge^2\Gamma$
+is the wedge of two members of $\Gamma$. In fact the intersection
+of its rational plane with $\Gamma$ is a saturated direct summand.
+Extend its basis to a basis of $\Gamma$. In those coordinates
+$W$ has one integral coefficient on the first two basis vectors.
+Absorb it into one of the columns. Thus the integrality and
+finite conditions can both be imposed on $W$. Commutation
+and the measurement are linear tests on that wedge.
+
+Work for the moment in split coordinates on $E=\Q^3$ or over
+an extension field of characteristic zero. Use the standard
+volume and its dual to take cross products of two vectors or
+of two covectors, giving respectively a covector or a vector.
+
+\begin{lem}\label{l:tensors}
+Modulo functionals of the bracket every alternating form
+on $\slie_3$ has a unique expression given on rank-one
+matrices by
+\begin{equation}\label{e:tensors}
+   \omega_{F,G}(v\ell,u m)=
+     F(v,u,\ell\times m)+G(\ell,m,v\times u),
+\end{equation}
+where $F$ is symmetric trilinear on $E$ and $G$ on $E^*$.
+The formula uses matrices modulo scalars. Both tensors
+vanish if the form vanishes on commuting pairs.
+\end{lem}
+\begin{proof}
+The expression extends bilinearly and is alternating by symmetry.
+It vanishes when either matrix is scalar. For example, summing
+over the rank-one terms of $I$ contracts a symmetric tensor
+with an alternating one. Alternatively, for $F=L^3$ the first
+term is $\det(L,LX,LY)$ on rows, and for $G=v^3$ the second
+is $\det(v,Xv,Yv)$ on columns. Pure powers span by polarization.
+
+Evaluate on the commuting pair $v\ell,v m$ where $\ell,m$
+are a basis of the annihilator of $v$. This reads a nonzero
+multiple of $F(v,v,v)$. Transposition gives the corresponding
+test for $G$. The resulting twenty independent dimensions
+modulo bracket functionals, together with the eight bracket
+functionals since brackets span $\slie_3$, exhaust the
+28 dimensions.
+\end{proof}
+
+In the matrix case over a quadratic field with involution,
+Galois descent in split coordinates acts by transpose up to
+conjugation and conjugation of coefficients. Transpose exchanges
+the two spaces of tensors, and conjugation by a change of basis
+preserves each. Thus either both tensors are zero or both are
+nonzero. We reject the case where the measurement is identically
+zero on commuting pairs, since $d\ne0$.
+
+\subsection{Approximating the local wedge}
+
+In all cases put
+\begin{equation}\label{e:W}
+        W(X)=X^0\wedge(X^2)^0,\qquad
+        P(X)=\omega(W(X)),\qquad X\in\mathcal J .
+\end{equation}
+Both homogeneous cubics are unchanged by adding a scalar
+matrix to $X$. We can therefore calculate in matrices modulo
+scalars and take $X$ traceless for arithmetic purposes.
+
+Equality of two measurements on rational commuting pairs
+persists over every extension. Indeed their difference has
+$P=0$ on every rational $X$, hence identically. In split
+coordinates the derivative at $E_{12}$ along $E_{23}$ reads
+the value on $E_{12},E_{13}$. Its conjugates and the transposed
+calculation detect the two tensors of Lemma~\ref{l:tensors}.
+Thus the difference is a bracket functional, which descends
+by linear algebra.
+
+\begin{lem}\label{l:regular}
+At any finite prime a local solution wedge of
+\eqref{e:problem} is arbitrarily close to one of the same
+level of the form
+\[
+                    W(X_p)/m_p,\qquad
+          X_p\in J(\Q_p),\quad 0\ne m_p\in\Z_p,
+\]
+with $X_p$ integral in the fixed coordinates. Moreover the
+local columns can be approximated by commuting pairs whose
+first column has minimal polynomial of degree three.
+\end{lem}
+\begin{proof}
+Call an element regular if its minimal polynomial has degree
+three in split coordinates. Its centralizer among traceless
+elements is spanned by its traceless projection and that of
+its square. This follows from a cyclic basis and descends by
+linear algebra. If the plane contains a regular element,
+replace the first column by a small shear along the second
+to make it regular. If the first column is now $X$, its wedge
+with the second is a nonzero multiple of $W(X)$.
+
+For completeness consider a commuting plane with no regular
+element over an algebraic closure. A nonzero nonregular
+traceless matrix is rank one modulo scalars, by Jordan form.
+If it has two distinct eigenvalues it is semisimple. An
+independent traceless commuting matrix must be nonscalar on
+the double eigenspace. A general pencil member then has
+minimal polynomial of degree three. Thus every nonzero
+matrix on an exceptional plane is a rank-one nilpotent.
+Taking a sum of two rank-one matrices shows that the plane
+has a common image line or a common kernel plane. The two
+types are disjoint in dimension two.
+
+In the split case these planes are conjugate over the ground
+field to $\langle E_{12},E_{13}\rangle$ or its transpose.
+Use the nearby commuting pair
+\[
+                  E_{12}+tE_{23},\qquad E_{13},
+\]
+whose first member is regular for $t\ne0$. Change basis
+in this pair to approximate the original columns and shear
+slightly if necessary. The two exceptional types are exchanged
+by nonsplit unitary descent and hence cannot occur there.
+Over a local division algebra of degree three every nonscalar
+element generates a field of degree three over the center,
+so the exceptional case cannot occur there either.
+
+Regularity on the plane is open and can be tested over the
+local field since it is infinite. After perturbation multiply
+the second column by the ratio of the desired nonzero level to
+the current one, arbitrarily close to one. This preserves all
+local open conditions if the perturbation is sufficiently
+small. Finally scale the argument of $W$ by a large enough
+power of $p$, absorbing its cube in $m_p$ to achieve both
+integrality assertions.
+\end{proof}
+
+\section{One row determinant}\label{s:cube}
+
+Suppose $A$ is the rational matrix algebra, and just one
+of the tensors in Lemma~\ref{l:tensors} is nonzero and is
+a multiple of a cube. This condition is rational. Indeed
+the polarization map has rank one, and its kernel determines
+the linear factor. By transposition and a rational change
+of basis take
+\[
+        \omega(X,Y)=\gamma\det(L,LX,LY),\qquad L=e_1^*
+\]
+on commuting pairs. Scale the lattice into $\slie_3(\Z)$,
+changing $\gamma$ accordingly. Write $\delta=d/\gamma$,
+a nonzero integer by local solubility. The matrix $C$ with
+rows $(X_{12},X_{13})$ and $(Y_{12},Y_{13})$ has determinant
+$\delta$.
+
+Fix local solutions at the primes of $\delta$ and the other
+places requiring approximation or lattice conditions. Choose
+one integral $C$ of determinant $\delta$ whose row lattice
+has the required localizations at the primes of $\delta$.
+Indeed these local lattices contain $\delta\Z_p^2$, so take
+the preimage of their product modulo $|\delta|$ and orient
+a basis. At other primes both lattices are full. At each
+specified prime a determinant-one change of the two local
+columns makes the projected rows exactly $C$. It preserves
+the wedge.
+
+Conjugate the pair by the matrix $D$ with rows $L,LX,LY$,
+of determinant $\delta$. Then $X'=DXD^{-1}$ and $Y'=DYD^{-1}$
+have first rows $e_2^*,e_3^*$, respectively. Commutation
+makes the third row of $X'$ equal to the second of $Y'$.
+By trace zero and direct multiplication the pairs are exactly
+\[
+     X'=\begin{pmatrix}0&1&0\\p&a&b\\q&c&-a\end{pmatrix},
+     \qquad
+     Y'=\begin{pmatrix}0&0&1\\q&c&-a\\r&e&-c\end{pmatrix},
+     \qquad
+     \begin{aligned}
+        p&=2(a^2+bc),\\
+        q&=ac+be,\\
+        r&=2(c^2-ae).
+     \end{aligned}
+\]
+The four parameters $a,b,c,e$ of every local solution are
+in $\delta^{-1}\Z_p$. Approximate these parameters by members
+of $\delta^{-1}\Z$ and the two integral entries $D_{21},D_{31}$
+by integers, using the Chinese remainder theorem. Keep $C$
+fixed. Conjugate back. The first rows ensure the new matrices
+really have $D$ as their row data. At the specified places
+they are arbitrarily close to the changed local solutions,
+and elsewhere all denominators are units. This proves
+Theorem~\ref{t:main} in the pure cube case.
+
+\section{An indefinite quadratic with local conditions}\label{s:spin}
+
+We recall the precise approximation step. By a local box
+we mean an open neighborhood of a local solution inside
+the permitted integral set. In the proof below the level
+after centering is always nonzero when there is a center.
+
+\begin{lem}\label{l:spin}
+Let an affine quadratic on a full lattice have indefinite
+quadratic part of rank $k\ge3$. Suppose the equation has
+integral local solutions at every finite prime, with open
+boxes imposed at finitely many finite places. If there is a critical
+point, suppose the target differs from the critical value.
+For $k=3$ in the presence of a critical point suppose also
+that there is an odd prime $r$ without a prescribed box where
+the nonsingular ternary part is unimodular, the center on
+this part is integral and the centered level has valuation
+one. Then there is an integral solution in all the prescribed
+boxes.
+\end{lem}
+\begin{proof}
+Split off the integral radical of the quadratic part, which
+is saturated. If a linear term survives there, fix the other
+coordinates by congruences. Indeed after clearing denominators
+and imposing the prescribed residues on the radical variables,
+their linear combination ranges over a coset of a fixed
+nonzero ideal. Approximate the other coordinates also at the
+primes of that ideal, to the precision it requires. The
+remaining linear equation is soluble by Smith reduction.
+
+Otherwise approximate the free radical coordinates by the
+Chinese remainder theorem and translate
+the nonsingular part to
+\[
+                       Q(v)=N\ne0.
+\]
+Keep the translated lattice at every prime. We use the
+spinor-norm argument for indefinite quadrics, as in the
+integral approximation criterion of Colliot-Th\'el\`ene and
+Xu \cite[\S\S6--7]{ctx}. We give details to specify the
+one extra prime needed in dimension three.
+
+There is a rational point $v_0$ by Hasse--Minkowski.
+At each finite place Witt's theorem gives a proper isometry
+taking $v_0$ to a chosen local point. One can adjust the
+determinant by a reflection fixing $v_0$. Almost everywhere
+use the identity. We use the usual spinor norm on
+$\so(Q)$, sending a product of two reflections to the product
+of their norms modulo squares. Its kernel is the image of
+$\spin(Q)$ \cite{omeara}.
+
+For $k\ge4$ the stabilizer of $v_0$ realizes every spinor
+norm over every finite completion. In fact the nonsingular
+orthogonal complement with form $Q'$ has dimension at least
+three. For any nonzero scalar $a$ the form $Q'(x)-aQ'(y)$
+is isotropic over the local field, being of dimension at
+least six. One may take $Q'(y)\ne0$ by rational parametrization
+of the quadric from a smooth point. The corresponding
+reflections give the required square class. Thus we can
+make the chosen isometries lift locally to the spin group.
+
+Now let $k=3$ and write $\Delta=-N\det Q$, using the
+symmetric matrix of the form. Take $S$ containing $2,r$,
+the primes of $\Delta$, the specified places and all
+lattice, form and denominator exceptions, including those
+of $v_0$. Let $g_p$ be the chosen proper isometries at $S$
+and $s_p$ their spinor norms. At $r$ the integral lattice
+is unrestricted after centering. It has a unimodular binary
+summand representing every unit, by reduction and Hensel's
+lemma. Postcompose $g_r$ with two integral reflections of
+unit norms. This lets us change $s_r$ by either unit square
+class. Since $v_r(\Delta)$ is odd, the Hilbert symbol
+$(s_r,\Delta)_r$ can take either sign. Arrange
+\[
+                        \prod_{p\in S}(s_p,\Delta)_p=1.
+\]
+Choose a positive rational $a$ with the prescribed square
+classes $s_p$ at $S$ and just one further prime $l$ to odd
+order. Use the product of primes of $S$ with the required
+valuation parities, then one prime $l\notin S$ in a residue
+class fixing all unit square classes, by Dirichlet's theorem.
+Hilbert reciprocity gives $(a,\Delta)_l=1$, so $\Delta$
+is square there. The orthogonal complement of $v_0$ is
+hyperbolic at $l$, since its negative determinant has
+square class $\Delta$. It represents every nonzero value
+and its proper isometries have every spinor norm. Take
+$g_l$ fixing $v_0$ of spinor norm $a$.
+
+There is a rational proper isometry $g$ of spinor norm $a$.
+The indefinite six-variable form $Q(x)-aQ(y)$ is isotropic
+by Meyer's theorem. Again take $Q(y)\ne0$ by rational
+parametrization and use two reflections. At any remaining
+prime where $g$ is not integral, $a$ has unit square class.
+Use an integral proper isometry $g_p$ of this class by the
+two unit reflections on a unimodular binary summand. At
+every other finite prime set $g_p=g$. Now all $g_p g^{-1}$
+lift to the spin group with lift one almost everywhere.
+
+In either case, apply strong approximation off infinity
+for the simply connected spin group
+\cite[Theorem 7.12]{pr}. Its real points are noncompact
+by indefiniteness. In rank four, if there are two rational
+almost simple factors, both have noncompact real points
+since the real signature in this case is $(2,2)$. In the
+ternary case approximate the lifts by a rational spin
+element with image $h$ and use $h g v_0$. In higher rank
+use the same argument with $g=1$. The adelic neighborhoods
+can demand integrality away from the finitely many exceptional
+primes and the given boxes there. Translating back proves
+the lemma.
+\end{proof}
+
+\section{Choosing the quadratic and the denominator}\label{s:arithmetic}
+
+In the remaining cases we will give one fixed rational
+subspace $U\subset J$ on which $P$ vanishes. Use integral
+coordinates on $J$ and an integral basis of $U$ in this
+coordinate lattice. Write
+\begin{equation}\label{e:quadratic}
+      q_M(u)=P(M+u)=u^t A(M)u+2b(M)^t u+c(M),\qquad u\in U.
+\end{equation}
+Here $A,b,c$ are homogeneous in $M$ of degrees one, two
+and three. The matrix notation $A(M)$ is local to this
+quadratic and will be distinguished from the algebra $A$.
+
+\begin{prop}\label{p:arithmetic}
+The local criterion in Theorem~\ref{t:main} holds if the
+following conditions are satisfied.
+\begin{enumerate}
+\item The locus where $\rk A(M)\le1$ has geometric codimension
+at least two. The generic rank $k$ is at least three and
+some real top of rank $k$ is indefinite.
+\item If $k=3$, then $\dim U=3$ and some rational parameter
+$M_*$ has nonsingular quadratic part and nonzero critical
+value.
+\item At all sufficiently large primes there is $R_p$ integral
+in the chosen coordinates with $W(R_p)=0$ and $dP_{R_p}$
+having a unit coefficient.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+For the moment fix any nonzero integer $m$. We want
+\begin{equation}\label{e:divide}
+       q_M(u)=dm,\qquad W(M+u)/m\in\bigwedge^2\Gamma
+\end{equation}
+with the finite target. The union below has codimension
+at least two in the parameter space of $M$.
+\begin{equation}\label{e:bad}
+  \big\{\rk A\le1\big\}\ \cup\
+  \left\{\rk
+      \begin{pmatrix}A&b\\ b^t&c-dm\end{pmatrix}\le2\right\}.
+\end{equation}
+Indeed when $A$ has rank two the second condition requires
+a critical point of critical value $dm$, by completing
+squares. Along a scaling orbit $M\mapsto tM$, $t\ne0$, we have
+$q_{tM}(u)=t^3q_M(u/t)$. Thus at most three members of
+each such orbit qualify. The rank-two stratum already has
+codimension at least one. Normalize one nonzero coordinate
+of $M$ at a time to obtain the claimed dimension bound.
+
+Outside \eqref{e:bad} over a finite field of odd characteristic
+away from denominators the equation has a smooth solution.
+If a linear term survives on the radical this is immediate.
+After centering, a nondegenerate binary form represents all
+nonzero values and a nondegenerate ternary represents every
+value smoothly, since it contains a hyperbolic plane. If the
+top has rank two, the augmented rank condition makes the
+centered level nonzero. Hensel's lemma gives the local lift.
+
+\paragraph{Uniformity in $m$.}
+Use the polynomial avoidance argument of \cite[\S2]{eight}
+on the products of the minors defining the two loci in
+\eqref{e:bad}. Adjoin to this list a fixed nonzero minor $f$
+of order three in $A$, which vanishes on the union. Clear
+denominators uniformly. Choose a primitive integral direction
+where the rank is maximal, the top is indefinite and $f\ne0$.
+This is possible since the maximal rank and indefiniteness
+hold on a real open cone and one can choose the minor there.
+Use that direction for the last coordinate axis by a
+unimodular change.
+
+We recall why the finite set of excluded primes can be fixed
+before $m$. The first polynomial $f$ has nonzero constant
+leading coefficient in the last coordinate. Exclude its
+prime divisors and the primes at most $\deg f$. For each $m$
+there is an integral linear combination of the list coprime
+to $f$, since no irreducible factor divides every entry.
+Choose the other coordinates in their required congruences
+so that the resultant of this combination and $f$ does not
+vanish. At each new prime dividing that nonzero resultant,
+avoid the roots of $f$ in the last coordinate. At other
+unexcluded primes the two polynomials have no common root.
+The Chinese remainder theorem realizes these choices with
+the last coordinate arbitrarily large and positive. This
+enforces real indefiniteness and maximal rank, since $A$ is
+linear homogeneous. One may impose further nonempty Zariski
+open conditions on $M$. Choose the first coordinates so that
+the corresponding nonzero polynomials do not vanish identically
+on the final line, and exclude finitely many last coordinates.
+These choices are possible by Zariski density of every full
+congruence lattice.
+
+\paragraph{The local multiples.}
+Fix $S$ containing the excluded primes just found, the
+exceptions in hypothesis 3, all primes of the lattice indices,
+fixed denominators and finite conditions, and $2,3$. Include
+also any primes of requested approximation. At each $p\in S$
+use Lemma~\ref{l:regular} to choose integral $X_p$ and nonzero
+integral $m_p$ giving a permitted wedge $W(X_p)/m_p$ at level
+$d$. Choose $0\ne m\in\Z$ sufficiently close to all the $m_p$.
+The ratios $m/m_p$ then have local cube roots, even at 3,
+since cubes contain a neighborhood of one. Scale $X_p$ by
+such a root. This leaves exactly the chosen wedge after
+division by $m$, with $P(X_p)=dm$.
+
+At new primes dividing $m$ take $X_p=R_p+mH$. The integral
+polynomial $P(R_p+mH)/m$ reduces to $dP_{R_p}(H)$ modulo
+$p$. Solve for the value $d$ and lift by Hensel. The wedge
+$W(X_p)/m$ is integral since $W(R_p)=0$.
+
+At every place just specified arrange also
+$dP_{X_p}|_U\ne0$. First perturb freely to avoid the proper
+algebraic condition of vanishing along $U$, proper since
+$A$ is generically nonzero. Then rescale by a cube root of
+$dm/P(X_p')$ near one. This keeps the nonvanishing by
+homogeneity. The integrality and wedge conditions persist
+for sufficiently small perturbations. Now at $M=X_p$ we
+have $u=0$ as a solution, with nonzero derivative in a
+$u$-direction over $\Q_p$. The local implicit function theorem
+gives a box of $M$ with solutions $u$ arbitrarily near zero,
+retaining the required wedge conditions. More precisely
+one first fixes the precision wanted for $u$ and then
+shrinks the parameter box.
+
+\paragraph{One further prime in rank three.}
+If $k=3$ let $c_*\ne0$ be the critical value at $M_*$.
+For $M=tM_*$ it becomes $t^3c_*$. By Schur's theorem on
+prime divisors of polynomial values choose a fresh odd prime
+$r$ where $dm-t^3c_*$ has a simple nonzero root. We can
+avoid 3, all denominators and the primes of the fixed
+nonzero scalars and of $\det A(M_*)$. Lift $t$ one digit
+so the valuation is exactly one. This prescribes an open
+box of $M$ giving a unimodular ternary lattice, integral
+center and centered level of valuation one at $r$. There
+is no further condition on $u$ there.
+
+Choose one integral $M$ by the avoidance argument with all
+the given boxes. If a critical point exists, we can require
+its value different from $dm$. Indeed on a dense open the
+linear equations for a critical point are either inconsistent
+or have a rational-function solution by row reduction. In
+the latter case the critical value scales cubically, so it
+cannot be identically $dm\ne0$. The selected equation now
+has integral solutions locally with all the required boxes.
+Lemma~\ref{l:spin} gives an integral $u$. The wedge in
+\eqref{e:divide} is integral at the specified places by
+construction and elsewhere since $m$ is a unit there and
+all fixed denominators were excluded. By Section~\ref{s:cubics}
+it yields an integral pair, as required.
+\end{proof}
+
+\section{A three-space inside a centralizer}\label{s:matrices}
+
+We prove Theorem~\ref{t:main} for the two kinds of matrix
+algebras. Exclude the cases already disposed of in
+Sections~\ref{s:cubics} and \ref{s:cube}. We shall use one
+fixed $U$ of dimension three in Proposition~\ref{p:arithmetic}.
+
+For a nonzero rank-one matrix $R$, self-adjoint when appropriate,
+put
+\[
+       Z=Z_J(R),\qquad L(X)=\omega(X,R^0),\qquad U=Z\cap\ker L .
+\]
+The centralizer $Z$ has dimension four. On it we have
+\begin{equation}\label{e:central}
+                   P(X)=L(X)Q_R(X)
+\end{equation}
+with $Q_R$ a nonsingular quadratic form. Work geometrically,
+using matrices modulo scalars. For a semisimple $R$ normalize
+it to $E_{33}$ by rescaling and conjugating. Then
+\[
+     X=\begin{pmatrix}x&y&0\\ z&-x&0\\0&0&t\end{pmatrix},
+       \qquad Q_R=t^2-x^2-yz.
+\]
+For a nilpotent $R=E_{13}$ the corresponding formulas are
+\[
+     X=\begin{pmatrix}0&y&t\\0&x&z\\0&0&0\end{pmatrix},
+       \qquad Q_R=yz-xt .
+\]
+Indeed $X^2$ is a combination of $I,X,R$ with the given
+coefficient on $R$. For fixed $R$ where $L|_Z\ne0$, the
+quadratic is unique and rational over the field of definition.
+It varies regularly on local charts of this open locus, by
+division in a coordinate on which $L$ is nonzero. In
+particular $P$ vanishes on $U$.
+
+\begin{lem}\label{l:line}
+For general geometric $R$ one has $L|_Z\ne0$,
+$Q_R|_U$ nonsingular, and some $M_1$ for which every
+nontrivial combination of $A(M_1)$ and $Q_R|_U$ has rank at
+least two. Here $A(M_1)$ denotes the quadratic top of
+$P(M_1+u)$ on $U$.
+\end{lem}
+\begin{proof}
+These are open conditions on the irreducible variety of
+nonzero rank-one matrices. For the last one keep the witness
+$M_1$ fixed. The excluded condition is the projection of
+a closed rank condition with a projective line of coefficient
+pairs, hence is closed. We give witnesses in split coordinates.
+
+Suppose first that both tensors in Lemma~\ref{l:tensors} are
+nonzero. Use a basis of determinant one with
+$F_{111}G_{333}\ne0$, writing the tensor entries in the basis
+and dual basis respectively. Each nonvanishing is a nonempty
+open condition in $\SL_3$. In the nilpotent calculation for
+$R=E_{13}$ formula \eqref{e:tensors} gives
+\[
+                 L(X)=F_{111}y+(F_{112}-G_{233})x-G_{333}z.
+\]
+Eliminate $z$. Then $Q_R|_U$ is nonsingular, since the
+coefficients of $y^2$ and $xt$ are nonzero and the only other
+possible term is $xy$. Take $M_1=E_{33}$. The quadratic part
+of $P(M_1+X)$ has no $t^2$ or $zt$ term, with coefficient
+$F_{111}$ on $yt$. For example its terms involving $t$ are
+read from
+\[
+ \omega(X^0,(M_1X+XM_1)^0)+\omega(M_1^0,(X^2)^0).
+\]
+The two bracket contributions cancel, since
+$[X,M_1X+XM_1]+[M_1,X^2]=0$. Using \eqref{e:tensors}
+the terms involving $t$ give
+$t\big(F_{111}y+(F_{112}-G_{233})x\big)$.
+The two-by-two minor on $y,t$ therefore stays nonzero after
+eliminating $z$ and adding any multiple of $Q_R|_U$. This
+gives the required pencil.
+
+It remains after transposition to take $G=0$ with $F$ not
+a scalar multiple of a cube. The symmetric form $F(v,-,-)$
+has rank at least two at general $v$. In fact if all these
+forms had rank at most one, their linear span would have
+dimension at most one, since two independent squares have
+rank-two sum. Symmetry would then force $F$ to be a multiple
+of a cube. Choose $v$ also with $F(v,v,v)\ne0$. For a
+general plane $H$ complementary to $v$, $F(v,-,-)|_H$ is
+nonsingular and $F(v,v,-)$ does not vanish on $H$. Use its
+two isotropic lines for a basis of $H$, ordered and scaled
+so that $v=e_3$ in a basis of determinant one with
+\[
+               F_{113}=F_{223}=0,\qquad F_{123}F_{133}\ne0 .
+\]
+Take $R=E_{33}$. The semisimple calculation gives
+$L(X)=-2F_{123}x$, so $U$ is given by $x=0$ and
+$Q_R|_U=t^2-yz$. For $M_1=E_{31}$ the same quadratic-part
+formula gives
+\[
+                       2F_{233}yz-2F_{133}yt .
+\]
+Again the $y,t$ minor stays nonzero on adding a multiple of
+$Q_R|_U$.
+\end{proof}
+
+We may choose $R$ rational semisimple satisfying the open
+conditions of Lemma~\ref{l:line}, with $Q_R|_U$ indefinite
+over the reals. For the real split algebra $Q_R$ has signature
+$(2,2)$, so the restriction is automatically indefinite.
+For self-adjoint matrices over an imaginary quadratic field
+take a line with definite orthogonal complement, possible
+for every nonsingular Hermitian form in dimension three.
+This is a real open condition. The square of a traceless
+self-adjoint matrix on this complement is a scalar matrix
+with positive definite scalar quadratic form. Thus in
+\eqref{e:central} the direction $t$ has one sign and the
+traceless block the other. The direction $t$ belongs to
+$U$ since $L(R^0)=0$.
+
+To see the rational approximation in this choice, use $R=v\ell$
+in the split case. In the unitary case write the Hermitian
+form with matrix $H_0$ and take
+$R=v\overline v^{\,t}H_0$ with $v\in K^3$. This parametrization
+over $\Q$ is dominant since the two factors vary independently
+over the algebraic closure. The real open condition therefore
+meets the Zariski open conditions in the parameter space and
+can be satisfied by rational parameters. Rescale $R$ if needed
+to normalize its trace.
+
+Take a rational $M_*\in Z$ spanning the $Q_R$-orthogonal
+complement of $U$ in $Z$. Then
+\[
+      q_{M_*}(u)=L(M_*)\big(Q_R(M_*)+Q_R(u)\big)
+\]
+has nonsingular indefinite top and nonzero critical value.
+Since $A(M)$ is linear in $M$, the rank-at-most-one locus
+is a cone. If it contained a divisor, the corresponding
+projective hypersurface would meet the projective line
+through $M_1,M_*$, contrary to Lemma~\ref{l:line}. Finally
+$dP_{R^0}$ is nonzero even on $Z$ by \eqref{e:central},
+since $Q_R(R^0)\ne0$. This rational point with $W(R^0)=0$
+works at all sufficiently large primes. All hypotheses of
+Proposition~\ref{p:arithmetic} now hold. This proves the
+matrix-algebra assertion.
+
+\section{Division algebras and cubic subfields}\label{s:division}
+
+Here use a representative of $\omega$ of rank $s=2$ or $4$.
+The zero case cannot give $d\ne0$. The rational trace pairing
+$\langle X,Y\rangle=\Tr(XY)$ on $J$ is nonsingular, as is
+seen after extension of scalars. Set
+\[
+      U=\rad\omega,\qquad D=U^\perp,\qquad
+      \omega(M,-)=\langle Z(M),-\rangle .
+\]
+Thus $Z(M)$ ranges over all of the $s$-space $D$, and
+$\dim U=8-s$. The cubic $P$ vanishes on $U$. For $u\in U$
+the quadratic top in \eqref{e:quadratic} is
+\begin{equation}\label{e:trace}
+                         Q_Z(u)=\Tr(Zu^2),\qquad Z=Z(M).
+\end{equation}
+
+\begin{lem}\label{l:dimension}
+The system \eqref{e:trace} has dimension $s$. If $s=2$,
+the generic rank is at least five, and every nonzero
+geometric member has rank at least two.
+\end{lem}
+\begin{proof}
+On the nine-space $\mathcal J$ put $T_Z(X)=ZX+XZ$. Its
+eigenvalues over the algebraic closure are all sums of two
+eigenvalues of $Z$ with repetition, by triangularization.
+For traceless invertible $Z$ none vanish. Now $T_Z$ sends
+$\Q I+U$ into $J$ since $Z\perp U$, and the projection to
+$J/D\simeq U^*$ has rank exactly $\rk Q_Z|_U$ by polarization.
+Here $T_Z(I)=2Z\in D$. For every nonzero rational $Z\in D$
+invertibility in the division algebra therefore gives
+\[
+                        \rk Q_Z|_U\ge 9-2s.
+\]
+This proves rational injectivity and hence geometric
+injectivity of the linear system, as well as the generic
+bound for $s=2$.
+
+When $s=2$ the reduced norm on $D$ is a rational binary
+cubic with no nonzero rational zero. It is irreducible and
+separable. Hence each nonzero singular geometric $Z$ on
+this pencil has matrix rank two, since rank at most one
+would give a multiple determinant root. For eigenvalues
+$\lambda,-\lambda,0$ with $\lambda\ne0$ the full operator
+$T_Z$ has rank six by counting eigenvalue sums. For the other
+case take $Z=E_{12}+E_{23}$. The kernel consists of
+\[
+               \begin{pmatrix}a&b&c\\0&-a&-b\\0&0&a\end{pmatrix}.
+\]
+Thus again the rank is six. Restriction and projection each
+lose at most two, proving the last assertion.
+\end{proof}
+
+The lower bound in the proof gives just one when $s=4$.
+Here the field generated by a single element supplies the
+missing information.
+
+\begin{lem}\label{l:field}
+For $s=4$ the general member of \eqref{e:trace} is nonsingular.
+\end{lem}
+\begin{proof}
+Suppose the general member singular. On a nonempty open set
+choose a nonzero vector $x(Z)\in U$ in its kernel by rational
+row reduction. Differentiate the identity
+\[
+                        \Tr(Z x(Z)^2)=0
+\]
+in arbitrary directions $Z'\in D$. The terms differentiating
+$x$ vanish by the kernel condition. Thus $\Tr(Z'x^2)=0$
+for all $Z'\in D$, so $(x^2)^0\in U$.
+
+At each rational specialization in this open, $x$ generates
+a cubic field over $\Q$. Indeed every nonscalar element of
+a central division algebra of prime degree three generates an
+extension of degree three over the center. This follows also
+by splitting its separable minimal polynomial and using equal
+multiplicities of the conjugate roots in the reduced characteristic
+polynomial. In the self-adjoint case the reduced characteristic
+polynomial has rational coefficients by the involution and is
+irreducible even over the center. Thus
+\[
+              C=\langle x,(x^2)^0\rangle\subset U
+\]
+is the trace-zero plane of a rational cubic field. All the
+quadratics \eqref{e:trace} vanish on the entire plane since
+the square of any member lies in $\Q I+C$.
+
+At most two distinct such rational planes can lie in $U$.
+Indeed any two distinct ones are complementary, since a
+common nonzero element generates the same field. Three pairwise
+complementary planes in a four-space leave at most one dimension
+of quadratics vanishing on all three. Use two planes as the
+coordinate planes and the third as the diagonal by choosing
+bases. Only an alternating cross coefficient remains. This
+contradicts Lemma~\ref{l:dimension}. By density of rational
+points and irreducibility of the parameter space, a single
+fixed plane $C$ therefore contains $x(Z)$ generically.
+
+Write $U=C\oplus W_0$ and form the mixed matrix
+\[
+           B_Z(c,w)=\Tr\big(Z(cw+wc)\big),
+             \qquad c\in C,\quad w\in W_0 .
+\]
+This two-by-two matrix is singular for every $Z$ since it
+has left kernel vector $x(Z)$ generically. A linear space of
+singular two-by-two matrices has a common left or right
+kernel. Indeed two nonproportional rank-one matrices must
+share a factor since their sum is singular. Every further
+rank-one matrix must share that same factor by comparison
+with both. The assertion is immediate in dimensions zero
+and one. The common kernel can be taken rational.
+
+Put $K_0=\Q I+C$. For any rational $0\ne c\in C$, $T_c$
+preserves $K_0$ and induces on $\mathcal J/K_0$ an operator
+with irreducible cubic minimal polynomial. Over the algebraic
+closure the field becomes the diagonal algebra and the six
+off-diagonal directions have eigenvalues $-\lambda_i(c)$,
+each twice, since $\Tr c=0$. The three values are conjugate
+of degree three. If $c$ gives a common left kernel, then
+$T_c W_0\subset\Q I+U$ by orthogonality to $D$. The image
+of $W_0$ in the quotient would be a two-dimensional invariant
+space. Its dimension would have to be divisible by three.
+If $w\ne0$ gives a common right kernel, the same two-space
+would contain $\overline w$ and $T_c\overline w$ for every
+$c\in C$. These span a three-space. In fact
+$a\overline w+T_c\overline w=0$ with $a\in\Q$ forces $c=0$
+by the irreducible cubic, and then $a=0$. Both alternatives
+are impossible.
+\end{proof}
+
+When $s=4$ the rank-one locus in the projective three-space
+of this system cannot contain a surface. Otherwise the inverse
+image of such a surface under the second Veronese embedding
+of $\mathbb P(U^*)$ would be a surface whose squares span
+at most four vector dimensions. An irreducible surface in
+projective three-space is a hypersurface. If it is a plane
+its squares span six dimensions. Otherwise there is at most
+one independent quadratic equation on it, and the squares span
+at least nine. Together with Lemma~\ref{l:dimension} this
+proves the codimension bound in Proposition~\ref{p:arithmetic}
+for either $s$. To obtain real indefiniteness, evaluations
+at real vectors span the dual of any linear system of forms
+by polarization. Prescribe opposite signs at two vectors
+giving independent evaluations. Then perturb within that
+open set to maximal rank. The generic rank is at least four,
+so no ternary prime is needed.
+
+\subsection{Where the rank-one matrices are needed}\label{s:fresh}
+
+It remains to supply the local $R_p$ of
+Proposition~\ref{p:arithmetic}. Every nonzero rational
+functional of the bracket has rank six here, by the trace
+identification with a nonzero traceless element and the
+two-dimensional centralizer of that element in $J$. Hence
+our nonzero rank-two or rank-four representative is nonzero
+modulo the bracket, also over the algebraic closure by
+rational linear algebra.
+
+The reduced variety $W(X)=0$ in $J$ with zero removed is
+geometrically irreducible. In split coordinates it consists
+exactly of the traceless projections of nonzero rank-one
+matrices by the minimal polynomial argument of
+Lemma~\ref{l:regular}. It is therefore the image of an
+irreducible variety. On a nonempty open subset $dP_X\ne0$.
+Indeed $dP_{E_{12}}(E_{23})=\omega(E_{12},E_{13})$,
+and the conjugates of this calculation and its transpose
+detect both tensors in Lemma~\ref{l:tensors}. Take the
+intersection with the smooth locus.
+
+Spreading this open variety out over the integers gives a
+smooth geometrically irreducible open model at all sufficiently
+large primes, still with some partial derivative of $P$ a
+unit at each of its residue points. One can first restrict
+to an affine open where a fixed partial derivative is
+invertible. By Lang--Weil \cite{lw} there are residue points
+for all sufficiently large primes. Smooth lifting gives
+the required integral $R_p$ with $W(R_p)=0$. No explicit
+threshold is needed for the parallel decision searches.
+Proposition~\ref{p:arithmetic} now completes the division
+case and proves Theorem~\ref{t:main}.
+
+\section{Additional radical coordinates}\label{s:radical}
+
+Let $R$ now denote any rational vector space and use a full
+lattice $\Gamma$ in $J\oplus R$, with arbitrary finite
+condition on the wedge as before. Extend the Cartan three-form
+by zero along $R$. Write the full measurement as $\Omega$.
+The equations become
+\[
+    [X,Y]=0,\qquad \Omega((X,r),(Y,s))=d\ne0,\qquad
+       (X,r),(Y,s)\in\Gamma
+\]
+together with the finite target.
+
+\begin{thm}\label{t:radical}
+The conclusion of Theorem~\ref{t:main} holds with these
+additional coordinates provided either the restriction of
+$\Omega$ to $J$ is covered by that theorem or
+$\Omega(R,J\oplus R)\ne0$. In particular the latter condition
+allows arbitrary quotient measurements even for division
+algebras.
+\end{thm}
+\begin{proof}
+Use fixed product coordinates scaled so that $\Gamma$ is
+contained in the corresponding standard lattice. Keep the
+lattice and residue conditions at a finite set of primes
+$S$ containing all the fixed exceptions. We can always
+enlarge $S$ before choosing the local columns.
+
+\paragraph{A measurement descending to the quotient.}
+Suppose $\Omega(R,J\oplus R)=0$. The projected local wedges
+are nonzero and have the required level. By
+Theorem~\ref{t:main} choose a global wedge in the standard
+quotient lattice arbitrarily close to them at $S$. Use local
+solutions in the standard lattice outside $S$, available by
+projection. Take integral quotient columns with that wedge.
+At each specified prime the same wedge has columns near the
+prescribed projected ones over $\Q_p$. Indeed choose two
+rows where the latter have nonzero determinant. Nearby
+decomposable wedges give nearby planes written as graphs
+over those two coordinates, and one can adjust the two-row
+determinant by scaling one column by a unit near one.
+
+The local columns with the new wedge differ from the chosen
+global columns by right $\SL_2(\Q_p)$. Approximate these
+changes by one rational determinant-one matrix integral
+away from $S$. For example write each local matrix as a
+product of elementary matrices, taking the identity at
+the other specified primes for each such product. Approximate
+their parameters simultaneously by rationals with denominators
+supported on $S$. Append integral radical coordinates near
+the local ones by the Chinese remainder theorem. The columns
+are now integral at every prime in the actual lattice and meet
+the finite tests. This also explains why no integral splitting
+of the chosen quotient coordinates was required.
+
+\paragraph{Using the radical in the scalar equation.}
+Suppose $\Omega(R,J\oplus R)\ne0$. At each specified place
+we can take a local solution with independent projections
+and regular first projection. For dependent projections with
+one nonzero, put it first by signed interchange. Add to the
+other projection a small multiple of an independent element
+of its centralizer, which has dimension at least two.
+For two zero projections use small multiples of a regular
+element and its projected square. For independent projections
+the perturbation of Lemma~\ref{l:regular} applies. In each
+case keep the radical coordinates during perturbation,
+then multiply the entire second column by the ratio of the
+desired nonzero level to the resulting value, close to one.
+All lattice and finite conditions persist.
+
+For a regular first projection $X$ write the second as
+\begin{equation}\label{e:alpha}
+                      Y=\big((X^2)^0+\alpha X\big)/m
+                      \qquad (m\ne0).
+\end{equation}
+At the specified places the parameters initially have local
+values $\alpha_p,m_p$. We may also arrange
+\begin{equation}\label{e:row}
+                      \Omega((X,r),R)\ne0 .
+\end{equation}
+Indeed perturb $X$ and $r$ freely in this chart, recomputing
+$Y$ and again rescaling the second column. This merely
+changes $m_p$ by a factor near one. The vanishing excluded
+in \eqref{e:row} is a proper linear condition.
+
+We first describe the two avoidance tests, so that their
+exceptional primes are included in $S$ from the start.
+If the alternating block on $R$ is nonzero, use $(X,r)$ as
+parameters and leave $s$ for the last linear equation. Its
+coefficient row $\Omega((X,r),R)$ vanishes in codimension
+at least two, since the block in $r$ has rank at least two.
+If the block on $R$ vanishes, use $X$ as parameter and
+leave both $r,s$ for the linear equation. Take a fixed
+nonzero mixed coefficient $l(X)=\Omega((X,0),(0,s_0))$
+with $s_0$ in the standard lattice. The two groups of
+coefficients include the evaluations $l(X)$ and $-l(Y)$.
+Away from primes of the parameters' denominators and of
+$m$, their simultaneous vanishing is equivalent to
+\[
+                        l(X)=l((X^2)^0)=0.
+\]
+This fixed locus has codimension two. In split coordinates
+the second polynomial is $\tr(ZX^2)$ for some nonzero
+traceless $Z$. It has rank at least seven for invertible
+$Z$ by restricting the nonsingular bilinear form on the
+nine-space to a hyperplane. For rank-two singular $Z$ the
+operator $T_Z$ of Lemma~\ref{l:dimension} has rank six, so
+the restriction has rank at least four. For rank-one
+nilpotent $Z=E_{12}$ the polynomial is
+$X_{21}(X_{11}+X_{22})+X_{23}X_{31}$, of rank four.
+Thus $l$ cannot divide that quadratic.
+
+Take $S$ large enough also for the following fact. When
+using the nonzero mixed coefficient $l$, at all primes
+outside $S$ there is integral $X_p$ with $W(X_p)=0$ and
+$l(X_p)$ a unit. Use the argument of Section~\ref{s:fresh}
+on the open where $l\ne0$, nonempty since the rank-one
+matrices span the full matrix space geometrically. Such
+$X_p$ has a unit coordinate, so $(X_p^2)^0$ is an integral
+multiple of $X_p$. If using the nonzero radical block,
+ensure it has a unit entry outside $S$.
+
+Choose a nonzero rational $m$ with denominators supported
+on $S$, close enough to the $m_p$ for \eqref{e:row} to
+allow the last equation to be solved near the required
+local columns. At new primes of $m$ use the preceding
+$X_p$ in the mixed case, or $X_p=0$ in the radical block
+case. Choose $\alpha_p$ integral to make \eqref{e:alpha}
+zero. In the radical block case take $r_p$ with a unit
+coefficient in \eqref{e:row}. In either case there is an
+integral $s_p$ solving the equation. Now approximate the
+$\alpha_p$ by one rational $\alpha$ integral away from
+$S$ and these new primes. At all the specified primes
+and these new ones the local linear pivot gives solutions
+for every sufficiently nearby choice of the first parameters,
+with \eqref{e:alpha} remaining integral and the original
+finite conditions preserved. One simply solves for a
+coordinate of $s$ with nonzero coefficient over $\Q_p$.
+
+Choose the first parameters integrally by the avoidance
+argument with these local boxes and the fixed tests above.
+Keep $X$ regular by the extra Zariski open condition.
+Elsewhere all denominators and $m$ are units and a last
+coefficient is a unit. Now \eqref{e:alpha} fixes a global
+second projection. The remaining exact equation in $s$
+or in $r,s$ is linear with rational coefficients. Fix the
+residues near the specified local solutions and clear
+denominators. Smith reduction gives an integral solution
+since one exists at every finite prime. This proves the
+theorem.
+\end{proof}
+
+\section{A division form without a direction at infinity}\label{s:obstruction}
+
+For a division algebra the cubic $P$ may be anisotropic
+even over a completion. In that case no nonzero subspace
+$U$ as in Proposition~\ref{p:arithmetic} exists. The
+following example persists on a full congruence class
+of measurements.
+
+Take a cyclic cubic field $E/\Q$ with generator $\sigma$
+and an inert unramified prime $p\ne3$. For example take
+the real cubic subfield of $\Q(\zeta_7)$ with $p=2$, since
+2 has order three modulo 7 up to sign. Form
+\[
+     A=E\oplus Eu\oplus Eu^2,\qquad
+     u^3=p,\qquad u a=\sigma(a)u .
+\]
+At $p$ the function
+\[
+    w(r+su+tu^2)=
+       \min\big(v_p(r),v_p(s)+1/3,v_p(t)+2/3\big)
+\]
+satisfies $w(XY)=w(X)+w(Y)$.
+Indeed the unique lowest terms multiply without cancellation,
+since the three possible weights have distinct fractional
+parts and $\sigma$ preserves the unramified valuation.
+Thus this cyclic algebra is division locally and over $\Q$.
+
+Use $J=E^0\oplus Eu\oplus Eu^2$, with $E^0$ the trace-zero
+plane. Choose on $E^0$ a rational volume form unimodular
+on its integral lattice at $p$. Extend to $\omega$ by
+\[
+         \omega(su,tu^2)=p\,\operatorname{Tr}_{E/\Q}(s\sigma(t)),
+\]
+with zero on the other blocks except as forced by alternation.
+Then
+\[
+       P(r)=\omega(r,(r^2)^0),\qquad
+       P(su)=3p\,\operatorname{Norm}(s),\qquad
+       P(tu^2)=-3p^2\operatorname{Norm}(t).
+\]
+The binary cubic on $E^0$ has no nonzero zero modulo $p$.
+Indeed dependence of $1,r,r^2$ in the cubic residue field
+puts $r$ in the ground field, where trace zero forces $r=0$.
+The three pure valuations are therefore
+\[
+                   3v_p(r),\qquad 1+3v_p(s),\qquad 2+3v_p(t).
+\]
+Every remaining term has one factor from each coordinate
+and a coefficient divisible by $p$, by the cyclic grading
+and the chosen blocks of $\omega$. Thus its valuation is
+at least $1+v_p(r)+v_p(s)+v_p(t)$, the mean of these three
+valuations and strictly larger than their minimum when
+all are finite. If a coordinate is zero the mixed terms
+vanish. We conclude that
+\[
+                     v_p(P(X))=3w(X)\qquad(X\ne0).
+\]
+On primitive integral coordinates this is at most two, and
+the projected square is integral at $p$. Consequently every
+change of $\omega$ by $p^3$ times an integral alternating
+form retains the same local anisotropy. These measurements
+are Zariski dense. None admits a representative of rank less
+than eight on commuting pairs since $P$ would vanish
+on the positive-dimensional radical of such a representative.
+
+\section{A norm equation with no direction at infinity}\label{s:norm}
+
+A second method works even for some measurements with this
+anisotropy. We vary the middle coefficient of
+the characteristic polynomial.
+
+\begin{lem}\label{l:norm}
+Let $D$ be a central division algebra of degree three over $\Q$,
+$D^0$ its reduced trace-zero space, and $n\in\Q^\times$.
+On any full lattice in $D^0$, the equation
+\[
+                       \operatorname{Nrd}(Z)=n
+\]
+has integral approximation at any finite set of primes whenever
+it has integral solutions at every finite prime.
+\end{lem}
+\begin{proof}
+Choose a maximal order in $D$. Take a finite set $S$ containing
+the ramified primes, primes of $n$, all lattice exceptions relative
+to this order, and primes with prescribed boxes. The algebra is
+split at infinity since it has odd degree. It is ramified at
+some finite prime by the Brauer--Hasse--Noether theorem.
+
+Write the reduced characteristic polynomial as
+\[
+                    f_q(T)=T^3-qT-n .
+\]
+At every $p\in S$ take a permitted solution. We can make its
+characteristic polynomial separable by an arbitrarily small
+perturbation followed by a scalar correction of its norm, using
+a cube root near one. This preserves separability since scalar
+multiplication by a nonzero scalar does. At such a point $q$ can
+vary in an open neighborhood while preserving the norm and the
+box. Indeed $q=\Tr(Z^2)/2$, and the differentials of $q$ and
+the norm on the trace-zero space are given under the trace pairing
+by $Z$ and $(Z^2)^0$, independent by separability. Apply the local
+implicit function theorem.
+
+Choose $q\in\Q$ integral away from $S$ in these neighborhoods,
+also requiring $q\equiv0$ at one fresh odd prime $r\equiv2\pmod3$.
+Then $f_q$ modulo $r$ has type $(1,2)$ since the cube map is a
+bijection and $n$ is a unit. At each ramified place $f_q$ is
+irreducible, being the characteristic polynomial of a nonscalar
+element of a degree-three division algebra. Thus $K=\Q[T]/(f_q)$
+is a cubic field with Galois closure of group $S_3$. It splits $D$,
+since the local invariants at every ramified place are multiplied
+by three. By the maximal subfield criterion embed $K$ in $D$ and
+write $Z_0$ for the image of $T$.
+
+There are $h_p\in D_p^\times$ with $h_pZ_0h_p^{-1}$ a permitted
+local point, and $h_p=1$ almost everywhere. At the primes in $S$
+use the points chosen for this $q$ and Skolem--Noether, or cyclic
+bases in the split case. Elsewhere use an integral companion
+matrix in the split maximal order whenever $Z_0$ itself is not
+integral. Enlarge $S$ to include all nonidentity choices.
+
+We need a rational reduced norm matching the local conjugators
+modulo norms from their centralizers $K_p^\times$, where
+$K_p=K\otimes\Q_p$. Let
+\[
+       a_0=\prod_{p\in S} p^{v_p(\operatorname{Nrd}(h_p))}.
+\]
+Choose a prime $l\notin S$ so that $a=a_0l$ differs from each
+$\operatorname{Nrd}(h_p)$ by a local cube at $S$ and $K_l$ has a
+linear factor. The first condition imposes one invertible residue
+class on $l$ modulo some integer $M$ supported on $S$, since local
+cubes contain a neighborhood of one. The intersection of the
+Galois closure of $K$ and $\Q(\zeta_M)$ is at most quadratic, as
+the abelianization of $S_3$ has order two. Thus the cyclotomic
+automorphism imposed by this class is compatible either with the
+identity or with a transposition in $S_3$. Chebotarev in the
+compositum supplies the prime. Both permutations have a fixed
+point.
+
+By Hasse--Schilling--Maass choose $g\in D^\times$ of reduced norm
+$a$. At $S$ multiply the $h_p$ by central scalars to give them norm
+$a$. At $l$ use an element of $K_l^\times$ of norm $a$, available
+by the linear factor. Elsewhere use $h_p=g$ whenever $g$ is an
+integral unit, and an integral unit of reduced norm $a$ in the
+split maximal order otherwise. These choices preserve the required
+local properties. Now $h_p g^{-1}$ belongs to $\SL_1(D_p)$ and is
+one almost everywhere. Strong approximation off infinity for
+$\SL_1(D)$ \cite[Theorem 7.12]{pr}, simply connected with real group $\SL_3(\mathbb R)$,
+gives a rational element $h$ approximating this tuple, with
+integrality away from the exceptional places. Then
+$hg Z_0(hg)^{-1}$ has every required property.
+\end{proof}
+
+\begin{cor}\label{c:norm}
+The conclusions of Theorem~\ref{t:main} also hold if
+$P(X)=\kappa\operatorname{Nrd}_D(LX)$ for some $D$ as in
+Lemma~\ref{l:norm}, a rational isomorphism $L:J\to D^0$, and
+$\kappa\in\Q^\times$.
+\end{cor}
+\begin{proof}
+Since $P$ is not identically zero, the argument of
+Section~\ref{s:fresh} furnishes the required $R_p$ for all
+sufficiently large primes. Choose $S$ large enough for this
+and for the fixed exceptions. As in the local multiples step
+of Section~\ref{s:arithmetic}, choose $m\ne0$ and local integral
+$X_p$ at $S$ and the new primes of $m$ with $P(X_p)=dm$ and
+$W(X_p)/m$ permitted. At primes outside $S$ not
+dividing $m$, take an integral companion matrix
+in $D_p^0$ with determinant $dm/\kappa$, enlarging the initial
+$S$ for the ramification of $D$, the primes of $\kappa$ and the
+fixed lattice change by $L$. Apply Lemma~\ref{l:norm} at level
+$dm/\kappa$ on the image under $L$ of the coordinate lattice,
+retaining the specified local boxes. This gives $X$ with
+$W(X)/m$ integral and satisfying the finite conditions, hence
+the desired pair.
+\end{proof}
+
+This includes a choice of volume in Section~\ref{s:obstruction}
+for which $P$ has no nonzero $p$-adic zero. Put
+$\partial=\sigma-\sigma^2$ and take
+\[
+              \omega(r,q)=3\operatorname{Tr}_{E/\Q}((\partial r)q)
+                       \qquad(r,q\in E^0).
+\]
+This is alternating, and unimodular at $p$ since
+$\partial^2=-3$ on $E^0$ and the trace pairing there is unimodular.
+Then
+\[
+        P(r+su+tu^2)=3\operatorname{Nrd}_A(-\partial r+su-tu^2).
+\]
+Indeed write $M=s\sigma(t)$. In the cyclic determinant,
+\[
+ \operatorname{Nrd}_A(a+bu+cu^2)
+ =N(a)+pN(b)+p^2N(c)
+   -p\operatorname{Tr}_{E/\Q}(\sigma^2(a)b\sigma(c)).
+\]
+The two mixed terms from the off-diagonal pairing cancel in $P$.
+Those from the volume are
+$3p\operatorname{Tr}_{E/\Q}((\partial r)(M+\sigma^2 M))
+=-3p\operatorname{Tr}_{E/\Q}((\sigma^2\partial r)M)$,
+and $\operatorname{Tr}_{E/\Q}((\partial r)r^2)=-N(\partial r)$.
+This proves the identity. Since $\partial$ is invertible on the
+trace-zero plane, the corollary applies.
+
+\paragraph{Scope.}
+The corollary also works in place of Theorem~\ref{t:main}
+in the first branch of Theorem~\ref{t:radical}, since its
+proof gives the same approximation for projected wedges.
+The infinite-order problem for arbitrary division measurements
+remains open here. Anisotropy prevents the quadratic reduction
+and is consistent with integral approximation. The independent
+decision for finite targets at rank nine is in \cite{finite}.
+
+\paragraph{Checks.}
+The script \texttt{check\_cartan.py} verifies the two
+centralizer identities and pencil minors, the cyclic-basis
+commuting equations, the regular nilpotent anticommutator
+kernel, the indicated maximal minor of the Cartan orbit
+differential, the trace and norm tests in the cubic residue
+field at 2 and the determinant identity for the anisotropic
+example. It uses exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{eight}
+J. Gray, assisted by OpenAI Astra,
+\emph{An Exact Pairing on a Null Plane}, 27 December 2026.
+\bibitem{finite}
+J. Gray, assisted by OpenAI Astra,
+\emph{Finite Targets on Nine Generators}, 27 December 2026.
+\bibitem{ctx}
+J.-L. Colliot-Th\'el\`ene and F. Xu,
+\emph{Brauer--Manin obstruction for integral points of homogeneous
+spaces and representation by integral quadratic forms},
+\href{https://doi.org/10.1112/S0010437X0800376X}{Compos. Math.
+\textbf{145} (2009), 309--363}.
+\bibitem{kmrt}
+M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol,
+\emph{The Book of Involutions},
+Amer. Math. Soc. Colloquium Publications \textbf{44}, 1998.
+\bibitem{lw}
+S. Lang and A. Weil,
+\emph{Number of points of varieties in finite fields},
+Amer. J. Math. \textbf{76} (1954), 819--827.
+\bibitem{omeara}
+O. T. O'Meara, \emph{Introduction to Quadratic Forms},
+Springer, 1963.
+\bibitem{pr}
+V. Platonov and A. Rapinchuk,
+\emph{Algebraic Groups and Number Theory},
+Pure and Applied Mathematics \textbf{139}, Academic Press, 1994.
+\end{thebibliography}
+\end{document}

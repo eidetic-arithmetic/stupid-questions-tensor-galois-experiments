@@ -1,0 +1,709 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A Tangent Hyperplane for Commuting Pairs},pdfauthor={Jason Gray, assisted by OpenAI Astra}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Trd}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\so}{\operatorname{SO}}
+\newcommand{\spin}{\operatorname{Spin}}
+\newcommand{\slie}{\mathfrak{sl}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\diag}{\operatorname{diag}}
+\title{\color{ink}A Tangent Hyperplane for Commuting Pairs\\[3pt]
+\large The division case with a rational direction at infinity}
+\author{Jason Gray\\[-2pt]\small assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Cartan three-form of a degree-three division algebra
+we impose an exact nonzero alternating pairing on an integral
+commuting pair, with arbitrary finite conditions on its wedge.
+We prove integral approximation if the associated eight-variable
+cubic has a nonzero rational zero. A fixed tangent hyperplane
+meets every commuting plane. Its linear coordinate has a
+quadratic coefficient of rank at least four, since lower rank
+would force an involution of the first kind. When all rational
+zeros are singular, a different argument
+completes an off-diagonal matrix at every new denominator prime.
+We decide the hypothesis by a single test on the original
+nine-variable three-form, independent of the target.
+\end{abstract}
+
+\section{The criterion}
+
+Use a division algebra $A$ of degree three over $\Q$, or over
+a quadratic field $k$ with an involution of the second kind.
+In the first case put $k=\Q$. Write $\mathcal J$ for $A$ or
+its rational space of self-adjoint elements respectively and
+$J$ for the reduced trace-zero part of $\mathcal J$. Thus
+$J$ is a rational eight-space. For an alternating rational
+measurement $\omega$ on $J$ put
+\[
+       X^0=X-\tfrac13\Tr(X)I,\quad W(X)=X\wedge(X^2)^0,
+       \quad P(X)=\omega(W(X))\qquad (X\in J).
+\]
+Use a full lattice $\Gamma\subset J$, a finite abelian group
+$B_0$, a map $B:\bigwedge^2\Gamma\to B_0$ of abelian groups,
+$b\in B_0$ and $0\ne d\in\Q$. A local solution at $p$ means
+one over $\Gamma\otimes\Z_p$ with the $p$-part of $b$.
+
+\begin{thm}\label{t:main}
+Suppose $P\ne0$ has a nonzero rational zero. Then
+\begin{equation}\label{e:problem}
+ X,Y\in\Gamma,\qquad [X,Y]=0,\qquad
+       \omega(X,Y)=d,\qquad B(X\wedge Y)=b
+\end{equation}
+has a solution if and only if it has a local solution at
+every finite prime. The integral wedges approximate any
+prescribed local solution wedges at finitely many primes.
+The hypothesis on $P$ is decidable.
+\end{thm}
+
+By \cite[\S1]{cartan} this gives a uniform decision in the
+corresponding rank-nine cup problem. As there, enumerate
+integral solutions in parallel with obstructing prime powers,
+using compactness after clearing denominators. Approximation
+of wedges follows by adding finite conditions. In particular
+the extra radical coordinates of \cite[Theorem 8.1]{cartan}
+are still allowed, by its first branch when the measurement
+descends and its second branch otherwise.
+
+The key point in using a tangent section of a cubic, as in
+\cite{moving}, is the local condition on the section itself.
+Here a given local pair already supplies a whole plane of
+choices for the cubic variable. We will intersect that plane
+with a single rational tangent hyperplane and keep the
+denominator relating the two wedges.
+
+\section{The tangent rank}\label{s:rank}
+
+Every nonzero rational member of $J$ has distinct geometric
+eigenvalues. It generates a cubic field over $k$, since a
+nonscalar element of a degree-three division algebra has
+irreducible minimal polynomial of degree three. In the
+self-adjoint case its reduced characteristic polynomial is
+rational and remains irreducible over $k$.
+In either case we can extend scalars from $\Q$ to $k$,
+where $J_k$ is identified with the trace-zero part of $A$.
+Indeed in the self-adjoint case multiplication by a nonzero
+trace-zero scalar of $k$ identifies the self-adjoint and
+skew-adjoint parts. We can then diagonalize a chosen nonzero
+rational element over a splitting field. The Galois action
+over $k$ permutes the three eigenlines transitively and acts
+on the matrix units by permuting the two indices together,
+up to scalars.
+
+In Sections~2--5 suppose there is a smooth rational zero $a$
+of $P$. Its traceless
+centralizer is the plane $C=\langle a,(a^2)^0\rangle$,
+with $\omega|_C=0$. On passing to the diagonal coordinates
+just described let
+\[
+ c=\diag(c_1,c_2,c_3)\in C,\qquad
+ H_i=E_{ii}^0,\qquad
+ V_i=\langle E_{jk},E_{kj}\rangle\qquad(\{i,j,k\}=\{1,2,3\}).
+\]
+In index sets the letter $k$ denotes the third index.
+The complement to $C$ is $\bigoplus_i V_i$. For $v_i\in V_i$
+write $\alpha_i(v_i)=\omega(v_i,H_i)$. Then
+\begin{equation}\label{e:polar}
+       dP_c(v_i)=(c_i-c_j)(c_i-c_k)\alpha_i(v_i).
+\end{equation}
+Indeed $cv_i+v_ic=-c_i v_i$, and $(c^2)^0+c_i c$ is
+the indicated scalar times $H_i$. The differential is zero
+on $C$. All three $\alpha_i$ are nonzero by smoothness and
+transitivity. The three displayed quadratics on $C$ form a
+basis of the binary quadratics, as one sees by setting each
+pair of coordinates equal in turn.
+
+Put $L_i=\ker\alpha_i$, a line in $V_i$. For distinct $j,k$
+and $v_j\in L_j$, $v_k\in L_k$ the coefficient of $st$ in
+$P(c+s v_j+t v_k)$ is
+\begin{equation}\label{e:cross}
+  \omega(c,v_jv_k+v_kv_j)+(c_j-c_k)\omega(v_j,v_k) .
+\end{equation}
+There are no pure square terms in $s$ or $t$, since the
+square of a member of $V_i$ is diagonal.
+
+\begin{lem}\label{l:cross}
+For some $j,k$ the coefficient \eqref{e:cross} does not
+vanish identically on $C\times L_j\times L_k$.
+\end{lem}
+\begin{proof}
+Otherwise setting $c_j=c_k$ and $c\ne0$ makes $c$ a nonzero
+multiple of $H_i$. It follows that
+\begin{equation}\label{e:closed}
+           v_jv_k+v_kv_j\ \in L_i
+                         \qquad(v_j\in L_j,\ v_k\in L_k).
+\end{equation}
+If one of the lines is a matrix-unit line, the others are
+its translates by a three-cycle, which exists by transitivity.
+Thus, possibly after reversing orientation, the lines are
+spanned by $E_{12},E_{23},E_{31}$. The first two have
+anticommutator $E_{13}$, a contradiction.
+
+Thus take generators $E_{ij}+b_{ij}E_{ji}$ in cyclic order,
+all $b_{ij}\ne0$. The same multiplication gives
+$b_{12}b_{23}b_{31}=1$. Write $b_{ij}=d_i/d_j$. The
+diagonals together with the three lines are exactly the
+symmetric space for the involution $X\mapsto D^{-1}X^tD$,
+$D=\diag(d_1,d_2,d_3)$. This space is invariant under the
+Galois action over the center, by its construction.
+Its trace-orthogonal complement is the skew space for the
+involution. Hence the linear map with signs $+1$ and $-1$
+on these two summands descends, giving an involution of the
+first kind on $A$. This is impossible. Such an involution
+identifies $A$ with its opposite, whereas a division algebra
+of degree three has Brauer class of order three. Here we
+use that the exponent divides the index and a trivial
+class is split.
+\end{proof}
+
+Choose now a general rational $e\in C$, so that
+\eqref{e:cross} for the pair in Lemma~\ref{l:cross} is
+nonzero on generators, and $dP_e\ne0$. Put $H=\ker dP_e$.
+Choose a rational complement $U$ of $\Q e$ in $H$, of
+dimension six. We have
+\begin{equation}\label{e:tangent}
+       P(u+t e)=D(u)+tQ(u),\quad u\in U,\qquad
+       D=P|_U,\quad Q(u)=dP_u(e).
+\end{equation}
+The quadratic $Q$ extends to $H$ by ignoring the $e$-coordinate.
+
+\begin{lem}\label{l:rank}
+The quadratic $Q$ is indefinite and has rank at least four.
+\end{lem}
+\begin{proof}
+Take $c'\in C$ rational and independent of $e$. It is null
+for $Q$. Its polar row on the off-diagonal directions, up to
+a nonzero scalar, is the derivative in direction $c'$ of
+\eqref{e:polar} at $e$. The three quadratics there are a basis
+and all three $\alpha_i$ are nonzero. Thus this row is
+independent of $dP_e$ before restriction, by independence
+of evaluation and directional derivative on binary quadratics
+for $e,c'$ independent. It is a nonzero row on $H$.
+This gives a rational hyperbolic plane. The lines $L_i$ are
+in $H$ and are all orthogonal to $c'$ for $Q$. On the pair
+of lines from Lemma~\ref{l:cross} the restricted form is
+nonsingular by \eqref{e:cross} and the absence of pure
+squares. They give rank two in the orthogonal complement of
+$c'$ modulo $c'$, in addition to the first hyperbolic plane.
+All these ranks are unchanged on dividing out $\Q e$.
+\end{proof}
+
+\section{Rank-one matrices on the hyperplane}\label{s:hyperplane}
+
+Let $Z\in J$ represent $dP_e$ by the reduced trace pairing
+and put $l(X)=\Tr(ZX)$. Thus $H=\ker l$ and $Z$ is
+invertible by the division hypothesis. In the split coordinates
+of Section~\ref{s:rank}, $Z$ is off-diagonal with a nonzero
+component in each $V_i$ by \eqref{e:polar}.
+Consider the projected rank-one matrices
+\[
+           R=(v\lambda)^0,\qquad v,\lambda\ne0,\qquad
+                                           \lambda Z v=0
+\]
+over the algebraic closure. Their closure is irreducible
+since the incidence equation is irreducible. They span $H$,
+as any linear form vanishing on them gives a bilinear form
+divisible by $\lambda Zv$. They satisfy $W(R)=0$.
+
+\begin{lem}\label{l:quadrics}
+On $H$ the space of quadratics vanishing on these matrices
+is spanned by $Q_Z(X)=\Tr(ZX^2)$. In particular $Q$ does not
+divide $D$ in \eqref{e:tangent}.
+\end{lem}
+\begin{proof}
+In split coordinates write a quadratic on $H$ as the
+restriction of a quadratic $q$ on the nine-space of matrices
+invariant by addition of scalars. If $q$ vanishes on the
+projected rank-one matrices in $H$, then
+$q(v\lambda)$ is divisible by $\lambda Zv$, with bilinear
+quotient. Hence
+\[
+      q(X)=l(X)L(X)+\tr(B'\operatorname{adj} X)
+\]
+for a linear form $L$ and a matrix $B'$. Indeed the quadratics
+vanishing on all rank-one matrices are the span of the
+two-by-two minors. This also follows by identifying the
+products of matrix entries that become equal on $v\lambda$.
+Differentiate in the direction $I$. As $l(I)=0$ one obtains
+\[
+        0=l(X)L(I)+\tr\big(B'((\tr X)I-X)\big).
+\]
+The operator $X\mapsto(\tr X)I-X$ is invertible and $Z$
+is traceless. Thus $B'=L(I) Z$. On $H$ this leaves just
+a multiple of $Q_Z$ by the adjugate identity, and $Q_Z$
+itself vanishes on the indicated matrices.
+
+The vector $e$ is in the radical of $Q$ on $H$ and is not
+in that of $Q_Z$. Indeed $eZ+Ze$ is not a multiple of $Z$
+modulo scalars. Its $V_i$-part is the corresponding part of
+$Z$ multiplied by $-e_i$, and the $e_i$ are distinct.
+If $Q$ divided $D$, the restriction of $P$ to $H$ would
+be $Q$ times a linear form nonzero on $e$. This linear
+form cannot vanish on our entire irreducible rank-one
+section, which spans $H$. Therefore $Q$ would vanish on
+that section, contradicting the quadratic calculation.
+\end{proof}
+
+\begin{lem}\label{l:fresh}
+Fix rational coordinates on $H$. At every sufficiently large
+prime there is an integral local $R_p\in H$ with $W(R_p)=0$
+and with a unit coefficient in $d(P|_H)_{R_p}$.
+\end{lem}
+\begin{proof}
+It suffices to exhibit a nonempty geometric open of the
+rank-one section with that derivative nonzero. Indeed the
+section is defined over $\Q$ as the reduced locus $W=0$ on
+$H$, by the rank-one description in \cite[Lemma 2.2]{cartan}.
+Restrict to its smooth locus and one nonvanishing derivative,
+spread out the resulting smooth geometrically integral variety,
+and apply Lang--Weil and smooth lifting.
+
+Here is such a derivative. In the two-tensor description of
+\cite[Lemma 2.1]{cartan} at least one tensor is nonzero since
+$P$ is nonzero. By transposition we may suppose it is the
+one detected on common-image pairs. Choose a general $v$
+where this ternary cubic is nonzero, and a nonzero $\lambda$
+annihilating $v,Zv$. Then $R=v\lambda$ is nilpotent of
+rank one and $dP_R\ne0$. Indeed in a basis with $v$ first
+and $R=E_{12}$ the derivative along $E_{23}$ reads
+$\omega(E_{12},E_{13})\ne0$. Also $dP_R$ annihilates every
+projected variation $(v\mu)^0$ since $P$ vanishes on all
+projected rank-one matrices. Some such variation has
+$l((v\mu)^0)=\mu Zv\ne0$ by invertibility. Thus $dP_R$ is
+not proportional to $l$ and remains nonzero on $H$.
+\end{proof}
+
+\section{A linear coordinate with a homogeneous coefficient}
+
+We give the special integral step needed here, a version of
+the last-prime argument of \cite{orders}. Its simple form
+uses homogeneity and a nonzero level.
+
+\begin{lem}\label{l:linear}
+Let $Q$ be a rational indefinite quadratic form of rank at
+least four, $D$ a rational cubic form in the same variables
+not divisible by $Q$, and $n\in\Q^\times$.
+Consider the equation in standard lattice coordinates
+\[
+                         tQ(u)+D(u)=n.
+\]
+Fix finitely many finite primes $S$ including all denominators,
+the primes of $n$, two and the exceptions to good rank of $Q$.
+At each such prime give an integral local solution with
+$Q(u)\ne0$. Then there is an integral solution arbitrarily
+close at those primes.
+\end{lem}
+
+\begin{proof}
+Write $u_p$ for the prescribed coordinates and
+$A_0=\prod_{p\in S}p^{v_p(Q(u_p))}$. Choose a positive
+prime $r\notin S$ such that $A_0 r$ approximates all
+$Q(u_p)$ as closely as needed. This prescribes one invertible
+residue class for $r$. By homogeneity the local points $u_p$
+can be scaled by square roots near one to give exactly
+$Q=A_0r$. Keep them close enough that $(n-D)/Q$ is still
+integral and as close to the desired $t$ as required.
+
+We explain how also to require a smooth point of $Q=0$
+modulo $r$ where $D=n$. In the function field of the
+geometrically integral projective quadric let $D_1$ be
+$D$ in an affine chart with one coordinate normalized to one.
+It is nonzero. If $D_1$ is not a cube over the algebraic
+closure of the constant field, the equation
+$z^3D_1=n$ gives a geometrically integral cover of the open
+smooth quadric where $D_1\ne0$. By Lang--Weil all sufficiently
+large primes work, scaling by $z$.
+
+Otherwise write $D_1=c g^3$ with $c\in\Q^\times$ and
+$g$ in the rational function field of the quadric over $\Q$.
+Indeed the conjugates of a geometric cube root are its
+scalar multiples by cube roots of unity. Its one-dimensional
+span over a finite normal field of constants therefore
+descends by linear Galois descent, giving the assertion.
+It suffices to impose that $n/c$ be a cube modulo $r$.
+Indeed at every sufficiently large such prime the open quadric
+has a smooth point with $g$ defined and nonzero, by Lang--Weil.
+If $n/c$ is not a rational cube, the splitting field of
+$T^3-n/c$ has group $S_3$. Its intersection with the cyclotomic
+field specifying the residue class has degree at most two.
+Each prescribed action there is compatible with either
+the identity or a transposition, both fixing a root.
+Chebotarev supplies arbitrarily large primes with both
+requirements. For a rational cube the requirement is automatic.
+
+Lift the indicated nonzero smooth residue vector to
+$Q=A_0r$ over $\Z_r$ by Hensel, preserving $D=n$ modulo
+$r$. At every other prime outside $S$, the quadratic equation
+represents the required unit integrally by good rank and Hensel.
+Apply \cite[Lemma 4.1]{cartan} to $Q=A_0r$ with the boxes
+at $S$ and $r$. This gives an integral $u$ and now
+$t=(n-D(u))/(A_0r)$ is integral everywhere. Its approximation
+properties hold by construction.
+\end{proof}
+
+\section{Retaining the local wedges}\label{s:wedges}
+
+Fix rational coordinates $(u,t)$ on $H$ as in
+\eqref{e:tangent}. We use their standard lattice.
+Throughout we impose conditions in the original lattice
+$\Gamma$ on the resulting wedge.
+
+\begin{lem}\label{l:local}
+At each finite prime, any prescribed local solution wedge
+of \eqref{e:problem} can be approximated by one at the same
+level of the form $W(X_p)/m_p$, with $X_p=u_p+t_p e$
+integral in $H$, $Q(u_p)\ne0$, and $0\ne m_p\in\Z_p$.
+\end{lem}
+\begin{proof}
+By \cite[Lemma 2.2]{cartan} we may first take the wedge
+of a regular commuting pair, thus $d W(X)/P(X)$ with
+$X\in J(\Q_p)$ and $P(X)\ne0$. Perturb $X$ freely, using
+this same quotient. All integral, finite and approximation
+conditions persist in a sufficiently small neighborhood.
+
+The polynomial map
+\[
+        X\ \longmapsto\ X'=l((X^2)^0) X-l(X)(X^2)^0
+\]
+lies in $H$. On $H$ it is $X\mapsto Q_Z(X) X$. This has
+dense image geometrically since $Q_Z$ does not vanish
+identically. Thus by perturbation we may assume $Q(X')\ne0$
+and $P(X')\ne0$, where $Q$ is regarded as a form on $H$.
+Both $X'$ and $((X')^2)^0$ belong to the same traceless
+centralizer plane as $X$ by Cayley--Hamilton. Hence
+$d W(X')/P(X')=d W(X)/P(X)$. Multiply $X'$ by a sufficiently
+large power of $p$ to obtain $X_p$ and put $m_p=P(X_p)/d$.
+This gives all the assertions.
+\end{proof}
+
+\begin{proof}[Proof of the smooth case of Theorem~\ref{t:main}]
+Take $S$ containing all fixed bad primes for the coordinates,
+$W,D,Q,\Gamma$, the primes of $d$ and the finite conditions,
+$2,3$, the requested approximation primes and the exceptions
+in Lemma~\ref{l:fresh}. Assume local solubility everywhere.
+Take the data of Lemma~\ref{l:local} at $S$ and choose a
+nonzero integer $m$ sufficiently close to all $m_p$.
+By scaling $X_p$ by a cube root of $m/m_p$ close to one,
+arrange $P(X_p)=dm$ with $W(X_p)/m$ the same wedge.
+
+At every new prime dividing $m$ use $X_p=R_p+mY_p$ on
+$H$ with $R_p$ from Lemma~\ref{l:fresh}. The integral
+polynomial $P(R_p+mY_p)/m$ reduces to the nonzero linear
+form $d(P|_H)_{R_p}(Y_p)$. Solve for $d$ and lift by
+Hensel. This gives integral $W(X_p)/m$ since $W(R_p)=0$.
+At these primes we may arrange $Q(X_p)\ne0$ as well.
+Perturb within $H$ off this proper zero set and correct
+the level by scaling with a cube root near one. All the
+wedge conditions are open and $Q$ is homogeneous.
+
+Enlarge $S$ by those primes and use Lemma~\ref{l:linear}
+with $n=dm$, justified by Lemmas~\ref{l:rank} and
+\ref{l:quadrics}. For the resulting integral $X=u+t e$
+the wedge $W(X)/m$ meets all prescribed conditions and
+is integral at every other prime since all denominators
+are units there. This nonzero rational decomposable wedge
+in $\bigwedge^2\Gamma$ is the wedge of two integral columns
+by a basis of the saturation of its plane. They commute
+and have the required measurement.
+\end{proof}
+
+\section{Recognizing the hypothesis}\label{s:radical}
+
+We record the exact remaining obstruction at infinity.
+When $P=0$ identically the measurement vanishes on all
+commuting pairs by \cite[\S2]{cartan}, so reject $d\ne0$.
+For $P\ne0$ put
+\[
+          R=\{a\in J:\partial_a P=0\text{ identically}\}.
+\]
+If $R=0$ every nonzero rational zero gives a smooth rational
+zero. Indeed at a singular such $a$ use
+$a-(\partial_aP(v)/P(v))v$ for general $v$.
+The third intersection is simple. Thus in this case existence
+is decidable by the octonary Hasse theorem \cite[Theorem 2]{cones}.
+In fact here we can use just the nonary theorem
+\cite[Theorem 1.1]{nonary}, by the following construction.
+
+On $J\oplus\Q h$ form $T=\tau+h^*\wedge\omega$ with
+$\tau$ the Cartan form and use the Pfaffian cubic
+\[
+         (\iota_v T)^4=F(v)\iota_v\vol
+\]
+for a fixed volume. As in \cite[\S3]{finite}, nonzero
+zeros have contraction kernel of dimension at least three.
+For $0\ne x\in J(\Q)$, $\ker\iota_x\tau$ is its traceless
+centralizer plane. Bordering this rank-six matrix by the
+row $\omega(x,-)$ raises the rank to eight precisely when
+the row does not kill that plane. Thus $F(x)=0$ if and
+only if $P(x)=0$. Conversely a rational nonzero zero $v$
+of $F$ outside $J$ has a nonzero rational
+$x\in J\cap\ker\iota_v T$. Then $v,x$ are independent in
+$\ker\iota_xT$, giving $F(x)=0$ by parity. This proves the
+equivalence for existence. Run the search for a nonzero
+integral zero of $F$ against prime powers with no primitive
+zero as in \cite{nonary}.
+
+\begin{prop}\label{p:rad}
+If $P\ne0$ and $R\ne0$, then $R$ is the trace-zero plane
+of a cubic field and is the entire rational zero set of $P$.
+Over a splitting field in the corresponding diagonal coordinates,
+$P$ is a nonzero scalar multiple of
+\begin{equation}\label{e:cycles}
+        X_{12}X_{23}X_{31}-X_{21}X_{32}X_{13}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Take $0\ne a\in R(\Q)$ and its centralizer plane $C$ as
+before. Then $P(a)=0$ and $dP_a=0$ by translation invariance.
+Thus $\omega|_C=0$ and all $\alpha_i$ vanish by
+\eqref{e:polar}. By adding a functional of the bracket in
+split coordinates we may suppose $\omega(C,J)=0$. Indeed
+on $C\times V_i$ the first argument now enters through
+$c_j-c_k$ alone, since $H_i$ is killed. Bracketing with
+$c$ acts on $V_i$ as this scalar times a fixed invertible
+linear map. Use one functional on each $V_i$. The change
+leaves $P$ unchanged.
+
+In these coordinates the coefficient of $st$ in
+$P(a+s v_j+t v_k)$ is $(a_j-a_k)\omega(v_j,v_k)$
+for $j\ne k$ by \eqref{e:cross}. It vanishes by translation
+invariance, so the three two-dimensional blocks are
+mutually orthogonal for this representative. Each remaining
+alternating block evaluated on $X,X^2$ gives a scalar multiple
+of \eqref{e:cycles}, by matrix multiplication. This proves
+the formula, and the six off-diagonal derivatives are
+independent, so $R=C$.
+
+If a rational $X$ has one zero off-diagonal entry, a whole
+oriented triple of entries vanishes by the three-cycle over
+$k$. By \eqref{e:cycles} on a zero both triples must then
+vanish. If all six are nonzero, \eqref{e:cycles} vanishes
+exactly when these entries can be completed to a rank-one
+matrix. Indeed the missing diagonal entries must be
+\[
+          X_{ij}X_{ki}/X_{kj}\qquad
+                 (\{i,j,k\}=\{1,2,3\})
+\]
+at position $i$. The product identity makes the choices
+consistent and the rows proportional. The completion is
+unique, hence Galois invariant over the center since the
+diagonal and off-diagonal spaces are preserved. This would
+give an element of matrix rank one in the division algebra,
+which is impossible. This proves the proposition.
+\end{proof}
+
+\section{The case with only singular rational zeros}\label{s:completion}
+
+Assume Proposition~\ref{p:rad} applies. Write $J=C\oplus V$
+using the trace-orthogonal complement $V$ of $C$. This is
+the off-diagonal subspace geometrically. We can now choose
+the denominator \emph{after} choosing the six coordinates
+in $V$, since $P(c+v)=P(v)$.
+
+On the open set of $V$ with all six entries nonzero, set
+\begin{equation}\label{e:complete}
+     C_*(v)=\diag(d_1,d_2,d_3)^0,\qquad
+     d_i=\tfrac12\left(
+        \frac{v_{ij}v_{ki}}{v_{kj}}+
+        \frac{v_{ik}v_{ji}}{v_{jk}}\right).
+\end{equation}
+This is a rational map over $\Q$. Indeed the formula is
+equivariant under diagonal conjugation, simultaneous
+permutation and transpose. These give all the descent actions,
+including the action across $k/\Q$ in the self-adjoint
+case. For the latter one can also note that the involution
+fixes the chosen rational diagonal generator and acts on
+the two complete systems of eigenprojectors by a permutation,
+reversing matrix multiplication.
+
+The polynomial $P|_V$ is a scalar times the difference in
+\eqref{e:cycles}. In the Laurent polynomial ring of the six
+entries one has
+\begin{equation}\label{e:divide}
+                  P(v)\ \mid\ W(v+C_*(v)).
+\end{equation}
+Indeed modulo $P(v)$ the two fractions at each $i$ agree.
+The completion before traceless projection is a rank-one
+matrix, whose square is its trace times itself. These
+identities also hold over the quotient ring, since they
+use only the product relation and division by the six units.
+Alternatively \eqref{e:cycles} defines a reduced torus
+hypersurface and the vanishing suffices.
+
+Fix product coordinates on $C,V$. Work outside a finite set
+$S$ containing the usual lattice and denominator exceptions,
+the finite conditions, the prescribed approximation primes,
+the primes of $d$, two and three. Enlarge $S$ for the fixed
+coefficient and coordinate changes over a splitting field,
+for the formulas \eqref{e:complete}--\eqref{e:divide}, and
+for avoidance below. For an integral $v$ outside $S$ we
+will ensure that no two distinct entries among the six
+vanish together in geometric reduction at any such prime.
+This is avoidance of a fixed union of codimension-two
+linear spaces, defined over $\Q$ by descent. One may use
+the six products of five different entries and expand in
+a field basis, excluding the finitely many denominators.
+Apply \cite[Lemma 2.1]{eight} in the six independent
+rational coordinates on $V$.
+
+At $S$ start with the required local wedges. Approximate
+them by $d W(c_p+v_p)/P(v_p)$, $c_p\in C$, $v_p\in V$ over
+the local field, by \cite[Lemma 2.2]{cartan}. Scale the
+arguments to have integral product coordinates. This leaves
+the quotient unchanged. Choose integral $v$ simultaneously
+close to the $v_p$ with the stated avoidance. We can keep
+$P(v)\ne0$, including a prime in $S$ to ensure it. Set
+\[
+                            m=P(v)/d .
+\]
+At each new prime $p\notin S$ with $\operatorname{ord}_p(m)>0$, a zero
+off-diagonal entry in reduction would force another by
+the product relation, contrary to avoidance. Hence
+$C_*(v)$ is integral there and \eqref{e:divide} ensures
+$W(v+C_*(v))/m$ integral there. This also follows after
+the fixed field extension, since divisibility of rational
+coordinates descends.
+
+By the Chinese remainder theorem choose one integral $c$
+close enough to $c_p$ at $S$ and to $C_*(v)$ at those
+new primes. The wedge $W(c+v)/m$ is integral everywhere
+and has the required level, finite conditions and local
+approximations. As before it gives two integral columns.
+This finishes Theorem~\ref{t:main}.
+
+Consequently, for the division forms only measurements
+with $P$ anisotropic over $\Q$ remain, and those have
+an obstruction to a nonzero zero at some finite prime
+by Section~\ref{s:radical}. This concerns the homogeneous
+zero equation. A nonzero level can still have integral
+approximation, as \cite[Corollary 10.2]{cartan} shows.
+
+\section{A test on the full nine-space}\label{s:fixed}
+
+There is a useful consequence for a fixed three-manifold.
+Let $T$ be its triple form on a nine-space, $F$ its
+Pfaffian cubic as in Section~\ref{s:radical}. We do not
+choose a target in defining $F$.
+
+\begin{cor}\label{c:fixed}
+If $F$ has a nonzero rational zero, every infinite-order target
+whose kernel restriction is in the open geometric orbit has
+the integral local criterion, including the finite wedge data.
+If $F$ has no such zero, \emph{every} rational hyperplane
+restriction is in that orbit, of division type, and the
+associated cubic $P$ is anisotropic over $\Q$.
+The two alternatives are decidable.
+\end{cor}
+\begin{proof}
+For an open-orbit restriction apply the descent of
+\cite[\S1]{cartan}. Matrix algebras are covered there.
+In the division case normalize the rational multiple of
+the Cartan form by scaling $T$ and the free target together.
+The equivalence in Section~\ref{s:radical} and
+Theorem~\ref{t:main} apply if $P\ne0$. The identically zero
+case has no solution even locally. This proves the first
+assertion.
+
+Suppose now $F$ anisotropic. At every nonzero rational vector
+the contraction of $T$ has rank eight. For a hyperplane $K$
+and $0\ne x\in K$ rational the contraction of $\tau=T|_K$
+at $x$ then has rank exactly six. Restriction loses at most
+two and $x$ is in the kernel.
+
+We show that any eight-variable three-form outside the open
+orbit has a nonzero rational vector whose contraction has rank at most four.
+For clarity, a relative invariant detecting the open orbit
+can be constructed directly. In fixed bases let $L_\tau$
+be the $56$-by-$64$ matrix of the infinitesimal action of
+$\operatorname{End}(K)$ on $\bigwedge^3 K^*$ at $\tau$,
+and let $B'$ be the invertible matrix of the pairing
+$(a,b)\mapsto\tr(ab)$ on endomorphisms. Put
+\[
+       I(\tau)=\det\big(L_\tau(B')^{-1}L_\tau^t\big).
+\]
+This is an $\SL(K)$-invariant by equivariance and invariance
+of the trace pairing. It is nonzero on the open orbit.
+Indeed there $L_\tau$ is surjective and its kernel is the
+adjoint $\slie_3$ geometrically, where this pairing is
+the nondegenerate Killing form. Outside the open orbit
+$L_\tau$ has smaller rank, so $I=0$.
+
+All positive-degree homogeneous $\SL(K)$-invariants vanish
+there as well. For such an invariant $J'$ the ratio
+$(J')^{\deg I}/I^{\deg J'}$ is invariant under $\operatorname{GL}(K)$
+over the algebraic closure and hence constant on the open
+orbit. Clear denominators to get the assertion globally.
+Except for the immediate zero form, this is instability for
+$\SL(K)$ by the null-cone criterion. With the usual invariant
+Euclidean length on weights, \cite[Theorem 7(c)]{kempf}
+gives a rational destabilizing one-parameter subgroup. A
+rational weight basis therefore has
+\[
+          w_1\le\cdots\le w_8,\qquad \sum w_i=0,\qquad
+          w_i+w_j+w_k>0\quad\text{if }\tau_{ijk}\ne0 ,
+\]
+taking the weights on covectors. If contraction at the first
+dual vector had rank at least six, a Pfaffian would supply
+three disjoint pairs from indices two through eight making
+nonzero triples with index one. Omitting index $b$ the sum
+of their weights is $2w_1-w_b\le w_1<0$, impossible.
+
+It follows that $\tau$ belongs to the open orbit. Both
+matrix-algebra cases have rational contractions of rank four.
+Use the traceless projection of a rank-one projector, chosen
+self-adjoint for the involution case by taking a nonisotropic
+line. Its traceless centralizer has dimension four. Thus
+only division remains, and the equivalence in
+Section~\ref{s:radical} gives anisotropy of $P$. The
+nonary theorem decides the alternative.
+\end{proof}
+
+\paragraph{Checks.}
+The symbolic checks in \texttt{check\_tangent.py} compare all
+three off-diagonal derivatives, the mixed coefficients,
+the anticommutators and the cyclic determinant difference.
+They also verify an explicit tangent restriction, the nine
+minors after completion and the value $-2^8 3^{51}$ of $I$ in
+the split basis of \cite[\S1]{cartan}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cartan} J. Gray, assisted by OpenAI Astra,
+\emph{An Exact Pairing on Commuting Matrices}, \texttt{Cartan.tex}.
+\bibitem{eight} J. Gray, assisted by OpenAI Astra,
+\emph{An Exact Pairing on a Null Plane}, \texttt{Eight.tex}.
+\bibitem{finite} J. Gray, assisted by OpenAI Astra,
+\emph{Finite Targets on Nine Generators}, \texttt{Finite-Nine.tex}.
+\bibitem{moving} \emph{Moving a tangent section of a smooth cubic at infinity},
+\path{research/cubic-norm-strips/moving.md}.
+\bibitem{orders} \emph{Prime powers in one integral cubic},
+\path{research/cubic-norm-strips/local-powers.md}.
+\bibitem{cones} \emph{A first rational point on a singular octonary
+cubic}, \path{papers/10-Signed-Cubic-Equations/eight-next/cones.md}.
+\bibitem{nonary} OpenAI Codex, research notes for J. Gray,
+\emph{The Hasse principle for nonary cubic forms},
+\path{papers/10-Signed-Cubic-Equations/standalone-nonary/Hasse.tex}.
+\bibitem{kempf} G. R. Kempf, \emph{Instability in invariant theory},
+original manuscript transcribed by I. Morrison,
+\href{https://arxiv.org/abs/1807.02890}{arXiv:1807.02890}.
+\end{thebibliography}
+\end{document}

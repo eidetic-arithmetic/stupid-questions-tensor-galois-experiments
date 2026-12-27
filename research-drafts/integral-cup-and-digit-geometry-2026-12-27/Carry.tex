@@ -1,0 +1,891 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Counting the Carries},pdfauthor={Jason Gray, assisted by OpenAI Astra}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\PD}{\operatorname{PD}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Counting the Carries\\[3pt]
+\large Undecidable single integral products at first Betti number 136}
+\author{Jason Gray\\[-2pt]\small assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fixed closed hyperbolic three-manifold with free homology and
+first Betti number 136 has an undecidable set of single integral
+cup products. We give a second example at 142 by a list of 560
+integer coefficients independent of the choice of a universal
+polynomial. The arithmetic uses 54 signed variables and 40
+quadratic equations in the first case. A prescribed number of
+binary carries both controls an exponent and checks a polynomial.
+An auxiliary Pell equation recovers a missing square condition.
+Two paths with end zeros and seven without them turn the equations
+into minors.
+\end{abstract}
+
+\section{Primitive targets}\label{s:main}
+
+Write $\N=\{0,1,\ldots\}$. For a three-manifold $M$ let
+\[
+ {\cal P}(M)=\{u\smile v:u,v\in H^1(M;\Z)\}.
+\]
+Only one product is allowed.
+
+\begin{thm}\label{t:main}
+For each computably enumerable $S_0\subseteq\N$ there are a
+closed connected oriented hyperbolic three-manifold $M$ with free
+integral homology, $b_1(M)=136$, and a line $z(t)=z_0+t z_1$ in
+$H^2(M;\Z)$ of primitive targets such that
+\[
+        z(t)\in{\cal P}(M)\quad\Longleftrightarrow\quad
+        t\in S_0 \qquad(t\in\N).
+\]
+There is also one such manifold at $b_1=142$ with targets
+$z(t,\beta,e_0)$, affine in all three integers, for which every
+computably enumerable set occurs by fixing $\beta,e_0$.
+The integral three-form in the latter case is given explicitly
+in Section~\ref{s:check}.
+\end{thm}
+
+In particular the least first Betti number for undecidability on
+one fixed closed connected oriented three-manifold is between
+$9$ and $136$, by \cite{eight}. The previous numerical
+construction in \cite{blocks} used genus $950$ for the product
+problem on a bundle. We obtain genus $136$ and first Betti number
+$137$ for the corresponding bundle conclusion in
+Section~\ref{s:geometric}. Neither upper bound is claimed sharp.
+
+We use ordinary Diophantine representation \cite{mat} with no
+bound on the number of initial unknowns. For a separate
+consequence on signed quartic equations see Corollary~\ref{c:quartic}.
+Our starting points for
+the compression are the digit encoding of Jones \cite{jones},
+the Lucas quotient of Sun \cite{sun} in the form of Bayer,
+David, Hassler, Matiyasevich and Schleicher
+\cite[\S\S1--4]{bayer}, and the quadratic accounting and
+even-index Pell witness in \cite[\S8]{sunnew}. We give the
+integer tests below with their proofs, since the signs of
+unrestricted witnesses and the number of product variables
+matter here.
+
+\section{A test on two integers}\label{s:bridge}
+
+Let $\wt(x)$ count the ones in the binary expansion of a
+nonnegative integer $x$. The following test recognizes an exact
+weight. The residue conditions needed to construct witnesses
+will hold in our application.
+
+\begin{prop}\label{p:bridge}
+Let $X,Y$ be integers with $X\ge3Y$ and $Y\ge256$.
+The system below, with $28$ new integer variables and
+$20$ quadratic equations, implies
+\[
+             Y=2^{\wt(X)}.
+\]
+Conversely it is soluble if $Y=2^{\wt(X)}$, $3\mid\wt(X)$ and
+$3\mid X$.
+\end{prop}
+
+In the system use the affine abbreviations
+\[
+ B=2X+1,\qquad C=2\gamma+1,\qquad F=4r_E+1,\qquad V'=4W.
+\]
+The first group uses $\ell,w,k',\gamma$ and the six letters on
+the left.
+\begin{equation}\label{e:scales}
+ \begin{aligned}
+ L'&=(2\ell+1)Y,& W&=(7w+2)Y,& U'&=4XL'+2,\\
+ A&=U'(V'+1),& Z'&=U'(A-U'),& J&=X+1+(Z'-2)k'.
+ \end{aligned}
+\end{equation}
+Use $P_E,r_E,P_J,r_J,P_H,r_H$ for the six Pell equations
+\begin{equation}\label{e:pells}
+ \begin{aligned}
+ P_E&=AE,          & P_E^2-4E^2+4&=4F^2,\\
+ P_J+r_J&=Z'J,     & P_J r_J&=J^2-1,\\
+ P_H+r_H&=GH,      & P_H r_H&=H^2-1.
+ \end{aligned}
+\end{equation}
+Use $x',y'$ and five new letters in
+\begin{equation}\label{e:repeat}
+ \begin{aligned}
+ T'&=C(2x'+1),& E&=2CT',& G&=A+(2-A)F,\\
+ R'&=Cy',& H&=C+(B-C+R')F .
+ \end{aligned}
+\end{equation}
+Finally use $\eta,D,s_1,s_2,s_3$ in
+\begin{equation}\label{e:close}
+ \begin{aligned}
+ 3WC-2(W^2-1)&=(2A-5)\eta,\qquad D=L'J,\\
+ J^2-4(C-D)^2&=1+s_1^2+s_2^2+s_3(s_3+1).
+ \end{aligned}
+\end{equation}
+For each $d\in\N$ the three-square theorem applied to $4d+1$
+gives two even squares and one odd square. Thus
+$d=i^2+j^2+k(k+1)$ for some $i,j,k\in\Z$, and every such
+expression is nonnegative. In particular the last equality
+with its three witnesses says exactly
+\begin{equation}\label{e:ratio}
+               J\ne0,\qquad |C/J-L'|<1/2 .
+\end{equation}
+
+\subsection*{The index of a Pell solution}
+
+For a parameter $a$ put
+\[
+ M_a=\begin{pmatrix}a&-1\\1&0\end{pmatrix},\qquad
+ M_a^j=\psi_j(a)M_a-\psi_{j-1}(a)I,\qquad
+ \chi_j(a)=\operatorname{tr}(M_a^j).
+\]
+Here $\psi_0=0,\psi_1=1$, with recurrence
+$\psi_{j+1}=a\psi_j-\psi_{j-1}$ in both directions.
+In particular $\psi_{-j}=-\psi_j$,
+$\psi_j(-a)=(-1)^{j+1}\psi_j(a)$ and
+$\psi_j(2)=j$. Taking determinants or using the two eigenvalues
+gives
+\begin{equation}\label{e:lucas}
+ \begin{aligned}
+ \chi_j^2-(a^2-4)\psi_j^2&=4,\\
+ \chi_{2j}&=2+(a^2-4)\psi_j^2,\qquad
+ \psi_{2j}(a)=a\psi_j(a^2-2).
+ \end{aligned}
+\end{equation}
+For $a>2$ and $j\ge1$, the positive values $\psi_j(a)$
+increase strictly, with
+\begin{equation}\label{e:bounds}
+       (a-1)^{j-1}\le\psi_j(a)\le a^{j-1}
+\end{equation}
+by the recurrence. For even $a$, $\psi_j(a)\equiv j\bmod2$
+and $\chi_j(a)$ is even.
+
+If $a$ is even and $|a|>2$, the integers $y$ for which
+$(a^2-4)y^2+4$ is a square are precisely the $\psi_j(a)$
+with $j\in\Z$. Indeed with $d=|a|/2$ this is the equation
+$u^2-(d^2-1)y^2=1$. With $u>0$, $y\ge0$ the units
+$u+y\sqrt{d^2-1}$ are the nonnegative powers of
+$d+\sqrt{d^2-1}$. The latter is the smallest unit above
+one of norm one in $\Z[\sqrt{d^2-1}]$, since its second
+coefficient is one. Divide by a suitable power to reach the
+interval from one inclusive to that unit exclusive. Reading
+the second coefficient gives the assertion for $|a|$, then
+for $a$ by the sign formulas. Equivalently, one can impose
+$P+r=ay$ and $Pr=y^2-1$. The discriminant is
+$(a^2-4)y^2+4$ and both roots are integral when it is square.
+
+\begin{lem}\label{l:index}
+In any solution of \eqref{e:scales}--\eqref{e:close},
+$C=\pm\psi_B(A)$. Conversely, for $C=\psi_B(A)$ the equations
+in \eqref{e:repeat} and the $E,H$ rows of \eqref{e:pells}
+are soluble whenever \eqref{e:scales} holds.
+\end{lem}
+\begin{proof}
+We have $|W|\ge 2Y$, $|L'|\ge Y$, $|U'|\ge2X|L'|$ and
+$|A|>4B$. Also $A\equiv2\bmod4$.
+The first row of \eqref{e:pells} gives $E=\psi_m(A)$
+for some signed index $m$. Since $E=2C^2(2x'+1)$ is
+nonzero and even, $m$ is nonzero and even.
+By \eqref{e:lucas}, $\chi_m(A)/2\equiv1\bmod4$.
+The imposed residue on $F$ picks exactly $F=\chi_m(A)/2$,
+including when $A<0$. Thus $F>3|E|$ by \eqref{e:lucas}.
+In particular $G=2+(1-F)(A-2)$ is even with $|G|>2$.
+The last row of \eqref{e:pells} gives $H=\psi_j(G)$.
+
+We did not impose the Pell square for $C$. To recover it,
+use $G\equiv A$ and $H\equiv C$ modulo $F$. These give
+\[
+                       \psi_j(A)\equiv C\pmod F.
+\]
+By Cayley--Hamilton, $M_A^{2m}\equiv-I\bmod F$, since
+$\chi_m(A)=2F$. Reduce $j$ modulo $2|m|$ to the interval
+$[-|m|,|m|]$, allowing a sign on the value and absorbing it
+by reversing the reduced index. We obtain $p$ with
+$|p|\le |m|$, $j\equiv\pm p\bmod 2|m|$ and
+$\psi_p(A)\equiv C\bmod F$. But
+$|\psi_p(A)|\le |E|$ and $|C|\le|E|$, so $C=\psi_p(A)$.
+
+By \eqref{e:ratio}, $|C|\ge |J|(|L'|-1/2)>1$, and the
+parity of $C$ forces $p$ odd. Hence $|p|\ge3$.
+We record the divisibilities needed to read the index.
+The matrix $M_A^p$ is scalar modulo $C$ and its scalar
+$-\psi_{p-1}(A)$ is a unit there. Reducing $m$ modulo $|p|$
+shows that $p\mid m$, since $C\mid E$ and every nonzero
+remainder of smaller absolute value has $\psi$-value of
+absolute value strictly between $0$ and $|C|$. Write $m=dp$.
+Expanding $(CM_A-\psi_{p-1}(A)I)^d$ modulo $C^2$ and
+reading the lower left entry gives
+\[
+         E\equiv dC(-\psi_{p-1}(A))^{d-1}\pmod{C^2}.
+\]
+This first-order expansion also holds for negative $d$,
+as the scalar is invertible modulo $C^2$. Hence $C\mid d$.
+As $p$ is odd and $m$ even, it follows that
+$2p\mid m$, so $C\mid\psi_{m/2}(A)$ and $F\equiv1\bmod C$
+by \eqref{e:lucas}. Now $G\equiv2$ and $H\equiv B$
+modulo $C$. Thus $j\equiv B\bmod C$, whence
+$B\equiv\pm p\bmod C$ because $C\mid m$.
+
+The bound \eqref{e:bounds}, $|p|\ge3$ and $|A|>4B$ give
+$|C|>|p|+B$. Therefore $p=\pm B$, proving the first
+assertion.
+
+Conversely $C=\psi_B(A)$ is odd and positive. Set
+$m=2BC$, $E=\psi_m(A)$ and $F=\chi_m(A)/2$.
+The same matrix expansion gives $C^2\mid E$, while
+$E=A\psi_{BC}(A^2-2)$ gives $E/2$ odd. Thus
+$E=2C^2(2x'+1)$ and $F\equiv1\bmod4$ as required.
+We again have $F\equiv1\bmod C$. Define $G$ as in
+\eqref{e:repeat} and take $H=\psi_B(G)$.
+Then $H\equiv C\bmod F$ and $H\equiv B\bmod C$.
+Since $F\equiv1\bmod C$, $(H-C)/F\equiv B-C\bmod C$,
+giving $R'$ and $y'$. The two Pell rows hold by
+\eqref{e:lucas} and the discriminant calculation.
+\end{proof}
+
+\subsection*{The sign and the middle coefficient}
+
+\begin{proof}[Proof of Proposition~\ref{p:bridge}]
+Suppose the equations hold and write
+$C=\varepsilon\psi_B(A)$ with $\varepsilon=\pm1$.
+Since $Z'=U'^2V'$ is even with $|Z'|> 8X+8$,
+the middle row of \eqref{e:pells} gives $J=\psi_i(Z')$.
+Evaluating the recurrence modulo $Z'-2$ yields
+$i\equiv X+1\bmod Z'-2$. Unless $i=X+1$, we have
+$|i|>3X$ and
+\[
+   |C/J|\le\left(\frac{|A|^2}{(|Z'|-1)^3}\right)^X
+   \le\left(\frac{32}{|U'|^4|V'|}\right)^X<1/2,
+\]
+contrary to \eqref{e:ratio}. Consequently $J=\psi_{X+1}(Z')$.
+In the other direction \eqref{e:bounds} gives
+\[
+ |C/J|\ge \left(\frac{(|V'|-2)^2}{|V'|}\right)^X
+           \ge (|V'|/2)^X .
+\]
+By \eqref{e:ratio}, $|L'|\ge (|V'|/2)^X/2$, and hence
+\[
+   |A|\ge (|V'|/2)^{X+1}
+        \ge \max\big\{|W|^4,2^{4B}\big\}.
+\]
+The last inequality uses $|V'|/2=2|W|\ge1024$.
+
+The recurrence, evaluated at $2A\equiv5\bmod 2A-5$,
+gives
+\[
+ 3\cdot2^{B-1}\psi_B(A)\equiv 2^{2B}-1\pmod{2A-5}.
+\]
+Indeed $2$ is a unit there, and the two geometric progressions
+with ratios $2$ and $1/2$ satisfy the recurrence and give the
+displayed identity by their initial values. Multiply the first
+equation of \eqref{e:close} by $2^{B-1}$ and put
+$w_*=\varepsilon W$. Reducing modulo $2A-5$ gives
+\[
+           (2^B w_*+1)(w_*-2^B)\equiv0\pmod{2A-5}.
+\]
+The left side has absolute value at most
+$4|A|^{3/4}<|2A-5|$, so $w_*=2^B$. In particular $Y$ is
+a power of two. The negative choice $W=-2^B$
+would give $7w+2$ the form $-2^j$, impossible modulo seven.
+Thus $W=2^B$ and $\varepsilon=1$.
+
+Now $V'=4W=8\cdot4^X$, $Z'>0$ and $C,J$ are positive.
+In particular $L'>0$. Put
+\[
+       \rho=\frac{(V'+1)^{2X}}{(V')^X}.
+\]
+As $|A|-1\ge |U'|V'$, \eqref{e:bounds} gives
+$C/J\ge(V')^X$. Thus $L'\ge(V')^X/2$. Also
+$\rho\le2(V')^X$ by $(1+1/V')^{2X}\le\exp(2X/V')<2$.
+By \eqref{e:bounds} and Bernoulli's inequality,
+\[
+ \left(1-\frac{2X}{|A|}\right)\rho\le C/J
+                     \le\frac{\rho}{1-X/Z'} .
+\]
+Since $Z'\ge2X$ and $|U'|\ge2XL'$, we have
+\begin{equation}\label{e:error}
+           |C/J-\rho|\le\frac{2X\rho}{|U'|V'}
+                       \le\frac{4}{V'}.
+\end{equation}
+The binomial expansion gives
+\[
+ 0\le\rho-\lfloor\rho\rfloor\le4^X/V'=1/8,\qquad
+       \lfloor\rho\rfloor\equiv\binom{2X}X\pmod{V'}.
+\]
+Together \eqref{e:ratio} and \eqref{e:error} show that the
+integers $L'$ and $\lfloor\rho\rfloor$ differ by less than
+one. Since $L'/Y$ is odd and $2Y\mid V'$, it follows that
+\[
+       \log_2Y=v_2\binom{2X}X=\wt(X).
+\]
+For the second equality use
+$v_2(n!)=\sum_{i\ge1}\lfloor n/2^i\rfloor=n-\wt(n)$.
+
+Conversely set $W=2^B$. Then $W/Y$ is integral because
+$\wt(X)\le X$. Its exponent $2X+1-\wt(X)$ is $1$ modulo
+three, giving $W/Y\equiv2\bmod7$. With $V'$ and $\rho$ as
+above, take $L'=\lfloor\rho\rfloor$. By the binomial expansion
+$L'$ is an odd multiple of $Y$. Form $U',A,Z'$ and set
+$C=\psi_B(A)$, $J=\psi_{X+1}(Z')$. The recurrence at $2$
+modulo $Z'-2$ gives $k'$. The Pell row for $J$ holds and
+Lemma~\ref{l:index} supplies the other two rows. The congruence
+for $\eta$ follows from the identity for $3\cdot2^{B-1}\psi_B(A)$
+since $W=2^B$. As $L'\ge(V')^X$, estimate \eqref{e:error}
+holds directly, yielding \eqref{e:ratio} and the remaining
+witnesses.
+\end{proof}
+
+\section{One integer carrying two lists}\label{s:digits}
+
+By the Davis--Putnam--Robinson--Matiyasevich theorem \cite{mat},
+let a polynomial equation over $\N$ express membership of
+$t$ in $S_0$. Evaluate the two sides, after separating
+positive and negative coefficients, by additions and
+multiplications. Impose equality at the end. Introduce a
+variable for one and make the first use of the input a copy
+equation. Every later use reads that copy or a descendant.
+To bound occurrences give every use of a variable its own copy,
+linked to the defining variable by a chain of successive
+equalities. The witnesses remain nonnegative at this stage.
+
+Sum the squares of these quadratic or linear residuals to get
+\[
+ P(t,z_1,\ldots,z_\nu)=\sum_{\alpha} P_\alpha
+                         t^{\alpha_0}z_1^{\alpha_1}\cdots z_\nu^{\alpha_\nu},
+ \qquad |\alpha|\le4 .
+\]
+Pad to $\nu\ge2$. There is no $t^4$ term. Only the equation
+defining one needs a nonzero constant. Each variable appears
+in at most three residuals, each a signed sum of at most three
+monomials. For a nonconstant coefficient, choose any letter of
+its monomial. Only those three residuals can contribute, with
+at most nine ordered products each. Thus $|P_\alpha|\le27$
+including the constant. In particular
+\[
+       t\in S_0\quad\Longleftrightarrow\quad
+       \exists z_1,\ldots,z_\nu\in\N\quad P(t,z)=0 .
+\]
+
+Set
+\[
+ a=4096=2^{12},\qquad M=5^{\nu+2},\qquad
+ n_i=5^i\ (1\le i\le\nu),\qquad \beta=a^M.
+\]
+In the following coding the input has weight zero and the
+homogenizing variable has weight one. Put
+\begin{equation}\label{e:polys}
+ \begin{aligned}
+ w(\alpha)&=4-|\alpha|+\sum_{i=1}^{\nu}\alpha_i n_i,
+ &\alpha!&=\prod_{i=0}^{\nu}\alpha_i!,\\
+ \cC(v)&=\sum_{P_\alpha\ne0}
+           \alpha!(4-|\alpha|)!\,P_\alpha v^{M-w(\alpha)},
+ &\cD(v)&=\sum_{i=1}^{\nu}v^{n_i},\\
+ \Lambda(v)&=\sum_{i=0}^{M-1}v^i,
+ &\cE(v)&=\cC(v)+\cD(v)+(a/2)\Lambda(v).
+ \end{aligned}
+\end{equation}
+The weights are distinct. Base five recovers $4-|\alpha|$
+and $\alpha_1,\ldots,\alpha_\nu$, hence also $\alpha_0$.
+The weight of each contributing term is between $1$ and
+$4\cdot5^\nu$, using the absence of $t^4$. Thus all terms of
+$\cC$ lie above position $M/2$ and below $M$, and the terms
+of $\cD$ are below $M/2$.
+
+The leading coefficient of $\cC+\cD$ is positive. Indeed if
+$\cC\ne0$, homogenize each residual to degree two. Substitute
+$v$ for the homogenizing letter, $1$ for the input and
+$v^{n_i}$ for $z_i$. The lowest nonzero coefficient of the
+sum of squares is positive. Distinctness of the weights and
+the positive factorials in \eqref{e:polys} give the assertion
+upon reversal. If $\cC=0$ use $\cD$ alone. All coefficients of
+$\cC+\cD$ have magnitude less than $a/4$, since $24\cdot27<a/4$.
+In particular the $M$ digits of $\cE(a)$ lie in
+$[a/4,3a/4]$. Write
+\begin{equation}\label{e:code}
+                    e_0=\cE(a),\qquad \beta/4\le e_0<\beta .
+\end{equation}
+Only $\beta$ and $e_0$ from this preparation will enter our
+test. Both can be enormous, even for a small initial circuit.
+
+\section{The exponent from the number of carries}\label{s:carry}
+
+Add $26$ variables and $20$ equations, now over $\Z$.
+To distinguish the supplied integer $t_0$ from the variable
+it pins, use $t=t_0$ as the first equation. In these formulas
+$e_*,e',r$ are variables. Use the affine abbreviations
+\[
+      \lambda=2r+1,\qquad e=e_*+(a/2)\lambda,\qquad
+      g=x-t-p .
+\]
+The lower case $z$ below is a single integer wire, distinct
+from the decoded digits $z_i$.
+\begin{align}
+ t&=t_0,\quad b=1+7(2t+1)(2u+1),\quad c=b^2,\quad
+                   p=\beta^2 c^2, \label{e:base}\\
+ q&=1+(p-1)\lambda,\qquad L=q^2, \label{e:q}\\
+ e-(p-a)e'&=e_0,\qquad 4(e^2+z^2)+i^2+j^2+k(k+1)=L,\label{e:slack}\\
+ f&=x^2,\qquad z=f^2,\qquad 2K=2ze_*+(q+1)(q-1+\lambda),
+                                                   \label{e:value}\\
+ Q&=L^2,\qquad U=q(b-1),\qquad V=pL,
+                                                   \label{e:offset}\\
+ S&=e+qg+LK+(a-1)Q\lambda+R,\label{e:S}\\
+ T&=q-1-(a-1)\lambda+q(q-1)-Ue_*+q(V/2-L)+(a-1)Q\lambda+R/2,
+                                                   \label{e:T}\\
+ N&=VQ,\quad Z=(S+T+1)N+T+1,\quad X=(N-1)Z,\quad
+                   \beta Y=N^2 .\label{e:X}
+\end{align}
+Here $R=QL$ is a quadratic abbreviation used only additively.
+Thus $R=q^6$ and $N=pR$. Multiply \eqref{e:T} by two and
+use $S=\Sigma-T$, with $\Sigma,T$ as variables, so that only
+$\Sigma$ needs to multiply $N$. For clarity the numbers of
+variables and equations in the successive groups are
+\[
+\begin{array}{c|rrrrrr|r}
+  &\eqref{e:base}&\eqref{e:q}&
+    \eqref{e:slack}\text{--}\eqref{e:value}&
+    \eqref{e:offset}&\eqref{e:S}\text{--}\eqref{e:T}&
+    \eqref{e:X}&\text{total}\\\hline
+ \text{variables}&5&3&9&3&2&4&26\\
+ \text{equations}&4&2&5&3&2&4&20
+\end{array}
+\]
+The nine variables in the middle are $e_*,e',i,j,k,x,f,z,K$.
+
+\begin{prop}\label{p:encoding}
+For $t_0\ge0$, the system \eqref{e:base}--\eqref{e:X}
+together with \eqref{e:scales}--\eqref{e:close} has an
+integral solution if and only if $t_0\in S_0$.
+\end{prop}
+
+\begin{proof}
+First derive the size conditions without assuming that any
+of $p,q,Y$ is a power of two. We have $|b|\ge14t+6$,
+$p=\beta^2 b^4\ge 6^4\beta^2$ and
+$h=|q|\ge p-2$ since $\lambda$ is odd.
+Consequently $a|\lambda|\le a(h+1)/(p-1)<h/100$.
+By \eqref{e:slack}, $|e|,z\le h/2$.
+It follows that $|e_*|<0.51h$, $|g|<3h$,
+$|K|<h^2$ and $|V|\le 2h^3$. These estimates give
+\[
+          |S-h^6|<10h^5,\qquad |T-h^6/2|<10h^5.
+\]
+In particular $0<S,T<N$, $Y\ge256$ and $X\ge3Y$, the last
+by $Z\ge N$ and $\beta\ge8$.
+
+\paragraph{What the weight measures.}
+Suppose all equations hold. By Proposition~\ref{p:bridge},
+$Y=2^{\wt(X)}$. Hence $p$ and $|q|,|b|$ are powers of two.
+As $b\equiv1\bmod7$, $b>0$. Write $p=2^s$. Since
+$q\equiv1\bmod p-1$, reducing the exponent of $|q|$
+modulo $s$ shows
+\[
+             q=p^m,\qquad
+             \lambda=\sum_{i=0}^{m-1}p^i,\qquad m\ge1.
+\]
+Indeed no $2^j$ for $0\le j<s$ is $-1$ modulo $2^s-1$
+when $s\ge3$, and only $2^0$ is $1$.
+
+Let $\tau(d,e)$ count binary carries in adding two
+nonnegative integers, including propagated carries.
+Then $\tau(d,e)=\wt(d)+\wt(e)-\wt(d+e)$. The identity
+of \cite[Lemma 1.4]{bayer} follows here from
+\[
+ X=(N-1-T)+N(N-1-S)+N^2(S+T).
+\]
+The first two blocks are binary complements at width
+$\log_2N$, so
+\begin{equation}\label{e:budget}
+ \wt(X)=2\log_2N-\tau(S,T),\qquad \tau(S,T)=12M
+\end{equation}
+by $\beta Y=N^2$.
+
+Put $W_0=(a-1)\lambda$, $H_0=(p-a)\lambda=q-1-W_0$,
+and write
+\[
+   S_1=e+qg+LK,\qquad T_1=H_0+q(q-1)-Ue_*+q(V/2-L) .
+\]
+Even before identifying the digits we have $S_1,T_1\in[0,Q)$.
+Indeed \eqref{e:value} gives $q^2/5<K<4q^2/5$ by
+$|e_*|<0.51q$ and $z\le q/2$. Also
+$q(V/2-L)=q^3(p/2-1)\le q^4/2$ dominates the possible negative
+contribution $|Ue_*|\le bq^2$. Recall that $Q=q^4$, $R=q^6$.
+Thus the low blocks $S_1,T_1$ are followed by two copies of
+$W_0<q$ at position $Q$ and distinct high bits at $R,R/2$.
+Adding $W_0$ to itself takes $\wt(W_0)=12m$ carries.
+An incoming carry cannot decrease this number, since
+each carry out is nondecreasing in its carry in. Therefore
+\begin{equation}\label{e:floor}
+ \tau(S,T)\ge 12m+\tau(S_1,T_1),\qquad m\le M.
+\end{equation}
+If the low blocks have no carries then precisely $12m$
+occur in the full addition.
+
+\paragraph{A forbidden run of carries.}
+We prove the reverse inequality $m\ge M$ without any
+extra equation for the exponent. The residue of $e$ modulo
+$q$ is $e+\epsilon q$ for $\epsilon\in\{0,1\}$ since
+$|e|\le q/2$. Write its $m$ base-$p$ digits as $d_i$,
+starting at $i=0$. It is the first block of $S$ and is
+paired with $H_0$ in $T$. In each of the $m$ digits the mask
+$H_0$ has value $p-a$. All bits from $12$ through $s-1$
+are set. If any $d_i$ has a bit set from $12$ through
+$s-12M-1$, that bit starts or continues a run of at least
+$12M+1$ carries. This contradicts \eqref{e:budget}. Thus
+\[
+          d_i=u_i+(p/\beta)v_i,\qquad
+          0\le u_i<a,\qquad 0\le v_i<\beta .
+\]
+The two bit ranges are disjoint since $p\ge6^4\beta^2$.
+Multiply the residue expansion by $\beta$ and reduce it
+modulo $p-a$. By \eqref{e:slack},
+\[
+ \beta(e_0+\epsilon a^m)
+       \equiv\sum_{i=0}^{m-1}(\beta u_i+a v_i)a^i
+       \pmod{p-a}.
+\]
+The left side lies in $[\beta^2/4,2\beta^2)$, and the
+right side is less than $3\beta a^m\le3\beta^2$.
+Both are less than $p-a$, so they coincide. For $m<M$
+the right side would be less than $3\beta^2/a$, a
+contradiction. Hence $m=M$, and \eqref{e:floor} gives
+$\tau(S_1,T_1)=0$.
+
+\paragraph{Decoding the two lists.}
+Now $d_i<a$ because of the mask $H_0$. The simpler reduction
+\[
+       e_0+\epsilon\beta\equiv\sum_i d_i a^i\pmod{p-a}
+\]
+is again an equality. It forces $\epsilon=0$, and uniqueness
+of digits gives $e=\cE(p)$. In particular
+$e_*=\cC(p)+\cD(p)$. This is positive by its positive leading
+coefficient, since lower coefficients have magnitude less than
+$a$ and $p>a+1$. Also $e_*<a q/(p-1)<q/b$.
+The block of $T_1$ above $H_0$ is therefore
+$q-1-(b-1)e_*$, lying in $[0,q)$.
+
+Put $\mu=p^{(M+1)/2}$. The low part modulo $\mu$ of this
+second block equals $\mu-1-(b-1)\cD(p)$ because $\cC$ has
+no term there. At the positions $n_i$ this gives digit $p-b$
+and elsewhere $p-1$. Since $e\in[0,q)$, the matching
+residue of $g$ is consequently
+$\sum_i z_i p^{n_i}$ with $0\le z_i<b$. This uses the fact
+that $p,b$ are powers of two, so $p-b$ forbids precisely the
+bits at or above $\log_2 b$ within that digit.
+The displayed sum is below $\mu/2$ as $b/(p-1)<1/2$.
+We also have $|g|\le q^{1/4}+t+p<\mu/2$ since $q=p^M$.
+Thus $g$ is the indicated sum itself.
+
+The remaining blocks are $K$ and $q(p/2-1)$ at position
+$L=q^2$, as $q(V/2-L)=Lq(p/2-1)$.
+Writing $x=t+p+\sum_i z_i p^{n_i}$ gives
+\begin{equation}\label{e:shift}
+ K=x^4\big(\cC(p)+\cD(p)\big)
+        +(p/2)\sum_{j=0}^{2M-1}p^j,
+\end{equation}
+using $(q+1)(q-1+\lambda)=p(q+1)\lambda$.
+Before the shift every coefficient in the formal product
+has magnitude at most
+\[
+      \|\cC+\cD\|_1 ((\nu+2)b)^4 <p/2,
+\]
+since the sum of absolute coefficients is at most
+$649(\nu+5)^4$ and $p=a^{2M}b^4$.
+All degrees are below $2M$, and the part from $\cD$ has
+degree at most $5\cdot5^\nu<M$.
+By the multinomial theorem and distinctness of the weights,
+the coefficient at position $M$ before the shift is exactly
+$4!P(t,z_1,\ldots,z_\nu)$. After the shift all digits are
+strictly between zero and $p$. Since $q(p/2-1)$ permits
+only $0$ or $p/2$ at position $M$, the digit there is $p/2$.
+It follows that $P=0$.
+
+\paragraph{Existence of the signed witnesses.}
+Conversely take nonnegative witnesses for $P=0$. Choose
+arbitrarily large powers of two $b\equiv1\bmod 7(2t+1)$
+by taking multiples of the order of two in the unit group.
+The quotient $(b-1)/(7(2t+1))$ is odd, giving $u$.
+Use $q=p^M$ and $\lambda=\Lambda(p)$, which is odd.
+Choose $e=\cE(p)$, so $e'$ exists by reduction modulo $p-a$,
+and choose $g=\sum_i z_i p^{n_i}$.
+For large enough $b$ all digits $z_i$ are less than $b$,
+and $e,z<q/8$ since the formal degree of $x^4$ is below $M$.
+Thus the three-square argument after \eqref{e:close}
+supplies $i,j,k$ in \eqref{e:slack}.
+Formula \eqref{e:shift} is integral, and $V,T,Y$ are also
+integral by their defining formulas.
+
+The three low blocks have disjoint binary ones in the two
+summands by the same mask calculations. In the middle block
+$g$ uses only the low positions of $\cD$, and at the last
+block the tested digit of $K$ is $p/2$. Consequently
+$\tau(S,T)=12M$ and $\wt(X)=\log_2Y$. Since $b\equiv1\bmod7$,
+its binary exponent is a multiple of three. The same holds
+for $p,q,N,Y$. Moreover $p\equiv1\bmod3$ from $p=\beta^2 b^4$,
+so $N\equiv1\bmod3$ and $3\mid X$. Proposition~\ref{p:bridge}
+now gives all remaining witnesses.
+\end{proof}
+
+\begin{cor}\label{c:quartic}
+Every computably enumerable subset of $\N$ has a representation
+by one polynomial of total degree at most four in the input
+and $53$ unrestricted integer unknowns. With two additional
+integer parameters one fixed polynomial suffices, of total
+degree at most four in the input and unknowns for each fixed
+choice of parameters.
+\end{cor}
+\begin{proof}
+Use $t$ directly as the input and omit $t=t_0$. Sum the
+squares of the remaining $39$ quadratic residuals, with
+$\beta,e_0$ as parameters. For a polynomial of total degree
+at most four even counting both parameters one may use $54$
+unknowns instead, introducing $c_2=\beta c$ in $p=c_2^2$.
+\end{proof}
+
+\section{Seven paths without end zeros}\label{s:chart}
+
+A row means one pair of entries of two variable columns.
+Write $p_{ij}$ for the determinant on rows $i,j$ and impose
+$p_{01}=1$. Right multiplication by the inverse of those
+two rows preserves all minors and makes the rows
+$(1,0),(0,1)$. Thus linear conditions on entries of later
+rows are also linear in minors, and a constant uses $p_{01}$.
+
+For a list $a_1,\ldots,a_n$ an anchored path consists of
+$(a_i,a_{i+1})$ for $0\le i\le n$, with $a_0=a_{n+1}=0$.
+An unanchored path uses only $1\le i<n$. To impose a path
+fix the end zeros if present and identify successive occurrences
+of the same variable. Two anchored paths, including the case
+of a single path used twice, supply every product of their
+variables by telescoping \cite[\S6]{circle}.
+For the $i$th entry of an anchored path of length $n$ and the
+$j$th entry of an unanchored path of length $m$, the product
+is available whenever
+\begin{equation}\label{e:reach}
+               i+j\le m\qquad\text{or}\qquad i+j\ge n+2 .
+\end{equation}
+Indeed
+\[
+   \det\begin{pmatrix}a_{i-1}&a_i\\u_j&u_{j+1}\end{pmatrix}
+       =a_{i-1}u_{j+1}-a_i u_j .
+\]
+Move along the antidiagonal until the anchored index reaches
+zero or $n+1$. For a product within one anchored path, start
+with the smaller index first and move outwards.
+
+Use the following two anchored lists, with any variables omitted
+from all nine lists placed once each at the dots.
+\[
+      (\gamma,A,t,\ldots,P_J,Z',N),\qquad
+      (G,p,e_*,r_E,L,Y).
+\]
+Here are the unanchored lists, together with the only
+anchored variable that multiplies each entry quadratically.
+A dash means there is none.
+\[
+\begin{array}{cc}
+ \toprule
+ \text{unanchored list}&\text{anchored partners}\\\midrule
+ (x',\Sigma)&(\gamma,N)\\
+ (y',Z)&(\gamma,N)\\
+ (T',\ell)&(\gamma,Y)\\
+ (T,w)&(\text{--},Y)\\
+ (P_H,H,r_H)&(\text{--},G,\text{--})\\
+ (u,\eta,k',r_J)&(t,A,Z',P_J)\\
+ (U,e',K,R')&(e_*,p,L,r_E)\\
+ \bottomrule
+\end{array}
+\]
+These entries follow by direct inspection of
+\eqref{e:scales}--\eqref{e:close} and
+\eqref{e:base}--\eqref{e:X}, expanding the affine
+abbreviations. They all obey \eqref{e:reach}. The sole
+quadratic combination involving two unanchored variables is
+$P_Hr_H-H^2$, already the minor on $(P_H,H),(H,r_H)$.
+This simultaneous use of three positions allows an unanchored
+list to include a variable whose square occurs.
+
+The total number of integer variables is $26+28=54$ and
+the number of arithmetic equations is $20+20=40$.
+The paths use $54+2-7=49$ rows. There are
+$2\cdot49-54=44$ linear conditions on their entries, because
+each variable has one unrestricted occurrence and each other
+entry is zero or a copy. With the unit rows and their determinant
+equation this gives
+\begin{equation}\label{e:counts}
+  \underbrace{51}_{\text{rows}}+
+  \underbrace{(1+44+40)}_{\text{equations on minors}}=136 .
+\end{equation}
+The resulting list of linear combinations of minors has
+prescribed values $1,t_0,e_0$ on separate coordinates and
+zero elsewhere. Specializing $e_0$ fixes all but the input.
+
+For a list whose coefficients are independent of $P$, use
+one new variable for $\beta$, fixed by a separate right side.
+Use another variable $c_2=\beta c$ and replace $p=\beta^2 c^2$
+by $p=c_2^2$. The only other use of $\beta$ is in $\beta Y=N^2$.
+Both additional variables go at the dots. The right side $e_0$
+in \eqref{e:slack} already occupies a coordinate. Thus we have
+$56$ variables and $42$ arithmetic equations, giving $53$ rows
+and $1+46+42=89$ equations on minors. The arithmetic equivalence
+is asserted for the data \eqref{e:code} associated to a circuit.
+
+\section{The three-manifold}\label{s:geometric}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Write $m$ for the number of rows and $r$ for the number of
+equations on minors. If $c_{sij}$ denotes the coefficient
+of $p_{ij}$ in equation $s$, take a lattice with one basis
+vector $u_i$ for each row and one $v_s$ for each equation.
+Use the integral alternating three-form
+\[
+         \cT=\sum_s\sum_{i<j}c_{sij}
+                  \,u_i^*\wedge u_j^*\wedge v_s^* .
+\]
+Extend the list of right sides by zero on the $u_i$.
+The equation $\cT(x,y,-)=z$ implies the prescribed equations
+on minors by evaluation on the $v_s$. Conversely take both
+columns zero on the extra $r$ coordinates. Evaluation on each
+$u_i$ then vanishes. The determinant-one coordinate makes
+every target primitive.
+
+We recall the realization of \cite[\S3]{int}, following
+Sullivan \cite{sullivan}. Map one oriented three-torus per
+signed unit of a coefficient to the corresponding coordinate
+torus of $(S^1)^{m+r}$. Add one $S^1\times S^2$ for each
+coordinate, mapping to its circle. Take the connected sum
+and the map via the pinch. This realizes the prescribed
+fundamental-class image and surjects on integral first homology.
+Represent a basis of the kernel by disjoint embedded circles
+and perform framed surgery on them. Since the basis extends
+to one of the free first homology, the dual two-cycles map
+onto the relative second homology of the manifold modulo the
+exterior. Thus the meridians vanish in the first homology
+of the exterior and surgery kills precisely that kernel.
+The torus map extends over the trace because the circles
+map trivially on the abelian fundamental group of the target.
+The resulting first homology is free of rank $m+r$ and the
+triple cup form is $\cT$. Duality now reads a single product
+as the contraction just used.
+
+By the integral homology cobordism theorem
+\cite[Theorem 5.1]{myers}, or \cite[Theorem A]{akmr} with
+trivial action, we can take a closed oriented hyperbolic
+representative. The two boundary inclusions give isomorphisms
+of integral cohomology rings. Transport the classes and use
+Proposition~\ref{p:encoding} with the two counts in
+Section~\ref{s:chart}.
+\end{proof}
+
+\begin{cor}\label{c:fiber}
+One may instead take a hyperbolic surface bundle of genus
+$136$ with $b_1=137$, or genus $142$ with $b_1=143$ for
+the coefficient-independent list. Its primitive fibration
+class annihilates first cohomology under the cup product.
+For the same targets, membership is equivalent to representation
+of the Poincar\'e dual by one transverse circle of intersection
+of two connected fibers in one fibered cone.
+\end{cor}
+\begin{proof}
+Apply the cup-only construction of
+\cite[\S\S2,3,5]{circle} as in \cite[\S3]{blocks}.
+Use $m+r$ holes. For each $s$ push its hole about the
+product of commutator powers $[u_i,u_j]^{c_{sij}}$, with zero
+framing. The double and twists give genus $m+r$, one extra
+first homology generator for the base, and precisely the
+minor tests on the equation tracks. Taking both columns
+supported on row coordinates gives the converse as above.
+The hyperbolic replacement in the cited construction preserves
+these cup data. Its fiber lemma applies since the target is
+primitive and the fibration class annihilates first cohomology.
+Conversely transverse intersection gives the cup product by
+duality. This uses the existence and terminating search in
+\cite{circle}. No triangulation from that search is supplied.
+\end{proof}
+
+\section{The coefficient list and checks}\label{s:check}
+
+The companion \texttt{check\_carry.py} uses Python and SymPy.
+With \texttt{-{}-emit} it writes the rank-$142$ example.
+The first $53$ basis vectors are rows and the next $89$ are
+equations. Indices start at zero. A record $[c,i,j,k]$ means
+$c$ times the wedge of the three coordinate covectors in that
+order. There are $560$ such records. The target has the four
+entries
+\[
+        z_{53}=1,\qquad z_{100}=\beta,\qquad
+        z_{101}=t_0,\qquad z_{108}=e_0,
+\]
+and is zero elsewhere. This determines a single integral
+three-form without any unspecified numerical constants. We
+do not compute the two large integers for a particular
+programming language.
+
+The checker fixes the first occurrence of each letter as its
+value, checks a unit pivot for each other entry, and expands
+the minors in every equation coefficient by coefficient.
+To find an integral expansion it uses the graph whose edges
+are differences of monomials given by minors, with zero as
+one vertex. The joint term $P_Hr_H-H^2$ is used directly.
+The specialized rank check takes a sample number of digits.
+The program also checks four binary evaluations with a shorter
+code, four signed Pell constructions and two Lucas quotients.
+The finite tests supplement the equivalence proofs above.
+
+\begin{thebibliography}{12}
+\bibitem{eight}
+J. Gray, assisted by OpenAI Astra,
+\emph{An Exact Pairing on a Null Plane}, 27 December 2026.
+\bibitem{blocks}
+J. Gray, research program with OpenAI Codex,
+\emph{Six Slots and a Surface of Genus 960}, 26 December 2026.
+\bibitem{mat}
+Y. Matiyasevich, \emph{Enumerable sets are Diophantine},
+Soviet Math. Dokl. \textbf{11} (1970), 354--357.
+\bibitem{jones}
+J. P. Jones, \emph{Universal Diophantine equation},
+J. Symbolic Logic \textbf{47} (1982), 549--571.
+\bibitem{sun}
+Z.-W. Sun, \emph{Further results on Hilbert's tenth problem},
+Sci. China Math. \textbf{64} (2021), 281--306.
+\bibitem{bayer}
+J. Bayer, M. David, M. Hassler, Y. Matiyasevich and D. Schleicher,
+\emph{Diophantine equations over $\Z$: universal bounds and
+parallel formalization},
+\href{https://arxiv.org/abs/2506.20909v3}{arXiv:2506.20909v3}.
+\bibitem{sunnew}
+Z.-W. Sun, \emph{On Hilbert's tenth problem over the integers
+with few unknowns},
+\href{https://arxiv.org/abs/2609.01594v3}{arXiv:2609.01594v3}.
+\bibitem{circle}
+J. Gray, research program with OpenAI Codex,
+\emph{One Circle Between Two Fibers}, 26 December 2026.
+\bibitem{int}
+J. Gray, research program with OpenAI Codex,
+\emph{Which Curves Are Intersections?}, 26 December 2026.
+\bibitem{sullivan}
+D. Sullivan, \emph{On the intersection ring of compact three
+manifolds}, Topology \textbf{14} (1975), 275--277.
+\bibitem{myers}
+R. Myers, \emph{Homology cobordisms, link concordances, and
+hyperbolic 3-manifolds}, Trans. Amer. Math. Soc. \textbf{278}
+(1983), 271--288.
+\bibitem{akmr}
+D. Auckly, H. J. Kim, P. Melvin and D. Ruberman,
+\emph{Equivariant hyperbolization of 3-manifolds via homology
+cobordisms},
+\href{https://arxiv.org/abs/1804.03777v2}{arXiv:1804.03777v2}.
+\end{thebibliography}
+\end{document}

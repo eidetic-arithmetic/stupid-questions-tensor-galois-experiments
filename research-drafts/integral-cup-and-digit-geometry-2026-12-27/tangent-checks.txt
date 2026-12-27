@@ -1,0 +1,4 @@
+All three polar and mixed coefficients, and three ratio tests verified
+Sample tangent   quadratic rank = 6   gcd = 1
+Three cycle differences and nine minors of the averaged completion verified
+Trace-pairing invariant of the split orbit = -2^8 3^51

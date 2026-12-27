@@ -1,0 +1,8 @@
+Nilpotent centralizer and transverse minor verified
+Semisimple centralizer and transverse minor verified
+Cyclic-basis parametrization verified
+Regular nilpotent anticommutator kernel verified
+Cartan orbit differential rank 56 verified
+Cartan orbit minor -4*3^22 verified
+Trace-zero binary anisotropy and nonzero cubic norms at 2 verified
+Cyclic determinant identity P = 3 Nrd verified

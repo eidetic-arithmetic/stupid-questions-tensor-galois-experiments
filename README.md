@@ -92,3 +92,5 @@ Part of the `eidetic-arithmetic` release series.
 ## Additional dated research drafts — 27 December 2026 UTC
 
 - [Exchange spaces and mixed multiplication tables](research-drafts/exchange-spaces-and-mixed-tables-2026-12-27/README.md): two presentations of one cyclotomic ring and relabelled single-table universality, digit exchange homology and universal covers, exact finite phase/representation costs, and a finite-trace formulation of Furstenberg's conjecture. Eight manuscript pairs with original verification artifacts; draft status and proof scope documented.
+
+- [Integral cup membership and digit geometry — 27 December 2026](research-drafts/integral-cup-and-digit-geometry-2026-12-27/README.md): ten dated research drafts: hyperbolic undecidability at first Betti number 136 (not sharp), decision through eight, restricted rank-nine Cartan and tangent cases, digit-memory rank, rational slabs, finite-field directions, Tribonacci splitting shifts and Rauzy turn criteria. Exact source and finite verification artifacts, limited proof scope documented.

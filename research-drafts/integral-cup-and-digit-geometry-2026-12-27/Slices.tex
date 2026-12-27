@@ -1,0 +1,695 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Price of Keeping Every Direction},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\Gamma}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\kak}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\wh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rate}{\kappa_{q,r}}
+\newcommand{\dec}{\Delta_{q,r}}
+\newcommand{\Aff}{\operatorname{AGL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{\color{ink}The Price of Keeping Every Direction\\[2pt]
+\large An entropy formula for finite-field Kakeya sets of every rank}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How small can a subset of $\F_q^n$ be if it must contain
+a translate of every $r$-dimensional subspace? At fixed $q,r$
+we identify the exponential growth rate with an infimum of
+entropy ratios. Conditional randomness in the translate can
+be subtracted from both sides of the ratio. This gives line
+sets of size at most $n^{O(1)}\,1.883046^n$ over $\F_3$.
+For $r\ge2$ a quadratic norm gives a saving in the logarithm
+of the size asymptotic to $n/q^{r-1}$ as $q$ grows and
+$n/(r q^{r-1}\log q)\to\infty$. This is sharp in that range
+by Kopparty, Lev, Saraf and Sudan.
+\end{abstract}
+
+\section{Paying for a direction by choosing its translate}
+
+Write $M_{q,r}(n)$ for the minimum cardinality of such a
+set, with $n\ge r\ge1$. All logarithms are natural.
+At fixed $q,r$ the limit
+\[
+              \rate=\lim_{n\to\infty} M_{q,r}(n)^{1/n}
+\]
+exists. A Cartesian product of two examples works, since
+the projection of an $r$-space has dimension at most $r$
+and can be extended to one of dimension $r$ in each factor.
+Apply subadditivity, allowing a final block of any dimension
+from $r$ to $r$ plus the chosen block size minus one.
+
+In $\F_q^r\times E$ consider graphs
+\[
+              \{(t,A+St):t\in\F_q^r\}
+\]
+for linear maps $S:\F_q^r\to E$ and $A\in E$.
+The slope $S$ specifies a direction. In the case of
+lines, the smallest union over all slopes is also the
+minimum number of states that can realize a particular
+table of digit exchanges \cite{machine}. If every slope
+is needed, one might select a single $A$ for each $S$
+from the start. We will get smaller sets by delaying that
+selection.
+
+\begin{thm}\label{t:rate}
+Take any joint law of $S,A$ as above, with $E$ any
+finite-dimensional $\F_q$-space. Set
+\begin{equation}\label{e:entropy}
+           h=H(S)/r,\qquad R=H(A\mid S),\qquad
+           u=q^{-r}\sum_{t\in\F_q^r} H(A+St).
+\end{equation}
+Then
+\begin{equation}\label{e:variational}
+               \boxed{\displaystyle
+                   \log_q\rate=\inf_{h>R}\frac{u-R}{h-R}.}
+\end{equation}
+The infimum is unchanged by requiring rational probabilities,
+or by requiring $R=0$, or both. For each fixed rational law
+with $h>R$ we have the finite estimate
+\[
+             M_{q,r}(n)\le n^{O(1)}q^{n(u-R)/(h-R)}
+\]
+with the implicit constants allowed to depend on the law
+and $q,r$. Requiring only the graph directions gives the
+same growth rate.
+\end{thm}
+
+The point of allowing $R>0$ is that it can give a better
+bound from a small law. A law on six ternary coordinates
+will suffice for our main numerical example.
+
+\begin{thm}\label{t:results}
+Put $\dec=\log(q/\rate)$. The following hold.
+\begin{enumerate}
+\item For all $q,r$,
+\begin{equation}\label{e:all}
+            \frac{(q-1)\log 2}{q^r}\le\dec\le
+                            \log\left(1+\frac{q-1}{q^r}\right).
+\end{equation}
+In particular $\kappa_{q,1}\le q/2^{1-1/q}$.
+\item For ternary lines,
+\begin{equation}\label{e:ternary}
+           1.82491<\kappa_{3,1}<1.883046.
+\end{equation}
+\item For every $r\ge2$,
+\begin{equation}\label{e:plane}
+              \dec\ \ge\ q^{2-r}
+          \left((1-q^{-2})\log(1+q^{-1})-q^{-2}\log q\right).
+\end{equation}
+In particular $\dec\sim q^{1-r}$ as $q\to\infty$ uniformly
+in $r\ge2$. The same leading term holds without passing
+to the fixed-field limit. If $q\to\infty$, $r\ge2$ and
+$n/(r q^{r-1}\log q)\to\infty$, then
+\begin{equation}\label{e:sharp}
+             \log\frac{q^n}{M_{q,r}(n)}
+                           \ \sim\ \frac{n}{q^{r-1}}.
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+The right inequality in \eqref{e:all} is the lower bound
+on size of Kopparty, Lev, Saraf and Sudan
+\cite[Theorem 1]{klss}. For lines compare the constructions
+in \cite[Theorems 6 and 8]{klss}. At $q=3$ their Theorem 8
+gives the base $3/2^{2/3}=1.889881\ldots$.
+For odd $q\ge5$ their Theorem 6 gives $(q+1)/2$.
+Our first bound improves this last base, since
+$2^{1/q}<1+1/q$ by strict convexity. For $q$ large
+the two bounds in \eqref{e:all} for lines give
+\[
+             q/2+1/4+O(1/q)\le \kappa_{q,1}
+                \le q/2+(\log 2)/2+O(1/q).
+\]
+The leading constant $1/2$ here concerns the growth rate
+in dimension. For density as the field grows at fixed
+dimension see Bukh and Chao \cite{bc}.
+
+\paragraph{Why a conditional entropy appears.}
+Pohoata and Zakharov \cite[Theorem 1 and \S4]{pz} show
+how to strengthen an entropy inequality in arithmetic
+Kakeya over the integers by restricting the two variables
+to related progressions. Here we work over a fixed finite
+field, use the same linear map on every slope column and
+the intercept, and prescribe part of its output. A slope
+with many available intercepts is likely to keep one.
+Each of the $q^r$ observed sets loses the full cost of
+the prescription. For higher ranks the slope columns can
+have accidental linear dependencies across two samples.
+We first force entropy bounds on \emph{every} subspace
+of the parameter space.
+
+\section{The variational formula}\label{s:formula}
+
+\begin{proof}[Proof of Theorem~\ref{t:rate}]
+Let $\alpha$ be the infimum on the right of
+\eqref{e:variational}. For a set containing every graph
+direction in $\F_q^r\times\F_q^d$, choose $S$ uniform on
+all $d$-by-$r$ matrices, and for each $S$ select one
+intercept. Then $h=d\log q$, $R=0$ and $u$ is at most
+the logarithm of the average layer size by concavity.
+For $d>0$ the set thus has at least $q^r q^{\alpha d}$ points,
+even when taking the infimum only over rational laws with
+$R=0$.
+
+For the reverse inequality it suffices to treat rational
+laws by continuity on each fixed finite alphabet.
+In this proof write $L=\log q$. We use $O(\log N)$ errors
+whose implicit constants may depend on the law.
+
+\paragraph{Symmetrize before making words.}
+Take independent copies indexed by $U\in\GL_r(\F_q)$ and
+$v\in\F_q^r$. In block $(U,v)$ use intercept $A+Sv$ and
+slope $SU$. Regard these together as one law in a larger
+$E$. The three numbers $h,R,u$ are scaled by the number
+of copies, as each block change is invertible on the pair
+and on the slope separately. Now
+\begin{equation}\label{e:balance}
+         H(A+St)=u\quad\text{for every }t,\qquad
+         H(S|_W)\ge jh\quad\text{if }\dim W=j .
+\end{equation}
+Here $S|_W$ means restriction of a map to a subspace.
+Indeed the restrictions have the same entropy for each
+$j$-space by symmetry of the sum over $U$. For the
+coordinate $j$-spaces their average entropy is at least
+$j/r$ times the entropy of all the columns, by the chain
+rule. In each subtuple condition on all earlier columns
+to get a lower bound.
+
+\paragraph{Exact frequencies.}
+Take $N$ a multiple of a common denominator of this new
+law. Let $\mathcal U$ consist of all sequences of $N$
+slopes with the prescribed counts $N\Pr(S=s)$.
+A sequence is itself a map $s:\F_q^r\to E^N$. For
+each such $s$, let $\mathcal B_s$ consist of all
+$a\in E^N$ giving the prescribed joint counts with $s$.
+Multinomial coefficients give
+\begin{align}
+        |\mathcal U|&=\exp(Nrh+O(\log N)),&
+        |\mathcal B_s|&=\exp(NR+O(\log N)),\label{e:types}\\
+        |\mathcal Y_t|&\le\exp(Nu),&
+        \mathcal Y_t&=\{a+st:s\in\mathcal U,\ a\in\mathcal B_s\}.\notag
+\end{align}
+For instance $\mathcal Y_t$ has fixed frequencies of
+$A+St$, and the number of strings with any prescribed
+frequencies is at most the exponential of $N$ times
+their entropy. For a fixed $s$ and a $j$-space $W$,
+the number of $s'\in\mathcal U$ agreeing with $s$ on
+$W$ is at most
+\begin{equation}\label{e:dependent}
+          \exp\big(N(H(S)-H(S|_W))\big)
+                      \le\exp(N(r-j)h).
+\end{equation}
+Group the positions by the given restrictions and count
+conditional strings separately.
+
+\paragraph{A single linear map.}
+Choose integers $m,k$ with $0\le k<m$ such that
+\[
+    mL=Nh-C\log N+O(1),\qquad
+    kL=\max(0,NR-C\log N)+O(1)
+\]
+for a sufficiently large fixed $C$. Pick independently
+and uniformly a linear map $P:E^N\to\F_q^m$, a linear
+map $B:\F_q^r\to\F_q^m$ and $c\in\F_q^k$. Use a subscript
+$0$ for the first $k$ output coordinates and a subscript
+$1$ for the rest. We try to solve
+\begin{equation}\label{e:ask}
+                 Ps=B,\qquad P_0 a=c,
+                 \qquad s\in\mathcal U,\quad a\in\mathcal B_s .
+\end{equation}
+
+First count solutions to the slope equation only. Their
+number $Z$ has mean $|\mathcal U|q^{-mr}$. For two slopes
+put $j=\dim\ker(s-s')$. The chance both are solutions is
+\[
+                         q^{-mr}q^{-m(r-j)},
+\]
+since $P$ must kill the image of the difference, and $B$
+must be the common value. The pairs with $j=0$ contribute
+at most $(\E Z)^2$ to $\E Z^2$. For $j\ge1$ sum over
+the finitely many $j$-spaces using \eqref{e:dependent}.
+Their total contribution divided by $(\E Z)^2$ is at most
+\[
+             O_{q,r}(1)
+             \sum_{j=1}^r \frac{\exp(N(r-j)h)q^{mj}}{|\mathcal U|}
+                    =o(1)
+\]
+by the choice of $C$. Hence $Z\ge\E Z/2$ with probability
+tending to one.
+
+For a fixed $s$, conditional on $Ps=B$, the map $P$ is
+still uniform, because $B$ was independently uniform.
+If $k>0$, the number of intercepts solving the second
+equation has mean $|\mathcal B_s|q^{-k}\to\infty$ and
+variance at most its mean. Indeed for distinct $a,a'$,
+the conditions $P_0a=c$ and $P_0a'=c$ have joint
+probability $q^{-2k}$, by first killing $a-a'$ and then
+choosing $c$. For $k=0$ the condition is empty. Thus the
+expected number of slope solutions with no available
+intercept is $o(\E Z)$. By Markov's inequality the system
+\eqref{e:ask} succeeds with probability tending to one.
+
+\paragraph{Throw away the prescribed coordinates.}
+For any $t$ we only keep observations $y\in\mathcal Y_t$
+satisfying
+\[
+                      P_0 y=c+B_0 t .
+\]
+The expected number retained across all layers is at most
+$q^{r-k}\exp(Nu)$, using just uniformity of $c$. There
+is therefore a choice of $P,B_0,c$ retaining at most four
+times this number for which at least half the choices
+of $B_1$ admit solutions of \eqref{e:ask}. Indeed the
+expected fraction of failed choices tends to zero.
+The points $(t,P_1 y)$ retained in this way contain a
+whole graph of slope $B_1$ for each success, with
+intercept $P_1a$.
+
+It suffices to take $O_{q,r}(m)$ translates of this family
+in the space of slopes to cover every slope. Each independent
+uniform shear $(t,z)\mapsto(t,z+Dt)$ misses any particular
+slope with probability at most $1/2$, so use the union
+bound. Finally use the $\binom{m-k+r}{r}$ coordinate
+choices for a graph. Every $r$-space has a nonsingular
+minor in some such choice.
+
+We have produced a set in dimension $m-k+r$ with log size
+at most $N(u-R)+O(\log N)$. For an arbitrary sufficiently
+large target dimension $n$ take
+\[
+                  N=\frac{(n-r)L}{h-R}+O(\log n)
+\]
+rounded up with sufficient slack to a multiple of the
+denominator, so that $m-k+r\ge n$. Projection onto $n$
+coordinates preserves the requirement, since each target
+direction has a lift of the same dimension. This proves
+the finite bound. Every rational law therefore has ratio
+at least $\log_q\rate$, and continuity gives this for every
+law. The initial lower bound even for graphs used only
+rational laws with $R=0$, so all the infima agree.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.92cm,y=.77cm,font=\small]
+\foreach \j/\lab in {0/$S_1$,1/$S_2$,2/$\cdots$,3/$S_r$,5/$A$,7/{$A+St$}}{
+  \node[ink] at (\j,3.58) {\lab};
+  \ifnum\j=2
+  \node[ink] at (\j,1.55) {$\cdots$};
+  \else
+  \filldraw[draw=rust!75,fill=rust!11] (\j-.34,2) rectangle (\j+.34,3.17);
+  \filldraw[draw=sea!80,fill=sea!12] (\j-.34,0) rectangle (\j+.34,2);
+  \fi
+}
+\node at (4,1.45) {$\big|$};
+\node[ink] at (6,1.45) {$\to$};
+\node[anchor=west,rust] at (7.7,2.6) {$k$ rows prescribed};
+\node[anchor=west,sea] at (7.7,1) {$m-k$ rows retained};
+\node at (1.5,2.59) [fill=white,inner sep=2pt] {$B_0$};
+\node at (1.5,.98) [fill=white,inner sep=2pt] {$B_1$};
+\node at (5,2.59) {$c$};
+\node at (7,2.59) [fill=white,inner sep=2pt] {$c+B_0t$};
+\end{tikzpicture}
+\caption{The same $P$ acts on all columns. Keeping one intercept
+per surviving direction costs almost nothing when there are
+slightly more than $q^k$ choices.}
+\end{figure}
+
+\section{One square and one norm}\label{s:norm}
+
+\begin{prop}\label{p:propagate}
+For $1\le j\le r$ one has
+\[
+                 \Delta_{q,r}\ge q^{j-r}\Delta_{q,j}.
+\]
+\end{prop}
+\begin{proof}
+Take a set for rank $j$ in dimension $d+j$. Choose a uniform
+graph slope with $j$ columns and one intercept per slope
+as in the first part of the last proof. Append $r-j$
+independent uniform columns in $\F_q^d$ to get $S$, leaving
+the intercept unchanged. Then $h=d\log q$ and $R=0$.
+In the layers with a nonzero coefficient on any new column
+the observation is uniform. In the fraction $q^{j-r}$
+of the layers where these coefficients vanish, its average
+entropy is at most
+$\log(M_{q,j}(d+j)/q^j)$ for a minimum set. Apply
+Theorem~\ref{t:rate} and let $d$ tend to infinity.
+\end{proof}
+
+For lines use one uniform $S\in\F_q$ and $A=S^2$. In odd
+characteristic completion of the square gives one fiber
+of size one and $(q-1)/2$ of size two in every layer.
+In characteristic two the layer at zero is bijective and
+all others are two-to-one onto their images, by the
+additive map $S\mapsto S^2+tS$. Both give
+\[
+               u=\log q-(1-1/q)\log 2.
+\]
+Now use Proposition~\ref{p:propagate}, or simply use
+$A=S_1^2$ for a uniform row of $r$ slope coefficients.
+This proves the construction in \eqref{e:all}. At $q=2$
+the line rate is exactly $\sqrt 2$ by the endpoint
+count of \cite[\S6]{machine}.
+
+For planes take the slope row uniform on $\F_q^2$, identify
+it with $z\in\F_{q^2}$ and set $A=N(z)=z^{q+1}$. The polar
+form $\Tr(z w^q)$ is nondegenerate, even in characteristic
+two. Thus addition of any linear functional to $N$ amounts
+to translating the argument and subtracting a constant.
+The norm has one zero and $q+1$ preimages of every nonzero
+value. Every layer has entropy
+\[
+     2\log q-(1-q^{-2})\log(q+1)
+       =\log q-\left((1-q^{-2})\log(1+1/q)-q^{-2}\log q\right).
+\]
+Theorem~\ref{t:rate} and Proposition~\ref{p:propagate} prove
+\eqref{e:plane}. The term in parentheses is
+$q^{-1}+O(q^{-2}\log q)$. Together with \eqref{e:all} this
+gives the uniform leading term for $\dec$.
+
+\section{Keeping the dimension finite}\label{s:finite}
+
+A direct construction avoids the large constants in the
+type argument when the field and rank vary. Write
+$n=r+d$ and split the $d$ output coordinates into
+$q^{r-2}$ groups labelled by $u\in\F_q^{r-2}$, of sizes
+$m_u$ differing by at most one. For a graph slope write
+its $i$th row as $(z_i,v_i)$ with the first two entries
+identified with $z_i\in\F_{q^2}$. In group $u$ take
+\begin{equation}\label{e:choice}
+                         A_i=N(z_i)-v_i\cdot u .
+\end{equation}
+For parameter $t=(t_1,t_2,u)$ the entire group $u$
+therefore reads translated norms. One particular value
+in each coordinate occurs exactly when $z_i$ equals the
+unique center determined by $t_1,t_2$. For uniform random
+slope these events in that group are independent with
+probability $1/q^2$.
+
+\begin{prop}\label{p:finite}
+Let $r\ge2$, $n>r$ and take integers $l_u\ge0$ with
+\begin{equation}\label{e:tail}
+       q^2\sum_u\Pr\{\operatorname{Bin}(m_u,1/q^2)>l_u\}\le1/2 .
+\end{equation}
+There is a rank-$r$ Kakeya set of size at most
+\[
+   \left\lceil 8(rd\log q+2)\right\rceil q^n
+       \max_u\Pr\{\operatorname{Bin}(m_u,1/q)\le l_u\}.
+\]
+\end{prop}
+\begin{proof}
+In each layer $t$ keep precisely the outputs with at most
+$l_u$ occurrences of the distinguished value in group $u$.
+For uniform \emph{points} the probability in a coordinate
+is $1/q$, giving the size bound before the leading factor.
+For uniform \emph{slopes}, \eqref{e:tail} and the union
+bound say at least half the graphs chosen in \eqref{e:choice}
+are kept in their entirety.
+
+At least one quarter of all $r$-spaces are graph directions.
+Indeed take an $n$-by-$r$ uniform matrix conditioned to have
+rank $r$. The chance the first $r$ rows form a nonsingular
+matrix is at least its unconditioned value
+$\prod_{i=1}^r(1-q^{-i})\ge 1/4$. Bound the factors from
+$i=2$ on by one minus the sum of the omitted fractions.
+There are $q^{rd}$ graph directions, so at most $4q^{rd}$
+directions altogether. A random invertible linear image of
+the set covers any given direction with probability at least
+$1/8$.
+
+For $h$ independent images the expected number of directions
+missed is at most $4q^{rd}\exp(-h/8)$, less than one for
+the stated number. Take their union.
+\end{proof}
+
+\paragraph{A finite example.}
+In $\F_3^{1002}$, $17\,594$ linear images suffice for
+planes when the threshold is $127$. In particular the
+density can be less than $10^{-46}$. The two inequalities
+to check are
+\[
+     18\sum_{i>127}\binom{1000}{i}8^{1000-i}\le9^{1000},
+       \qquad
+     17594\cdot10^{46}
+       \sum_{i=0}^{127}\binom{1000}{i}2^{1000-i}<3^{1000}.
+\]
+See \texttt{slice-checks.txt} for the corresponding numbers
+at several other fields and ranks.
+
+\begin{proof}[Proof of \eqref{e:sharp}]
+In the indicated regime $m=m_u$ satisfies
+$\mu=m/q\sim n/q^{r-1}$ uniformly in $u$ and
+$\mu/(r\log q)\to\infty$. Take
+\[
+                    l_u=\left\lceil
+                            \frac{\mu}{\sqrt q}+4r
+                          \right\rceil .
+\]
+Then $l_u/\mu\to0$. For the slope tail, the elementary
+binomial estimate at $l=l_u$ is at most
+\[
+        \left(\frac{\mathrm e\mu}{q l}\right)^l
+                        \le(\mathrm e/\sqrt q)^l\le q^{-4r/3}
+\]
+for all sufficiently large $q$. This gives \eqref{e:tail}.
+For the point tail exponential Markov with
+$s=\log(\mu/l)$ gives
+\[
+ \Pr\{\operatorname{Bin}(m,1/q)\le l\}
+    \le\exp\{-\mu+l+l\log(\mu/l)\}
+    =\exp\{-(1-o(1))\mu\}.
+\]
+The logarithm of the leading factor in
+Proposition~\ref{p:finite} is $O(r\log q+\log\mu)=o(\mu)$.
+For the reverse inequality use \cite[Theorem 1]{klss},
+which gives the finite bound
+\[
+       \log(q^n/M_{q,r}(n))\le n\log(1+(q-1)q^{-r}).
+\]
+This proves \eqref{e:sharp}.
+\end{proof}
+
+\section{Three layers and a sum-difference constant}
+\label{s:three}
+
+Let $C_3$ be the least real $C$ such that
+\begin{equation}\label{e:sd}
+ H(X-Y)\le C\max\{H(X),H(Y),H(X+Y)\}
+\end{equation}
+for all pairs of random vectors in a common finite vector
+space over $\F_3$. This field specification matters.
+For example, the integer-valued problem studied in
+\cite{pz,shin} allows different joint laws and additions.
+
+\begin{prop}\label{p:sd}
+The exact relation is
+\[
+                   C_3=1/\log_3\kappa_{3,1}.
+\]
+In particular $1.73586<C_3\le
+209357544569848128/114631769327023765$.
+\end{prop}
+\begin{proof}
+Take $X=A$, $Y=A+S$. Then $H(X-Y)=H(S)$ and the three
+observed vectors $A,A+S,A-S$ are $X,Y,-X-Y$.
+The maximum in \eqref{e:sd} can equivalently be replaced
+by the mean in defining the best constant. Take three
+independent copies and rotate the three observed layers
+cyclically in the copies by adding multiples of $S$ to $A$.
+This equalizes their entropies and triples $H(S)$. Finally
+conditioning $A$ on $S$ can be viewed as a mixture of
+deterministic choices of $A$ for each $S$, with the same
+slope distribution. The mean of the three entropies is
+concave in that mixture, so some deterministic choice does
+at least as well for minimizing it. The case $R=0$ of
+Theorem~\ref{t:rate} gives the identity.
+
+For the upper bound on $C_3$ apply Farnamfar's
+\cite[Theorem 1]{far} to the additive group. It has no
+$2$-torsion. The sum of the three coefficients is the
+fraction displayed above. This gives
+$\kappa_{3,1}\ge 3^{114631769327023765/209357544569848128}
+>1.82491$. The other inequality follows from the next
+construction.
+\end{proof}
+
+\section{Six ternary coordinates}\label{s:law}
+
+The following two laws are rational. The first has nine
+types. The second is a small refinement that crosses
+$1.883046$. No search is needed to verify either bound.
+
+Write down three words $X_0,X_1,X_2$ of length six in
+$\F_3$. At each coordinate pick an index $i\in\{0,1,2\}$
+and a symbol $j\in\F_3$. Put $j$ in both words other
+than $X_i$, and put $j-1$ in $X_i$. Let $D_{ij}$ count
+coordinates of type $(i,j)$. Choose a count matrix from
+Table~\ref{tab:weights} with the indicated probability,
+permute its three rows uniformly, then place the six pairs
+uniformly among coordinates subject to these counts.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{r rr@{\hspace{2em}}r rr}
+\toprule
+$D$ in rows & I & II & $D$ in rows & I & II\\
+\midrule
+$010\ 010\ 400$ &6559&655755 & $000\ 000\ 024$ &0&23\\
+$002\ 002\ 002$ &2330&232958 & $010\ 100\ 121$ &0&13\\
+$000\ 021\ 300$ &983&98287   & $010\ 010\ 211$ &0&6\\
+$000\ 000\ 510$ &56&5587     & $000\ 012\ 012$ &0&5\\
+$011\ 011\ 200$ &54&5436     & $031\ 100\ 100$ &0&4\\
+$001\ 001\ 013$ &11&1107     & $000\ 012\ 201$ &0&2\\
+$020\ 110\ 200$ &4&423       & $010\ 100\ 310$ &0&2\\
+$110\ 110\ 110$ &2&160       & $000\ 120\ 120$ &0&1\\
+$001\ 022\ 100$ &1&146       & $000\ 030\ 210$ &0&1\\
+$000\ 003\ 102$ &0&49        & $001\ 010\ 301$ &0&1\\
+$001\ 001\ 310$ &0&33        & $000\ 021\ 111$ &0&1\\
+\bottomrule
+\end{tabular}
+\caption{Divide columns I by $10^4$ or columns II by $10^6$,
+combining the two halves of each column. A triple such as
+$021$ records zero, two and one occurrences.}\label{tab:weights}
+\end{table}
+
+Take $A=X_0$, $S=X_1-X_0$, identifying a line slope with
+its value at one. Since $X_0+X_1+X_2=-\one$,
+\[
+                 A+S=X_1,\qquad A-S=X_2+\one .
+\]
+All three observed entropies are therefore equal.
+The slope at a coordinate is $1,-1,0$ according as the
+exceptional word is $0,1,2$. The pair $(A,S)$ recovers
+the entire ordered list of types. Hence $H(A,S)$ is
+the entropy of that list, and $H(S)$ only counts the
+exceptional indices.
+
+Here is a way to calculate all the entropies with small
+integers. After row permutation, record the distribution
+of three histograms.
+\begin{itemize}
+\item For the joint law take all nine entries of $D$ in order.
+\item For the slope take the three row sums of $D$.
+\item For $A$ take the three numbers
+$\sum_i D_{ij}-D_{0j}+D_{0,j+1}$, with subscripts modulo three.
+\end{itemize}
+In each case first combine equal histograms. For the resulting
+probabilities $p_\nu$ the entropy is
+\begin{equation}\label{e:count}
+          \sum_{\nu:p_\nu>0} p_\nu
+             \log\left(\frac{6!}{p_\nu\prod_j\nu_j!}\right)
+\end{equation}
+by invariance under coordinate permutations.
+For the largest two masses of law II the count matrices
+have a concrete description. In the first there are two
+distinct unit vectors and a third vector forced by the sum.
+In the second the three pairs of exceptional coordinates
+partition the six places. Together these two choices account
+for more than $88\%$ of the mass.
+
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\toprule
+Law & $H(S)$ & $H(A\mid S)$ & $H(A)$ & $3^{(u-R)/(h-R)}$\\
+\midrule
+I &5.3159788 &0.2422400 &3.1651811 &1.8830672\\
+II &5.3160379 &0.2444719 &3.1661088 &1.8830458\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The numbers here are rounded. In particular the last
+quantity for law II is strictly between $1.8830457$
+and $1.8830458$. The reciprocal entropy ratio
+$(h-R)/(u-R)$ exceeds $1.73586$. The conditional term
+is material. For law II the uncorrected ratio $u/h$
+would give a base greater than $1.92$. Applying Theorem~\ref{t:rate}
+now proves the upper bound in \eqref{e:ternary} and completes
+Theorem~\ref{t:results} and Proposition~\ref{p:sd}, subject
+to the numerical checks below.
+
+\paragraph{Rational check.}
+For each log argument remove a power of two to bring it
+into $[1,2]$. For $1\le x\le2$ and $z=(x-1)/(x+1)$ use
+\[
+       0\le\log x-2\sum_{j=0}^{19}\frac{z^{2j+1}}{2j+1}
+               \le \frac{2z^{41}}{41(1-z^2)} .
+\]
+This also bounds $\log 2$. The script
+\texttt{check\_slices.py} uses rational arithmetic throughout,
+including for the final comparisons after taking logarithms.
+The intervals are given in \texttt{slice-checks.txt}.
+
+\paragraph{What remains.}
+Even the ternary line rate is undetermined here. Is the
+infimum in \eqref{e:variational} attained in bounded dimension
+when the conditional term is allowed? Another question is
+how early the sharp saving of \eqref{e:sharp} begins. In our
+argument the logarithmic cost of passing to all directions
+and the upper tail over the layers both enter when $n$ is
+close to $q^{r-1}$.
+
+\begin{thebibliography}{9}
+\bibitem{klss} S.~Kopparty, V.~F.~Lev, S.~Saraf and M.~Sudan,
+\emph{Kakeya-type sets in finite vector spaces},
+\href{https://arxiv.org/abs/1003.3736v1}{arXiv:1003.3736},
+Theorems 1, 4, 6, 8 and 10.
+\bibitem{bc} B.~Bukh and T.-W.~Chao, Sharp density bounds on the
+finite field Kakeya problem, \emph{Discrete Analysis}
+2021:26, \href{https://arxiv.org/abs/2108.00074v2}{Theorem $1'$}.
+\bibitem{pz} C.~Pohoata and D.~Zakharov,
+\emph{Generalized arithmetic Kakeya},
+\href{https://arxiv.org/abs/2411.13395v1}{arXiv:2411.13395},
+Theorem 1 and Section 4.
+\bibitem{far} A.~Farnamfar, \emph{A new record for the
+Katz--Tao sum--difference exponent},
+\href{https://arxiv.org/abs/2611.19594v1}{arXiv:2611.19594},
+Theorem 1.
+\bibitem{shin} T.~Shin, \emph{A Gaussian lower bound construction
+for the sum-difference constant},
+\href{https://arxiv.org/abs/2612.36044v1}{arXiv:2612.36044},
+Section 1.
+\bibitem{machine} Research program of J.~Gray, with OpenAI Codex,
+\emph{The Machine That Had to Contain a Kakeya Set},
+\href{https://github.com/Jason1649/Math/blob/e6a3d164aef2d8e1aaf99fc313a8703afda80df8/research/tensor-galois/stupid-questions/Kakeya.tex#L544}{Section 6}.
+\end{thebibliography}
+\end{document}

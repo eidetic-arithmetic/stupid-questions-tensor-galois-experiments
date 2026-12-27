@@ -1,0 +1,918 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\definecolor{gold}{RGB}{178,117,2}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Count Only the Turns},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\operatorname{Leb}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Count Only the Turns\\[3pt]
+\large An exact criterion for Arnoux--Rauzy interval exchanges,\\
+ends of trees and the connectivity of digital planes}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Compress a fully subtractive directive into runs.
+Sum the reciprocals of the lengths of just the runs
+whose two neighbors have different letters.
+In the irrational Rauzy gasket this sum diverges
+exactly when the Arnoux--Rauzy interval exchange is
+uniquely ergodic. Equivalently, almost every critical
+digital plane of the associated normal is a single tree.
+If the sum converges, almost every such plane consists
+of infinitely many trees. Each has two ends and a
+measurably oriented double ray with nonzero drift.
+The test for ends and the orientation work in any
+dimension. The proof cuts a tree at its shortest edges.
+The set of edges that can lead to infinity in both
+directions obeys an exact recursion with two gaps.
+\end{abstract}
+
+\section{The test}\label{s:test}
+
+Write a word on $d\ge2$ letters, each occurring infinitely
+often, in maximal runs
+\[
+           p_0^{k_0}\,p_1^{k_1}\,p_2^{k_2}\cdots,
+             \qquad p_n\ne p_{n+1},\quad k_n\ge1.
+\]
+Call run $n$ a \emph{turn} when the letters before and
+after it differ. For example the middle run of
+$1^a2^b1^c$ contributes nothing, however short it is.
+In $1^a2^b3^c$ it contributes $1/b$. Put
+\begin{equation}\label{e:test}
+       \boxed{\displaystyle
+       \TT=\sum_{\substack{n\ge1\\p_{n-1}\ne p_{n+1}}}
+                            \frac{1}{k_n}.}
+\end{equation}
+
+Start with lengths $x_i>0$, $L=\sum_i x_i=1$.
+At each \emph{letter} $p$, subtract the sum of all
+other lengths from $x_p$, keeping them unchanged.
+Take the unique lengths for which the word is legal
+forever, with all lengths strictly positive
+(Section~\ref{s:cone}). In three letters this is
+precisely the totally irrational part of the Rauzy
+gasket \cite[Proposition 2.1]{dhs}. Use these same
+lengths in three constructions.
+
+\begin{enumerate}
+\item On $[0,L)$ join the two ends of the interval
+by translations
+\[
+                   [0,x_i)\ \longleftrightarrow\ [L-x_i,L).
+\]
+The components are the orbit graphs of a system of
+partial isometries.
+\item Put $v_i=L-x_i$ and take the lattice graph
+\begin{equation}\label{e:plane}
+   \PP_\mu=\{z\in\Z^d: 0\le\mu+v\cdot z<L\},
+       \qquad z\sim w\ \Longleftrightarrow\ \|z-w\|_1=1.
+\end{equation}
+This is exactly the connecting thickness. A component
+maps isomorphically by height to an orbit graph.
+The whole slab includes every orbit in that additive
+coset.
+\item For $d=3$ partition the circle into consecutive
+intervals of lengths $x_1,x_2,x_3$. Exchange the two
+halves of each, then rotate the circle by half a turn.
+This is the Arnoux--Rauzy interval exchange
+\cite[Definition 3.1]{dhs}.
+\end{enumerate}
+
+\begin{thm}\label{t:ends}
+In every dimension the orbit graphs are infinite trees.
+For Lebesgue almost every starting height, the tree
+has one end if $\TT=\infty$ and two ends if $\TT<\infty$.
+For almost every shift $\mu$ this holds simultaneously
+for every component of \eqref{e:plane}.
+
+In the two-ended case there is a measurable choice of
+orientation of the unique doubly infinite simple path
+in almost every tree, consistent along the whole tree.
+With this orientation the paths in $\Z^d$ have the same
+nonzero limiting displacement per step.
+\end{thm}
+
+\begin{thm}\label{t:three}
+In three letters the following alternatives are exhaustive.
+The statements about shifts use Lebesgue measure on $\R$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $\TT=\infty$ & $\TT<\infty$\\
+\midrule
+Typical orbit tree & one end & two ends\\
+Components for almost every shift & one & countably infinite\\
+Ergodic probabilities of the exchange & one & two\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last column length measure for the exchange
+is itself nonergodic.
+\end{thm}
+
+\paragraph{An open implication.}
+Dynnikov, Hubert and Skripchenko \cite[Proposition 9.2]{dhs}
+show that a negligible set of two-ended trees gives
+unique ergodicity of the associated foliation here.
+Immediately afterwards they ask about the converse.
+We prove it for the entire family of three symmetric
+bands above and for every cyclic order in its double
+suspension. The point is to distinguish the two sides
+of a typical tree \emph{measurably}. Knowing that every
+such tree has two ends would by itself give no such
+distinction.
+
+Arnoux, Cassaigne, Ferenczi and Hubert
+\cite[Propositions 16, 19 and Theorem 20]{acfh} give
+sufficient conditions on partial quotients for unique
+ergodicity and for its failure. Dynnikov and Skripchenko
+\cite[Theorem 1 and Propositions 2, 5]{ds} construct
+symmetric examples with two-ended typical leaves and
+study asymptotic directions. Formula \eqref{e:test}
+also decides the cases with very long excursions on
+only two letters. For instance repeat the pattern
+of run labels $1,2,1,3$ indefinitely. All the $2$ and
+$3$ runs can have length one. Give the successive $1$
+runs lengths $j$, or instead $j^2$, starting at $j=1$.
+Only the $1$ runs count. These choices give opposite
+columns of the table.
+
+The result for planes concerns the critical thickness
+itself. Earlier questions on shifts and the distinction
+between a real shift and a binary description are
+discussed in \cite[Section 1]{tri}. Even in the right
+column the shift zero gives a connected tree \cite[Corollary 2.4.6]{lab}.
+
+\section{Two estimates for products of additions}\label{s:cone}
+
+Index by runs from now on, unless a single letter
+is specified. Let $x(n)$ be the lengths at the start
+of run $n$, without renormalizing. Put
+\[
+   M_p(k)=I+k\e_p\sum_{i\ne p}\e_i^{\,t},\quad
+   M_n=M_{p_n}(k_n),\qquad
+   x(n)=M_n x(n+1).
+\]
+At every letter the pivot length is larger than the
+sum of the rest. The other lengths persist until their
+own next visit.
+
+\begin{lem}\label{l:ray}
+The nonnegative vectors admitting all these factorizations
+form a single ray. Its positive generator has rationally
+independent entries. The total length tends to zero.
+\end{lem}
+\begin{proof}
+Intersect the images of the nonnegative cone under
+successive prefix products with the simplex of total
+length one. These are nested nonempty compact sets.
+At any stage every nonzero infinite solution has all
+coordinates positive. Indeed, go forward until each
+index has occurred. A coordinate positive at the end
+remains positive going backwards. Each other coordinate
+becomes positive on its first backwards visit.
+
+Suppose an integral row $a$ takes both signs, including
+the possibility of zero, on the nonzero solutions,
+in the sense that $\min a x\le0\le\max a x$ on the
+normalized solutions. Unless $a=0$, its entries must
+include both a strictly positive and a strictly negative
+integer. This remains true of each row obtained by
+multiplying by any prefix. On multiplying by $M_p(1)$,
+each nonpivot entry increases by $a_p$. Up to a common
+translation the operation replaces entry $p$ by zero.
+The range of the entries cannot increase, and a visit
+to every index strictly decreases it. To see the latter,
+while the range stays fixed, the replaced entry lies
+strictly between the two extremes after replacement.
+Thus no new extremal index is created. This contradicts
+integrality. A separating rational hyperplane would
+exist for two distinct normalized solutions. The same
+argument excludes a rational dependence on one solution.
+
+The sums removed per letter are summable. Each
+coordinate is bounded by such sums infinitely often
+and never increases, so all tend to zero.
+\end{proof}
+
+At run $n$ write $p=p_n$, $r=p_{n+1}$ and set
+\begin{align}
+ X_n&=x_p(n),\qquad Y_n=x_r(n)=X_{n+1},\qquad
+ Z_n=\sum_{i\ne p,r}x_i(n),\qquad W_n=x_p(n+1),\notag\\
+ q_n&=Y_n+Z_n,\qquad q_{n+1}=W_n+Z_n,\qquad
+ X_n=k_nq_n+W_n,\qquad Y_n>q_{n+1}.\label{e:weights}
+\end{align}
+In particular $X_n>X_{n+1}+X_{n+2}$.
+Let $A(n)=(1,\ldots,1)M_0\cdots M_{n-1}$ and
+$H_n=A_{p_n}(n)$. Thus $A(n)x(n)=1$.
+
+\begin{lem}\label{l:turns}
+One has
+\[
+    \max_i A_i(n)\le2H_n,\qquad
+    H_{n+1}\ge k_n H_n,\qquad H_n X_n\ge1/4 .
+\]
+The following three series converge or diverge together.
+\begin{equation}\label{e:series}
+          \TT,\qquad
+          \sum_n Z_n/Y_n,\qquad
+          \sum_n k_n H_n Z_n .
+\end{equation}
+\end{lem}
+\begin{proof}
+For any three distinct indices the entries of $A$
+satisfy the triangle inequalities. They hold initially
+and persist since a step adds $k_n H_n$ to every
+nonpivot. After a run any two nonpivot entries thus
+differ by at most $H_n$ and both are at least $k_nH_n$.
+The next pivot is among them. This also proves the
+claim in two letters, when only one nonpivot exists.
+Use $\sum_i x_i(n)<2X_n$ for the lower bound on
+$H_nX_n$. Since $k_nY_n\le X_n<3k_nY_n$, the last
+two series are comparable.
+
+For a turn at $n+1$, $X_{n+2}$ is one of the lengths
+included in $Z_n$, and exceeds the sum of all the other
+lengths at its own stage. Thus $W_n<X_{n+2}\le Z_n$,
+and
+\[
+       k_{n+1} Z_n\le Y_n
+                    <(2k_{n+1}+1) Z_n .
+\]
+If $n+1$ is not a turn, $Z_n=Z_{n+1}$. Sum backwards
+from the next turn using $X_j>2X_{j+2}$. The resulting
+geometric bound costs at most four times the contribution
+at the turn. There are infinitely many turns for $d\ge3$.
+In two letters all $Z_n$ vanish.
+\end{proof}
+
+\begin{lem}\label{l:dom}
+Suppose $0\le b(n)\le x(n)$ entrywise and
+$b(n)\le M_n b(n+1)$, with equality off the pivot.
+Then for a single $c\in[0,1]$
+\[
+      A(n)b(n)\uparrow c,\qquad
+      b_i(n)\le c x_i(n),\qquad
+      \lim_{n\to\infty}\frac{b_i(n)}{x_i(n)}=c
+           \quad\text{for all }i.
+\]
+\end{lem}
+\begin{proof}
+The first claim follows by monotonicity. For fixed $n$,
+the vectors $M_n\cdots M_{m-1} b(m)$ increase with $m$
+and are bounded by $x(n)$. Their limits solve the exact
+recursion, hence equal $c x(n)$ by Lemma~\ref{l:ray}
+and the first claim. Now
+\[
+      H_n(c X_n-b_p(n))\le c-A(n)b(n)\to0.
+\]
+Use $H_n X_n\ge1/4$ at the pivot. Every other ratio is
+unchanged until its next pivot.
+\end{proof}
+
+\section{What survives contraction}\label{s:tree}
+
+At one letter suppress the index $n$. Write $q=L-x_p$
+and $L'=L-q=x_p$. Then $q<L'$ and the new normal
+keeps $v_p=q$ and subtracts $q$ from all other entries.
+Rational independence of $v$ follows from Lemma~\ref{l:ray}
+since $x\mapsto v$ is invertible over $\Q$. In particular
+the graph of heights in one coset of $v\cdot\Z^d$ is
+the lattice graph. The connecting thickness is $L$ by
+\cite[Section 2]{tri}, since $L=\sum_i v_i/(d-1)$.
+
+\paragraph{Two choices of matching.}
+One can contract either the top or the bottom matching
+in direction $p$. The two height maps are respectively
+\[
+             h\longmapsto h-q\1_{\{h\ge L'\}},
+            \qquad h\longmapsto h-q\1_{\{h\ge q\}} .
+\]
+Indeed the first contracts the edges with lower
+endpoint in $[L'-q,L')$, the second those in $[0,q)$.
+The other $p$-edges correspond bijectively to the
+new $p$-edges. An $i$-edge with $i\ne p$ starts at
+$h<x_i\le q$ and ends at height at least $L'$, so
+becomes exactly the new $i$-edge at $h$. The maps
+preserve components and ends. Each component map is
+the contraction of disjoint edges, with all remaining
+edges in bijection and fibers of diameter at most one.
+
+Using only the top matchings, a surviving edge keeps
+its lower height. A finite cycle would eventually use
+only edges of lower height zero, since the widths tend
+to zero. Those edges form a star, a contradiction.
+Nor can a component be finite. Every vertex has a
+$p$-neighbor. A finite component would eventually be
+a star at zero, but $0,q,2q$ always form a path
+as $2q<L$. Thus every tree is infinite.
+
+\paragraph{Ergodicity on the interval.}
+Here is a short proof for all $d$. Let $\nu$ be an
+invariant probability for the partial translations.
+It is nonatomic since all orbits are infinite. Its
+restriction to $[0,L')$ is invariant at the new stage,
+since every new translation is given by an old path.
+Put $a_i=\nu[0,x_i)$ there and at every stage, using
+the corresponding lengths. The defect
+$\nu[0,L)-\sum_i a_i$ stays fixed. The removed part
+$[L',L)$ translates to $[L'-q,L')$, accounting
+exactly for the decrease in $a_p$. The defect tends
+to zero, hence vanishes. It follows that
+$a_p=\nu[0,L')=\sum_i a'_i$, so the $a_i$ obey
+the same recursion as the lengths. By Lemma~\ref{l:ray}
+they agree.
+
+The intervals $[0,L')$ and $q+[0,L')$ cover $[0,L)$.
+Each has measure $L'$ by invariance. Repeat inside
+each of these translates. The distribution function
+of $\nu$ agrees with that of length at the endpoints
+of every interval so obtained, by induction from the
+two outer endpoints. The endpoints become dense.
+Hence length is the unique invariant probability.
+In particular any measurable property constant on
+a tree holds almost everywhere or almost nowhere.
+
+\paragraph{Double rays.}
+Call an edge a core edge if both sides of it are
+infinite in its tree, equivalently if it belongs to a
+bi-infinite simple path. This is a Borel test by finite
+paths of unbounded length on each side. A surviving
+edge under either contraction is a core edge exactly
+when its image is. At run $n$ denote the indicator of
+the core edges of type $i$ by $b_i(n,t)$, as a function
+of the lower height $t\in[0,x_i(n))$. Use $b_i(n)$
+without $t$ for its integral.
+
+There is no branching of the core almost everywhere.
+For completeness label a vertex by $1$ if it meets
+the core, by $0$ otherwise. The core degree minus
+twice the label is nonnegative. Sum this difference
+in the lattice box $[-m,m]^d$ at a fixed shift.
+Internal edges of a forest contribute at most
+twice the number of labeled vertices. Only crossing
+edges can give excess. Integrate in the shift over
+$\R$. Each lattice site contributes the same integral
+of the difference over $[0,L)$, whereas the crossing
+edges contribute $O(m^{d-1})$ in total, since each
+is present for a bounded interval of shifts. Divide
+by $(2m+1)^d$ and let $m$ increase. This proves the
+claim at the marked vertex, hence on its entire orbit
+by countably many translations.
+
+Three ends would give a branching point of the core.
+Thus almost every tree has one or two ends. The
+second possibility prevails exactly when some
+$b_i(n)>0$. Indeed positive edge measure gives a
+positive measure of two-ended trees, hence full
+measure by ergodicity. Conversely the saturation
+of a null set of endpoints is null. A finite
+sequence of contractions and its inverse preserve
+null sets, since both use finitely many translations.
+The same countable-translate argument gives the
+conclusion for every vertex at almost every shift.
+
+\section{Two gaps at every run}\label{s:cut}
+
+Use concatenation of functions on consecutive intervals,
+translating each domain to start where the preceding one
+ended. A superscript in parentheses denotes repetition.
+Write $0_a$ for a zero interval of length $a$.
+At run $n$ let $B_n=b_{p_n}(n,\cdot)$ and
+$R_n=b_{p_n}(n+1,\cdot)$, of lengths $X_n$ and $W_n$.
+Write $V_n$ for $B_n$ with its first $q_n$ removed.
+The middle function in the next lemma has length
+$Y_n-q_{n+1}>0$.
+
+\begin{lem}\label{l:cut}
+Off the pivot the core functions do not change.
+At the pivot the following are exact equalities.
+\begin{equation}\label{e:cut}
+\begin{split}
+             D_n&=R_n\,0_{Z_n}\,V_{n+1}\,0_{Z_n},\\
+             B_n&=D_n^{(k_n)} R_n,\qquad
+             V_n=D_n^{(k_n-1)} R_n.
+\end{split}
+\end{equation}
+\end{lem}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\def\block#1#2#3#4#5{
+  \filldraw[fill=#4!12,draw=#4] (#1,#3) rectangle (#2,#3+.62);
+  \node[#4] at ({(#1+#2)/2},#3+.31) {#5};}
+\node[left] at (-.24,1.66) {$D_n$};
+\block{0}{1.25}{1.35}{sea}{$R_n$}
+\block{1.25}{2.15}{1.35}{rust}{$0$}
+\block{2.15}{4.5}{1.35}{ink}{$V_{n+1}$}
+\block{4.5}{5.4}{1.35}{rust}{$0$}
+\foreach \t/\l in {0/{0},1.25/{W_n},2.15/{q_{n+1}},4.5/{Y_n},5.4/{q_n}}
+ {\draw[ink] (\t,1.35)--++(0,-.08) node[below] {$\l$};}
+\node[align=left,anchor=west] at (6.7,1.6)
+  {Each red interval has length $Z_n$.\\[3pt]
+   The next pivot supplies the middle.};
+\node[left] at (-.24,.31) {$B_n$};
+\foreach \s in {0,5.4}{
+  \begin{scope}[xshift=\s cm]
+  \block{0}{1.25}{0}{sea}{$R_n$}
+  \block{1.25}{2.15}{0}{rust}{$0$}
+  \block{2.15}{4.5}{0}{ink}{$V_{n+1}$}
+  \block{4.5}{5.4}{0}{rust}{$0$}
+  \end{scope}}
+\block{10.8}{12.05}{0}{sea}{$R_n$}
+\end{tikzpicture}
+\caption{The case $k_n=2$. Deleting the first period
+still leaves a palindrome of pieces.}\label{f:cut}
+\end{figure}
+
+\begin{proof}
+The nonpivot claim follows from either matching.
+Write $k,q,W,Y,Z$ without indices. Each bottom
+contraction removes the first $q$ from the pivot
+function, translating the remaining part to the left.
+Until the last letter of the run, the top contraction
+leaves the first $q$ unchanged, since the next pivot
+length is still at least $q$. This gives $k$ identical
+blocks followed by $R_n$.
+
+For the last letter, the pivot length is $q+W$
+and the total width is $2q+W$. Inspect the pivot
+edge from $t$ to $t+q$ for $0\le t<q$.
+\begin{itemize}
+\item For $t<W$ the edge survives the top contraction,
+giving $R_n$.
+\item For $W\le t<W+Z$ the upper vertex is a leaf.
+It has no further pivot edge, and the cheapest
+nonpivot step down requires height $2q+W-Y=q+W+Z$.
+\item For $W+Z\le t<Y$ the lower vertex has exactly
+two incident edges, the pivot and type $r$. An edge
+there is in the core exactly when the other one is.
+The type $r$ function is unchanged until run $n+1$.
+The chosen part starts at $W+Z=q_{n+1}$ and is $V_{n+1}$.
+\item For $Y\le t<q$ the lower vertex is a leaf.
+\end{itemize}
+These are exactly the four pieces in \eqref{e:cut}.
+\end{proof}
+
+\begin{prop}\label{p:loss}
+If the core has positive measure then $\TT<\infty$.
+\end{prop}
+\begin{proof}
+For any function word $U$ in \eqref{e:cut} let $|U|$
+denote its integral. Define
+\[
+       z_n=\sum_{i\ne p,r} b_i(n),\qquad
+       e_n=|B_{n+1}|+z_n-|D_n|.
+\]
+We have $e_n\ge0$. For $t<q_n$ a core pivot edge
+needs another core edge at its lower endpoint, and
+all other edges there are outgoing nonpivot edges.
+The recursion gives an exact two-run identity
+\begin{equation}\label{e:debt}
+         e_n+e_{n+1}=2z_n .
+\end{equation}
+Indeed $|D_n|=|R_n|+|B_{n+1}|-|D_{n+1}|$
+and the nonpivot mass at run $n+1$ is $|R_n|+z_n$.
+
+Put $Q_n=A(n)b(n)$. Off the pivot the entries of
+$b$ stay fixed, while at the pivot
+\[
+        (M_n b(n+1))_p-b_p(n)=k_n e_n .
+\]
+Consequently $Q_{n+1}-Q_n=k_n H_n e_n$. By
+Lemma~\ref{l:dom} the sum of these differences is finite.
+Since $k_{n+1}H_{n+1}\ge k_n H_n$, \eqref{e:debt}
+implies $\sum_n k_n H_n z_n<\infty$.
+The same lemma gives $b_i(n)\ge c x_i(n)/2$ at all
+sufficiently late runs with $c>0$, by the positive
+measure hypothesis. Thus $\sum_n k_n H_n Z_n<\infty$.
+Apply Lemma~\ref{l:turns}.
+\end{proof}
+
+\section{Choose a direction without choosing a root}\label{s:sign}
+
+A signed current gives an edge, oriented towards higher
+height, a value in $\{-1,0,1\}$. Require that total
+incoming and outgoing values agree at every vertex,
+up to a null set and all its translates. On a tree
+such a current vanishes on every finite branch, by
+summing over the finite side. On a two-ended tree a
+nonzero current consequently orients its whole double
+ray.
+
+We construct a current when $\TT<\infty$. In
+\eqref{e:cut} replace the middle copy of $V_{n+1}$ in
+$D_n$ by its negative. The rest of the rule is unchanged.
+At any stage $a$ set $s_i(a)=(-1)^{\min\{j\ge a:p_j=i\}}$.
+At a distant cutoff $N$ fill the entire interval of
+type $i$ with the constant $s_i(N)$.
+Use the signed rule backwards, keeping the other
+functions unchanged. Denote the results at stage
+$a\le N$ by $f_i^{[N]}(a,\cdot)$.
+
+\begin{lem}\label{l:sign}
+The functions converge almost everywhere and in $L^1$
+at every fixed stage. Writing $f_i$ for the limits and
+$L_a=\sum x_i(a)$, one has
+\begin{equation}\label{e:error}
+ \sum_i\int |f_i(a,t)-s_i(a)|\,dt
+                 \ \le\ 6 L_a\sum_{n\ge a} Z_n/q_n .
+\end{equation}
+\end{lem}
+\begin{proof}
+In extending the cutoff from $n$ to $n+1$ the only
+change at level $n$ is in the pivot. Its middle copies
+always have the desired sign, by the minus in the rule.
+The two gaps in each period cost $2k_n Z_n$ in $L^1$.
+If $p_{n+2}=p_n$, the $k_n+1$ copies of $R_n$ also
+have the desired sign. Otherwise $W_n<Z_n$ and their
+cost is at most $2(k_n+1)Z_n$. Thus the total change
+is at most $6k_n Z_n$, also on the shortened interval
+$V_n$.
+
+For clarity we bound the number of copies that see this
+change at any earlier stage $a$. Expand the $d$ full
+intervals there down to level $n$, without expanding
+the zero parts. Write $h_i$ for the number of full
+copies of type $i$ and $u$ for the number of extra
+copies of the shortened pivot interval. With
+$A=(1,\ldots,1)M_a\cdots M_{n-1}$, the following hold.
+\[
+                h_p+u\le A_p,\qquad h_i\le A_i+u
+                                         \quad(i\ne p).
+\]
+Initially they hold with $u=0$. Upon one expansion,
+\[
+   u'=k_n(h_p+u)-u,\qquad h'_p=h_p+u+u',
+        \qquad h'_i=h_i\quad(i\ne p).
+\]
+The new pivot is $r\ne p$, so $h'_r+u'\le A_r+k_n A_p$,
+and the other inequalities follow from $u\le A_p$.
+This proves the bound even at runs of length one.
+
+The total difference seen at stage $a$ is at most
+$6 A_p k_n Z_n\le6 L_a Z_n/q_n$, since $A x(n)=L_a$.
+The series converges by Lemma~\ref{l:turns}. Summing
+the differences proves \eqref{e:error} and almost
+everywhere stabilization of the three-valued functions.
+\end{proof}
+
+\begin{lem}\label{l:kirchhoff}
+The limit is a current. Let
+$F_i(n)=\int f_i(n,t)\,dt$. Then $F(0)\ne0$ and
+\begin{equation}\label{e:flux}
+ F(n)=M_{p_n}(-k_n)F(n+1),\qquad
+                \lim_{n\to\infty}
+             \frac{(-1)^n F_{p_n}(n)}{X_n}=1 .
+\end{equation}
+\end{lem}
+\begin{proof}
+The signed recursion passes to the limit.
+Every function is symmetric about the midpoint of
+its interval, up to null sets. At the cutoff all are
+constant. In the backwards step each of the two
+concatenations for $B_n,V_n$ is palindromic, with
+the same minus on every middle piece.
+
+Extend functions by zero past their intervals.
+At $0<t<q_n$ conservation is
+\[
+                         \sum_i f_i(n,t)=0 ,
+\]
+since all edges there point out in the positive
+convention. If $t<q_{n+1}$ the sum agrees term by
+term with the next stage. Indeed the pivot copies
+$R_n$ up to $W_n$, followed by zeros up to $q_{n+1}$.
+If $q_{n+1}\le t<q_n$, only the pivot and $r$ can
+contribute, and the signed rule cancels them.
+As $q_n\to0$, this proves the equation for almost
+every such $t$. For $q_n<t<X_n$ there is just a
+pivot edge in each direction. Their values agree
+by the repetition in \eqref{e:cut}, including the
+final partial period. Reflection in the midpoint of
+the full height interval handles the remaining vertices
+by symmetry.
+
+Integrate the first equation over $[0,q_n)$. The
+signed integral of one period is minus the sum of
+all nonpivot integrals. This gives the matrix formula.
+The limit follows from \eqref{e:error} and $L_n<2X_n$.
+The matrices are invertible, so already $F(0)\ne0$.
+\end{proof}
+
+\paragraph{Drift.}
+The support of the current has positive measure. Its
+saturation is conull by ergodicity. It therefore gives
+an oriented double ray on almost every tree. In fact
+the support equals the core almost everywhere.
+Write $C\subset[0,1)$ for the vertices of the support.
+Moving one step forwards preserves length on $C$,
+being a bijection by partial translations. It is
+ergodic there. Any invariant subset and its complement
+in $C$ saturate to disjoint invariant subsets of the
+whole interval, since each tree contains just one
+such path. The integral of the lattice step over $C$
+is exactly $F(0)$, counting a positive and a negative
+traversal with their signs. Thus by the ergodic theorem
+the displacement per step tends to
+\[
+                        F(0)/\Leb(C)\ne0 .
+\]
+The vector is perpendicular to $v$ since the heights
+stay bounded. Saturation and translation transfer
+the assertion to all the paths for almost every
+shift. This proves Theorem~\ref{t:ends}.
+
+\section{The exchange and its two measures}\label{s:ar}
+
+Use three letters. In the notation of Dynnikov, Hubert
+and Skripchenko the system $S_x$ in \cite[(13)]{dhs}
+uses closed intervals. Removing all orbits of endpoints
+changes only a countable set. Their Theorem 7.1 gives
+unique ergodicity and thin type for these parameters.
+The system is balanced since $\sum_i x_i=1$.
+Therefore Theorem 9.1 and Proposition 9.2 there apply
+to its double suspension with any cyclic order.
+The dimension of the space of invariant transverse
+measures is at most two, and is one if two-ended
+trees have measure zero. For the cyclic order (14)
+in that paper, Proposition 8.1 identifies the foliation
+with the suspension for the interval exchange of
+Section~\ref{s:test}. This proves the unique ergodicity
+assertion when $\TT=\infty$.
+
+Assume now that $\TT<\infty$. We explain how the
+current separates length measure into two invariant
+pieces. This is the extra step beyond counting leaves.
+On the nonsingular part the oriented leaves follow
+the boundary of the thickened tree. More concretely
+one crosses an edge and then takes the next half-edge
+in the cyclic order at the arrival vertex, as in
+\cite[Lemma 9.2, (16)]{dhs}. Whenever a leaf traverses
+a core edge, label it by agreement or disagreement
+with the current. The next core traversal has the
+same label. Indeed at the new core vertex there
+are two core edges. Every intervening branch is finite.
+The cyclic walk through it returns to its attaching
+vertex before going to the next branch or core edge.
+The next core traversal thus continues in the same
+direction along the double ray.
+
+Every such boundary walk meets the core in finite
+time, since any starting point away from it belongs
+to a finite attached tree. The label is measurable by
+first hitting time, and is constant on each leaf.
+Both labels have positive transverse measure. Each
+positive-measure family of core edges has two sides,
+traversed in opposite directions with the same positive
+length. This proves nonergodicity of the original
+transverse length measure. It passes to the return map
+on a complete transversal, in particular to the
+six-interval exchange. The upper bound of two above
+now gives exactly two ergodic probabilities.
+This proves the last row of Theorem~\ref{t:three}
+and the converse in Section~\ref{s:test}.
+
+\section{The dual plane is a shift of the same plane}\label{s:dual}
+
+Still use three letters. Project \eqref{e:plane} along
+coordinate $3$ to the square grid, contracting the
+finite nonempty intervals in its columns. This
+preserves components and ends. Write
+\[
+    h=(\mu+v_1 u_1+v_2 u_2)\bmod v_3,\qquad
+            0\le h<v_3,\qquad u\in\Z^2 .
+\]
+The positive bond at $u$ in direction $i=1,2$ occurs
+exactly when $h<x_i$, and then once only, since
+$x_1+x_2=v_3$. In particular the projected graph
+is a spanning forest.
+
+Place a dual site at the center of the square with
+lower left corner $u$ and keep the dual bonds crossing
+absent bonds. A positive horizontal dual bond crosses
+the vertical bond starting at $u+\e_1$. Thus it occurs
+precisely when
+\[
+     (h+v_1)\bmod v_3\ge x_2
+       \quad\Longleftrightarrow\quad
+             (h+x_3)\bmod v_3<x_1 ,
+\]
+since $v_1-x_2=x_3$. Interchanging $1,2$ gives the
+vertical test. The entire complement is therefore
+the projected forest at shift $\mu+x_3$, equivalently
+$\mu+L$ modulo $v\cdot\Z^3$.
+
+\begin{lem}\label{l:dual}
+The endpoints of an absent grid bond are in different
+trees exactly when the crossing dual bond is a core
+edge of the dual forest.
+\end{lem}
+\begin{proof}
+A simple path joining the endpoints, closed by the
+missing bond, would surround a finite side of the
+dual tree after removing the crossing bond.
+Conversely, if a side is finite, take the boundary
+of the union of the unit squares centered on its
+dual sites. The boundary uses only present primal
+bonds except for the given missing bond, since that
+is the only dual edge leaving the side. As a finite
+even graph it provides the required path upon deletion
+of that bond.
+\end{proof}
+
+Take a shift for which the ends assertion holds for
+both forests, a conull condition. In the one-ended
+case no missing bond can separate components.
+In the other case any $m$ distinct trees on one
+side contain $m$ disjoint proper double rays in the
+plane. They give at least $m+1$ regions. Indeed
+adjoining infinity makes a bouquet of $m$ circles
+in the sphere, and one can also add one simple
+proper line at a time by planar separation.
+Every region contains a dual site since the lines
+use grid edges, and no dual path crosses them.
+Hence the other side has at least $m+1$ trees.
+Applying this in both directions forces both counts
+to be infinite. This proves Theorem~\ref{t:three}.
+
+\section{A linear test for the same transition}\label{s:linear}
+
+There is a third way to see the obstruction, using
+signed products of integer matrices. In every dimension
+let $\UU$ consist of the initial vectors $u(0)\in\R^d$
+for which
+\[
+     u(n+1)=M_{p_n}(k_n)u(n),\qquad
+           \sup_{n,i}\frac{|u_i(n)|}{x_i(n)}<\infty .
+\]
+Notice the order of multiplication. As the lengths
+go down by subtraction the test vectors go forward
+by addition.
+
+\begin{thm}\label{t:linear}
+If $\TT=\infty$ then $\UU=0$. Otherwise
+$\UU=\R F(0)$ is a line, and its generator with the
+orientation of Section~\ref{s:sign} is
+\[
+ F(0)=\lim_{N\to\infty}
+      M_{p_0}(-k_0)\cdots M_{p_{N-1}}(-k_{N-1})
+                           \big(s_i(N)x_i(N)\big)_{i=1}^d .
+\]
+\end{thm}
+\begin{proof}
+Take a nonzero solution, scaled to $|u(n)|\le x(n)$
+entrywise. Its absolute values obey Lemma~\ref{l:dom}
+with $c>0$, using $M_p(k)^{-1}=M_p(-k)$. There
+cannot be two independent solutions. The signed ratios
+at the pivot for any two such solutions have a common
+convergent subsequence and nonzero limits. A fixed
+nontrivial linear combination cancels those limits,
+contradicting the lemma for that combination.
+
+To see the obstruction, compare the absolute values
+of the entries of
+$M_{p_n}(-k_n)M_{p_{n+1}}(-k_{n+1})$
+with $M_n M_{n+1}$. In row $p_n$ and each column
+$i\ne p_n,p_{n+1}$, the former entry in absolute
+value is $k_n(k_{n+1}-1)$ and the latter is
+$k_n(k_{n+1}+1)$. Elsewhere the absolute values
+are bounded by their unsigned counterparts. Hence for
+$J_n=A(n)|u(n)|$,
+\[
+       J_{n+2}-J_n\ \ge\
+           2 H_n k_n \sum_{i\ne p_n,p_{n+1}} |u_i(n+2)|.
+\]
+The left side is summable since $J_n$ is increasing
+and bounded. The sum on the right is eventually at
+least $c Z_n/2$, because none of the indicated
+coordinates has changed. Lemma~\ref{l:turns} gives
+$\TT<\infty$.
+
+Conversely \eqref{e:flux} gives a nonzero solution
+when $\TT<\infty$. As each coordinate is unchanged
+up to its next turn as pivot, the error in replacing
+$F_i(N)$ by $s_i(N)x_i(N)$ is uniformly $o(x_i(N))$.
+Multiplying back by the signed product costs at most
+the positive product on the absolute errors. This
+gives the stated limit.
+\end{proof}
+
+\section{The same picture on both sides}\label{s:picture}
+
+\begin{figure}[H]
+\centering
+\input{turns-forest}
+\caption{A projected forest in blue and its complementary
+dual in red. Both columns of Theorem~\ref{t:three} can
+occur with this exact patch, even for the same shift.}
+\label{f:forest}
+\end{figure}
+
+This picture is forced by the prefix $(123)^5$ and
+$\mu=7/23$. To certify it, form the three columns of
+$(M_1(1)M_2(1)M_3(1))^5$, using subscripts here for
+letters. On each column use $\mu=7L/23$ before
+normalizing. For every one of the $910$ positive bonds
+based in $[-17,17]\times[-6,6]$, the quotient in
+division by $v_3$ and the comparison of the residue
+with $x_i$ agree on all three columns. For a fixed
+quotient these tests are linear, so they persist on
+the entire positive cone of tails.
+
+Choose any two continuations from opposite columns of
+the theorem. At each of the two resulting normals
+the finite tests hold strictly by rational independence
+and the denominator $23$. There is an open interval
+about $7/23$ where both patches persist. Almost every
+shift in this interval realizes both predicted counts,
+one for each normal.
+
+In fact the set of irrational gasket parameters with
+two ergodic probabilities is a dense, meagre,
+$F_\sigma$-complete set in the relative topology.
+Use the homeomorphism in \cite[Proposition 2.1]{dhs}.
+Boundedness of the partial sums in \eqref{e:test}
+is a countable union of closed conditions, each with
+empty interior since one can extend by repeating
+$123$. Every prefix also admits a tail with finite
+sum. For completeness in the sense of continuous
+reductions, repeat the run labels $123$ and use
+length $1$ on a binary one at position $n$ and
+$2^{n+1}$ on a zero. Convergence says exactly that
+there were only finitely many ones. This last test
+is $F_\sigma$-complete. Indeed, for an increasing
+union of closed sets in binary sequence space, at
+depth $n$ track the least of the first $n$ sets
+meeting the input cylinder, using $n+1$ if there
+is none. This index never decreases. Output a one
+when it increases. It eventually stops changing
+exactly on the union.
+
+\paragraph{Checks.}
+The script \texttt{check\_turns.py} verifies the patch.
+It also checks the two-gap formula on finite integer
+models against independent deletion of leaves, checks
+signed currents at every vertex and tests the matrix
+identities and copy bounds. These tests check local
+steps. The infinite limits are justified in the proofs.
+See \texttt{turns-checks.txt}.
+
+\paragraph{Questions.}
+In dimension at least four, a one-ended spanning
+forest need not be connected by any planar argument.
+Does the first row of Theorem~\ref{t:three} still
+determine the second? In the divergent case can the
+same series be used to compute the Hausdorff dimension
+of the exceptional shifts? The dimension is known
+explicitly for the repeated word $123$ in \cite{tri}.
+
+\begin{thebibliography}{9}
+\bibitem{acfh}
+P.~Arnoux, J.~Cassaigne, S.~Ferenczi and P.~Hubert,
+\emph{Arnoux--Rauzy interval exchange transformations},
+\href{https://arxiv.org/abs/1906.09408v1}{arXiv:1906.09408v1}.
+\bibitem{dhs}
+I.~Dynnikov, P.~Hubert and A.~Skripchenko,
+\emph{Dynamical systems around the Rauzy gasket and
+their ergodic properties},
+\href{https://arxiv.org/abs/2011.15043v1}{arXiv:2011.15043v1}.
+\bibitem{ds}
+I.~Dynnikov and A.~Skripchenko,
+\emph{Symmetric band complexes of thin type and
+chaotic sections which are not quite chaotic},
+\href{https://arxiv.org/abs/1501.06866v1}{arXiv:1501.06866v1}.
+\bibitem{lab}
+B.~Laboureix, \href{https://theses.fr/2024LORR0040/document}{\emph{Hyperplans arithmétiques~: connexité, reconnaissance
+\& transformations}}, Université de Lorraine, 2024,
+Corollary 2.4.6.
+\bibitem{tri}
+Research program of J.~Gray, with OpenAI Codex,
+\emph{The Shifts That Split a Plane}, 2026.
+\end{thebibliography}
+\end{document}

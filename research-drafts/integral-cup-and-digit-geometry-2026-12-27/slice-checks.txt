@@ -1,0 +1,26 @@
+9 classes
+joint [5.5582187772, 5.5582187773]
+slope [5.3159788039, 5.3159788040]
+layer [3.1651811041, 3.1651811042]
+conditional [0.2422399733, 0.2422399734]
+ratio [0.5760921538, 0.5760921539]
+base strictly between 1.8830671 and 1.8830672
+22 classes
+joint [5.5605097974, 5.5605097975]
+slope [5.3160378994, 5.3160378995]
+layer [3.1661088221, 3.1661088222]
+conditional [0.2444718979, 0.2444718980]
+ratio [0.5760818104, 0.5760818105]
+base strictly between 1.8830457 and 1.8830458
+reciprocal ratio above 1.73586
+ternary lower base > 1.82491
+all linear perturbations of the plane norm verified for [2, 3, 5, 7, 11, 31]
+q r n threshold copies upper_bound
+2 2 2002 522 22197 density < 10^(-100)
+3 2 1002 127 17594 density < 10^(-46)
+3 3 3603 156 94937 density < 10^(-53)
+5 2 5002 229 128772 density < 10^(-214)
+7 2 7002 171 217958 density < 10^(-248)
+11 2 11002 117 422046 density < 10^(-286)
+31 2 31002 52 1703274 density < 10^(-346)
+31 3 961003 58 79201497 density < 10^(-337)

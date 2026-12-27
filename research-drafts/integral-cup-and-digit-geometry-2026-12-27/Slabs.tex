@@ -1,0 +1,668 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Shortest Lives Remember Everything},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\aaV}{\mathbf a}
+\newcommand{\Sl}{\mathcal S}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\Vee}{\bigvee_{\mathbb N}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}The Shortest Lives Remember Everything\\[3pt]
+\large Wedges of spheres and integral persistence in cubical slabs}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Keep all unit grid cubes lying between two parallel
+hyperplanes of rational slope. Every connected component
+is homotopy equivalent to a wedge of spheres. We compute
+the integral persistent homology as the upper hyperplane
+moves. The shortest finite bars alone recover the primitive
+positive normal vector up to permutation. The calculation
+uses a continued fraction algorithm. One subtraction delays
+each cell by its dimension times the smallest entry.
+For digit exchanges in powers of one base the universal
+cover consequently depends only on the number of alphabets.
+\end{abstract}
+
+\section{A hyperplane with an integer thickness}
+
+Let $\kk=(k_1,\ldots,k_r)$ be a nonempty list of positive
+integers of gcd one. In the unit cubical grid of $\R^r$ take
+the full subcomplex $\Sl_w(\kk)$ on the vertices
+\begin{equation}\label{e:slab}
+                  0\le k\cdot x=\sum_i k_i x_i\le w ,
+                       \qquad x\in\Z^r .
+\end{equation}
+Keep a cube when all its vertices qualify.
+Allow all integer $w$, with the space empty for $w<0$.
+Use ordinary homology with finite chains throughout.
+
+\begin{thm}\label{t:wedges}
+Every connected component of every $\Sl_w(\kk)$ is
+homotopy equivalent to a wedge of spheres, allowing a point.
+All sphere dimensions lie between $1$ and $r-2$.
+\end{thm}
+
+This covers arbitrary rational normals and arbitrary choices
+of open or closed parallel bounding hyperplanes. Reverse axes
+to make the nonzero entries positive and drop the zero axes,
+which give a contractible factor. Normalize the heights to
+integers, round the endpoints inward to the first and last
+permitted integers and translate by an integral vector.
+The gcd condition makes the translation possible.
+
+The same slab appears in discrete geometry and in arithmetic.
+The graph of \eqref{e:slab} is the discrete hyperplane
+of \cite[\S2]{bdjp} with thickness $w+1$, using their
+strict upper cut. The fully subtractive algorithm there
+governs graph connectivity. Here we track all dimensions,
+including the maps on homology. On the arithmetic side
+there is a space with one vertex and one cube for each
+choice of distinct digit species and a single string to
+be read in the corresponding blocks. Its faces remove
+one of the blocks from either end. A square exchanges two
+block lengths without changing the string.
+
+\begin{cor}\label{c:exchange}
+For any $b\ge2$, with $r\ge2$ species of alphabet sizes
+$b^{k_1},\ldots,b^{k_r}$, the universal cover of the
+digit exchange space has homotopy type
+\[
+              \boxed{\displaystyle
+                        \bigvee_{j=2}^{r}\ \Vee S^j.}
+\]
+Here $\Vee$ means a countably infinite wedge. For one
+species the cover is a tree.
+\end{cor}
+\begin{proof}
+By \cite[Theorems 1.1 and 1.2]{forks}, the cover is a
+wedge of countably many copies of each $\Sigma^2\Sl_w(\kk)$
+for $0\le w\le\sum k_i-2$, and already has the displayed
+space as a wedge summand. By Theorem~\ref{t:wedges} these
+double suspensions contribute only spheres of the indicated
+dimensions, with dimension two coming from components.
+All complexes are countable.
+\end{proof}
+
+Downstairs the Betti numbers recover every alphabet
+\cite[Theorem 1.1]{hear}. Upstairs the homotopy type has
+forgotten even the base. There is another way to hear the
+lengths. Watch the slabs themselves grow.
+
+\section{Read a list from its shortest bars}\label{s:bars}
+
+An interval $[u,v)$ means one copy of $\Z$ at each integer
+$u\le w<v$, with identity maps there, and zero elsewhere.
+A bar in degree $j$ is such a summand in persistent homology,
+the sequence of groups and maps under inclusion.
+We give the answer for $\HH_j$, taking reduced degree zero
+of the empty space to be zero. For unreduced homology add
+one bar $[0,\infty)$ in degree zero.
+
+\begin{thm}\label{t:bars}
+Start with the list $\kk$ and a counter $Q=0$. While the
+list has at least two entries, do the following.
+\begin{enumerate}
+\item Take out a smallest entry $q$ and increase $Q$ by
+$q$. Subtract $q$ from each remaining entry, obtaining
+a list $\aaV=(a_i)$, still including zeros.
+\item For every nonempty set $S$ of indices of $\aaV$
+put $j=|S|-1$ and $a_S=\sum_{i\in S}a_i$. For every
+integer $t$ in the range
+\begin{equation}\label{e:times}
+             a_S\le t<a_S+q-\min_{i\in S}a_i
+\end{equation}
+record in degree $j$ the finite interval
+\begin{equation}\label{e:bar}
+             \boxed{\qquad[t+jQ,\ t+(j+1)Q).\qquad}
+\end{equation}
+\item Put $q$ back with the strictly positive entries
+of $\aaV$ and repeat.
+\end{enumerate}
+The integral reduced persistent homology is a direct sum of
+countably infinitely many copies of each recorded interval
+in its indicated degree. There are no other bars.
+\end{thm}
+
+For example $(2,3,5,7)$ gives the following lists, grouping
+by lifetime. A dash indicates that no bar occurs.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$Q$ & degree $0$ & degree $1$ & degree $2$\\
+\midrule
+$2$ & $[1,3)$ & $[6,8),[8,10)$ & $[13,15)$\\
+$4$ & $[0,4)$ & $[5,9),[7,11)$ & $[12,16)$\\
+$5$ & $[0,5)$ & $[7,12)$ & ---\\
+$7$ & $[0,7)$ & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+At width $12$ the slab becomes simply connected just as
+its first two-spheres appear. At width $16$ it is contractible.
+
+\begin{thm}\label{t:inverse}
+The intervals of shortest positive finite lifetime in
+all degrees together determine $\kk$ up to permutation.
+It suffices to use homology over any one field, and
+only the presence of the indicated intervals is needed.
+\end{thm}
+\begin{proof}
+Presence of $[u,v)$ can be read intrinsically at time
+$v-1$. Intersect the image from $u$ with the kernel of
+the map to $v$, and divide by the corresponding intersection
+using the image from $u-1$. This detects the bar even
+with infinite multiplicities. The integral answer gives
+the same intervals over any field by universal coefficients.
+
+If there are no finite bars the list is $(1)$, since
+the final subtraction producing a zero records a bar.
+Otherwise let $Q$ be the shortest lifetime. In every
+earlier step the remaining entries after subtraction
+were at least $q$, since otherwise a singleton would
+have recorded a bar. Thus the same minimum $q$ has
+been subtracted each time, with no entries deleted.
+
+At the first recording step, sort the remaining entries
+after subtraction as $a_1\le\cdots\le a_{r-1}$.
+We have $a_1<q$. The last birth in degree zero at this
+lifetime is $q-1$. The earliest birth in each degree $j$
+at this lifetime is
+\[
+                      jQ+a_1+\cdots+a_{j+1}
+                              \qquad(0\le j\le r-2),
+\]
+since the lightest $j+1$ entries qualify.
+This gives $r,q$ and all the $a_i$ by successive
+differences. The original list is
+\[
+                    q,\ Q+a_1,\ldots,Q+a_{r-1}.
+\]
+\end{proof}
+
+In the example the earliest births $1,6,13$ give partial
+sums $1,4,9$ after subtracting $0,2,4$. Along with $q=2$
+they recover the four entries.
+
+\section{Change the clock of a cube}\label{s:clock}
+
+Project away a coordinate of positive weight $q$, with
+remaining list $v$. The weights in $v$ may include zeros,
+and $q$ need not be the smallest. Define the residue
+$\rho(y)$ as the member of $[0,q)$ congruent to $v\cdot y$
+modulo $q$. The projected complex $P_w(q;v)$ consists of
+the unit cubes based at $y$ in the coordinate directions
+$S$ with
+\begin{equation}\label{e:proj}
+                         \rho(y)+v_S\le w .
+\end{equation}
+Indeed the smallest height obtainable at the bottom is
+$\rho(y)$. The projection is a homotopy equivalence,
+naturally in $w$. Over the interior of any projected cube
+the possible forgotten coordinates form a closed interval
+with integer endpoints. Passing to a face can only enlarge
+the interval. Thus the preimage of each closed cube
+contracts by sliding that coordinate to a fixed member of
+the common interval and then contracting the cube.
+Apply the poset fiber theorem on face posets, as in
+\cite[Lemma 4.1]{forks}.
+
+Now let $q$ be the minimum and $v_i=q+a_i$.
+Changing $v$ to $\aaV$ leaves $\rho(y)$ unchanged.
+Write
+\[
+                  Y_w=P_w(q;v),\qquad X_w=P_w(q;\aaV).
+\]
+Both are filtrations of the very same grid, and
+\begin{equation}\label{e:delay}
+     \boxed{\quad\text{the $j$-cells of }Y_w
+            \text{ are the $j$-cells of }X_{w-jq}.\quad}
+\end{equation}
+The smaller problem still uses $q$ as its projection
+direction, even if a new minimum has appeared. This
+freedom to change projections between steps is essential.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.66cm,y=.57cm,font=\small,>=Stealth]
+ \foreach \t in {0,...,13}{
+   \draw[black!11] (\t,-.15)--(\t,4.75);
+   \node[below,black!65] at (\t,-.15) {$\t$};}
+ \foreach \z/\txt in {4/{1-cycle},3/{filling},1.5/{1-cycle},.5/{filling}}{
+   \node[left] at (-.3,\z) {\txt};}
+ \node[ink] at (-3.8,3.5) {$X$};
+ \node[sea] at (-3.8,1) {$Y$};
+ \draw[ink,very thick] (2,4)--(6,4);
+ \draw[ink!45,densely dashed,thick] (6,4)--(13,4);
+ \draw[ink,very thick] (6,3)--(13,3);
+ \fill[ink] (2,4) circle(2.7pt) (6,3) circle(2.7pt);
+ \draw[sea,very thick] (5,1.5)--(12,1.5);
+ \draw[sea!45,densely dashed,thick] (12,1.5)--(13,1.5);
+ \draw[sea,very thick] (12,.5)--(13,.5);
+ \fill[sea] (5,1.5) circle(2.7pt) (12,.5) circle(2.7pt);
+ \draw[rust,->,thick] (2.1,3.8)--(4.85,1.7)
+          node[midway,below left,inner sep=1pt] {$+3$};
+ \draw[rust,->,thick] (6.15,2.86)--(11.8,.57)
+          node[pos=.4,above right,inner sep=1pt] {$+6$};
+\end{tikzpicture}
+\caption{For $q=3$ a bar $[2,6)$ in degree one becomes
+$[5,12)$. A cycle and filling arriving together in $X$
+also separate in $Y$. These latter bars are the source
+of the entire finite barcode.}
+\end{figure}
+
+We need the change of clock even when the fundamental
+group is nontrivial. For a group $G$ let $A=\Z[G]$.
+Use either ordinary integral chains or the cellular
+chains of a principal $G$-cover, allowing disconnected
+covers. These are free $A$-modules, one generator for
+a chosen lift of each cell. Restrict a single cover of
+the last space in a finite filtration to all earlier
+spaces. The word \emph{free} below refers to this same
+ring $A$, which includes $\Z$ by taking $G$ trivial.
+An interval with these coefficients uses $A$ in place
+of $\Z$.
+
+\begin{lem}\label{l:delay}
+Suppose $X_t$ is an increasing cellular filtration,
+empty for $t<0$, and $Y_w$ is given by
+\eqref{e:delay}. Fix $j$ and work through any finite
+range of times with compatible coefficients.
+Assume the degree-$j$ persistent homology of $X$ is
+a direct sum of free intervals. Assume also that the
+image of the differential into degree $j$ in
+$C_*(X_t,X_{t-1})$ is free for each $t$.
+The interval list for $Y$ is obtained as follows.
+\begin{enumerate}
+\item Send $[b,d)$ to $[b+jq,d+(j+1)q)$.
+\item For each basis element of the relative boundary image
+at $t$, apply the same rule to a pair $b=d=t$.
+\end{enumerate}
+Truncate at the last available time. No hypothesis on
+other degrees of persistent homology is needed.
+\end{lem}
+
+\begin{proof}
+Write $Z(t),B(t)$ for the submodules of cycles and
+boundaries of degree $j$ in $X_t$. They increase
+inside one chain group. We have
+\begin{equation}\label{e:ratio}
+                  H_j(Y_w)=Z(w-jq)/B(w-(j+1)q).
+\end{equation}
+Indeed extra cells in the target group of a boundary
+map do not change its kernel. Represent each interval
+generator of $H_j(X)$ by a cycle at birth. At each time
+$t$ lift a basis of the relative boundary image to
+actual boundaries in $B(t)$.
+
+Together these elements give a basis of $Z(t)$ when
+their births are at most $t$, and a basis of $B(t)$
+when their deaths are at most $t$. To verify this by
+induction, the kernel of $B(t)\to C_j(X_t,X_{t-1})$
+is $B(t)\cap Z(t-1)$. Modulo $B(t-1)$ it is precisely
+the kernel of $H_j(X_{t-1})\to H_j(X_t)$, freely
+generated by the intervals dying at $t$. Adjoin the
+chosen relative lifts. This proves the boundary assertion.
+Adjoin the living homology representatives to obtain
+the cycle assertion. The bases respect all inclusions,
+so \eqref{e:ratio} proves the rules. For intervals still
+alive at the last time, use infinite right endpoint
+throughout the available range.
+\end{proof}
+
+\section{Where the new bars are born}\label{s:births}
+
+\begin{lem}\label{l:births}
+In $X_t=P_t(q;\aaV)$ arising in a subtraction, the
+relative boundary image into degree $j$ at $t$ is free
+for every principal cover. It has countably infinite
+rank if \eqref{e:times} holds for some $S$ of size $j+1$,
+and is zero otherwise.
+\end{lem}
+\begin{proof}
+First separate all zero weights in $\aaV$ as a full
+Euclidean grid factor. In the positive coordinates
+group the new cells by their top vertex $z$. A new cell
+of directions $S$ there has $\rho(y)+a_S=t$, $y$ its
+bottom. Its lower faces in positive directions have
+smaller times and vanish in the relative complex. Its
+upper faces keep the same top vertex. This splits the
+relative complex as a direct sum by $z$ in the positive
+coordinates, with the zero-weight grid factor retained.
+If there are no positive coordinates there is just one
+group.
+
+All transports within a group are trivializable. The
+new cells in positive directions lie in the union of
+closed cubes incident to $z$ that contain them as new
+cubes with that top. This union contracts straight to
+$z$ and its product with the zero-weight grid is still
+contractible. Thus each relative differential in that
+group is an ordinary integral matrix extended to $A$.
+Its image is free, since the ordinary image is a subgroup
+of a free abelian group and $A$ is free over $\Z$.
+
+An upper face dropping $i\in S$ remains new exactly
+when $\rho(y)+a_i<q$. If $a_i=0$ both faces remain
+new and they are distinct. A column is therefore nonzero
+exactly when $0\le t-a_S<q-\min_{i\in S}a_i$. Every
+required residue occurs since $\gcd(q,\aaV)=1$.
+As soon as one column is nonzero there are infinitely
+many with disjoint supports by translation through
+multiples of $q$ along any of the remaining axes.
+The ordinary image then has countably infinite rank.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:bars}]
+The sum of the positive lengths decreases at each step.
+Dropping zero weights does not change the filtration up
+to natural homotopy equivalence. With one positive
+entry left the gcd makes it one. The nonempty spaces
+are then intervals and only the permanent degree-zero
+generator remains. For ordinary coefficients one may
+use the whole filtration in Lemma~\ref{l:delay}, since
+its basis construction is inductive over the integers.
+
+Each relative boundary generator in Lemma~\ref{l:births}
+becomes a bar with end times $t+jq,t+(j+1)q$.
+On undoing all earlier subtractions the delays add,
+giving \eqref{e:bar}. The sole permanent generator
+can be removed by passing to reduced homology. Explicitly
+all finite bars have zero augmentation since they
+eventually die, while the permanent generator maps to
+a generator at every time by comparison with the
+connected final grid in the direct limit.
+\end{proof}
+
+\section{The unsuspended space}\label{s:unsuspend}
+
+Ordinary integral homology alone would leave open both
+attaching maps and the fundamental group action. We
+keep the following information through every subtraction.
+
+\begin{prop}\label{p:cover}
+On each slab each component has free fundamental group.
+For any last width $W$ and any principal $G$-cover there,
+the homology of its restrictions through width $W$ in
+each degree $j\ge2$ is a direct sum of free $A$-intervals
+with the bars of Theorem~\ref{t:bars} truncated to this
+range. In each such degree, at each width, homology
+upstairs is generated by sphere maps.
+\end{prop}
+\begin{proof}
+Induct on the sum of the weights, with the same one-axis
+base case. These assertions pass through the projection
+equivalences, including the assertions about restricted
+covers. Indeed every cover corresponds by pullback under
+a homotopy equivalence, and the projections commute with
+all inclusions. Use $X,Y$ from \eqref{e:delay}.
+
+The two-skeleton of $Y_W$ is the two-skeleton of
+$X_{W-2q}$ with possibly more vertices and edges.
+Adding a graph to a disjoint union of spaces by attaching
+edges to vertices gives a free product of the fundamental
+groups in each resulting component and a free group,
+by a maximal forest argument. This proves the assertion
+about fundamental groups.
+
+Restrict any given cover of $Y_W$ to the two-skeleton
+of $X_{W-2q}$. It extends over $X_{W-2q}$ because cells of
+dimension at least three do not change the fundamental
+groupoid on the vertices. For $j\ge2$ all chains and
+incidences needed in \eqref{e:ratio} use only this
+restricted system. More explicitly, the largest required
+time of $X$ is $W-jq\le W-2q$. On shared cells the
+two systems agree after identifying lifts, using paths
+in their edges. If $W-jq<0$ there are no $j$-cells.
+The inductive hypothesis for $X$ and Lemmas~\ref{l:delay}
+and~\ref{l:births} prove the interval assertion.
+
+Finally put $t=w-jq$ for a width $w\le W$.
+The map from \eqref{e:ratio} onto $H_j(X_t)$ with
+these coefficients has kernel generated by boundaries
+of $(j+1)$-cells of the lifted $X_t$. Each such boundary
+is represented by a sphere in the lifted $Y_w$, because
+the whole $j$-skeleton of $X_t$ lies in $Y_w$.
+By induction the homology of the lifted $X_t$ is generated
+by sphere maps. Cellular approximation puts these maps
+in that same $j$-skeleton, giving spherical lifts of
+the generators. This proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:wedges}]
+Fix a component $D$ at width $W$ and take $G=\pi_1 D$.
+Use its universal cover there and trivial principal
+$G$-covers on any other components. In degrees $j\ge2$
+we need freeness over $A$ on the chosen component
+itself. One can apply the proof of
+Proposition~\ref{p:cover} just to the part mapping to
+this component, as follows.
+
+At all earlier widths retain the union of components
+landing in $D$. The projections preserve this selection
+by bijectivity on components. In the subtraction step
+take the union of components of $X_{W-2q}$ whose
+two-skeleta lie in the selected part of $Y_W$.
+At every $t\le W-2q$ this keeps exactly the desired
+vertices, since their components are determined by
+edges. All cells used in \eqref{e:ratio} are therefore
+selected correctly. In Lemma~\ref{l:births} each
+contractible group of cells lies in a single component
+and is kept or omitted as a whole. Thus the same induction,
+allowing any union of final components and omitting the
+multiplicity claim, gives free intervals on this selected
+part, still generated at each time by spheres. This avoids
+any assertion about arbitrary summands of free modules
+over group rings.
+
+Choose a wedge of circles mapping to a free basis of
+$\pi_1 D$. For $j\ge2$, take sphere maps giving an
+$A$-basis of $H_j(\widetilde D)$. They exist because
+the Hurewicz image is a subgroup and the spherical
+generators can be brought to one basepoint by paths.
+Project these spheres to $D$ and adjoin them to the
+wedge of circles. The resulting map induces an isomorphism
+on fundamental groups. Upstairs it induces an integral
+homology isomorphism, since the lifts of each chosen
+sphere give its entire $G$-orbit. Apply the simply
+connected homology form of Whitehead's theorem upstairs
+and then Whitehead's theorem downstairs.
+
+No $j>r-2$ occurs by the barcode and the allowed sizes
+of $S$. In degree one freeness of the fundamental group
+and vanishing of its abelianization give the same
+conclusion when $r\le2$.
+\end{proof}
+
+\section{Wrap the slab periodically}\label{s:finite}
+
+Every finite-index subgroup $B\le\Lambda=\ker(k:\Z^r\to\Z)$
+acts by translations preserving the entire filtration.
+Write $\Sl_w/B$ for the resulting finite complex. For
+$B=\Lambda$ there is just one vertex at each allowed
+integer height. These are the finite strips used
+in \cite[\S2]{hear}.
+
+\begin{thm}\label{t:periodic}
+The integral persistent homology of $\Sl_w/B$ is a sum
+of free intervals. Its multiplicities are given by the
+following recursion. For $B=N\Lambda$ they are integer
+polynomials in $N$ of degree at most $r-1$, at each fixed
+degree and pair of endpoints.
+\end{thm}
+\begin{proof}
+Use unreduced homology. A single positive weight gives
+one permanent zero-degree interval starting at zero.
+At a subtraction step project $B$ to a subgroup $L$
+of the remaining coordinate lattice and put $D=[\Lambda:B]$.
+Projection identifies the full lattice $\Lambda$ with the
+kernel of the residue map. This kernel is the same before
+and after subtraction. Both projections remain homotopy
+equivalences on passing to the corresponding quotients.
+Indeed they are equivariant equivalences on the underlying
+spaces with free cellular translation actions, so induce
+equivalences on homotopy quotients, which here are
+equivalent to the ordinary quotients. Equivalently use
+the covering homotopy groups on each component and the
+common stabilizer of corresponding components.
+
+First compute the interval list for $X/L$ in the notation
+of \eqref{e:delay}. Lift $L$ to the height-zero subgroup
+$B'$ for the new list $(q,\aaV)$, by the inverse of the
+new projection on lattices. Separate the $z$ zero coordinates
+and project $B'$ onto the remaining ones, getting $B''$.
+Run the recursion for the shorter positive list and $B''$.
+For every resulting interval in degree $i$ put
+$\binom{z}{h}$ copies in degree $i+h$ for $0\le h\le z$.
+This is exactly the effect of the omitted directions,
+since the quotient is a product with a $z$-torus as
+a filtered space. To see it, lift a lattice basis of
+$B''$ to $B'$ and extend the zero-coordinate parts of
+the lifts linearly over the real span. Subtracting
+this linear function of the positive coordinates from
+the zero coordinates makes $B'$ a direct product. The
+whole Euclidean factor is present at every point of
+the positive slab. Apply the integral product formula.
+
+It remains to find how many pairs $b=d=t$ to put back
+before applying Lemma~\ref{l:delay}. The number of
+new $j$-cells at $t$ in $X/L$ is
+\begin{equation}\label{e:cells}
+       n_j(t)= D\,\#\{S: |S|=j,\ a_S\le t<a_S+q\}.
+\end{equation}
+Indeed the bottom residue is prescribed and there are
+$D$ choices modulo $L$ for it. Let $b_j(t),d_j(t)$ count
+births and deaths of the intervals just calculated for
+$X/L$, with subscripts outside the dimension range giving
+zero. In increasing degree, starting with $m_{-1}=0$, put
+\[
+     m_j(t)=n_j(t)-b_j(t)-d_{j-1}(t)-m_{j-1}(t).
+\]
+This is the relative boundary rank into degree $j$.
+The long exact sequence of the pair gives relative Betti
+number $b_j(t)+d_{j-1}(t)$ by the interval decomposition.
+Subtracting the outgoing and incoming boundary ranks from
+$n_j(t)$ gives the same number. Use these $m_j(t)$ as
+the counts of the pairs $b=d=t$ and delay all pairs and
+intervals as in Lemma~\ref{l:delay}. The relative images
+are free abelian as subgroups of free groups.
+
+For $B=N\Lambda$ one has $D=N^{r-1}$ and $B''$ is again
+$N$ times the full height-zero lattice of the shorter
+list. All the operations above are integral linear
+combinations with fixed shifts. This proves the degree
+bound as well.
+\end{proof}
+
+For example take $\kk=(2,2,3)$ and $B=N\Lambda$.
+At the first subtraction $\aaV=(0,1)$. Before delaying,
+the smaller problem has a circle factor. In degree zero
+the new cells at times $0,1$ both number $N^2$.
+The smaller positive list $(2,1)$ gives $N$ components
+at zero, one of which persists and the other $N-1$
+die at two. Thus $m_0(0)=N^2-N$ and $m_0(1)=N^2$.
+After delay the degree-zero bars are one permanent
+interval, $N-1$ copies of $[0,4)$, $N^2-N$ copies of
+$[0,2)$ and $N^2$ copies of $[1,3)$.
+
+\paragraph{Which cycles never die?}
+There is a second list hidden in these calculations.
+At each step take one copy of the current counter $Q$
+for each zero produced. This gives $r-1$ positive integers
+$d_1,\ldots,d_{r-1}$.
+
+\begin{cor}\label{c:perm}
+For every finite-index $B$ there is a single basis
+$h_1,\ldots,h_{r-1}$ of $B$ such that
+\[
+ \im\big(H_j(\Sl_w/B;\Z)\longrightarrow
+               H_j(\R^r/B;\Z)=\textstyle\bigwedge^j B\big)
+   =\bigoplus_{\substack{|I|=j\\\sum_{i\in I}d_i\le w}}
+                                 \Z\,h_I ,
+\]
+where $h_I$ is the corresponding exterior product.
+Thus the permanent births in every degree are subset
+sums, independent of the subgroup. The $d_i$ are exactly
+the generator degrees of the relations on the binary
+forms $x^{k_i}-y^{k_i}$ of \cite[Lemma 3.1]{hear}.
+\end{cor}
+\begin{proof}
+Project in the whole grid as well as in the slab. The
+two projected filtrations have the same ambient quotient
+$\R^{r-1}/L$. Their integral cycle subgroups in degree $j$
+agree after the time shift $jq$ by \eqref{e:delay}.
+So their images in ambient homology agree after that
+shift. On the smaller problem, the product splitting
+above works on the whole ambient space too. Take the
+basis given by induction on the positive part and adjoin
+a basis of the lattice in the omitted coordinates with
+births zero. The exterior products have summed births
+by the product formula. Delaying degree $j$ adds $q$
+to each of the $j$ individual births. Iteration gives
+exactly the stated counters.
+
+To identify the list, take $B=\Lambda$ and $j=1$.
+An edge from height $n$ to $n+k_i$ represents step $i$.
+The map to ambient homology counts the signed steps
+of a cycle. In the homogeneous description of
+\cite[Lemma 3.1]{hear}, this is evaluation of its
+polynomial coefficients at $x=y=1$. The $r-1$ free
+generators therefore evaluate to a generating set
+of $\Lambda$, since every cycle in the full quotient
+occurs in finite width. They are a basis, and at width
+$w$ exactly the generators of degree at most $w$
+contribute, by taking all degree-$w$ monomial multiples.
+The jumps of the image rank identify the two lists.
+\end{proof}
+
+\paragraph{Checks.}
+The script \texttt{check\_slabs.py} compares the finite interval
+algorithm with independent boundary reductions on periodic
+grids, and tries to recover the input from the shortest
+intervals over a range of primitive lists. See
+\texttt{slab-checks.txt}. The proof uses full infinite
+grids. A finite coordinate box can change the barcode.
+
+\paragraph{Further questions.}
+For a real normal the delay identity still holds, with
+the appropriate endpoint convention. The fully subtractive
+algorithm can now run forever with a finite total of
+subtracted minima. Does every component remain a wedge?
+Even at rational slope one could ask for the attaching
+maps between the wedges as the width increases. The
+barcode gives just their effect on homology.
+
+\begin{thebibliography}{9}
+\bibitem{bdjp}
+V.~Berthé, É.~Domenjoud, D.~Jamet and X.~Provençal,
+\href{https://xprov.org/articles/Berthe_Domenjoud_Jamet_Provencal--Fully_substractive_algorithm_tribonacci_numeration_and_connectedness_of_discrete_planes--2013.pdf}{\emph{Fully subtractive algorithm, Tribonacci numeration and
+connectedness of discrete planes}}, Section 2,
+especially Theorem 2.4 and Algorithm 1.
+\bibitem{forks} Research program of J.~Gray, with OpenAI Codex,
+\emph{A Fork at Each End}, 2026, the decomposition of
+the universal cover and the projection along one direction.
+\bibitem{hear} Same program, \emph{Can You Hear the Bases?},
+2026, ordinary homology of exchange spaces for powers
+of one base.
+\end{thebibliography}
+\end{document}

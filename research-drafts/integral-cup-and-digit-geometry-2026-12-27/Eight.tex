@@ -1,0 +1,1271 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={An Exact Pairing on a Null Plane},pdfauthor={Jason Gray, assisted by OpenAI Astra}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\vol}{\mathrm{vol}}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}An Exact Pairing on a Null Plane\\[3pt]
+\large Single integral cup products at first Betti number eight}
+\author{Jason Gray\\[-2pt]\small assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On closed oriented three-manifolds of first Betti number at
+most eight we decide whether a given integral degree-two class
+is a single cup product of two one-classes. First homology may
+have torsion. For an infinite-order target the problem is an
+exact pairing on a null plane of a three-form. On the generic
+seven-dimensional form, a cubic bivector without a common
+divisor makes it possible to choose the first column and then
+solve integrally for the second. For the singular forms we use
+a family of alternating pairings of degree at most two, even
+when the radical is arbitrarily large. For finite targets we
+show that the rank-two contractions in dimension eight have at
+most one nonlinear geometric component. A rank-four contraction
+that resists perturbation forces a linear component or a
+rational rank-two contraction.
+\end{abstract}
+
+\section{The problem and the lattice}\label{s:problem}
+
+Write $V$ for a free abelian group of finite rank, $T$ for an
+integral alternating three-form and $B:\bigwedge^2V\to F$ for
+a homomorphism to a finite abelian group. The input also includes
+$z\in V^*$ and $b\in F$. We seek
+\begin{equation}\label{e:original}
+         T(x,y,-)=z,\qquad B(x\wedge y)=b,\qquad x,y\in V.
+\end{equation}
+
+\begin{thm}\label{t:eight}
+There is a uniform algorithm for \eqref{e:original} if
+$\rk(V/\rad T)\le8$. For $z\ne0$ it suffices more generally
+that $T|_{\ker z}$ have rank at most seven after quotienting
+by its own radical.
+\end{thm}
+
+\begin{cor}\label{c:top}
+Single integral cup product membership on connected closed
+oriented three-manifolds is uniformly decidable for first
+Betti number at most eight, with torsion allowed. In particular
+a fixed manifold with undecidable membership needs first Betti
+number at least nine. If a primitive degree-one class annihilates
+the triple form, the lower bound is ten.
+\end{cor}
+\begin{proof}
+For a connected closed oriented three-manifold take $V=H^1(Y;\Z)$.
+By integral duality $H^2(Y;\Z)$ modulo torsion is $V^*$.
+Split off its torsion group and project the cup pairing to it
+to obtain $B$. Each integral one-class is pulled back from the
+circle, so its square is zero even at the prime two. The free
+coordinate comes from the triple cup form. This gives exactly
+\eqref{e:original}, with data computable from a triangulation.
+A primitive class annihilating the triple form decreases the
+rank of the quotient by at least one.
+\end{proof}
+
+For $z=d z_0\ne0$, $d>0$ and $z_0$ primitive, alternation puts
+both columns in $K=\ker z_0$. Take $h$ with $z_0(h)=1$.
+Put $\tau=T|_K$ and $\omega=T(-,-,h)|_K$. Then the free part
+of \eqref{e:original} becomes
+\begin{equation}\label{e:exact}
+        \tau(x,y,-)=0,\qquad \omega(x,y)=d .
+\end{equation}
+Such a pair is independent. Call a pair satisfying the first
+equation \emph{null}. The problem through rank seven of $V$ was
+settled in \cite{seven}, including the first failure of a local
+criterion with free homology. Here the critical rank of $K$ is
+seven. The second equation prevents the usual operation of
+clearing denominators on a rational null pair.
+
+We make rational changes of coordinates freely. Scale the new
+coordinates by a common denominator so that the actual lattice
+becomes a subgroup $\Gamma$ of finite index in a standard
+lattice $L$. For $M$ the exponent of $F$, take $N$ with
+$NL\subseteq M\Gamma$. Membership in $\Gamma$ and the finite
+test in \eqref{e:original} are determined by the two columns
+modulo $N$. These tests are invariant under $\SL_2(\Z)$ on the
+right and locally under $\SL_2(\Z_p)$ at the corresponding
+prime. Clear denominators of the equations too. We use $D\ne0$
+for the resulting scalar target and $\Omega$ for the resulting
+integral pairing. This convention preserves the actual index.
+By a finite test on a wedge we mean membership of its residue
+modulo a prescribed integer in a prescribed subset. Enumerate
+the allowed \emph{wedge} residues before splitting by prime.
+In the projective argument below we retain the whole set of
+column pairs giving each such residue, so opposite unit scaling
+is still available.
+
+We use the algorithm for one arbitrary integral quadratic equation
+\cite{gs}, allowing congruences by affine substitution. Linear
+equations first give affine lattices by Smith reduction. In
+particular rational isotropy of a quadratic form is decidable.
+A nonzero rational zero exists precisely when there is an integral
+zero with some odd coordinate, by primitive scaling. We also
+use decidability in $\Q_p$ with its valuation ring \cite{padic}.
+All dimensions and codimensions in geometric arguments below may
+be taken over $\overline\Q$.
+
+\section{Preserving one exact value}\label{s:avoid}
+
+\begin{lem}\label{l:avoid}
+Let integral polynomials on affine space have common zero set of
+codimension at least two, allowing the empty set. One can compute
+a finite set $S_0$ of primes with the following property. For every
+finite $S\supseteq S_0$ and every choice of residue classes at
+powers of the primes of $S$, there is a simultaneous integral
+lift at which no prime outside $S$ divides all the values.
+\end{lem}
+\begin{proof}
+As in \cite[Lemma 5.1]{seven}, take a nonzero polynomial $f$
+from the list and an integral linear combination $g$ coprime to
+it. Each irreducible factor of $f$ excludes only a proper
+subspace of combinations, so search with a gcd test terminates.
+A nonzero constant just costs its prime divisors. Otherwise a
+unimodular change taking the last axis to a primitive vector
+where the top part of $f$ is nonzero makes its leading coefficient
+in that variable a nonzero constant. Exclude its prime divisors
+and the primes at most $\deg f$. Choose the first coordinates
+in their residues with the resultant of $f,g$ nonzero. This is
+possible by Zariski density of a full residue lattice. The only
+remaining possible new primes divide that nonzero integer.
+At each such prime outside $S$ avoid the roots of $f$ in the
+last variable. The Chinese remainder theorem finishes the lift.
+\end{proof}
+
+\begin{lem}[Linear last column]\label{l:pivot}
+Let $A(u)$ have polynomial integral entries in free integral
+parameters $u$, and put
+\[
+              A(u)y=c,\qquad c=(0,\ldots,0,D)^t .
+\]
+Suppose the rows above the last have rank at most $r$ everywhere,
+and the common zero set of the $(r+1)$-minors of $A$ has
+codimension at least two. With any fixed finite congruence tests
+on $(u,y)$, existence of a solution of rank $r+1$ is decidable.
+Here rank means rank over the fraction field of the matrix at
+the solution.
+\end{lem}
+\begin{proof}
+Fix a residue class from the allowed finite list. Use
+Lemma~\ref{l:avoid} on the minors and include in $S$ also the
+modulus primes and the prime two. At each $p\in S$ decide
+existence over $\Z_p$ in the class with rank $r+1$ over $\Q_p$.
+At a successful point one can keep all but $r+1$ coordinates of
+$y$ fixed and solve on a nonzero minor for the others. The chosen
+rows contain the last and $r$ independent upper rows. The
+remaining upper equations follow by the rank bound. Continuity
+preserves integrality and the required residue for every $u$
+sufficiently close.
+
+Choose $u$ by Lemma~\ref{l:avoid} in all these neighborhoods.
+At any other prime there is a unit minor of the same size, again
+including the last row. This gives an integral local solution
+there. With $u$ fixed, Smith reduction of the linear equations
+after the residue substitution for $y$ gives an integral
+solution, since one exists at every prime. All the tests used
+for the decision are finite. If a witness is wanted, search
+after a positive decision also suffices.
+\end{proof}
+
+Here is the projective version needed below. Let $q$ be a
+quadratic form of rank at least three and $X$ its affine cone
+$q=0$. Write $X^\circ$ for the smooth part. We use a matrix with
+rows linear homogeneous in $x\in X$ and the same last column
+problem $A(x)y=c$ as above.
+
+\begin{lem}[The scale of the first column]\label{l:cone}
+Suppose the upper rank is at most $r$ on $X$ and the common
+zero set of the $(r+1)$-minors has codimension at least two
+in $X$. Suppose also that the finite conditions, imposed
+prime by prime, are invariant under
+$(x,y)\mapsto(\lambda x,\lambda^{-1}y)$ for local units
+$\lambda$. There is an algorithm for integral solutions with
+$x\in X^\circ$ and rank $r+1$.
+\end{lem}
+\begin{proof}
+First decide whether $X^\circ(\Q)$ is nonempty, by testing
+isotropy on a complement to the radical. If so these rational
+points are dense in the Zariski topology by projection from a
+smooth rational point. Find a smooth rational point $e$ off the
+bad set of minors. In rational coordinates write
+$q=st+q'(w)$ with $e$ the $t$-axis point. Use the polynomial
+parametrization, converted back into lattice coordinates and
+multiplied by a fixed common denominator,
+\begin{equation}\label{e:projection}
+             (s,w)\longmapsto (s^2,-q'(w),sw).
+\end{equation}
+For $s\ne0$ it gives the original cone chart up to multiplication
+by $s$. The bad set still has codimension at least two there by
+homogeneity. The hyperplane $s=0$ is not a bad component, since
+$q'$ is nonzero and the general image there is on the good
+line $\Q e$. Lemma~\ref{l:avoid} applies to the pulled-back
+minors.
+
+Use the same finite local tests as in Lemma~\ref{l:pivot},
+requiring smooth $x$ as well. One may assume $s(x)\ne0$
+at every tested place. Indeed, a nonempty open subset of the
+smooth $p$-adic quadric is Zariski dense, as is seen on a
+hyperbolic chart through any of its points. The pivot argument
+preserves solvability under this perturbation. For each $p\in S$
+choose integral parameters giving a nonzero multiple
+$\lambda_p x_p$ of the chosen first column. This is possible
+by \eqref{e:projection} and homogeneity after scaling the
+parameters to be integral. Set
+\[
+                       a=\prod_{p\in S}p^{-v_p(\lambda_p)}.
+\]
+After multiplication by $a$ the local multiples are units
+relative to $x_p$. Multiply $y_p$ by the inverse unit. Both the
+exact equations and the finite conditions survive. Use
+Lemma~\ref{l:avoid} to lift the parameters in sufficiently
+small neighborhoods, and take $x$ equal to $a$ times the
+polynomial image. It is integral at $S$ by continuity and
+elsewhere because $a$ is a unit there. At primes outside $S$
+the unit minors survive. Smith reduction now gives $y$ exactly
+as before, using its required local residues with this $x$.
+\end{proof}
+
+\section{A cubic bivector without a common divisor}\label{s:cone}
+
+Let $U$ have dimension seven, let $\tau$ be a three-form on $U$
+and write $A_u=\iota_u\tau$. Choose a volume form. As in
+\cite[\S6]{seven}, there is a quadratic form $q$ such that
+\begin{equation}\label{e:q}
+                  A_u^3=q(u)\iota_u\vol .
+\end{equation}
+Indeed the vector corresponding to the left side is proportional
+to $u$, since contraction by $u$ kills that side. The identities
+$u_iP_j=u_jP_i$ on its polynomial entries give the same quadratic
+quotient for every coordinate. If $q(u)\ne0$ then $A_u$ has
+rank six and kernel $\langle u\rangle$. On $q=0$ the rank is
+at most four. At a smooth point it is four, since rank at most
+two gives $A_u^2=0$ and differentiation of \eqref{e:q} then
+forces $dq_u=0$ for $u\ne0$.
+
+Allow additional coordinates $R$ on which $\tau$ is zero,
+and write $x=(u,v)\in U\oplus R$. In the cone $X:q(u)=0$
+consider the bivector $P$ on $U$ defined by
+\begin{equation}\label{e:P}
+             \iota_{P(x)}\vol=A_u^2\wedge\Omega(x,-)|_U .
+\end{equation}
+Its entries are homogeneous cubics. At a smooth point $P$ is
+nonzero precisely when the last covector on the right is nonzero
+on $\ker A_u$. In that case it represents the two-plane in
+$\ker A_u$ cut out by this covector. In particular, if $R=0$
+the plane contains $u$. For $R\ne0$ the covector may take a
+nonzero value at $u$.
+
+\begin{lem}\label{l:cubic}
+Suppose $\rk q\ge5$. On $X$, the system of rows
+\[
+                         A_u,\qquad \Omega(x,-)
+\]
+where $A_u$ is extended by zero on $R$, either has rank everywhere
+at most four or has rank five off a set of codimension at least two.
+\end{lem}
+\begin{proof}
+We first take $R=0$. The coordinate ring of the cone over
+$\overline\Q$ is factorial. In coordinates $q=st+q'(w)$ the
+element $s$ is prime, since $q'$ has rank at least three and is
+irreducible. Inverting $s$ gives a Laurent polynomial ring, so
+the assertion follows by the prime localization criterion for
+unique factorization. Equivalently, factor after inverting $s$
+and clear the powers of $s$ from each factor. Primality of $s$
+gives the factorization and its uniqueness back in the ring.
+
+Suppose $P$ is nonzero on the cone and its entries vanish on a
+divisor. A prime factor common to them can be taken homogeneous,
+by the grading. Divide by that factor to obtain a nonzero
+homogeneous bivector $H$ of degree at most two on the cone.
+On a dense open set it represents a plane through $u$ inside
+$\ker A_u$. In particular $u\wedge H=0$ on the cone.
+
+We spell out the lifting of this syzygy. Lift $H$ by homogeneous
+polynomials and write $u\wedge H=qG$. Then $u\wedge G=0$ as
+a polynomial identity. In exterior degrees below seven the
+complex with differential $u\wedge$ is exact at cycles of positive
+exterior degree. Indeed for an exterior $j$-vector $C$ of
+polynomial degree $k$ the anticommutator of $u\wedge$ with
+$\sum_i\iota_{du_i}\partial_{u_i}$ acts by $7+k-j$.
+Thus $G=u\wedge G_1$ and $H-qG_1=u\wedge w$ for a polynomial
+vector $w$ of degree at most one, interpreting negative degrees
+as zero. We obtain $\tau(u,w,-)=0$ on the cone. By degree,
+$\tau(u,w,-)=q(u)c$ identically for a constant covector $c$.
+Evaluating at $u$ gives $c=0$. Now even off the cone $w$ lies
+in $\ker A_u=\langle u\rangle$. Hence $u\wedge w$ is identically
+zero, a contradiction. This proves the assertion without
+additional coordinates.
+
+In general the last row on $R$ consists of linear forms. If two
+are independent, their common zero set has codimension at least
+two in $X$, since a quadratic form of rank at least five cannot
+vanish identically on a subspace of codimension two. The singular
+locus already has codimension at least two. If all are zero
+identically the first proof applies with free additional variables.
+In the remaining case $\Omega|_{R\times R}=0$ by alternation and
+the mixed term has rank one. Write it as $f\wedge g$ with
+$0\ne f\in U^*$ and $0\ne g\in R^*$. Any bad divisor must be
+$f(u)=0$, irreducible on $X$ by the rank bound. On this divisor
+the coefficient of $g(v)$ in \eqref{e:P} would vanish, so the
+bivector dual to $A_u^2\wedge f$ is divisible by $f(u)$ on
+the cone. Its quotient is linear in $u$. Each of its columns,
+obtained by contracting with a fixed covector, belongs to
+$\ker A_u$ on a dense open subset of the cone. The same degree
+argument as for $w$ forces each column to lie in $\langle u\rangle$
+off the cone. A skew matrix has even rank, so the quotient is
+zero. But at a smooth null $u$ with $f(u)\ne0$, the covector
+$f$ is nonzero on $\ker A_u$. This contradiction finishes the
+proof.
+\end{proof}
+
+\begin{thm}\label{t:cone}
+Suppose $\tau$ factors through a seven-space on which $\rk q\ge5$.
+Then \eqref{e:exact} with the finite test of \eqref{e:original}
+is decidable, with arbitrary extra radical coordinates.
+\end{thm}
+\begin{proof}
+If the two projections to $U$ are dependent one may put a column
+in $R$ by an integral determinant-one change, since the projected
+subgroup is cyclic. Solve one quadratic equation with congruences.
+For independent projections every vector on their plane lies
+on the cone. If one projection is smooth put it first, using the
+signed interchange if necessary. The augmented matrix must have
+rank five since its last row evaluates to $D$ on the second
+column. Test by reduction modulo $q$ whether all five-row minors
+vanish identically. Otherwise Lemmas~\ref{l:cubic} and
+\ref{l:cone} give the decision. They may find an additional
+solution with dependent projections, which is harmless.
+
+If both projections lie in $\rad q$, this space has dimension at
+most two. In dimension two test whether $\tau$ annihilates its
+exterior square against $U$. If it does, one quadratic equation
+remains on $(\rad q\oplus R)^2$. Otherwise independent projections
+there are impossible. These tests exhaust all pairs.
+\end{proof}
+
+\section{Two tools for singular forms}\label{s:families}
+
+It will be useful to allow an arbitrary radical. In the sequel
+the \emph{support dimension} of a three-form is the dimension
+of the quotient by its radical. For any such form we first
+test pairs whose projections to this quotient are dependent.
+A determinant-one change puts a column in the radical and
+one quadratic equation suffices. This permits us to assume
+independent projections when showing that the later tests cover
+all possible solutions. We need not enforce this assumption on
+pairs which the tests produce.
+
+\begin{lem}[A rectangular pair]\label{l:rect}
+On two possibly different free lattices $X,Y$ let $s,w$ be
+integral bilinear pairings with $\rk s\ge3$. The conditions
+$s(x,y)=0$, $w(x,y)=D\ne0$, with any finite residue tests, are
+decidable.
+\end{lem}
+\begin{proof}
+First handle $s(-,y)=0$ by one quadratic equation. If $w$ is
+proportional to $s$ there are no solutions. Otherwise the two
+rows at fixed $y$ are dependent just on the union of the right
+kernels of the projective pencil of $s,w$. The generic rank is at
+least three and the parameter has dimension one. Exceptional
+members have rank at least two unless there is a rank-one
+member. Without such a member the union has codimension at least
+two, so Lemma~\ref{l:pivot} applies, with $y$ chosen first. A
+solution with $s(-,y)\ne0$ necessarily has row rank two.
+
+There is at most one projective rank-one member, since otherwise
+$s$ has rank at most two. Its parameter is rational by uniqueness,
+and can be found by the two-row minors. Write
+$w-\lambda s=l\otimes m$ with rational linear forms. Clear
+denominators in $l(x)m(y)=D$, enumerate the signed factorizations
+of the resulting nonzero integer and impose two affine linear
+equations. This leaves the single quadratic $s(x,y)=0$.
+\end{proof}
+
+\begin{lem}[A family of alternating forms]\label{l:family}
+On a free lattice $L$ take $k=0,1$ or $2$ fixed alternating
+forms $s_i$ such that every nontrivial geometric combination
+has rank at least four. Let $W_b$ be an alternating form whose
+entries are integral polynomials of degree at most two in free
+integer parameters $b$. There is a decision procedure for
+\begin{equation}\label{e:family}
+       s_i(x,y)=0\ (1\le i\le k),\qquad W_b(x,y)=D\ne0
+\end{equation}
+with finite residue tests on $b,x,y$, requiring the $k$ rows
+$s_i(x,-)$ to be independent.
+\end{lem}
+\begin{proof}
+Subtract a polynomial combination of the $s_i$ to project $W_b$
+into a fixed rational complement of their span, clearing
+denominators also in $D$. If the result is identically zero
+reject. Divide the entries by their polynomial gcd $h$ using
+integral coefficients, with constant factors cleared as needed.
+If $h$ is nonconstant enumerate $h(b)=d'$ for signed divisors
+$d'$ of $D$ and use target $D/d'$ for the quotient form. If
+$\deg h=2$, the quotient is constant. After fixing residues, solve
+the one quadratic in $b$ independently and apply the constant
+form test below. If $\deg h=1$, solve the affine equation by
+Smith reduction and substitute. Repeat if needed. The maximum
+degree goes down at each division, and residue conditions can be
+pulled back along the substitutions.
+
+We may therefore suppose that the parameter values where the
+form vanishes have codimension at least two or form the empty set.
+Fix any other geometric $b$. In the projective $k$-space spanned
+by the $s_i,W_b$ the rank-two locus is closed and disjoint
+from the hyperplane spanned by the $s_i$, so it is finite.
+For $k=0$ this just says there is only one member. For $k>0$
+use that a positive-dimensional projective variety meets every
+hyperplane. All other members have rank at least four. Thus
+the union of the radicals in the $n$-space of $x$ has dimension
+at most
+\[
+                    \max(n-2,n-4+k)\le n-2.
+\]
+This union is precisely where the $k+1$ rows at $x$ are
+dependent. The fiber dimension bound and the codimension of
+the exceptional parameters give codimension at least two in
+$(b,x)$ together. Apply Lemma~\ref{l:pivot}. The rank condition
+there is automatic in \eqref{e:family} when the first $k$ rows
+are independent.
+\end{proof}
+
+We also use the following scalar variant. Given polynomials
+$P_i(b)$ of degree at most two, the equation
+$\sum_i P_i(b)y_i=D$ with fixed residues is decidable.
+Use the same gcd division and affine substitutions. With
+constant gcd use Lemma~\ref{l:pivot} with no upper rows.
+With a quadratic gcd the remaining equation in $y$ is linear
+with constant coefficients. The argument permits different
+degrees among the $P_i$.
+
+\section{A radical attached to six coordinates}\label{s:six}
+
+We prove the exact decision whenever $\tau$ has support dimension
+at most six. In all the displays the remaining radical coordinates
+belong to a space $R$, and $\Omega$ is completely unrestricted
+on them. We use the six-dimensional reduction of
+\cite[\S\S2--4]{seven}. For clarity we recall why its list is
+exhaustive over $\Q$.
+
+If the maximum rank of a contraction is at most two, the form
+is zero or decomposable. Indeed write a nonzero such form as
+$a\wedge l\wedge m+\beta$ by choosing a rank-two contraction
+at $e$ and a complement, with $a$ the coordinate at $e$.
+The first variation of the square at $e$ gives
+$l\wedge m\wedge\iota_w\beta=0$ for every complementary $w$,
+so every term of $\beta$ contains both $l,m$ and is absorbed
+in $a$. The null equation forces dependent projections modulo
+the radical, already treated.
+
+For maximum rank four work on a complement to the radical.
+Pad this space to six dimensions when necessary, extending the
+lattice by a free summand and the three-form, pairing and finite
+map by zero there. Projection removes these added coordinates
+from a solution. Choose $e$ attaining rank four. Complete $e$
+to a basis $e,f$ of
+the contraction kernel. With their dual coordinates $a,c$ and
+a four-space $W$, the form is
+\[
+                       a\wedge\sigma+c\wedge\rho
+\]
+after absorbing the pure three-form on $W$ into $a$, since
+$\sigma\wedge -$ identifies $W^*$ with $\bigwedge^3W^*$.
+Here $\sigma$ is symplectic. Modify $a$ by a multiple of $c$
+to arrange $\sigma\wedge\rho=0$. If $\rho=0$ the form has
+support dimension five. A null pair independent modulo the
+radical has $a(x)=a(y)=0$. Indeed if one coordinate is nonzero,
+subtract a multiple of that column from the other to make its
+$a$-coordinate zero. Testing against $W$ puts the adjusted
+column in the radical. On $\ker a$ we have just
+$\sigma(x,y)=0$ and the scalar target. Put a column with
+nonzero $W$-coordinate first and apply Lemma~\ref{l:family}
+with $k=1$.
+
+If $\rho\ne0$, define $A$ on $W$ by
+$\sigma(Au,v)=\rho(u,v)$. In a symplectic basis
+\[
+ A=\begin{pmatrix}P&rJ\\sJ&P^t\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \operatorname{tr}P=0.
+\]
+Thus $A^2=q_0 I$, $q_0=-\det P-rs$, which may be scaled to
+an integer by rescaling $\rho$ inversely to $c$. Put
+$E=\Q[\epsilon]/(\epsilon^2-q_0)$, and let $\ell$ read the
+coefficient of $\epsilon$. Choose $v,Av$ independent and
+$w$ with $\sigma(v,w)=0,\ \sigma(Av,w)=1$. The pairs
+$(v,Av)$ and $(w,Aw)$ are isotropic with invertible cross
+pairing $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+Then $W=E^2$ with $\epsilon$ acting by $A$, and $\sigma,\rho$
+read the determinant by $\ell$ and $\ell(\epsilon\,\cdot)$.
+Taking $a+\epsilon c$ for the other coordinate gives the form
+$\ell(\det_E)$ on $E^3$. Testing against all third columns
+says precisely that all two-row minors vanish in $E$. This
+form has zero radical in the six-space.
+
+\subsection{An étale line and arbitrary extra coordinates}\label{s:etale}
+
+Suppose the two columns in $E^j\oplus R$ are required to have
+all $E$-minors of their projections zero, where $E$ is a quadratic
+field or $\Q\times\Q$. We need $j=3$ here and $j=2$ later.
+Put the lattice in $\mathcal O^j\oplus\Z^{\dim R}$, with
+$\mathcal O=\Z[\epsilon]$ in the field and $\Z\times\Z$ in the
+split case. There is a computable finite list of lattices $I$
+of rank two in $E$ such that both projections have the form
+$\alpha v,\beta v$ for $\alpha,\beta\in I$, $Iv\subset\mathcal O^j$.
+
+Indeed in the split case take a primitive integral generator of
+each projected rational line, arbitrary if both projections
+there are zero, and take $I=\mathcal O$. In the field, for
+a nonzero spanning vector $w$ of the common $E$-line use
+$J=\{t:tw\in\mathcal O^j\}$, choosing any line for two zero
+columns. The lattice $J$ is $\mathcal O$-stable. In the
+coordinates $(1,\epsilon)$ take a shortest nonzero vector $a$
+of $J$. Completing it to a basis and reducing the other basis
+vector along it gives $\operatorname{covol}(J)\ge\sqrt3\,|a|^2/2$.
+Hence
+\[
+        [J:a\mathcal O]=
+        \frac{|\operatorname{Norm}(a)|}{\operatorname{covol}(J)}
+        \le 2\max(1,|q_0|).
+\]
+With $v=aw$ use $I=a^{-1}J$. All the superlattices of
+$\mathcal O$ up to this index are effectively enumerable.
+
+For each $I$ use integral coordinates on the lattice of $v$
+with $Iv\subset\mathcal O^j$. For a basis $i_1,i_2$ of $I$
+pull $\Omega$ back by the map
+\[
+      (a_1,a_2,r)\longmapsto ((a_1i_1+a_2i_2)v,r).
+\]
+Its entries are polynomials of degree at most two in $v$.
+Apply Lemma~\ref{l:family} with $k=0$ to two arbitrary vectors
+in this coefficient lattice. All residue tests pull back to
+finite ones. Every pair so produced has vanishing minors.
+The free coordinates in $R$ need not belong to the quadratic
+algebra.
+
+\subsection{Dual numbers with a radical}\label{s:dual}
+
+Write the columns as $a+\epsilon b,c+\epsilon e$ with triples
+$a,b,c,e$, together with radical coordinates. The conditions are
+$a\wedge c=0$ and $a\wedge e+b\wedge c=0$. By an integral
+determinant-one change make $c=0$. We can now use
+\[
+                    x=(m v,b,r),\qquad y=(0,nv,t)
+\]
+with $m,n$ integers, $v,b$ integral triples and $r,t$ integral
+radical coordinates. The two proportional triples $a,e$ are
+multiples of a primitive generator if either is nonzero.
+In the test $v$ need not be primitive. All such columns satisfy
+the homogeneous equations.
+
+In coordinates the scalar equation is linear in $m,b,r$,
+with coefficient vector
+\begin{equation}\label{e:dual}
+    \big(nQ(v)+L(v)t,\quad nCv+Ht,\quad -nH^tv+Jt\big).
+\end{equation}
+Here $Q(v)=\Omega((v,0,0),(0,v,0))$, $L(v)$ is a row
+linear in $v$, $C,J$ are the alternating blocks on the second
+triple and the radical, and $H$ is their cross block. If $J\ne0$
+the last group of equations for vanishing of the coefficients
+has codimension at least two by varying $t$. If $J=0$ and
+$H\ne0$, on $n=0$ vanishing requires $Ht=0$. On $n\ne0$ it
+requires $H^tv=0$ and also the independent condition on $t$
+from $nCv+Ht=0$. Thus in both cases Lemma~\ref{l:pivot}
+applies with no upper rows.
+
+Suppose $J=H=0$ and $C\ne0$. For $n\ne0$ the condition
+$Cv=0$ already has codimension at least two. For $n=0$ we
+still have $L(v)t=0$, so the same argument works unless
+$L=0$. In that event enumerate $n\mid D$ with either sign
+and use the scalar variant of Lemma~\ref{l:family} on the
+coefficients $Q(v),Cv$. Finally if $J=H=C=0$ enumerate
+$m\mid D$ and use that variant with variables $n,t$ and
+coefficients $Q(v),L(v)$. These tests include zero projected
+columns whenever the target permits them.
+
+\section{Seven essential coordinates}\label{s:seven}
+
+Now assume the space modulo the radical has dimension seven.
+Call it $U$. All constructions take place over $\Q$. They
+are effective by rational linear algebra, testing polynomial
+identities and searching for vectors once their existence is
+known.
+
+\begin{lem}\label{l:sixpivot}
+Some contraction on $U$ has rank six.
+\end{lem}
+\begin{proof}
+Otherwise the maximum must be four by the decomposable case.
+Take $e$ attaining it, complete to a basis $e,f,g$ of its
+kernel, and use the corresponding coordinates $a,b,c$ with
+a complementary four-space $W$. Then
+\[
+ \tau=a\wedge\sigma+b\wedge\rho+c\wedge\eta+
+             b\wedge c\wedge l+\gamma
+\]
+with $\sigma$ symplectic and $l,\gamma$ of degrees one and
+three on $W$. Differentiating $(\iota_{e+tw}\tau)^3=0$ at
+zero gives $l(w)=0$ from the coefficient on $f,g,W$. Absorb
+$\gamma$ into $a$. The three forms on $W$ must be independent,
+since otherwise the radical is nonzero. In their projective
+plane the singular members have dimension at most one since
+$\sigma$ is invertible. Each has radical of dimension two.
+Hence some $w\in W$ belongs to no member's radical. The three
+contractions at $w$ on $W$ are then independent, and the cross
+block in $\iota_w\tau$ gives rank six, a contradiction.
+\end{proof}
+
+Choose such a vector and write on the complementary six-space $W$
+\[
+                        \tau=t\wedge s+\beta ,
+             \qquad s\text{ symplectic},\qquad s\wedge\beta=0.
+\]
+The last condition is obtained by adding a linear form to $t$,
+since $s^2\wedge -$ identifies $W^*$ with $\bigwedge^5W^*$,
+as seen in symplectic coordinates. Restricting \eqref{e:q} to
+$W$ and taking $\vol=t\wedge s^3$ gives, for $u=(a,w)$,
+\begin{equation}\label{e:primitive}
+                q(a,w)s^3=a^2s^3+3s\wedge(\iota_w\beta)^2 .
+\end{equation}
+Indeed $s^2\wedge\iota_w\beta=0$ follows by contracting
+$s\wedge\beta=0$ and wedging with $s$, and
+$(\iota_w\beta)^3=0$. Cancel the polynomial factor $a$.
+We now apply the six-space list above to $\beta$.
+
+\subsection{Two complementary volumes}
+
+If $\beta$ is the determinant form over a quadratic étale
+algebra, over $\overline\Q$ it is a sum of volumes on two
+complementary three-spaces. The equation $s\wedge\beta=0$
+forces both spaces to be isotropic for $s$, by the two distinct
+bidegrees. The cross pairing is therefore perfect. In
+\eqref{e:primitive} the square gives twice the product of the
+two contracted volumes. Wedging with $s$ pairs the two input
+vectors by that perfect pairing up to a nonzero constant.
+Thus $\rk q=7$ and Theorem~\ref{t:cone} applies. Only the
+rank calculation used the algebraic closure.
+
+\subsection{A repeated hyperplane}
+
+For $\beta=0$ or decomposable, $q=a^2$. Hence both columns
+of an independent projected null pair belong to $W\oplus R$.
+For $\beta=0$ the remaining upper row is $s(x,-)$, and
+Lemma~\ref{l:family} with $k=1$ applies. If $\beta$ is a
+volume on a quotient of dimension three let $Y$ be its
+radical in $W$, of dimension three. The projections modulo
+$Y\oplus R$ are dependent. Put $y\in Y\oplus R$ by a
+determinant-one change. For $x\in W\oplus R$ the only
+remaining homogeneous condition is $s(x,y)=0$. This rectangular
+pairing has rank three since $s$ is symplectic. Apply
+Lemma~\ref{l:rect}.
+
+\subsection{A binary pencil}
+
+Suppose $\beta$ has support dimension five. Write
+$\beta=a\wedge\rho$ with $\rho$ symplectic on a four-space
+$P$ and $b$ the unused coordinate on $W$. In $s$ the terms
+$b\wedge P^*$ vanish by $s\wedge\beta=0$ and the isomorphism
+$\rho\wedge -$ on one-forms. The $a\wedge b$ coefficient
+must be nonzero. Scale $b$ and add a form on $P$ to it to get
+\begin{equation}\label{e:binary}
+          \tau=t\wedge a\wedge b+t\wedge\sigma+a\wedge\rho,
+       \qquad \sigma\wedge\rho=0 ,
+\end{equation}
+with $\sigma$ symplectic on $P$. The pencil has nonsingular
+binary Pfaffian since the two square coefficients are nonzero
+and the cross coefficient vanishes.
+
+Testing against the $b$-direction forces the two columns'
+$(t,a)$-projections to be dependent. If both vanish, the two
+conditions on $P$ are vanishing of $\sigma,\rho$ on the pair.
+These are exactly the determinant equation on $E^2$ for the
+quadratic étale algebra constructed in Section~\ref{s:six},
+since $\rho$ is invertible. Apply Section~\ref{s:etale} with
+the $b$-coordinate also free.
+
+Otherwise put the second projection equal to zero by an
+integral determinant-one change. A nonsingular member of
+the pencil at the first projection forces the second $P$
+component zero, by testing on $P$. Testing on the $t,a$
+directions then forces the second $b$-coordinate zero too,
+leaving only a radical column. Thus we only need rational
+singular members. If there are any, there are two. Take them
+as a basis of the pencil, changing $t,a$ accordingly and
+rescaling $b$ to keep the first coefficient one. The two
+rank-two members have nonzero wedge by nonsingularity of
+the binary Pfaffian, so they are volumes on complementary
+two-spaces $P_1,P_2$. For the first singular direction take
+\[
+        x=(t,0,b,p_1,p_2,r),\qquad
+        y=(0,0,b',0,p'_2,r').
+\]
+Testing on $P_1$ forced the zero $P_1$ component of $y$.
+The remaining equation is
+$-t b'+\vol_2(p_2,p'_2)=0$, of rectangular rank three.
+Lemma~\ref{l:rect} applies, and allowing $t=0$ in this test
+only adds valid pairs. Exchange the two directions for the
+other root.
+
+\subsection{Three alternating forms on a four-space}\label{s:net}
+
+Finally suppose $\beta$ is the dual number determinant.
+Write the six covectors as $u_i,v_i$, $1\le i\le3$, so
+\[
+          \beta=\sum_{\rm cyc}v_i\wedge u_j\wedge u_k .
+\]
+The condition $s\wedge\beta=0$ kills the $v\wedge v$ part
+of $s$ and says its mixed matrix $C$ in
+$\sum C_{ij}u_i\wedge v_j$ is symmetric. Indeed the terms
+with three $v$'s read the former coefficients and the terms
+with three $u$'s read $C_{ij}-C_{ji}$ up to signs.
+The matrix $C$ is invertible by nonsingularity. Replace $v$
+by $v+Hu$ to absorb the pure $u$ part of $s$. One can take
+$CH$ skew with its coefficients giving that part, so
+$\operatorname{tr}H=0$ by symmetry of $C^{-1}$. The change
+in $\beta$ is a multiple of $\operatorname{tr}H$ and vanishes.
+
+Write $P$ for the four-space with coordinates $t,u_i$ and
+$V_0$ for the three-space with coordinates $v_i$. The form
+is now determined by the net
+\begin{equation}\label{e:net}
+    \alpha_z=\tau(z,-,-)|_P=t\wedge C(-,z)+\iota_z\nu ,
+               \qquad z\in V_0,\qquad \nu=u_1\wedge u_2\wedge u_3 ,
+\end{equation}
+identifying the two triples in the last contraction.
+The only nonzero terms have one $V_0$ entry and two $P$
+entries. We have $\alpha_z^2=2C(z,z)t\wedge\nu$.
+Thus the Pfaffian on this net is a nonsingular ternary form.
+
+If it is anisotropic over $\Q$, for every $p\ne0$ in $P$
+the map $z\mapsto\alpha_z(p,-)$ is injective, hence onto
+the annihilator of $p$. For a null pair with $P$-components
+$p,p'$ this forces $p'$ proportional to $p$. Subtracting
+that same multiple of the first column from the second now
+kills its $V_0$ coordinate by injectivity. Thus a pair
+independent modulo $R$ has both $P$-components zero. One
+quadratic equation on $V_0\oplus R$ suffices in this case.
+
+If isotropic, take a rational hyperbolic pair in the net.
+The two corresponding decomposable forms have nonzero wedge,
+so identify them with volume forms on complementary two-spaces.
+An orthogonal third member has only mixed terms and has
+invertible mixed matrix, as its square is nonzero. Choose
+bases making the mixed terms $dx_1\wedge dy_2-dx_2\wedge dy_1$,
+rescaling the first two members if necessary. Equivalently,
+for two rational two-spaces $A,B_0$ this gives
+\[
+   P=A\otimes B_0,\qquad V_0=\operatorname{Sym}^2 A^*,\qquad
+   \alpha_z(a\otimes b,c\otimes d)=z(a,c)\det(b,d).
+\]
+Indeed the two rows of a two-by-two array give the $x$ and $y$
+coordinates just used. All lattice changes are treated as in
+Section~\ref{s:problem}.
+
+Consider a solution with nonzero $P$-projection $p$ of the first
+column. If $p$ is an invertible array, $z\mapsto\alpha_z(p,-)$
+is injective, by testing separately on the two rows. The same
+argument as in the anisotropic case excludes this possibility
+for independent projections modulo $R$. Hence $p=a\otimes b$.
+The equations $\alpha_z(p,p')=0$ for all $z$ say
+$p'\in A\otimes b$. Indeed $z(a,-)$ ranges over $A^*$.
+Choose $b$ primitive on the rational line in the standard
+two-lattice. Both $p=a\otimes b$ and $p'=c\otimes b$ then
+have integral coefficient vectors $a,c$.
+
+Take the new first and second columns to be
+$X=(a,v,r)$ and $Y=(c,w,r')$ in
+$A\oplus\operatorname{Sym}^2 A^*\oplus R$. The remaining
+homogeneous conditions are the two alternating equations
+\[
+                    s_l(X,Y)=v(c,l)-w(a,l)=0
+                    \qquad(l\text{ in a basis of }A).
+\]
+They result by testing on $l\otimes d$ and removing
+$\det(b,d)$. Every geometric combination with $l\ne0$ has
+rank four, since $v\mapsto v(-,l)$ is onto. Also $s_l(X,-)$
+are independent for $a\ne0$. Pull back $\Omega$ by
+$(a,v,r)\mapsto(a\otimes b,v,r)$. This gives entries of degree
+at most two in the two coordinates of $b$, as required in
+Lemma~\ref{l:family}. Use that lemma with $k=2$. We may
+allow arbitrary $b$ because the equations always produce
+null pairs, even at $b=0$. Pairs with both $P$-components
+zero are tested separately by one quadratic equation.
+
+\begin{thm}[Exact pairing]\label{t:exact}
+For a lattice of any finite rank, if the support dimension
+of $\tau$ is at most seven then \eqref{e:exact} with any
+additional finite test on $x\wedge y$ is uniformly decidable.
+\end{thm}
+\begin{proof}
+Section~\ref{s:six} handles support through six. For support
+seven, Lemma~\ref{l:sixpivot} and the six-dimensional list
+give the four cases of this section. Each reduction retains
+the lattice and the finite test. The only changes to an
+existing integral pair for the coverage arguments are
+determinant-one changes, or rational subtractions used solely
+to prove dependence.
+\end{proof}
+
+
+\section{Finite targets on eight generators}\label{h:sec}
+
+\begin{thm}\label{h:torsion}
+Let $V$ be a free abelian group of rank at most eight,
+$T$ a rational alternating three-form on $V$, and
+$B\colon\bigwedge^2 V\longrightarrow F$ a homomorphism to
+a finite abelian group. Given these data and $b\in F$, one can decide
+whether there are $x,y\in V$ with
+\[
+              T(x,y,-)=0,\qquad B(x\wedge y)=b.
+\]
+\end{thm}
+
+\noindent The answer is immediate for $b=0$. Otherwise the two columns must be
+independent. Extend the data by zero on extra coordinates to reach
+rank eight. Projection preserves both equations. Write $E=V\otimes\Q$,
+$A_x=\iota_x T$ and $D_j=\{x\in E:\rk A_x\le j\}$. We will
+also use these loci over extension fields. Since $x$ lies in the
+kernel of $A_x$, all contractions have rank at most six.
+
+\subsection{Which pairs need charts?}\label{h:charts}
+
+We use the rational chart test of \cite[\S6]{seven}. For clarity, let $M$ be the exponent of $F$. A chart gives
+pairs satisfying the homogeneous equation by rational functions on a
+Zariski open subset of an affine space over $\Q$. For each chart,
+at every $p\mid M$ test for a parameter over $\Q_p$ whose two
+columns are $p$-integral and give the required $p$-part of $b$.
+This is decidable by the first-order decision theorem for $p$-adic
+fields with their valuation rings, since the finite test is a list
+of residues in the original lattice basis. If the same chart passes
+at every such prime, openness and weak approximation in affine space
+give a rational parameter passing all the tests. The output denominators
+are prime to $M$. Clear them by a common integer congruent to one
+modulo $M$, which preserves both requirements.
+
+We will cover integral solutions by finitely many charts, allowing
+one additional operation. When $x\in D_4$ and $K=\ker A_x$
+contains a vector $z$ of contraction rank six, replace $(x,y)$ by
+$(y+nz,-x)$ for a sufficiently general multiple $n$ of $M$, taking
+$z$ integral after scaling. The homogeneous condition holds since
+$y,z\in K$, and the wedge is unchanged modulo $M$. Some order-six
+minor on $y+nz$ is a nonzero polynomial in $n$ by its leading
+coefficient. Thus an integral solution in this case gives an integral
+solution with first contraction of rank six. More generally a nonempty
+Zariski open rank condition on a rational linear space has a rational
+witness by density.
+
+For first columns of fixed rank one appends the second column by
+solving $A_xy=0$ on each open set with a specified maximal minor
+nonzero. This gives charts by choosing the nonpivot coordinates of
+$y$ freely. The rank-six locus itself is open. The radical
+$\rad T$ is linear and requires no condition on $y$. We use freely
+that a homogeneous quadric admits finitely many rational charts
+covering all its rational points, with an effective test for the
+existence of nonzero rational points. Indeed, split off the radical,
+decide rational isotropy on the nondegenerate complement, and if
+isotropic use hyperbolic coordinates $uv+q(w)$ as in \cite{seven}.
+To cover the nonsingular points choose finitely many first isotropic
+directions spanning the complement, using the two hyperbolic
+coordinate vectors and $(1,-q(w_i),w_i)$ for a basis of the remaining
+space. Rational isotropy can equivalently be tested by the integral
+quadratic decision theorem with at least one odd coordinate after
+primitive scaling. The radical has its own linear chart.
+We also use linear systems depending rationally on a parameter
+in $\mathbf P^1$. All relevant ranks, including those of augmented
+matrices, are constant away from a finite list of algebraic points
+found by minors. Treat the rational exceptions separately and the
+remaining open sets by pivots.
+
+If $\rad T\ne0$, split off its integral lattice as a direct summand
+and use the charts of \cite{seven} on the quotient of dimension at most
+seven, with arbitrary lifts in the radical. There is a minor point
+about dependent projected columns. A determinant-one integral change
+of the pair then puts one column in $\rad T$, because the subgroup
+generated by the projections is cyclic. For independent projections
+the argument in \cite{seven} gives the required charts up to integral
+determinant-one changes. Those changes preserve the full wedge before
+projection. In particular no assumption on $B$ along the radical is
+needed. Henceforth suppose $\rad T=0$.
+
+\subsection{Detecting a first contraction of rank two}\label{h:detect}
+
+\begin{lem}\label{h:two}
+Over $\overline\Q$, the locus $D_2$ is a finite union of linear
+spaces and at most one nonlinear irreducible quadric in a linear
+space. One can compute charts covering $D_2(\Q)$ and decide whether
+there is a nonzero rational point.
+\end{lem}
+
+\begin{proof}
+If $D_2$ is the origin there is nothing to show. Otherwise, for the
+geometric calculation choose $e\ne0$ in $D_2$ over $\overline\Q$.
+Since $\rad T=0$, its contraction is decomposable of rank two.
+Write $A_e=a\wedge b$. Choose coordinates
+$\epsilon,a,b$ dual to $e,f,g$, with remaining space $W$ of
+dimension five. Absorbing the terms containing $a\wedge b$ into
+$\epsilon$ gives, in the resulting coordinates,
+\begin{equation}\label{h:normal}
+           T=\epsilon\wedge a\wedge b+a\wedge\sigma
+                +b\wedge\rho+\delta,
+\end{equation}
+with $\sigma,\rho$ two-forms and $\delta$ a three-form on $W$.
+Write
+\[
+       x=r e+u f+v g+w,\qquad D=\iota_w\delta,
+       \qquad \sigma_w=\iota_w\sigma,\quad\rho_w=\iota_w\rho.
+\]
+When $(u,v)\ne(0,0)$ one has
+\begin{equation}\label{h:outside}
+                \rk A_x=2+\rk (u\sigma+v\rho+D).
+\end{equation}
+Indeed discard the kernel direction $x$ and pair $e$ with a
+complementary direction in $\langle f,g\rangle$. The form pairs
+$e$ trivially with $W$, so eliminating this pair leaves the
+displayed form on $W$. Thus the part of $D_2$ here is open in
+a linear space or empty.
+
+Now $u=v=0$ gives
+\begin{equation}\label{h:inside}
+     A_x=r a\wedge b-a\wedge\sigma_w-b\wedge\rho_w+D.
+\end{equation}
+For $D=0$ the rank is at most two precisely when
+$\sigma_w,\rho_w$ are dependent. For $\rk D=2$, squaring
+\eqref{h:inside} gives the conditions
+\begin{equation}\label{h:square}
+   \sigma_w|_{\ker D}=\rho_w|_{\ker D}=0,\qquad
+                  rD=\sigma_w\wedge\rho_w .
+\end{equation}
+Rank four for $D$ excludes $D_2$.
+A three-form on a five-space is zero, a volume on three coordinates,
+or $c\wedge\Omega$ with $\Omega$ symplectic on four coordinates.
+This follows by dualizing to a bivector with a volume form and
+putting it in alternating normal form. The reduction works over
+$\Q$ as well.
+
+\smallskip\noindent
+\emph{The zero form $\delta$.}
+Dependence means $w$ belongs to the radical of some member of the
+pencil $s\sigma+t\rho$. If the two forms are dependent all $w$
+work. Otherwise, when generic rank is four, the generic radical is
+generated by the five signed order-four Pfaffians, quadratic in
+$s,t$. Their image in projective space has closure a point, line or
+conic, since the coordinates are linear combinations of
+$s^2,st,t^2$. In the three-dimensional span of the coefficients
+one obtains a linearly embedded Veronese conic when the coefficient
+map has rank three. Lower rank gives a point or a line. Adjoin
+the exceptional radicals, which are linear spaces, and keep $r$
+free. If generic rank is two, both generators are decomposable
+and their wedge vanishes. They share a factor, say
+$\sigma=l\wedge m$, $\rho=l\wedge n$ with $l,m,n$ independent.
+The union of the radicals is $\ker l$, since at a point of $\ker l$
+one can always make $sm+tn$ vanish.
+
+\smallskip\noindent
+\emph{A volume on three coordinates.}
+Write $W=P\oplus U$ with $\dim P=3$, $\dim U=2$, and
+$\delta$ a volume on $P$. Let $p\colon W\to P$ be projection.
+For $w\in U$, dependence of $\sigma_w,\rho_w$ is given by
+homogeneous binary quadratics, hence a finite union of linear
+spaces over $\overline\Q$, including the possibility of all $U$.
+For $p(w)\ne0$ the kernel of $D$ is $U+\langle w\rangle$.
+The first conditions of \eqref{h:square} therefore give the linear
+space
+\[
+              L=\{ w:\sigma(w,U)=\rho(w,U)=0\}.
+\]
+On $L$ define the quadratic vector $q(w)\in P$ by
+$\iota_{q(w)}\delta=\sigma_w\wedge\rho_w$.
+Both factors annihilate $p(w)$, so $q(w)$ is parallel to $p(w)$
+where the latter is nonzero. If $\rk(p|_L)\ge2$, two independent
+linear coordinates of $p$ are coprime, and the identities
+$p_iq_j=p_jq_i$ force $q(w)=l(w)p(w)$ with $l$ linear. This gives
+the linear graph $r=l(w)$ on the indicated open set.
+If $\rk(p|_L)=1$, write $p(w)=l(w)p_0$,
+$q(w)=q_0(w)p_0$ for a fixed nonzero vector $p_0$.
+The graph is then given by the single quadric $r l(w)=q_0(w)$
+where $l(w)\ne0$. If the rank is zero this part is empty.
+Taking closures gives at most one nonlinear irreducible component.
+
+\smallskip\noindent
+\emph{A symplectic four-space.}
+Write $W=\langle z\rangle\oplus S$, $c(z)=1$, $S=\ker c$,
+and $\delta=c\wedge\Omega$ with $\Omega$ symplectic on $S$.
+Write $\sigma=c\wedge\alpha+\sigma_0$,
+$\rho=c\wedge\beta+\rho_0$ using forms on $S$.
+If $c(w)\ne0$, $D$ has rank four. For nonzero $w\in S$,
+$D=-c\wedge\Omega_w$. Equations \eqref{h:square} become
+\[
+  (\sigma_0)_w=\lambda\Omega_w,\qquad
+  (\rho_0)_w=\mu\Omega_w,\qquad
+  r=\mu\alpha(w)-\lambda\beta(w).
+\]
+The possible $\lambda,\mu$ lie in the finite spectra of the
+two operators obtained using $\Omega$. Each choice gives linear
+equations. The case $w=0$ adds the line through $e$.
+
+All calculations in this proof are effective. For instance test
+nonemptiness away from the origin by polynomial equations over
+$\overline\Q$ using an inverse variable for a nonzero coordinate,
+and if successful find an algebraic $e$ by enumeration. The
+calculations just given yield the linear spaces and possible quadric
+over a number field. Closures of the indicated open parts stay in
+$D_2$ since it is closed. Remove contained components and split a
+reducible quadric into linear spaces. For each linear component take
+the rational vectors in it by expanding the equations in a
+number-field basis. This keeps intersections of conjugate components.
+If there is a nonlinear component, its uniqueness makes it Galois
+invariant. Its span is defined over $\Q$ by uniqueness of reduced
+row echelon form. In a rational basis of that span its irreducible
+quadratic equation is unique up to scalar. Normalizing one coefficient
+to one therefore gives an equation over $\Q$. Apply the quadric
+algorithm above. This proves both assertions.
+\end{proof}
+
+\subsection{When one rational rank-two contraction exists}\label{h:ranktwo}
+
+\begin{lem}\label{h:four}
+If $D_2$ contains a nonzero rational vector then finitely many
+computable rational charts cover all rational first columns of
+contraction rank four.
+\end{lem}
+
+\begin{proof}
+Find such an $e$ and repeat \eqref{h:normal} over $\Q$. We will
+parametrize columns of rank at most four, imposing rank exactly
+four at the end by open conditions. Recall the following block
+calculation. An alternating matrix with zero block on a space $L$
+and cross block of rank $k$ pairing $L$ with $U$ has rank
+$2k$ plus the rank of the $U$-block restricted to the kernel in
+$U$ of the cross pairing. Indeed split off $k$ paired directions
+on either side. The unused directions of $L$ lie in the radical,
+and subtracting multiples of the paired $L$-directions clears the
+cross terms without changing the restricted form.
+
+First suppose $(u,v)\ne(0,0)$. By \eqref{h:outside} we require
+\[
+                     \rk C\le2,\qquad C=u\sigma+v\rho+D .
+\]
+For $\delta=0$ use the pencil test on $[u:v]$ with free nonzero
+scale. For $\delta$ a volume on $P$ write $W=P\oplus U$ as
+above. Only the $P$-block depends on $w$, through the arbitrary
+two-form $\iota_{p(w)}\delta$ on $P$. If the $U$-block is
+invertible, its elimination fixes the $P$-block uniquely, hence
+fixes $p(w)$ rationally. If the $U$-block vanishes, the cross
+pairing must have rank at most one. In rank one the $P$-block
+must vanish on the two-dimensional kernel in $P$, giving a linear
+condition on $p(w)$. In rank zero the $P$-block already has rank
+at most two. The tests and linear solves use only the pencil
+parameter after taking out scale.
+
+For $\delta=c\wedge\Omega$ use the notation above and write
+$w=h z+s$ with $s\in S$. Then
+\[
+ C=Q+c\wedge(u\alpha+v\beta-\Omega_s),\qquad
+ Q=u\sigma_0+v\rho_0+h\Omega.
+\]
+The equation $\operatorname{Pf}Q=0$ is a homogeneous quadric
+in $u,v,h$. For $Q=0$ there is no further condition. For
+$\rk Q=2$ the one-form in parentheses must annihilate
+$\ker Q$, or equivalently belong to the image of $Q$. It suffices
+to take it equal to $\iota_t Q$ for a free $t\in S$, solving
+uniquely for $s$ by the invertibility of $\Omega$. The zero case
+is a linear subspace in $u,v,h$, and rank two is open on the
+quadric.
+
+It remains to treat $u=v=0$ in \eqref{h:inside}. If $D=0$ every
+$r,w$ with this linear condition works. For $\rk D=4$ its
+radical is $\langle w\rangle$, which $\sigma_w,\rho_w$
+annihilate. After eliminating four nonsingular directions of $D$
+there remains only a two-by-two alternating block on
+$\langle f,g\rangle$ with upper entry $r$ plus a rational
+function of $w$. Set this entry to zero. Use a nonzero principal
+order-four Pfaffian to perform the elimination.
+
+For $\rk D=2$ eliminate a nonsingular pair of $D$. Pairing the
+remaining $\ker D$ with $\langle f,g\rangle$ gives the two
+restricted functionals $\sigma_w,\rho_w$ up to signs. The
+remaining matrix has rank at most two precisely when those
+functionals are dependent, by the block calculation. The coordinate
+$r$ stays free. For $\delta$ a volume on $P$ this dependence is
+one homogeneous determinant equation on $w$, found by restricting
+to the two-space $U$ since $\ker D=U+\langle w\rangle$.
+For $\delta=c\wedge\Omega$ we have $0\ne w\in S$ and
+$\ker D=\ker(\Omega_w|_S)$ inside $S$. Dependence is equivalent
+to the existence of $i,j,k\in\Q$, $(i,j)\ne(0,0)$, with
+\[
+        w\in\ker R,\qquad R=i\sigma_0+j\rho_0+k\Omega.
+\]
+Indeed a linear combination of the restricted functionals vanishes
+exactly when the corresponding functional on $S$ is proportional
+to $\Omega_w$. Use the quadric $\operatorname{Pf}R=0$, with
+a separate linear locus $R=0$, and solve for $w$ in the radical
+on each rank chart. This covers all cases.
+\end{proof}
+
+\subsection{When no rational rank-two contraction exists}\label{h:remaining}
+
+\begin{lem}\label{h:linear}
+Suppose $\rad T=0$ and $D_2(\Q)=\{0\}$. Let $x$ be rational
+with $\rk A_x=4$ and put $K=\ker A_x$. If $K\subset D_4$ then
+$x$ belongs to a six-dimensional rational linear space $H$ which
+is a geometric irreducible component of $D_4$.
+\end{lem}
+
+\begin{proof}
+Write $E=K\oplus W$ with $\dim K=\dim W=4$ and let
+$J=A_x|_W$, which is symplectic. For $y\in K$ write
+\[
+     A_{x+ty}=
+       \begin{pmatrix}
+           t C_y & t B_y\\
+           -t B_y^{\mathsf t} & J+t F_y
+       \end{pmatrix}.
+\]
+Since the rank is at most four identically, the Schur complement
+of $J+tF_y$ vanishes over $\Q(t)$. The coefficients at orders
+one and two give
+\[
+                  C_y=0,\qquad B_y J^{-1}B_y^{\mathsf t}=0 .
+\]
+Thus $T|_K=0$ and the rows of each $B_y$ span an isotropic
+space for the inverse alternating form on $W^*$. The map
+\[
+      \theta\colon\bigwedge^2(K/\langle x\rangle)\longrightarrow W^*,
+        \qquad y\wedge z\longmapsto T(y,z,-)
+\]
+is well defined, identifying $W^*$ with the annihilator of $K$.
+Every two bivectors in the exterior square of a three-space
+share a factor, since each is decomposable and two planes in
+a three-space meet. Consequently the whole image $S$ of
+$\theta$ is isotropic. In particular $\dim S\le2$.
+
+If $S=0$, contraction embeds $K$ as a four-space in
+$\bigwedge^2 W^*$ since $\rad T=0$. This four-space meets the
+three-space of forms divisible by a fixed nonzero rational
+covector in a nonzero rational vector, giving rank two.
+If $\dim S=1$, let $H'=\operatorname{ann} S$ of dimension
+seven. Since $T(K,K,H')=0$, contraction restricted to $H'$
+maps $K$ to $\bigwedge^2(H'/K)^*$ of dimension three.
+A nonzero rational kernel vector has contraction vanishing
+on the hyperplane $H'$, hence of rank at most two. Both cases
+contradict the hypotheses.
+
+We have $\dim S=2$. Put $H=\operatorname{ann} S$, a rational
+six-space containing $K$. For general $y\in K$ the row space
+of $B_y$ equals $S$. In fact the kernel of $\theta$ is a line
+generated by a bivector supported on a plane, and for $y$ whose
+class is outside that plane, wedging its class with the three-space
+gives a two-space disjoint from this line. The block calculation
+in the preceding proof now shows that $A_y$ vanishes on $H$.
+Indeed the cross block already accounts for rank four, and its
+kernel on $W$ is $H\cap W$. By linearity this holds for all
+$y\in K$. Since $\dim(H/K)=2$ it follows that $T|_H=0$.
+For $h\in H$, the form $A_h$ therefore vanishes on a subspace
+of codimension two, so its rank is at most four. We have
+$H\subset D_4$.
+
+Finally at $x$ the linearization of $A_v^3=0$ in direction
+$d$ is $3A_x^2\wedge A_d=0$. The four-form $A_x^2$ is a
+volume on $W$, so this condition says precisely
+$T(d,K,K)=0$, or $d\in H$. Thus the Zariski tangent space of
+$D_4$ at $x$ has dimension at most six, also over
+$\overline\Q$. Every irreducible component containing $H$ has
+dimension at most six and hence equals $H$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{h:torsion}]
+Use the reductions in Section~\ref{h:charts} and compute the
+rank-two charts by Lemma~\ref{h:two}. If a nonzero rational vector
+of rank two exists, Lemma~\ref{h:four} supplies all the remaining
+rank-four charts. Otherwise compute the geometric irreducible
+components of $D_4$ by polynomial decomposition and use each
+linear component defined over $\Q$, restricting to rank four by
+a nonvanishing minor. It is also possible to find just the
+relevant spaces directly. In the affine charts of the Grassmannian
+of six-spaces impose the polynomial identities $A_h^3=0$ on
+the unknown space, requiring a point of rank four where the
+linearization has rank two. These last requirements are
+nonvanishing of some specified coefficients of the corresponding
+minors as polynomials in the coordinates of $h$. Every such
+space is a geometric component by the same tangent argument,
+so the systems have only finitely many solutions after adjoining
+inverses for the specified nonzero coefficients. Their rational
+solutions are computable by zero-dimensional elimination.
+For any successful pair with first contraction of rank four,
+either a change as in Section~\ref{h:charts} reaches the
+rank-six chart, or Lemma~\ref{h:linear} places the first column
+in one of the computed spaces. Append the second column on
+each rank chart and apply the finite-prime test. This proves
+both necessity and sufficiency.
+\end{proof}
+
+
+\section{The decision}\label{s:end}
+\begin{proof}[Proof of Theorem~\ref{t:eight}]
+If $z\ne0$, first reject unless it annihilates $\rad T$. In
+that event $\ker z$ modulo $\rad T$ has rank one less than
+$V/\rad T$, and $\rad T$ lies in the radical of the restricted
+form. Use the reduction \eqref{e:exact} and
+Theorem~\ref{t:exact}. This also gives the more general
+assertion for $z\ne0$ directly.
+
+For $z=0$ split off the integral radical, which is saturated.
+On the quotient of rank at most eight use the charts of
+Theorem~\ref{h:torsion}, with free parameters for lifting
+both columns in the radical. If the projections are dependent
+a determinant-one change puts one column in the radical. If
+they are independent the only change beyond determinant-one
+changes needed in the chart argument is the perturbation by
+a multiple of $M$ in Section~\ref{h:charts}. Lift that vector
+integrally before making the change, preserving the entire
+wedge modulo $M$. This gives the decision for arbitrary
+$B$, including its values on mixed and radical pairs.
+\end{proof}
+
+The local counterexample at seven in \cite{seven} still applies
+after adding zero coordinates, by projection. Thus the
+decision at eight cannot in general be replaced by local tests.
+At nine, for an infinite-order target, any outstanding case
+requires a three-form of support dimension eight on the kernel.
+For a finite-order target the corresponding dimension is nine.
+
+\paragraph{Checks.}
+The script \texttt{check\_eight.py} checks a split Pfaffian
+quadric, the cubic and mixed kernel identities, the difference
+between a good and a bad center in \eqref{e:projection}, and
+the contraction calculations in the presence of a rank-two
+vector. It also checks the five representative quadric ranks,
+the cross terms of \eqref{e:dual} with a three-dimensional
+radical, and every null pair on the split net over the fields
+of two and three elements. Finite checks supplement the
+arguments over $\Q$.
+
+\begin{thebibliography}{9}
+\bibitem{seven}
+J. Gray, research program with OpenAI Codex,
+\emph{Seven Generators Still Allow a Decision}, 26 December 2026.
+\bibitem{gs}
+F. J. Grunewald and D. Segal,
+\emph{How to solve a quadratic equation in integers},
+Math. Proc. Cambridge Philos. Soc. \textbf{89} (1981), 1--5.
+\bibitem{padic}
+D. P. Dubhashi,
+\emph{Quantifier elimination in $p$-adic fields},
+Comput. J. \textbf{36} (1993), 419--426.
+\end{thebibliography}
+\end{document}

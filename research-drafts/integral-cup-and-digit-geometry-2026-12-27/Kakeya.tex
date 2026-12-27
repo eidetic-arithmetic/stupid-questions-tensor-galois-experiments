@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.89in]{geometry}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Machine That Had to Contain a Kakeya Set},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\Gamma}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\kak}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\wh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}The Machine That Had to Contain a Kakeya Set\\[3pt]
+\large Two exact minima for the same exchanges}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Give each digit two names. Charge a phase when the names
+are exchanged between consecutive digits. How many states
+are needed to accumulate the right charge on every word?
+For one family with $p^d$ digits, $p$ prime, the answer
+is the minimum number of points in $\F_p^{d+1}$ containing
+an affine line in every direction $(1,v)$. With arbitrary
+complex matrices and every word required to survive, the
+answer for the same family is exactly $1+(d+1)(p-1)$.
+We give both minimization theorems for arbitrary two-name
+tables and extend the construction to every finite field.
+\end{abstract}
+
+\section{A price for changing names}
+
+Let $p$ be prime, $d\ge1$. Label $p^d$ digits by vectors
+$x\in\F_p^d$. Mark $d$ distinct digits $y_1,\ldots,y_d$,
+leaving at least one unmarked. Each digit can be written
+as $A_x$ or $B_x$. Put
+\begin{equation}\label{e:first}
+         A_x B_y=e(f(x,y))B_x A_y,\qquad
+     f(x,y)=
+       \begin{cases} x_j/p& y=y_j,\\ 0& y\text{ unmarked},
+       \end{cases}
+\end{equation}
+where $e(t)=\exp(2\pi\mathrm i t)$, and costs lie in
+$\T=\R/\Z$. These are the digit exchanges of \cite{st}
+when the bases coincide. The digits remain in place
+while the two species change places.
+
+A deterministic machine has finitely many states, an initial
+state and, at each state, a next state and a cost for each
+letter. It adds the costs along the input. In any surrounding
+word the cost before the exchange minus the cost afterwards
+must equal $f(x,y)$. For a linear realization take ordinary
+complex square matrices satisfying \eqref{e:first} with
+$A_w\ne0$ for \emph{every} word $w$, using $A_w$ for the
+product in word order, acting on rows. There is no requirement
+of invertibility. Allowing some words to vanish instead
+leads to a different problem even for two bases \cite{at}.
+
+For $S\subseteq\F_q^d$ write
+\begin{equation}\label{e:kak}
+    K_q(S)=\min_{a_v\in\F_q^d}
+     \left|\bigcup_{v\in S}
+              \{(t,a_v+tv):t\in\F_q\}\right|.
+\end{equation}
+For the full set of slopes this is the almost Kakeya
+problem of Bukh and Chao \cite{bc}. There is no requirement
+in the directions with first component zero.
+
+\begin{thm}\label{t:first}
+For \eqref{e:first} the minimum numbers of states and of
+complex dimensions are, respectively,
+\[
+                  \boxed{ K_p(\F_p^d) }\qquad
+                  \boxed{ 1+(d+1)(p-1) } .
+\]
+One can replace $\F_p$ in the state formula by any field
+$\F_{p^a}$ and prescribe any nonzero collection of slopes,
+using $a+1$ species.
+\end{thm}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=.76cm,font=\small]
+\foreach \x in {0,...,4}{
+  \node[below] at (\x,-.32){$\x$};
+  \node[left] at (-.32,\x){$\x$};
+  \foreach \y in {0,...,4}{
+    \fill[black!15] (\x,\y) circle (2.0pt);
+  }
+}
+\foreach \v in {0,...,4}{
+  \foreach \x in {0,...,4}{
+    \pgfmathtruncatemacro{\yy}{mod(\v*\v+\x*\v,5)}
+    \fill[ink] (\x,\yy) circle (3.2pt);
+  }
+}
+\foreach \x in {0,...,4}{
+  \pgfmathtruncatemacro{\yy}{mod(4+2*\x,5)}
+  \draw[rust,line width=1.5pt] (\x,\yy) circle (5.6pt);
+}
+\node[anchor=west,align=left,text=ink] at (5.05,3.55)
+        {Slope $v$ visits $v^2+tv$\\in column $t$.};
+\node[anchor=west,align=left,text=rust] at (5.05,2.05)
+        {Slope $2$ visits\\$4,1,3,0,2$.};
+\node[anchor=west,align=left] at (5.05,.5)
+        {$15$ states\\$9$ complex dimensions};
+\end{tikzpicture}
+\caption{A minimum machine for five digits and one marked
+digit. Each filled point is a state. The rings show one of
+the five lines in the finite plane.}
+\end{figure}
+
+The inequality from machines to configurations is the
+issue. The machine can use arbitrary real costs modulo one.
+It need never announce a field element. A state can have
+many incompatible accounts of its past. We will recover
+positions on the lines using just the next digit.
+
+\section{Two finite geometries for one table}\label{s:general}
+
+Let $\X$ be the finite set of digits, with a distinguished
+digit $0$. Use $s+1$ species $B_{i,x}$, $0\le i\le s$,
+with $B_{0,x}=A_x$. For arbitrary $f:\X^2\to\T^s$
+put $f_0=0$, $f_i$ the coordinates for $1\le i\le s$ and
+impose
+\begin{equation}\label{e:table}
+     B_{i,x} B_{j,y}
+        =e\big(f_j(x,y)-f_i(x,y)\big) B_{j,x} B_{i,y}.
+\end{equation}
+The same differences specify the machine costs. All these
+rules satisfy the three-exchange identity by telescoping.
+For two species this allows every table. For more species
+we are specifying the form \eqref{e:table}, without extra
+constant commutators.
+
+We may assume
+\begin{equation}\label{e:normal}
+                f(x,0)=c=f(0,0)\qquad(x\in\X).
+\end{equation}
+Indeed add the cost $g_i(x)$ to each $B_{i,x}$, with
+$g(x)=f(x,0)-c$ and $g_0=0$. This replaces $f(x,y)$ by
+$f(x,y)-g(x)+g(y)$, preserving the two minima.
+Use the normalized table from now on. Define
+\[
+       H=\langle f(x,y):x,y\in\X\rangle\subseteq \T^s .
+\]
+Equivalently $H$ is generated by sums of $f$ around
+directed closed walks in the complete graph with loops.
+Use the walks $00$, $0x0$ and $0xy0$ and subtract.
+Every basepoint gives the same group, by going to any
+other basepoint and back, with and without a walk there.
+
+When $H$ is finite, let $m$ be its exponent, with $m=1$
+for the trivial group, and write
+\[
+      \wh H=\Hom(H,\T),\quad
+      W=\T^{\X}/\{\text{constant functions}\},\quad
+      W[m]=\{v\in W:mv=0\}.
+\]
+Identify $W$ with functions vanishing at zero by subtracting
+their value there. Put $F_x(y)=f(x,y)-c$ and regard
+$\chi F_x$ as the function $y\mapsto\chi(F_x(y))$.
+
+\begin{thm}\label{t:both}
+The machine and the linear realization exist exactly when
+$H$ is finite. When they exist their minima are as follows.
+\begin{enumerate}
+\item The smallest number of states is
+\begin{equation}\label{e:states}
+          \min_{g_x\in W[m]}\ \sum_{\chi\in\wh H}
+                        |\{g_x+\chi F_x:x\in\X\}|.
+\end{equation}
+\item Use a matrix with rows $(x,t)$ and columns $(y,u)$,
+where $x,y\in\X$ and $t,u\in H$. Its entries must satisfy
+\begin{equation}\label{e:pattern}
+                M_{(x,t),(y,u)}\ne0\quad
+                         \Longleftrightarrow\quad u=t+f(x,y).
+\end{equation}
+The smallest complex dimension is the minimum rank of
+any complex matrix with precisely this support.
+\end{enumerate}
+\end{thm}
+
+The second answer is the minimum rank of a zero-nonzero
+pattern. In both formulas the entire optimization is finite
+in the following sense. One has a finite list of intercepts
+in the first. In the second, feasibility of a specified rank
+bound can be decided by polynomial equations over $\C$,
+using extra variables for inverses of required nonzero
+entries. This presumes the finite table of group elements
+has been supplied.
+
+\begin{proof}[Upper bound for the state formula]
+Take the pairs $(\chi,P)$ with $P=g_x+\chi F_x$ for some
+$x$. Write $\varepsilon_i\in\wh H$ for coordinate $i$,
+with $\varepsilon_0=0$. On reading $B_{i,y}$ pay
+\[
+                 P(y)+\chi(c)
+\]
+and go to
+\[
+        (\chi-\varepsilon_i,\,
+                       g_y+(\chi-\varepsilon_i)F_y).
+\]
+Start anywhere. After the two letters of an exchange
+the final state is the same. The first cost is unchanged
+and the second changes by exactly $f_j(x,y)-f_i(x,y)$.
+\end{proof}
+
+\begin{proof}[Upper bound for the matrix formula]
+Factor a matrix of rank $D$ in \eqref{e:pattern} as
+$M_{(x,t),(y,u)}=v_{x,t}L_{y,u}$, using spanning rows
+and columns of length $D$. Put
+\[
+                  B_{i,y}=\sum_{u\in H}
+                            e(\varepsilon_i(u)) L_{y,u}v_{y,u}.
+\]
+On $v_{x,t}$ this acts by the nonzero entry in column
+$(y,t+f(x,y))$ times $e(\varepsilon_i(t+f(x,y)))$,
+taking the row to $v_{y,t+f(x,y)}$ up to that multiplier.
+Every word survives. In the two-letter comparison the
+intermediate label is the same, and the final label differs
+from it by $f(x,y)$ when the first digit is $x$ and the
+second is $y$. This gives \eqref{e:table} on spanning rows.
+\end{proof}
+
+\section{Recovering the pattern from singular matrices}
+\label{s:linear}
+
+Take any linear realization. Some simple composition factor
+still kills no word. Otherwise concatenate a word killed in
+each factor, in order from the top of a composition series
+down to zero. The result kills the whole space, a contradiction.
+Work in this simple factor $V$.
+
+For each species the sum of its letter images is $V$ and
+the intersection of its kernels is zero. Both subspaces
+are invariant. For a different species use the exchange
+to move the specified species to the last position for
+images or to the first position for kernels. For the same
+species every image is already in the sum and every
+letter kills the common kernel. Now use simplicity.
+
+It follows that, for each $y$ and $i$,
+\begin{equation}\label{e:common}
+            V_y=\im A_y=\im B_{i,y},\qquad
+                      \ker A_y=\ker B_{i,y}.
+\end{equation}
+Indeed sum the images in $A_x B_{i,y}=e(f_i(x,y)) B_{i,x} A_y$
+over $x$. For the kernels use the same relation with first
+digit $y$ and all possible second digits. Thus there is an
+invertible $C_{i,y}$ on $V_y$ with $A_y C_{i,y}=B_{i,y}$,
+including $C_{0,y}=1$. The exchanges become
+\begin{equation}\label{e:transport}
+        A_y C_{i,y}= e(f_i(x,y)) C_{i,x} A_y
+                                \quad\text{on }V_x.
+\end{equation}
+The $C_{i,y}$ at $y$ commute. In fact substituting
+$B_{i,x}=A_x C_{i,x}$ and using \eqref{e:transport}
+in the $i,j$ equation leaves
+$A_x A_y C_{i,y} C_{j,y}=A_x A_y C_{j,y} C_{i,y}$.
+Sum the images of $A_x A_y$ over $x$.
+
+Choose common eigenvectors of the $C_{i,x}$ at each $x$.
+Their total span, using all such vectors over all $x$,
+is nonzero and invariant by \eqref{e:transport}. It is
+therefore $V$. Each $V_y$ is then spanned by its own common
+eigenvectors, by applying $A_y$ to $V$. A nonzero step
+from $x$ to $y$ multiplies a tuple of eigenvalues by
+$e(f(x,y))$, with $e$ applied componentwise.
+
+Choose a nonempty word of minimum positive image rank.
+A common eigenvector from our spanning collection survives
+it. The resulting eigenvector survives every continuation,
+since each is injective on the minimal image. Starting
+there, all directed walks, including every closed walk,
+are available. Repeats of each closed walk give only
+finitely many eigenvalue tuples. Its sum is torsion.
+There are finitely many generators for $H$ from these
+walks, so $H$ is finite. At any fixed vertex the closed
+walk sums now give \emph{all} of $H$, since a submonoid of
+a finite group is a subgroup.
+
+Fix the starting eigenvalue tuple $\la$ just obtained.
+We can thus choose, for every $x,t$, a nonzero $v_{x,t}$
+in $V_x$ with tuple $\la e(t)$ which survives all
+continuations. First go to $x$, then adjust by a closed
+walk. For $y,u$ take a functional $\ell_{y,u}$ on $V_y$
+vanishing on all other joint eigenspaces and nonzero
+on each of the finitely many $v_{x,t} A_y$ with tuple
+$\la e(u)$. This is possible by avoiding a finite union
+of proper hyperplanes. Then
+\[
+                 M_{(x,t),(y,u)}=v_{x,t} A_y\ell_{y,u}
+\]
+has exactly the pattern \eqref{e:pattern} and rank at
+most $\dim V$. This proves the linear lower bound.
+
+\section{What can an arbitrary machine remember?}
+\label{s:machine}
+
+Work with a minimum machine. All states are reachable and
+two distinct states have different cumulative costs on
+some future word. Otherwise discard unreachable states or
+identify those with identical future costs, which respects
+transitions by subtracting the first cost. Comparing an
+exchange with and without any continuation shows that the
+two orders reach the same state. Hence a letter acts on
+state rows as
+\[
+      [z]B_{i,y}=e(\text{cost at }z)\,[\text{next state}],
+\]
+and these matrices satisfy \eqref{e:table}. In particular
+$H$ is finite. Restricting to a closed strongly connected
+component would still give a machine, so the present one
+is strongly connected.
+
+\begin{lem}\label{l:machine}
+On the states the images of $A_y$ and $B_{i,y}$ coincide,
+say $I_y$. There are commuting weighted permutations
+$C_{i,y}$ of $I_y$ with $B_{i,y}=A_y C_{i,y}$, satisfying
+\eqref{e:transport} on the span of $I_x$.
+\end{lem}
+\begin{proof}
+For every species the union of its letter images is
+nonempty and invariant by the same argument as before.
+It is the entire set. The image argument for
+\eqref{e:common} therefore applies to states. We need
+a little more than equality of sets, since the cost
+on two edges entering a state can differ.
+
+Call states equivalent if the difference of their future
+costs is constant on all words containing at least one
+letter of species $A$. This respects transitions, by
+testing words with any first letter followed by such a
+word. For each state $z$ write $u(z)$ for that difference
+from a representative of its class. Replace the cost on
+$z\to z'$ by the old cost plus $u(z')-u(z)$. It now
+depends only on the source class and the letter, by the
+same test. These changes telescope and preserve the
+exchange costs because the two paths end together. The
+quotient is a valid machine, so by minimality every class
+is a singleton.
+
+If $[z]A_y=\beta[z']A_y$, then
+\[
+           [z] B_{i,y} A_w=\beta[z']B_{i,y} A_w
+\]
+for every word $w$ containing an $A$. Indeed move the first
+such letter to the front of $w$ by exchanges, then across
+$B_{i,y}$. The resulting first letter is $A_y$ and all
+scalars are independent of the state. Thus the states
+after $B_{i,y}$ are equivalent and hence equal. Testing
+one continuation gives $[z]B_{i,y}=\beta[z']B_{i,y}$.
+Consequently the prescription $A_y C_{i,y}=B_{i,y}$
+is well-defined on the basis of $I_y$. It is onto that
+basis up to unit weights, so is a weighted permutation.
+Now the same substitution as for \eqref{e:transport}
+proves the rest.
+\end{proof}
+
+\paragraph{A common group of positions.}
+Put $\Lambda=\Z^s$, so $\T^s=\Hom(\Lambda,\T)$.
+At each $x$ the products $C_x(h)$ of the powers $h_i$
+of $C_{i,x}$ give an action of $\Lambda$ by weighted
+permutations on $I_x$. Ignore the weights for a moment.
+Write $z+h$ for the underlying action at $x$, specifying
+$x$ whenever needed. Write $\pi_y(z)$ for the state
+after $A_y$. By \eqref{e:transport},
+\[
+                  \pi_y(z+h)=\pi_y(z)+h\qquad(z\in I_x).
+\]
+In particular a transition maps one orbit onto another
+equivariantly, also for $B_{i,y}$ since it follows $A_y$
+by a translation. Stabilizers can only increase. Start at
+a smallest orbit among all $I_x$ and follow arbitrary
+paths. Its stabilizer $J$ must stay the same by minimality.
+This covers every state \emph{in each of its images} $I_y$.
+Indeed reach a predecessor of that state under $A_y$ by
+strong connectivity, and append $A_y$. Thus every orbit
+is a copy of the same group $G=\Lambda/J$.
+
+\paragraph{The weights left over.}
+On each such orbit the elements of $J$ fix the states and
+act with one common character $\eta:J\to\T$, by commutation.
+On passing from $I_x$ to $I_y$ the character becomes
+\begin{equation}\label{e:eta}
+                     \eta+f(x,y)|_J
+\end{equation}
+by \eqref{e:transport}. Let $H'$ be the image of $H$ under
+restriction to $J$ and $H_0$ its kernel. At every $x$ all
+the characters in one fixed coset of $H'$ occur. Start
+with one orbit and use the walks from Section~\ref{s:linear}.
+All characters are in that coset by strong connectivity
+and the final-letter argument.
+
+Partition the digits into classes $X$ according to the
+whole row $f(x,\cdot)|_J$. Suppose a physical state belongs
+to $I_x$ and $I_{x'}$. Following it by $A_0$ shows that
+the two characters at that state must be equal, by
+\eqref{e:normal} and \eqref{e:eta}. Following it by all
+$A_y$ now shows that the row classes must be equal too.
+Consequently the states associated to different pairs
+$(\eta,X)$ are disjoint.
+
+\section{Where the lines are hiding}\label{s:lines}
+
+A state may still be shared among many digits in its row
+class. We need two quantities measurable from the state
+alone, even when we do not know which digit came last.
+
+For each orbit in $I_0$ choose an origin, identifying it
+with $G$. The first quantity $g(z)$ is the position of
+$\pi_0(z)$ in that orbit. On any one source orbit it runs
+bijectively over $G$, and $g(z+h)=g(z)+[h]$, with $[h]$
+the class in $G$.
+
+For the second quantity choose, for each $y$ and each
+character $\xi$ occurring at $y$, a fixed extension
+$Q_{y,\xi}:\Lambda\to\T$ of $\xi$. This exists by taking
+roots in Smith coordinates. On $I_y$ there is a function
+$l_y$ such that if $C_y(h)$ has cost $c_y(z,h)$ then
+\begin{equation}\label{e:level}
+        c_y(z,h)+l_y(z+h)-l_y(z)=Q_{y,\xi}(h)
+\end{equation}
+on every orbit with character $\xi$. Choose an origin,
+set $l_y=0$ there, and use this very formula to define
+$l_y$ elsewhere. Two choices of a transport differ by an
+element of $J$, on which the costs already agree with
+$Q_{y,\xi}$.
+
+If $a_y(z)$ is the cost of $A_y$ from state $z$, the second
+quantity is the function modulo constants
+\[
+              P(z)=\big[a_y(z)+l_y(\pi_y(z))\big]_{y\in\X}
+                               \in W .
+\]
+The functions $l_y$ are used only for this observation.
+They need not agree where two images overlap. Comparing
+the costs of $A_y C_y(h)$ and $C_x(h) A_y$ by
+\eqref{e:transport}, then applying \eqref{e:level}, gives
+\begin{equation}\label{e:signature}
+  P(z+h)-P(z)=
+    \big[Q_{y,\,\eta+f(x,y)|_J}(h)-f(x,y)(h)\big]_{y\in\X}
+              \qquad(z\in I_x,\ \text{character }\eta).
+\end{equation}
+The cost $c_x(z,h)$ has disappeared because it is constant
+as a function of the test digit $y$.
+
+Fix $(\eta,X)$, choose $x_*\in X$, and for each $x\in X$
+choose one orbit of that character in $I_x$. Let $b_x$
+be $P$ at its point with $g=0$. At position $[h]$ the
+values of $P$ on these orbits, up to a common translation,
+are therefore
+\begin{equation}\label{e:positions}
+          b_x-\big[(F_x-F_{x_*})(y)(h)\big]_{y\in\X},
+                         \qquad x\in X.
+\end{equation}
+This is because the first term on the right of
+\eqref{e:signature} is the same for every $x$ in the class.
+The differences $F_x-F_{x_*}$ take values in $H_0$.
+The map $G\to\wh{H_0}$ by evaluation is onto, since
+$H_0\subseteq\wh G$ and characters of a subgroup of a
+finite abelian group extend. In particular every character
+of $H_0$ occurs at least once, including with the minus
+sign.
+
+Let $K_X$ denote the minimum in \eqref{e:states} restricted
+to $x\in X$, replacing $H$ by $H_0$ and $F_x$ by
+$F_x-F_{x_*}$, keeping $W[m]$ for the intercepts.
+Allowing intercepts anywhere in $W$ cannot reduce this
+minimum. Subtract a single representative from all
+intercepts in each coset of $W[m]$. Since the increments
+lie in $W[m]$, every equality is preserved.
+The pair of observations $(g,P)$ and \eqref{e:positions}
+now force at least $K_X$ physical states for each
+$(\eta,X)$. Thus there are at least
+\[
+                              |H'|\sum_X K_X
+\]
+states. This is at least the global minimum in
+\eqref{e:states}. Indeed choose minimizing intercepts
+separately on each class and take their union. Within a
+class the term $\chi F_{x_*}$ is common and each character
+of $H_0$ has precisely $|H'|$ lifts to $\wh H$. This
+completes the proof of Theorem~\ref{t:both}.
+
+\begin{cor}\label{c:literal}
+Suppose the differences $f(x,y)-f(x',y)$ generate $H$.
+In \emph{every} minimum machine one can label the physical
+states bijectively by a minimizing union of the graphs
+in \eqref{e:states}. In these coordinates each $I_x$ is
+a union of translates of the graph of $\chi\mapsto\chi F_x$.
+Choosing any one such orbit in each $I_x$ still covers
+every state.
+\end{cor}
+\begin{proof}
+If there were two row classes, the last upper bound by
+$|H'|\sum_X K_X$ would be strict. Translate all intercepts
+in one class by the same element of $W[m]$ to arrange
+a collision with another class at $\chi=0$. Thus there is
+one class. The generation hypothesis now forces $H_0=H$.
+The map $G\to\wh H$ is bijective, since otherwise
+\eqref{e:positions} counts every position more than once
+and the lower bound is strict. We can identify its negative
+with the first coordinate. Subtract from $P$ the term
+depending only on position in \eqref{e:signature}, leaving
+the indicated translates. For any choice of one orbit per
+digit, the observations on those orbits alone already
+give at least the minimum number of distinct pairs.
+Consequently the whole state set is covered, the pairs
+are distinct on distinct states and the reduction of
+intercepts to $W[m]$ loses no points. To apply this
+reduction simultaneously use one representative per coset
+throughout. It preserves the graphs, and the same counting
+argument for any one selection prevents collisions.
+\end{proof}
+
+\section{All finite fields and prescribed slopes}\label{s:field}
+
+Let $q=p^a$ and take $S\subseteq\F_q^d$ containing at
+least one nonzero slope. Use $s=a$, and identify $\F_q$
+additively with $\T[p]^a$ using any basis. Use at least
+$\max(|S|,1+ad)$ digits, labelling the rows by slopes
+$v_x\in S$ so that each occurs. Designate $ad$ different
+nonzero column labels $y_{jr}$ for $1\le j\le d$,
+$1\le r\le a$. For a basis $\beta_1,\ldots,\beta_a$
+of $\F_q$ over $\F_p$, put
+\begin{equation}\label{e:trace}
+     f(x,y_{jr})=\beta_r(v_x)_j,\qquad
+                        f(x,y)=0\quad\text{otherwise}.
+\end{equation}
+Here $H=\F_q$ since some coordinate is nonzero.
+Its characters are $z\mapsto\Tr(tz)/p$ for $t\in\F_q$,
+with the trace to $\F_p$.
+
+The coordinates of $W[p]$ on the designated columns
+identify with $\F_q^d$ by
+\[
+            (z_j)_j\longmapsto
+                  \big(\Tr(\beta_r z_j)/p\big)_{j,r},
+\]
+an isomorphism by the perfect trace pairing. Extra
+coordinates can be projected away for the lower bound
+and set to zero for the upper bound. Repeated rows can
+use the same intercept. Under this identification
+\eqref{e:states} is \emph{exactly} \eqref{e:kak}. For all slopes the zero row
+is present and row differences generate $H$, so
+Corollary~\ref{c:literal} applies. The graph coordinates
+outside the designated columns can be dropped without
+identifying states, since that would beat the minimum.
+This also handles the numerical formula for a single
+nonzero slope by the direct identification. If the only slope
+desired is zero, translating all slopes by a fixed nonzero
+vector preserves \eqref{e:kak} by a shear.
+
+\begin{prop}\label{p:linear}
+With $S=\F_q^d$, the minimum matrix dimension $D$ satisfies
+\[
+             1+(d+1)(q-1)\ \le D\le\ 1+(ad+1)(q-1).
+\]
+In particular these coincide when $q$ is prime.
+\end{prop}
+\begin{proof}
+Keep the column groups for $0$ and the $y_{j1}$, with
+$q$ columns in each group. As $t,v_x$ vary, the nonzero
+locations in these groups,
+\[
+                    (t,t+\beta_1(v_x)_1,\ldots,t+\beta_1(v_x)_d),
+\]
+run through every tuple. Choose the all-zero tuple
+and the tuples differing from it in just one coordinate.
+The corresponding rows are independent in every allowed
+matrix. Each changed coordinate supplies a private column,
+and the all-zero tuple has a nonzero entry left over.
+For the upper bound fill the allowed entries with ones.
+Duplicate column groups have no effect. Each of the
+$ad+1$ groups sums to the same all-ones column, giving
+the stated bound.
+\end{proof}
+
+Taking $a=1$ and $\beta_1=1$ gives Theorem~\ref{t:first}.
+Here are three consequences for the number of states.
+\begin{enumerate}
+\item In the plane, for all $q$ slopes together, the exact
+answer is $q(q+1)/2$. Two different lines meet at most
+once, so subtract at most $\binom q2$ from $q^2$.
+Take $a_v=v^2$ in \eqref{e:kak}. No three of the
+lines meet, by the degree of a quadratic.
+\item For $q=2$, arbitrary slopes give the least
+$|U|+|V|$ with $S\subseteq U+V$ in $\F_2^d$.
+The two layers are the endpoints. For $d=2k$ and all
+slopes, $|U||V|\ge 2^{2k}$ and complementary $k$-planes
+attain equality with equal sizes. This gives exactly
+$2^{k+1}$ states against $2k+2$ complex dimensions.
+\item In all dimensions Bukh and Chao
+\cite[Theorem $1'$]{bc} give
+\[
+           K_q(\F_q^d)\ge q^{d+1}/(2-1/q)^d .
+\]
+Their last coordinate is our first. For odd $q$ the
+coordinatewise choice $a_v=(v_j^2)_j$ gives
+$q((q+1)/2)^d$ by completing the square. This is Dvir's
+almost Kakeya construction, discussed in \cite[\S4]{bc}.
+Can the extra freedom of a very large digit table bring
+down the exponential base when $q$ is fixed?
+\end{enumerate}
+
+\section{Why the entries must be allowed to change}\label{s:four}
+
+For $\F_4$ in dimension $d=1$, with four slopes, the
+state minimum is ten. The matrix with ones in every
+allowed position has rank ten too. The minimum matrix
+dimension, however, is \emph{eight}.
+
+Choose the field basis $1,\alpha$. Repeated column groups
+can be dropped for a lower bound and duplicated for an
+upper bound. Reindex the three distinct groups using
+\[
+               i=(1+\alpha)t,\qquad j=\alpha(t+x),
+                        \qquad i+j=t+\alpha x .
+\]
+The pairs $(i,j)$ run through $G^2$, $G=(\F_4,+)$.
+The sixteen rows have supports
+\[
+                          U_i,\ V_j,\ W_{i+j}
+\]
+in twelve columns. For any filling, write $u_i,v_j,w_k$
+for the coordinate functionals restricted to its nullspace.
+They span the dual nullspace, and every displayed triple
+has a relation with all coefficients nonzero.
+
+The four $u_i$ and $w_0$ already span. Use first $j=i$
+to get all $v_i$ and then every other pair to get the $w_k$.
+If the five were independent, then for distinct $i,j$
+the vector $w_{i+j}$ would have an expansion on
+$u_i,u_j,w_0$ with both $u$-coefficients nonzero.
+The complementary pair of indices has the same sum
+in $G$ and gives an incompatible expansion. Thus the
+nullity is at most four.
+
+To attain four take $u_i$ to be a basis of $\C^4$, set
+$w_0=\frac12\sum_i u_i$ and $v_i=w_0-u_i$. For $k\ne0$
+choose one unordered pair $i,j$ with $i+j=k$ and set
+$w_k=u_i+u_j-w_0$. The other pair gives its negative.
+The signed rows
+\[
+               u_i+v_i-w_0=0,\qquad
+                 u_i-v_j=\pm w_{i+j}\quad(i\ne j)
+\]
+give a filling annihilating four independent columns,
+as required. For the all-ones filling, subtracting the
+relations as $i$ varies makes every translate difference
+of the function $k\mapsto w_k$ constant. These constants
+vanish on a finite group over $\C$. Thus all three
+families are constant with one relation, giving nullity two.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{check\_kakeya.py} tests transitions,
+costs, ranks and small minima, including $\F_4$ with
+three species. The transcripts are in \texttt{kakeya-checks.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{bc} B.~Bukh and T.-W.~Chao, Sharp density bounds
+on the finite field Kakeya problem, \emph{Discrete Analysis}
+2021:26, 9 pp., \href{https://arxiv.org/abs/2108.00074v2}{Theorem $1'$}.
+\bibitem{st} Research program of J.~Gray, with OpenAI Codex,
+\emph{A Question Mark in a Word of Digits}, 2026,
+\href{https://github.com/Jason1649/Math/blob/1bc309bcbad924d1b0cb9f6d6da8fc4d094bc6b6/research/tensor-galois/stupid-questions/States.tex#L172}{the independent-base case}.
+\bibitem{at} Same program, \emph{Every Matrix Forgets a Word},
+\href{https://github.com/Jason1649/Math/blob/0d234dfacce4fe6190cc6ec34d7c59d93d4aacf7/research/tensor-galois/stupid-questions/Atoms.tex#L75}{the distinction between seeing each finite length and surviving forever}.
+\end{thebibliography}
+\end{document}

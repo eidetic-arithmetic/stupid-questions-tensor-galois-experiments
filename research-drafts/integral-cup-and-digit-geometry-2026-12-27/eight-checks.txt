@@ -1,0 +1,8 @@
+Split seven-space   Pfaffian quotient = -x0**2 + x1*x4 + x2*x5 + x3*x6
+Cubic and mixed bivectors   kernel identities = 98   projective gcd = 1
+Seven essential coordinates   representative quadric ranks = 1 1 2 4 7
+Dual numbers plus three radical coordinates   pairings = 120
+Rank-two normal form   p = 2   columns = 1536   outside = 1152   inside of rank at most two = 62
+Split net   p = 2   null pairs = 928   independent = 546
+Rank-two normal form   p = 3   columns = 39366   outside = 34992   inside of rank at most two = 70
+Split net   p = 3   null pairs = 31833   independent = 23088
