@@ -1,5 +1,7 @@
 # Stupid Questions: Eleven Arithmetic Experiments in Tensor Galois Theory
 
+**Current research-draft publication credit:** Jason Gray and Nick Etz (Eidetic Arithmetic research programme). The dated research-draft guides identify credit-only changes and retain historical source provenance. Previously published paper/tag sources remain unchanged.
+
 This release packages the paper *Stupid Questions: Eleven Arithmetic Experiments in Tensor Galois Theory* together with its standalone Lean 4.36.0 + Mathlib v4.36.0 formalization (`StupidQuestionsExperiments`, 51 audited declarations, zero `sorry`, and zero custom axioms) and deterministic Python verification suite (`scripts/check_questions.py`).
 
 > **Companion release note.** The subsequent extensions of Sections 13, 23, and 24—the common-multiplier tower reaching rank $64{,}000$, alternating/sporadic/$\mathrm{PSL}_2(q)$ socle exclusion, nine-letter and nilpotent associative-table recovery, and quartic undecidability—are developed separately in the companion release `tensor-galois-rank64000-tower-and-quartic-undecidability`. This release digests the complete eleven-experiment manuscript (Sections 1–24).

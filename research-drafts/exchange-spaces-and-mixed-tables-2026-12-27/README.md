@@ -1,5 +1,7 @@
 # Exchange spaces and mixed multiplication tables — research drafts (27 December 2026 UTC)
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/stupid-questions-tensor-galois-experiments/tree/a2e6a7638307a5f024738943a5d43b8c4c28dff8/research-drafts/exchange-spaces-and-mixed-tables-2026-12-27). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 Eight companion manuscripts from the research program of Jason Gray, with OpenAI Codex at his direction. Exact manuscript PDF and TeX, construction and verification scripts, source-reported finite transcripts, and [source inventory](SOURCE-BLOBS.tsv) at the 27 December 2026 02:42 UTC working-source pin `36426f0cbaee9494e1382649cd82dfae30f4f10d`. These are **research drafts**, not new Lean-certified theorems, and no comprehensive priority review or independent mathematical proof replay is claimed. Earlier releases remain unchanged.
 
 ## Associativity between two presentations of one ring

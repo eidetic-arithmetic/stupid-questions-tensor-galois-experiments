@@ -1,5 +1,7 @@
 # Cohomology, topology and recovery of actions — 26 December 2026 research drafts
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/stupid-questions-tensor-galois-experiments/tree/a2e6a7638307a5f024738943a5d43b8c4c28dff8/research-drafts/topology-and-fixed-letters-2026-12-26). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 Research program of Jason Gray, assisted by OpenAI Codex. Exact original sources and PDFs pinned to Math revision `a4ef9a0ccba50b4703186802d6ab6147781b07ed`. Each manuscript is a distinct mathematical result; these are research proofs, **not** part of the earlier 51-declaration Lean certificate.
 
 | Manuscript | Scope of the new claim |

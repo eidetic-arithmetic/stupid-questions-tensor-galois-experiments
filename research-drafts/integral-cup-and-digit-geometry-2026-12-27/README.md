@@ -1,5 +1,7 @@
 # Integral cup membership, digit geometry, and phase realizations — research drafts (27 December 2026 UTC)
 
+**Research-programme credit:** Jason Gray and Nick Etz (Eidetic Arithmetic). This is a credit-only publication edition; manuscript mathematics, original author lines and acknowledgments are unchanged. The exact earlier source edition is preserved at [the prior public commit](https://github.com/eidetic-arithmetic/stupid-questions-tensor-galois-experiments/tree/a2e6a7638307a5f024738943a5d43b8c4c28dff8/research-drafts/integral-cup-and-digit-geometry-2026-12-27). SOURCE-BLOBS.tsv continues to identify the historical original source; [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) records the original and current blob/checksum identities for the credit-only changes. The first PDF page has the explicit research-programme credit line (incremental PDF addition, not a recompiled proof edition); corresponding TeX includes the title-page credit hook.
+
 Exact manuscript and verification files from the working mathematics program, source checkpoint `efda039a7376c42c8fdf0dda249317fec3a9b50c` (27 December 2026, 04:42:12 UTC). These are **written research drafts**, not a new independent analytic proof audit or Lean certification. All original PDF/TeX and finite-check artifacts retain their source bytes and author/date information. The original finite checks/transcripts accompany the arguments; no new finite-check execution or LaTeX build is claimed by this export.
 
 ## Sharp bounds and restricted integral three-manifold decisions
