@@ -1,0 +1,8 @@
+Fresh replay on 27 December 2026: exact original check_three_digits.py, with exact check_carry.py dependency loaded in memory, Python 3. Exit 0. Output:
+
+46 signed variables, 32 quadratics, 39 rows, 65 equation coordinates
+104 generators, 4596 alternating terms, exact polynomial comparison
+20 integral lifts, full contraction unchanged on all 65 equations and zero on 39 rows
+32008 signed three-digit tests, nonzero passes after one and two: 19914 2
+9900 spaced coefficients checked with arbitrary extra digits
+4 full block tests, accepted X bit length 549345091
