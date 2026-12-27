@@ -1,0 +1,6 @@
+10660 formal quadratic expansions, 1 through 39 variables
+192 raw solutions modulo four to the one-variable chart
+specialized rows 2011 tracks for equations 3845 genus 5863 b1 5864
+coefficient slots rows 599506 tracks for equations 1198835 genus 2394013 b1 2394014
+balanced Whitehead brackets for p = 2,...,8 and -8 <= t <= 8
+126 tracks on a 2672 crossing braid with nine time assignments

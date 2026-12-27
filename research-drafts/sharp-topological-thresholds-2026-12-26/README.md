@@ -1,6 +1,6 @@
 # Sharp topological thresholds and digit exchange — research drafts, 26 December 2026 UTC
 
-Five original companion manuscripts extending the December 26 topology and arithmetic drafts. They are research drafts, not independently certified results. Exact PDF, TeX and original finite checkers/transcripts are preserved.
+Seven original companion manuscripts extending the December 26 topology and arithmetic drafts. They are research drafts, not independently certified results. Exact PDF, TeX and original finite checkers/transcripts are preserved.
 
 - **[Even Squares on One Six-Manifold](Even-Squares.pdf)** ([source](Even-Squares.tex), [checker](check_even.py)): claims the sharp dimension six for undecidability of degree-two integral square membership and single degree-two cup-product membership on closed simply connected manifolds. On a fixed smooth spin six-manifold with free even cohomology, primitive target planes encode every computably enumerable set by their rows while rational, real, p-adic integral and finite-ring tests pass. The lower-dimensional algorithm and surgery are written, not finite computations. Source first commit 2026-12-26 23:51:00 UTC.
 - **[Seven Generators Still Allow a Decision](Seven.pdf)** ([source](Seven.tex), [checker](check_seven.py)): claims a uniform algorithm for integral single cup membership of degree-one classes on oriented closed three-manifolds through first Betti number seven, including torsion in first homology. With free first homology, seven is claimed the first rank where all local tests can pass while integral membership fails; undecidability at rank eight is not established. Source first commit 23:47:06 UTC.
@@ -14,7 +14,7 @@ The preceding public [topology collection](../topology-and-fixed-letters-2026-12
 
 ## Verification and provenance
 
-Source snapshot `dc6d1b5a8f70685a4172b49d2be3c2c0de0ecd39`. [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) records exact original Git object identities. [SHA256SUMS](SHA256SUMS) records checksums of all 18 original files. No fresh independent written proof audit, Lean replay or TeX rebuild is claimed. The original four Python transcripts report finite tests; they do not certify the unbounded decision, surgery, topology or homotopy claims.
+Source snapshot `dc6d1b5a8f70685a4172b49d2be3c2c0de0ecd39`. [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) records exact original Git object identities. [SHA256SUMS](SHA256SUMS) records checksums of all 26 original files. No fresh independent written proof audit, Lean replay or TeX rebuild is claimed. The original six Python transcripts report finite tests; they do not certify the unbounded decision, surgery, topology or homotopy claims.
 
 Run the supplied standard-library checkers (Python 3; see each script and transcript):
 ```sh
@@ -24,3 +24,15 @@ for n in even seven suspension exchange; do
 done
 ```
 Sharp-Dimension has no dedicated checker at the pinned revision. In particular the finite arithmetic checks in the two earlier companion manuscripts are not a certificate of the surgery argument. All manuscripts retain their authors' original bylines.
+
+## Two later additions (26 December, 23:55 UTC)
+
+- **[One Circle Between Two Fibers](One-Circle.pdf)** ([source](One-Circle.tex), [checker](check_circle.py)): claims that one fixed closed oriented hyperbolic three-manifold with free integral homology and a fibered class admits a plane of primitive targets encoding every computably enumerable set by rows. The target is representable by a single transverse intersection circle between two connected norm-minimizing fibers, with fiber rays arbitrarily close to one prescribed ray, precisely in positive cases. Equivalent cup and ordinary fourfold Massey zero membership / fivefold definedness tests, with local zero membership at every integer pair. No specific knot isotopy class is prescribed. Source first commit 23:55:07 UTC. The source-reported finite transcript includes 10,660 formal quadratic expansions, balanced Whitehead brackets, and 126 tracks on a 2,672-crossing braid; the global geometric and arithmetic proof remains a research claim.
+- **[Fitting a Space into the Corner of a Digit](Corners.pdf)** ([source](Corners.tex), [checker](check_corners.py)): claims every finite simplicial complex's triple suspension can be realized up to homotopy as a retract of a finite squarefree mixed-radix exchange space, including arbitrary finite multiplicity; unlike Suspension, the result is downstairs on the finite exchange space. Includes an integral cochain calculation and one-suspension splitting without restrictions on the radices, and a retract supported near the vertex. Source first commit 23:55:32 UTC. The finite source transcript reports 577,658 corner-face tests and cochain calculations for named radix lists, not an independent proof of the general homotopy retraction.
+
+The exact eight original files are taken from source revision `52edc9e63a05ebb2574cff37a88443268ebc1daf`. Earlier eighteen originals are unchanged. One-Circle cites the exact [Intersections](../topology-and-fixed-letters-2026-12-26/Intersections.tex), [Seven](Seven.tex) and [Sharp Dimension](Sharp-Dimension.tex) sources; Corners cites the exact [Exchange](Exchange.tex) and [Suspension](Suspension.tex) sources. Verified existing exact checker imports: [check_braid.py](../topology-and-fixed-letters-2026-12-26/check_braid.py), [check_manifold.py](../topology-and-fixed-letters-2026-12-26/check_manifold.py), and [check_suspension.py](check_suspension.py). Reproduction from this directory (Corners also requires SymPy):
+
+```sh
+PYTHONPATH=../topology-and-fixed-letters-2026-12-26 python3 -B check_circle.py | diff -u circle-checks.txt -
+python3 -B check_corners.py | diff -u corner-checks.txt -
+```

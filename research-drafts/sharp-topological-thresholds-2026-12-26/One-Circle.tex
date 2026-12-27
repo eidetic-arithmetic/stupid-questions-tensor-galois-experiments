@@ -1,0 +1,557 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.86in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One Circle Between Two Fibers},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\up}{\overline{\mathrm U}}
+\newcommand{\cupset}{\mathcal P}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}One Circle Between Two Fibers\\[2pt]
+\large An undecidable intersection problem inside one fibered cone}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a fixed closed hyperbolic three-manifold ask whether a primitive
+homology class is represented by a single circle where two fibers
+of fibrations over the circle meet. Even if the cohomology rays
+must lie arbitrarily close to one fixed ray, the answer on an
+affine plane can be the universal enumeration relation. Both
+surfaces minimize the Thurston norm. The same target tests zero
+membership in an ordinary fourfold Massey product. The construction
+adds one generator to a braid calculation. Its dual is a fibered
+class annihilating all of first cohomology.
+\end{abstract}
+
+\section{Which knots occur if only the homology class is given?}
+Let $W_e$ be a fixed effective enumeration of the computably
+enumerable subsets of $\N$, with $0\in\N$. Write
+$\cupset_R(M)=\{xy:x,y\in H^1(M;R)\}$, with juxtaposition for cup
+product. Rings are commutative with identity.
+
+\begin{thm}\label{t:main}
+There is one closed connected oriented hyperbolic three-manifold
+$M$ with free integral homology, a fibration class $\tau$, and
+a plane $z(e,t)=z_0+ez_1+tz_2$ in $H^2(M;\Z)$ with its three
+coefficients part of a basis. For $e,t\in\N$ the following are
+equivalent.
+\begin{enumerate}
+\item $t\in W_e$.
+\item $z(e,t)\in\cupset_{\Z}(M)$.
+\item Two transverse connected oriented closed embedded surfaces
+meet in a single circle representing $\PD(z(e,t))$.
+\item The surfaces in (3) can both be connected fibers of smooth
+fibrations to $S^1$, minimizing the Thurston norm. Their positive
+cohomology rays can be required to lie in any prescribed open
+neighborhood of $[\tau]$ in its fibered cone.
+\item $0\in\angles{a_0+ea_1+ta_2,b,c,d}$ over $\Z$.
+\item $\angles{a_0+ea_1+ta_2,b,c,d,h}$ is defined over $\Z$.
+\end{enumerate}
+The seven named inputs are part of an integral basis of $H^1$.
+Over every $R$ and for $e,t\in R$ the ordinary product is defined
+and has the full set of values
+\begin{equation}\label{e:values}
+ \angles{a_0+ea_1+ta_2,b,c,d}=-z(e,t)+\cupset_R(M).
+\end{equation}
+At every pair of integers it contains zero over $\Q,\R$,
+every $\Z_p$ and every finite commutative ring.
+\end{thm}
+
+The weaker problem allowing a union of circles has exactly the
+same answer on the plane. No isotopy class of the knot is supplied.
+Both surfaces can be transverse to the same fixed nonsingular vector
+field. There is no computable bound on the smaller genus in the
+positive cases of a complete row, even with these restrictions
+removed. Indeed the Thurston norm on a closed hyperbolic
+three-manifold bounds all coordinates up to a fixed factor
+\cite{thurston}. Enumerate the bounded factor and solve for the
+other by integral linear algebra \cite[Corollary 1.2]{int}.
+
+\section{Two uses of the circle direction}
+
+\begin{lem}\label{l:fiber}
+Let $M$ be a closed connected oriented three-manifold with a
+smooth fibration $f_0:M\to\R/\Z$ of class $\tau$ satisfying
+$\tau H^1(M;\Z)=0$. If $xy$ is nonzero and primitive
+in the free quotient of $H^2(M;\Z)$, then $\PD(xy)$ is the
+single transverse intersection of two connected fibers with rays
+arbitrarily close to $[\tau]$.
+\end{lem}
+\begin{proof}
+Choose a smooth circle map $u$ for $x$. For large positive $N$,
+$f=u+Nf_0$ is a submersion, since its derivative is positive on
+a field $V$ with $df_0(V)=1$. Its class $X=x+N\tau$ satisfies
+$Xy=xy$. Hence $X$ is primitive and its fibers are connected.
+Here a proper submersion is a bundle, and the index of the
+image on fundamental groups counts the components of a fiber.
+
+Take $S=f^{-1}(0)$ with inclusion $i$. The class $i^*y$ is
+primitive, since $i_*\PD_S(i^*y)=\PD_M(Xy)$ up to the
+orientation convention. A primitive class on an oriented closed
+surface is dual to one oriented simple closed curve $C$. Start
+with an embedded representative with as few components as
+possible, available by taking regular levels and minimizing.
+A pair of distinct circles facing the same complementary region
+on the same side allows oriented band surgery joining them. Thus
+the directed dual graph has at most one incoming and one outgoing
+edge at each vertex. A path gives zero homology, and in a cycle
+the circles are homologous, so primitivity gives one circle.
+
+Use a collar of $C$ to turn once around the target circle, constant
+off the collar, obtaining a smooth map on $S$ with $0$ a regular
+value and inverse image exactly $C$. Its difference from the
+restriction of a smooth representative of $y$ lifts to a smooth
+real function. Extend that function with a collar and a cutoff
+and add it to the representative, obtaining $v:M\to\R/\Z$.
+
+Now take $g=v+Lf$ for a large positive integer $L$. This is again
+a submersion positive on $V$, and
+\[
+ X(y+LX)=xy,\qquad g|_S=v|_S .
+\]
+The square of an integral degree-one class is zero by pullback from
+the circle. Thus the second fiber is also connected, and its
+intersection with $S$ is precisely $C$, transversely. First choose
+$N$ large, then $L$ large. The two rays tend successively to
+$[\tau]$ and $[X]$.
+\end{proof}
+
+In the hyperbolic case the fibered cone is open and its fibers
+minimize the norm \cite{thurston}. In fact, given one fiber $S$
+of class $X$ and a class $y$ whose restriction is primitive,
+the second half of the proof makes \emph{any} oriented simple
+representative of the restricted dual into the entire intersection
+with a second fiber. The first half finds the first fiber without
+changing the product.
+
+\section{A surface bundle made from a braid}\label{s:bundle}
+
+Use the zero-framed pure braids of \cite[\S5]{int}. Take $g\ge3$
+strands and suppose all exponent sums of the preferred longitudes
+$L_i$ vanish. In a disk $P$ with $g$ open disks removed use paths
+$p_i$ to the inner circles, disjoint except for basing along
+the outer boundary. Double $P$ to form a closed surface $F$ of
+genus $g$. Let $A_i$ be the based inner boundary loops in front
+and $B_i$ the doubles of the paths, going out in front and back
+on the other side. They generate $\pi_1 F$. The sole relation,
+with holes suitably ordered, identifies the two outer boundary
+words,
+\begin{equation}\label{e:surface}
+   \prod_i A_i=\prod_i B_i^{-1} A_i B_i .
+\end{equation}
+Indeed the based loops at the back are $B_i^{-1}A_iB_i$ in
+the same directions on the seams. Cutting along the paths gives
+this presentation by van Kampen.
+
+Extend the braid map $D$ of the front by the identity on the
+back. Fix the boundaries pointwise and choose twists at the
+holes to give preferred parallels. Then
+\[
+ D(A_i)=L_i(A) A_i L_i(A)^{-1},\qquad D(B_i)=L_i(A) B_i .
+\]
+Both formulas follow by writing $D(p_i)p_i^{-1}$ as the longitude.
+A boundary twist adjusts just its self exponent. Let $J$ be the
+product of one Dehn twist on each disjoint doubled arc, with
+basing paths removed. Write $C_i=J(A_i)$ and $D_i=J(B_i)$.
+We need exactly the following consequences of twisting.
+\begin{enumerate}
+\item $C_i A_i^{-1}$ is a product of conjugates of $B_j^{\pm1}$,
+with total exponents $\epsilon_i\delta_{ij}$ for
+$\epsilon_i=\pm1$.
+\item $D_i=W_i B_i W_i^{-1}$ for a product $W_i$ of conjugates
+of $B_j^{\pm1}$.
+\end{enumerate}
+At each crossing with a twist curve insert a copy with the crossing
+sign. The algebraic intersection of the inner seam with the
+doubled arcs gives (1). For (2) take a parallel core outside the
+twist collars and apply the same rule to its basing path.
+Thus possible intersections of the basing paths with the collars
+need no special convention.
+
+Use $\varphi=J\circ D$ and $TzT^{-1}=\varphi(z)$ in the mapping
+torus. In addition to \eqref{e:surface} its relations are
+\begin{equation}\label{e:action}
+ TA_iT^{-1}=L_i(C) C_i L_i(C)^{-1},\qquad
+ TB_iT^{-1}=L_i(C)D_i .
+\end{equation}
+Abelianization kills exactly the $B_i$. Hence $H_1$ is free on
+$T,A_1,\ldots,A_g$. Choose the direction of the circle so that
+its class $\tau$ evaluates as one on $T$.
+
+The $g$ relators $L_i(C)D_i T B_i^{-1}T^{-1}$ and the fiber
+relation are cycles and give a basis of $H_2$. In the mapping
+torus cell structure of a one-vertex surface with $2g$ edges and
+one face, the tracks of the $A_i$ have cellular boundaries
+$\pm B_i$ independently, and all other two-cells have boundary
+zero. The third boundary is zero by orientability. Word
+representatives for the automorphism may use the surface
+relation. Choose the cellular representative on the edges with
+the stated words, extending a homotopy on the one-skeleton to the
+surface, so its mapping torus has the required homotopy type.
+Use the $g$ track coordinates first in $H^2$ and put the fiber
+coordinate last.
+
+\section{Which words survive?}\label{s:words}
+
+Here is the precise input from the braid construction. Given
+$\lambda:\bigwedge^2\Z^m\to\Z^r$ and $v=v_0+ev_1+tv_2$,
+use $g=m+r+7$ holes labelled
+\[
+ F_0,F_1,F_2,G,H,K,\quad U_1,\ldots,U_m,\quad E_1,\ldots,E_r,
+ \quad H' .
+\]
+For each $s$, push $E_s$ in separate blocks around each of
+the following words with the indicated power, stacking all
+blocks in a fixed order:
+\[
+ [U_i,U_j]^{\lambda_{sij}}\quad(i<j),\qquad
+ [[[F_j,G],H],K]^{-(v_j)_s}\quad(0\le j\le2).
+\]
+Here $[x,y]=xyx^{-1}y^{-1}$, and the direction of travel is
+chosen so the longitude with the moving puncture forgotten is the
+displayed word. Leave $H'$ split off. Set $z(e,t)$ equal to
+$v$ on the $E$ tracks and zero elsewhere. The inputs in
+Theorem~\ref{t:main} are dual to the corresponding $F_j,G,H,K,H'$.
+
+Use unitriangular matrices $\U_n(R)$ and filtration by minimum
+superdiagonal (weight). Zero below diagonal $k$ above the main
+diagonal means weight at least $k$. Write $\up_n$ for the quotient
+by the top right corner. Recall the degree-one rule
+\cite{dwyer,int}. For an array of cochains with $dA=A^2$ away
+from the corner, the matrices $1-A$ on edges compose on triangles
+modulo that corner. Thus defining systems give representations
+in $\up_n$ with negative input characters on the first
+superdiagonal. Conversely one obtains a system by evaluating
+on edges based using paths to their vertices. A relator cycle
+reads the corner of its word on lifts to $\U_n$, since the central
+triangle defects telescope across its disk. The zero exponent
+sums make the result independent of central lifts. Filling the
+corner is equivalent to existence of a full representation with
+the prescribed first superdiagonal.
+
+\paragraph{The longitude calculation.}
+We recall why the calculation of \cite[Proposition 5.2]{int}
+applies with two parameters. For $\U_3$ take arbitrary negative
+characters $-x,-y$ on the meridians $A$. Each longitude is central.
+Write $\mu(x,y)$ for their corner list. It depends only on the
+two characters. Its $E$ coordinates are
+$\lambda_R(x_U\wedge y_U)$, and all other coordinates vanish
+if both $E$ parts are zero.
+
+For $\U_5$ use first superdiagonal given by the four negative
+input characters, with arbitrary higher entries on $A$. Denote
+the entries in positions $13,35$ by $x,y$ respectively.
+Every longitude is central with corner list
+\begin{equation}\label{e:long}
+                  \mu(x,y)-v
+\end{equation}
+where $v$ is extended by zero away from $E$. Indeed in each block
+deleting any active puncture trivializes the braid. Each nonconstant
+monomial in a longitude uses every active letter other than its
+own, by setting each such matrix to the identity in turn and taking
+successive differences. Weights thus add. In $\U_3$ only two
+other letters can contribute, and in $\U_5$ assign the four input
+positions weight one, all other meridians weight two. For a
+two-row block exactly two other weight-two letters can occur.
+Their corner multiplication reads $13$ times $35$, the same
+formula as in $\U_3$, including on stationary strands. For a
+four-input block only the moving strand can contribute, reading
+$1,e,t$ respectively by the nested matrix bracket. Conjugations
+by central longitudes have no effect under stacking. This proves
+the formulas, including for nonfields. In this count the different
+$F_j$ are alternatives for the first position.
+
+\begin{prop}\label{p:lift}
+On this mapping torus the entire cup list is $(\mu(x,y),0)$,
+independently of both characters on $T$. Equation~\eqref{e:values}
+holds, and appending $h$ gives a defined product exactly when the
+fourfold product contains zero.
+\end{prop}
+\begin{proof}
+In $\U_3$ the $B_i$ have weight at least two by abelianization,
+so they are central. The $B$ tracks therefore read just $L_i(C)$,
+with the same first superdiagonal on $C$ as on $A$. The fiber
+relation gives zero. This proves the cup assertion, including
+$\tau H^1=0$.
+
+In $\U_5$ consider any system modulo the corner and lift its
+generator values arbitrarily. Both $T$ and the $B_i$ have weight
+at least two. The $C_i$ have the same first superdiagonal as the
+$A_i$, so the longitude calculation applies to $C$. At weight
+two the first equation of \eqref{e:action} now forces
+$\epsilon_i(B_i-I)_2=0$ by the insertion rule, since
+$[T,A_i]$ has weight at least three. Thus every $B_i$ has
+weight at least three. At weight three the same equation reads
+\[
+ \epsilon_i(B_i-I)_3=[(T-I)_2,(A_i-I)_1]_{\rm mat},
+\]
+using subscripts for individual superdiagonals and the ordinary
+matrix bracket. In particular $D_i=B_i$ and $[T,B_i]=1$
+in $\U_5$. The $B$ tracks read exactly \eqref{e:long}, since
+$C$ and $A$ agree through weight two.
+
+There is one more equation. Put $P_i=(A_i-I)_1$ and $Q=(T-I)_2$.
+Each $P_i$ is a multiple of a single matrix unit $E_{j,j+1}$,
+possibly zero. Hence $P_i^2=P_i QP_i=0$, and
+$[P_i,[Q,P_i]_{\rm mat}]_{\rm mat}=0$. Thus $[A_i,B_i]=1$
+even in the full group, and the fiber coordinate of the value
+is zero. This proves the inclusion in \eqref{e:values} for
+every defining system.
+
+Conversely set $T=B_i=I$ for all $i$ and take arbitrary $A_i$
+with the given first superdiagonal. The longitude calculation
+makes \eqref{e:action} valid modulo the corner, and the fiber
+relation holds. All lists $x,y$ are available. If zero is attained
+the same construction gives a full representation. The split
+spare generator can then be set to the identity before including
+the matrices in the first five rows and columns of $\U_6$ and
+giving the spare generator value $I-E_{56}$. With $B_i=T=I$,
+only the longitude equations remain, and none uses the spare.
+This gives even a filled fivefold system. The converse follows
+by restricting to the first four positions.
+\end{proof}
+
+\section{Making the word hyperbolic}\label{s:hyp}
+
+There is a useful finite-depth freedom in this prescription.
+Write $\pi=\pi_1(F)$ and $\gamma_j$ for its lower central series
+starting at $\gamma_1=\pi$. Replace $\varphi$ by a pseudo-Anosov
+in its coset modulo the kernel of
+\[
+       {\rm Mod}(F)\longrightarrow {\rm Out}(\pi/\gamma_6).
+\]
+Such an element exists. Each level of the Johnson filtration
+contains pseudo-Anosovs \cite[\S4]{flm}; the kernel is thus a
+noncentral normal subgroup in genus at least three. We use the
+coset property recorded in \cite[p.~14]{kob}: every coset of
+such a subgroup contains a pseudo-Anosov.
+The new mapping torus is hyperbolic by Thurston's fibered
+hyperbolization theorem \cite{hyp}.
+
+Indeed change the basing of the new monodromy by a lift of the
+inner conjugator so the two actions agree on the quotient.
+For each generator choose its new word as the old word times
+a word of the sixth lower central subgroup of the free group.
+This is possible because a surjection maps each lower central
+subgroup onto the corresponding subgroup. Use these words in the
+cellular model of Section~\ref{s:bundle}. They make the same
+cellular boundaries and identical matrix evaluations in all the
+groups used here, including $\U_6$, of class at most five.
+Consequently Proposition~\ref{p:lift} survives verbatim. No
+general comparison of higher operations under a change of
+monodromy is being assumed.
+
+This is effective even without an explicit bound for the
+pseudo-Anosov word length. Enumerate mapping class words on the
+closed surface and test their Nielsen--Thurston types \cite{bw}.
+In parallel enumerate certificates of agreement on the quotient
+for those of pseudo-Anosov type. A certificate consists of one
+conjugating word and expressions for the generator discrepancies
+as products of conjugates of the surface relator and weight-six
+commutators in free words, with inverses allowed. Such commutators
+normally generate the sixth lower central subgroup by the
+commutator identities. Check certificates by free reduction.
+A fixed dovetail order selects a specific mapping class in
+finite time. A triangulation can be built by triangulating
+the Dehn twists and stacking mapping cylinders with subdivisions
+at their interfaces. This is a terminating specification. We do
+not give the output of that search as a hyperbolic triangulation.
+
+\section{The arithmetic and the size of the page}\label{s:arith}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Given any finite polynomial system in parameters and unknowns,
+write its straight-line evaluation using a variable for each
+intermediate answer. With parameters also represented by
+variables pinned to their values, only quadratic equations
+with affine right sides remain. Write the unknowns as $z_i$
+locally in this paragraph. For the minors $p_{ij}$ of a two-column
+matrix impose $p_{01}=1$. Right multiplication by the inverse
+of the first two rows leaves the minors unchanged and normalizes
+those rows to $(1,0),(0,1)$. For each variable impose
+\[
+   p_{0X_i}=p_{Y_i1}=0,\qquad p_{X_i1}=p_{0Y_i}.
+\]
+These make the new rows $(z_i,0),(0,z_i)$, whence
+$p_{X_iY_j}=z_i z_j$. Collect all the equations into
+$\lambda(x\wedge y)=v(e,t)$ as in \cite[\S2]{int}. This works
+in both directions over every ring. The right sides include
+$1,e,t$ on separate coordinates.
+
+Apply this construction to
+\[
+                 (2w-1)(3w-1)P(e,t,z)=0
+\]
+where $P$ represents the universal enumeration relation over
+the integers by the Davis--Putnam--Robinson--Matiyasevich
+theorem \cite{mat}, using four squares for nonnegative
+unknowns. Neither added factor can vanish integrally. Over
+$\Q,\R$ and odd $\Z_p$ take $w=1/2$, over $\Z_2$ take $w=1/3$.
+The Chinese remainder theorem gives a root modulo every positive
+integer and hence over every finite ring by its prime subring.
+
+On the hyperbolic bundle of Section~\ref{s:hyp}, projecting the
+cup equation to $E$ recovers the minor equations. Conversely use
+the two columns as characters on $U$, zero everywhere else.
+All additional coordinates vanish. Proposition~\ref{p:lift}
+gives the asserted ordinary operations and all coefficient
+claims. Lemma~\ref{l:fiber} gives (4) from (2), and (4) implies
+(3), which implies (2) by duality.
+\end{proof}
+
+\subsection*{One new row per unknown}
+
+The two rows per variable above can be almost halved. For $n$
+unknowns $s_1,\ldots,s_n$ put $s_0=s_{n+1}=0$ and use just
+\[
+                R_i=(s_i,s_{i+1}),\qquad 0\le i\le n
+\]
+after the two unit rows. Prescribe the two end zeros and the
+$n$ consecutive identifications by minors with the unit rows.
+Every quadratic monomial is then available since for $1\le i\le j\le n$
+\begin{equation}\label{e:telescope}
+        s_i s_j=s_{i-1}s_{j+1}-\det(R_{i-1},R_j).
+\end{equation}
+Iterate outwards until the boundary term vanishes. In particular
+the $\binom{n+1}{2}$ internal minors are a unimodular basis of all
+homogeneous quadratics: they span integrally and have the right
+cardinality. This number of rows is minimal among charts with
+two fixed unit rows and all remaining entries affine in the
+unknowns that span every quadratic. Only minors of two remaining
+rows can contribute quadratic terms.
+
+For $n$ variables, $l$ equations including the two parameter
+pins, this gives
+\[
+ m=n+3,\quad r=n+3+l,\quad g=2n+l+13,\quad b_1=g+1.
+\]
+The same saving applies to the sphere construction of \cite{sharp}.
+For the cup question alone the seven input holes can be omitted.
+
+\subsection*{An explicit choice independent of a universal polynomial}
+
+We give two sizes to distinguish a uniform bound from a completely
+specified list of braid blocks. Use the classical universal pair
+$(58,4)$ over $\N$ \cite{jones,bayer}. Thus for the single set of
+Cantor codes $k$ of pairs with $t\in W_e$, one can use a quartic
+$P(k,y_1,\ldots,y_{58})$ with nonnegative integral witnesses.
+The degree is total, including $k$. Translate variables by one
+if using positive integers. This quantitative input is used
+only here. Build the following quadratic system.
+\begin{enumerate}
+\item Pin $e,t$ to the parameters and impose
+$2k=(e+t)(e+t+1)+2t$.
+\item Put $y_i=a_i^2+b_i^2+c_i^2+c_i$ for each $i$. These
+expressions range exactly over $\N$ by the three-square theorem
+applied to $4y_i+1$, which has one odd summand in such a
+representation.
+\item In the ordered list of $59$ letters $k,y_1,\ldots,y_{58}$
+introduce all $1770$ quadratic monomials as variables with
+their equations. Call the ordered list of constant, linear
+and quadratic monomials $D$, of size $1830$. Write each
+monomial of degree at most four as $D_iD_j$ by splitting its
+sorted letters after the first two, or after the last letter
+if shorter.
+\item Introduce $w,G,H$ and impose $G=6w^2-5w+1$,
+$H=P$ in the preceding quadratic expansion, and $GH=0$.
+\end{enumerate}
+This gives $n=2008$ and $l=1834$, hence $g=5863$ and
+$b_1=5864$. The local witnesses still work: take the integer
+Cantor code for the two supplied integers, use zeros for the
+$y_i$ and their witnesses, and annihilate $G$.
+
+For a word with \emph{no unspecified polynomial coefficients},
+take the same list and add $J=\binom{63}{4}=595665$ variables
+$C_\nu$, one for each monomial of degree at most four, pinned
+by independent input parameters. Add one variable $Y_j$ for
+each member of $D$ and impose
+\[
+       Y_j=\sum_{\nu:\,j(\nu)=j} C_\nu D_{i(\nu)},\qquad
+                  H=\sum_j Y_j D_j
+\]
+in place of $H=P$, retaining the other equations. The new system
+has $n'=2008+J+1830$ variables and $l'=1834+J+1830$ equations.
+Use an additional first-position hole $F$ for each coefficient
+parameter, so the genus is $2n'+l'+13+J=2\,394\,013$. Take lexicographic
+order within each list, the indicated order of lists, and for
+each equation the two-row blocks in increasing pair order
+before the four-input blocks in input order. Together with
+\eqref{e:telescope} and the twists of Section~\ref{s:bundle}
+this specifies one fixed surface bundle by integers alone.
+Its intersection problem, with the coefficient parameters part
+of the input, is undecidable, since one fixed slice is the
+universal plane. The same is true of the hyperbolic bundle
+selected by the terminating search. The small genus bound belongs
+to the specialized construction. No numerical coefficient vector
+for a particular programming language is claimed.
+
+\paragraph{Verification and remaining size question.}
+The companion \texttt{check\_circle.py} tests the integral change
+of basis \eqref{e:telescope}, the block and genus counts, the
+extra track and surface words with nonzero $T$ entries, and the
+balanced brackets in \cite{sharp}. It calls the earlier Artin
+calculation on an actual braid. The numerical tests do not certify
+pseudo-Anosov type or universality. How close can the first Betti
+number come to the decision bound seven of \cite{seven}? The
+base direction costs one extra generator here. If it annihilates
+all first cohomology and homology is free, even rank eight is
+decidable: split off that primitive direction in the triple form,
+test that the target annihilates it, and apply the rank-seven
+algorithm on the quotient.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{11}
+\bibitem{int} Research program of J. Gray, with OpenAI Codex,
+\href{https://github.com/Jason1649/Math/blob/bf7fd8d755a8e08be54690032220125bfe78d5fd/research/tensor-galois/stupid-questions/Intersections.tex}{\emph{Which Curves Are Intersections?}}, 2026.
+\bibitem{sharp} Same program, \emph{The First Dimension for an
+Undecidable Massey Product}, 2026, \S\S3--4.
+\bibitem{seven} Same program, \emph{Seven Generators Still Allow
+a Decision}, 2026, Theorem 1.1.
+\bibitem{dwyer} W. G. Dwyer, \emph{Homology, Massey products and
+maps between groups}, J. Pure Appl. Algebra \textbf{6} (1975), 177--190.
+\bibitem{thurston} W. P. Thurston, \emph{A norm for the homology of
+three-manifolds}, Mem. Amer. Math. Soc. \textbf{59} (1986), no.~339.
+\bibitem{hyp} W. P. Thurston, \emph{Hyperbolic structures on
+3-manifolds, II: Surface groups and 3-manifolds which fiber over
+the circle}, \href{https://arxiv.org/abs/math/9801045}{math/9801045}.
+\bibitem{flm} B. Farb, C. J. Leininger and D. Margalit,
+\emph{The lower central series and pseudo-Anosov dilatations},
+\href{https://arxiv.org/abs/math/0603675}{math/0603675}.
+\bibitem{kob} T. Koberda,
+\href{https://users.math.yale.edu/users/koberda/asymptotic012011.pdf}{\emph{Asymptotic linearity of the mapping class group and a
+homological version of the Nielsen--Thurston classification}},
+January 2011 version, p.~14.
+\bibitem{bw} M. C. Bell and R. C. H. Webb,
+\emph{Polynomial-time algorithms for the curve graph},
+\href{https://arxiv.org/abs/1609.09392}{arXiv:1609.09392}.
+\bibitem{mat} Y. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\bibitem{jones} J. P. Jones, \emph{Universal Diophantine equation},
+J. Symbolic Logic \textbf{47} (1982), 549--571.
+\bibitem{bayer} J. Bayer, M. David, M. Hassler, Yu. Matiyasevich
+and D. Schleicher, \emph{Diophantine equations over $\Z$: universal
+bounds and parallel formalization},
+\href{https://arxiv.org/abs/2506.20909}{arXiv:2506.20909},
+Definition 0.2 and discussion following Corollary B.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.82in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{15,59,91}
+\definecolor{sea}{RGB}{0,115,112}
+\definecolor{rust}{RGB}{177,68,27}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Fitting a Space into the Corner of a Digit},pdfauthor={Research program of Jason Gray and OpenAI Codex}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\St}{\mathfrak S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\G}{\Gamma}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\F}{\mathsf F}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Qb}{\mathcal Q}
+\newcommand{\X}{\widetilde X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\Cf}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Bee}{\mathcal B}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Cone}{\operatorname{Cof}}
+\newcommand{\del}{\partial}
+\newcommand{\rank}{\operatorname{rank}}
+\title{\color{ink}Fitting a Space into the Corner of a Digit\\[2pt]
+\large Homotopy retractions on the finite exchange space}
+\author{Research program of Jason Gray\\[-2pt]\small OpenAI Codex, at his direction}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a finite complex $L$, the ordinary rules for exchanging
+digits in a finite list of squarefree radices give a space
+which retracts up to homotopy onto $\Sigma^3 L$.
+The retraction can be supported in an arbitrarily small neighborhood
+of the unique vertex. The construction separates different lifts by
+using different corners of a cube. Without restrictions on the
+radices we give a one-suspension splitting and an integral
+cochain calculation. The pieces are determined by small boxes of
+prime exponents and one map accounting for the circle in
+a cyclic list of digits.
+\end{abstract}
+
+\section{Which part fits through the covering map?}
+
+Let $\bb=(b_1,\ldots,b_r)$ be a list of integers at least two,
+$r\ge1$. Write $M_S=\prod_{i\in S} b_i$ and $N=M_{[r]}$.
+The exchange space $X$ has a cube $[S,n]$ for each $S\subseteq[r]$,
+$0\le n<M_S$. The lower and upper faces deleting $i\in S$
+have labels
+\[
+             n\bmod M_{S-i},\qquad \lfloor n/b_i\rfloor.
+\]
+Here $S-i=S\setminus\{i\}$. Thus there is one vertex, each digit
+is a loop and each pairwise exchange is a square \cite{exchange}.
+Let $\X$ be the universal cover, $\pr$ the set of primes of $N$,
+$v$ the vector of their valuations and $V$ the matrix with columns
+$\beta_i=v(b_i)$.
+
+The summands found in \cite{sus} are upstairs. A universal cover
+can have many more cycles than its base. Even the universal cover
+of a finite complex with just one vertex can have infinitely many
+independent cycles of the same dimension. Here one can select
+whole families and recover them downstairs.
+
+\begin{thm}\label{t:actual}
+Let $L$ be a nonempty finite simplicial complex on $r\ge3$
+positions with each facet missing at least two positions.
+Allowing unused positions makes this possible for every finite
+simplicial complex. For every $m\ge1$ there are $r$ squarefree
+radices with linearly independent valuation vectors for which
+\[
+                         \bigvee_{j=1}^m\Sigma^3 |L|
+\]
+is a homotopy retract of $X$. The inclusion up to homotopy factors
+through $\X$. The retraction can be constant off an arbitrarily
+small neighborhood of the vertex, and on the torus of zero digits.
+\end{thm}
+
+The integer $m$ has no effect on the number of radices.
+Every finite abelian group therefore occurs as a direct summand of
+$H_4(X;\Z)$ and $H^5(X;\Z)$, even with arbitrarily large prescribed
+multiplicity. Take $L$ connected with this first homology, using
+mapping cones of degree maps of circles. Dually, for a mod-two
+example take a triangulation of $\mathbb{CP}^{2s}$. Suspending the
+$s$th power of the degree-two generator three times gives a
+class on the retract on which $\mathrm{Sq}^{2s}$ is nonzero.
+It remains nonzero on $X$.
+
+\section{A grid with one distinguished corner}\label{s:corner}
+
+Fix $d\mid N$, $t\in\Z^\pr$, $\delta=v(d)$. In the unit grid
+on $\R^r$ collapse to a single point every cube except those
+with bottom $h\in\Z^r$ and directions $S$ satisfying
+\begin{equation}\label{e:keep}
+              Vh\le t,\qquad V(h+\one_S)\ge t+\delta .
+\end{equation}
+The result is the based space $\Qb(t,d)$ of \cite{sus}. Indeed
+the failed tests define a subcomplex. All inequalities are
+coordinatewise. For a surviving cube set
+\begin{equation}\label{e:k}
+     k=\prod_{p\in\pr}p^{(V(h+\one_S)-t-\delta)_p},
+                    \qquad dk\mid M_S .
+\end{equation}
+In a lower face $k$ becomes $k/b_i$ if that is integral. In an
+upper face $k$ stays the same if $dk\mid M_{S-i}$. Failure of
+the indicated test means collapse.
+
+Let $\A_d$ be the order-$d$ generators of Anderson's basis
+\cite{anderson,sus}. Its property is that, for every $M$, the rows
+\begin{equation}\label{e:rows}
+           P_{d,\theta,k}(n)=\one_{\{kn/M=\theta\bmod 1\}},
+     \qquad dk\mid M,\quad \theta\in\A_d
+\end{equation}
+form a unimodular matrix on $0\le n<M$. In particular
+\[
+       \mu(d)=|\A_d|=
+         \prod_{p^j\parallel d}(\varphi(p^j)-\varphi(p^{j-1})),
+                  \qquad \A_1=\{0\}.
+\]
+Here and below choose representatives in $[0,1)$. We use
+the explicit splitting from \cite[Theorem 3.1]{sus}.
+When $\rank V\ge2$, each $\Qb(t,d)$ is simply connected and
+\begin{equation}\label{e:up}
+        \X\simeq\bigvee_{\lambda,d,\theta,t}\Qb(t,d),
+          \qquad \lambda\in\Z[1/N],\quad\theta\in\A_d .
+\end{equation}
+For fixed $\lambda$ the homology of this part is computed
+by the differences of consecutive lifts. On a cube at height
+$h$ and in directions $S$ these differences project under
+$\X\to X$ to
+\begin{equation}\label{e:cyc}
+                   [S,n]-[S,n-1\bmod M_S] .
+\end{equation}
+The matrix of the splitting on the difference complex, at
+fixed $h,S$, has exactly the rows \eqref{e:rows} with $M=M_S$,
+$t$ determined by \eqref{e:k}. In using this fact it is
+important that \eqref{e:up} is an equivalence of spaces
+and that its homology map is known.
+
+\begin{thm}\label{t:star}
+Assume $\rank V\ge2$, $d>1$. Suppose all surviving cubes of
+$\Qb(t,d)$ contain one vertex $w$ of the grid. Then
+$\bigvee_{\mu(d)}\Qb(t,d)$ is a homotopy retract of $X$ in
+the sense of Theorem~\ref{t:actual}. The common vertex condition
+holds for every $t,d$ if each $b_i$ has a private prime,
+a prime dividing none of the other radices.
+\end{thm}
+
+\begin{proof}
+For the last assertion use the private row $p_i$ with entry
+$e>0$ in column $i$. Inequalities \eqref{e:keep} put
+$w_i=\lfloor t_{p_i}/e\rfloor$ between $h_i$ and
+$h_i+\one_S(i)$. The common vertex condition also implies
+$\ker V=0$ whenever some cube survives, by translating by
+integer periods. Empty cases will be understood.
+
+Write $\A_d=\{\theta_1<\cdots<\theta_l\}$, $l=\mu(d)$,
+and put $\theta_{l+1}=1$. There is nothing to prove for $l=0$.
+For a label $n$ on an $S$-cube, use the test
+\begin{equation}\label{e:marks}
+            R_{k,j}(n)=\one_{\{\theta_j\le
+                      \{kn/M_S\}<\theta_{j+1}\}},
+\end{equation}
+where inner braces mean fractional part. There is at most one
+mark $j$ at each $k$. Every interval endpoint is in
+$\frac1d\Z$. Two properties will be used.
+\begin{enumerate}
+\item On a surviving face, the mark is unchanged. For a lower
+face the argument is unchanged modulo one since $b_i\mid k$.
+For an upper face divide $n$ by $b_i$ and round down. The cuts
+of the interval test on the $n$-line are multiples of $b_i$,
+since $dk\mid M_{S-i}$. Thus rounding does not cross a cut.
+\item A cyclic first difference gives
+\begin{equation}\label{e:rd}
+        R_{k,j}(n)-R_{k,j}(n-1)
+             =P_{d,\theta_j,k}(n)-P_{d,\theta_{j+1},k}(n).
+\end{equation}
+At the last endpoint write $P_{d,1,k}=P_{1,0,k}$.
+\end{enumerate}
+
+Take a small $\epsilon<1/2$, $\epsilon>0$. Each corner of
+$[S,n]$ has an address $\eta\in\{0,1\}^S$, extended by zero
+elsewhere. Its candidate grid cube is $[w-\eta,S]$.
+If that cube survives and its $k$ gives mark $j$, expand
+the closed corner box of side $\epsilon$ linearly and with
+positive coordinate orientations onto that grid cube in the
+$j$th copy of $\Qb(t,d)$. Send the rest to the basepoint.
+The inner sides of this small box go to grid faces missing
+$w$, which are collapsed. On its outer sides the surviving
+face test just proved agrees with the construction in the
+corresponding digit face. Conversely any surviving candidate
+on a digit face extends to a surviving candidate at the specified
+corner of the parent, since the collapsed cubes form a
+subcomplex. Thus the rule gives a continuous map
+\[
+                    f:X\longrightarrow\bigvee_l\Qb(t,d).
+\]
+The zero digits have no mark. Since $X$ is finite, the support
+can be confined to any given neighborhood of the vertex.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.87,>=Stealth,font=\small]
+ \foreach \x/\y/\col in {0/0/sea,1.9/0/rust,0/1.9/ink,1.9/1.9/sea}{
+   \fill[\col!20] (\x,\y) rectangle ++(.8,.8);
+   \draw[\col,thick] (\x,\y) rectangle ++(.8,.8);}
+ \draw[ink,thick] (0,0) rectangle (2.7,2.7);
+ \node at (1.35,1.35) {$[S,n]$};
+ \draw[->,thick,ink] (3.3,1.35)--(5.2,1.35);
+ \foreach \x/\y/\col in {6.8/1.35/sea,5.45/1.35/rust,6.8/0/ink,5.45/0/sea}{
+   \fill[\col!20] (\x,\y) rectangle ++(1.35,1.35);
+   \draw[\col,thick] (\x,\y) rectangle ++(1.35,1.35);}
+ \fill[ink] (6.8,1.35) circle(2.4pt) node[above right] {$w$};
+ \node[align=center,text width=3.4cm] at (10.4,1.35)
+   {Different corners supply different grid cubes.};
+\end{tikzpicture}
+\caption{The addresses in dimension two, shown before the survival
+and interval tests. In the quotient some or all squares can collapse.}
+\end{figure}
+
+Fix $\lambda$ and select in \eqref{e:up} the $l$ summands at
+the prescribed $d,t$, one per $\theta_j$. Map them back by
+a homotopy inverse and then down to $X$. We claim that following
+this map by $f$ gives a homology isomorphism. Indeed on any
+difference at height $h$, the output in a particular surviving
+grid cube $[h',S]$ uses \eqref{e:rd} with the $k$ of $[h',S]$.
+The positive term is the row for the copy
+$t'=t+V(h-h')$, by \eqref{e:k}. Among the selected summands
+this contributes only if $h=h'$, since $V$ is injective.
+The negative term behaves the same way at the next $\theta$,
+and the final order-one term lies outside the selection.
+Consequently the composite on reduced homology is upper
+triangular with identity diagonal and minus identity just above
+it. This argument takes place on the actual chain coordinates
+of \eqref{e:up} before passing to homology, so torsion is retained.
+Both ends are simply connected, hence the composite is a
+homotopy equivalence. Precompose the map into $X$ by its
+homotopy inverse to get the retraction statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:actual}]
+Use one private prime per position, one common prime and one
+prime per facet complement, dividing precisely the radices at
+those complementary positions. Choose all primes distinct and
+odd. In \cite[\S4]{sus} the divisor $d$ is the product of the
+common and complement primes. Take $t$ to have entry $-1$ at
+each complement prime and zero elsewhere. That construction
+gives $\Qb(t,d)\simeq S^r\vee\Sigma^3|L|$. Theorem~\ref{t:star}
+applies, and $\mu(d)=\prod_{p\mid d}(p-2)$ can exceed any
+prescribed $m$. Project to the required copies.
+\end{proof}
+
+
+\section{What works for every list}\label{s:all}
+
+Now drop both the private primes and the rank condition. For
+$d\mid N$ define a based cubical space $\Zed_d$ with one
+nonbasepoint cube
+\[
+                 (S,k),\qquad k\ge1,\quad dk\mid M_S .
+\]
+A lower face at $i$ uses $k/b_i$ and an upper face uses $k$.
+A missing label gives the basepoint. These rules satisfy the
+cube identities, as is also seen in the following description.
+Group the cubes by
+\[
+              [t]=[v(M_S)-v(d)-v(k)]\pmod{V\Z^r}.
+\]
+For each coset the resulting space is $\Qb(t,d)$ modulo the
+translations by $\ker(V:\Z^r\to\Z^\pr)$. In fact \eqref{e:k}
+identifies the cells, including every noncollapsed face.
+The different cosets meet just at the basepoint.
+For $d>1$ there are no other vertices. For $d=1$ the extra
+vertex is joined to the basepoint by the $k=1$ edge of any
+species. In particular all $\Zed_d$ are connected.
+
+Write $T\subset X$ for the torus of zero labels. Forgetting
+labels gives a retraction $X\to T$. We will describe one
+additional based space $F$ below, independently of all the
+$d>1$ pieces.
+
+\begin{thm}\label{t:finite}
+For every list of radices there is a homotopy equivalence
+\begin{equation}\label{e:finite}
+      \Sigma X\ \simeq\ \Sigma T\ \vee\ F\
+       \vee\!\!\bigvee_{\substack{d\mid N\\d>1}}
+                    \bigvee_{\mu(d)}\Sigma\Zed_d .
+\end{equation}
+Here $F$ is the homotopy cofiber of the explicit map
+$W/T\to\Sigma\Zed_1$ constructed in the proof.
+\end{thm}
+
+\subsection*{Moving intervals}
+
+A single cube $[S,n]$ now has to support several values of $k$.
+To map its suspension, give each $k$ its own subinterval of
+the suspension parameter. The intervals have to move because
+$k$ changes on lower faces. With $x_i\in[0,1]$ the cube
+coordinates, use the number
+\begin{equation}\label{e:slot}
+                  \log k+\sum_{i\in S}(x_i-1)\log b_i .
+\end{equation}
+It agrees on every surviving face with the number computed
+there. At each fixed $x$ the values for different $k$ are
+distinct with a uniform positive gap, since all $k\le N$.
+Place intervals of a single sufficiently small positive length
+about these centers after a common increasing affine change of
+scale into $(0,1)$. An active interval is stretched over the
+suspension parameter of the target, preserving the grid coordinates.
+Everything outside the active intervals goes to the basepoint.
+For a difference of two tests use two adjacent subintervals
+and reverse the second. A subinterval with a failed test stays
+at the basepoint.
+
+For $d>1$ and each $0<\theta\in\A_d$, use the single test
+\begin{equation}\label{e:anch}
+             \one_{\{\{kn/M_S\}\ge\theta\}}
+\end{equation}
+in the $k$th interval to map to the suspension of $(S,k)$.
+The face argument for \eqref{e:marks} gives a based map
+$f_{d,\theta}:\Sigma(X/T)\to\Sigma\Zed_d$. For example if a
+surviving label on a face would be active, it has a unique
+parent label for that particular face. The intervals match by
+\eqref{e:slot}. Any other interval is collapsed there.
+Thus the maps agree even at intersections of faces.
+On cellular chains each active test contributes degree one,
+by the increasing affine change of the last coordinate. The map
+is cellular for the suspended CW structures.
+
+\subsection*{Filling the digit circles}
+
+Form $W$ using a circle $\R/M_S\Z$ in place of the discrete
+labels at every cube $S$. The lower map is reduction and the
+upper map is the continuous linear interpolation between
+successive integers of $n\mapsto\lfloor n/b_i\rfloor$.
+The latter is a map to $\R/M_{S-i}\Z$, with its lift taken
+on the real line. Composites in distinct directions agree at
+integers and are linear on each unit interval, since each map
+takes a unit interval to a point or to another unit interval.
+Thus this defines a finite CW complex with $T\subset X\subset W$.
+
+Write $\mathcal D$ for the based cubical space with labels
+$(S,n)$ as for $X$, together with a basepoint. Its lower face
+reduces $n$ as before. Its upper face is the basepoint unless
+$b_i\mid n$, in which case the new label is $n/b_i$.
+Then
+\[
+                W/X=\Sigma\mathcal D .
+\]
+Indeed the interval ending at $n$ is the suspension coordinate
+for this cube, and dividing with rounding keeps precisely the
+intervals ending at a multiple of $b_i$.
+
+For $\mathcal D$ the tests \eqref{e:rows} work directly in
+\eqref{e:slot}. On a surviving lower face the argument is
+unchanged modulo one. On a surviving upper grid face,
+$dk\mid M_{S-i}$ implies that $P_{d,\theta,k}=1$ forces
+$b_i\mid n$, and the argument is unchanged upon division.
+Use the following maps out of $\Sigma\mathcal D$.
+\[
+ \begin{array}{lll}
+ p_1&\text{to }\Sigma\Zed_1& P_{1,0,k},\\
+ p_{d,\theta}&\text{to }\Sigma\Zed_d&
+                  P_{d,\theta,k}-P_{1,0,k}\quad(d>1).
+ \end{array}
+\]
+The minus sign uses the reversed subinterval. Pinch to assemble
+these maps. Their matrix on suspended cells is unimodular by
+\eqref{e:rows}, with the indicated row subtractions. In particular
+this is an integral homology equivalence. Put
+\[
+   q:W/T\longrightarrow W/X=\Sigma\mathcal D,
+          \qquad F=\Cone(p_1 q).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+The reduced cellular chains of $W/T$ contain one distinguished
+cycle in the circle direction over every $S$, the sum of all
+its oriented intervals. Together these sums form a subcomplex.
+The lower face has degree $b_i$ and the upper face has degree
+one. Inclusion is a quasi-isomorphism. Filter by $|S|$. At the
+associated graded each relative circle has a single marked
+point collapsed and has reduced homology generated by that cycle.
+On the sums the maps $p_{d,\theta}q$ for $d>1$ vanish on
+chains, because each of the two rows has exactly $k$ entries
+equal to one.
+
+Write $A=X/T$. The homotopy cofiber of $q$ is naturally
+equivalent to $\Sigma A$ by the cofiber sequence. Explicitly
+$\Sigma A$ includes in the mapping cone using the cone on $A$
+and its collapsed bottom. This is a homotopy equivalence, as
+the quotient is the mapping cone of the identity of $W/X$.
+Both spaces are simply connected. Indeed the edge $n=1$ of
+any species joins the two vertices of $\mathcal D$.
+We obtain a map $f_1:\Sigma A\to F$ using $p_1$ on the bottom
+and the identity on the cone on $W/T$.
+
+Compare the two cofiber homology sequences for $q$ and $p_1 q$.
+In the coordinates $(p_1,(p_{d,\theta}))$ just constructed,
+$q_*$ has zero components after the first. Exactness therefore
+makes $(f_1)_*$ surjective. Its kernel is carried isomorphically
+by the connecting map
+\[
+                \HH_*(\Sigma\mathcal D)\longrightarrow
+                         \HH_*(\Sigma A)
+\]
+from the direct sum of the $d>1$ coordinates. Indeed projection
+to the first coordinate is surjective on the cokernels and the
+two kernels on the $W/T$ terms are identical.
+
+To see exactly which maps split off this kernel, the connecting
+map is the endpoint difference of an interval, hence
+\eqref{e:cyc} on its label, up to the common suspension sign.
+Use the interval as first coordinate in the prism to see this
+from its boundary. The difference of test \eqref{e:anch} is
+$P_{d,\theta,k}-P_{1,0,k}$. Thus the maps $f_{d,\theta}$ recover
+the corresponding coordinates of this kernel isomorphically.
+Pinch to combine them with $f_1$. This gives a homology equivalence
+from $\Sigma A$ to the last two parts of \eqref{e:finite}.
+The cofiber $F$ is simply connected because $W/T$ is connected
+and $\Sigma\Zed_1$ simply connected. The remaining spaces are
+suspensions of connected spaces. Now use Whitehead, and split
+off $\Sigma T$ by the retraction onto the zero labels and the
+quotient to $A$.
+\end{proof}
+
+
+\section{Compute in a box of prime exponents}\label{s:box}
+
+Here are independent cochain instructions for all integral
+cohomology groups, also valid with arbitrary abelian coefficients.
+They avoid subdividing the digit circles.
+
+Set $B=v(N)$, $w=B-v(d)$. Define a finite cubical CW complex $Y_w$.
+Its vertices are the integer vectors $0\le u\le w$. For each
+$A\subseteq[r]$ put a cube $[A,u]$ when
+\[
+                     u+\sum_{i\in A}\beta_i\le w .
+\]
+The two faces deleting $i$ use $u$ and $u+\beta_i$. Directions
+are kept distinct even when $\beta_i=\beta_j$. Thus the object
+can have parallel edges, and need not embed in the drawing space
+of the valuation vectors.
+
+\begin{prop}\label{p:box}
+For the pointed spaces just used there is an integral
+chain identification
+\[
+            \widetilde C^q(\Zed_d)= C_{r-q}(Y_{B-v(d)}).
+\]
+In particular, for each $d>1$ the group $H^q(X;\Z)$ has the
+direct summands
+\[
+                 H_{r-q}(Y_{B-v(d)};\Z)^{\mu(d)} .
+\]
+These summands for different $d$ occur simultaneously.
+\end{prop}
+\begin{proof}
+Put $A=[r]\setminus S$ and $u=v(k)$. The conditions on cells
+agree. As a cochain, $(S,k)^*$ gives terms with labels $k$
+and $k b_i$ upon adding $i$, with signs plus and minus before
+the ordering sign. These are the lower and upper faces of
+$[A,u]$. Send the cochain to this cube multiplied by
+$(-1)^{\sum_{j\in S}j}$, numbering from one. The signs agree
+because the numbers of elements less than $i$ in $S$ and $A$
+add to $i-1$. Now use \eqref{e:finite}.
+\end{proof}
+
+\begin{prop}\label{p:sum}
+Let $E^q=\bigwedge^q\Z^r$ with differential exterior multiplication
+on the left by $\sum_i(1-b_i)e_i$. Write
+\[
+          D^*=\widetilde C^*(\mathcal D;\Z),\qquad
+          \epsilon:D^*\longrightarrow E^*,
+           \qquad (\epsilon f)_S=\sum_{n=0}^{M_S-1} f_S(n).
+\]
+There are cochain isomorphisms
+\begin{align}
+ C^*(X;\Z)&=\big(\textstyle\bigwedge^*\Z^r,0\big)
+                                     \oplus\ker\epsilon ,\label{e:anchor}\\
+ D^q&=\bigoplus_{d\mid N} C_{r-q}(Y_{B-v(d)})^{\mu(d)}.
+                                                    \label{e:Dbox}
+\end{align}
+In \eqref{e:Dbox} the map $\epsilon$ vanishes for $d>1$.
+For $d=1$ it sends $[A,u]$ to the exterior vector $e_S$ times
+\[
+                 (-1)^{\sum_{j\in S}j}\prod_p p^{u_p}.
+\]
+Here $e_S$ is the increasing wedge. The map onto $E^*$ is
+surjective in every degree.
+\end{prop}
+
+\begin{proof}
+In $C^*(X)$ split off the constant functions in each $S$ by
+evaluation at $n=0$. Both faces keep zero. The complementary
+functions $f_S(0)=0$ correspond bijectively to zero-sum functions
+by
+\[
+                h_S(n)=f_S(n)-f_S(n-1\bmod M_S).
+\]
+The inverse sums from $1$ to $n$. After taking this difference,
+the cochain contribution in direction $i\notin S$ becomes,
+apart from the ordering sign,
+\begin{equation}\label{e:diffD}
+           \one_{b_i\mid n}h_S(n/b_i)-h_S(n\bmod M_S),
+                      \qquad 0\le n<b_i M_S .
+\end{equation}
+This is precisely the differential of $D^*$, and summation
+gives $1-b_i$ times the original sum. The rows
+$P_{1,0,k}$ and $P_{d,\theta,k}-P_{1,0,k}$, $d>1$, form an
+integral basis in each $S$. Each family at fixed $d,\theta$
+transforms under \eqref{e:diffD} by inclusion of label $k$
+minus the label $b_i k$. This gives the box chains by
+Proposition~\ref{p:box}, with sums as claimed. The label
+$k=1$ at $d=1$ has sum one. The entire argument is split in
+each degree over $\Z$, hence works with arbitrary coefficients.
+\end{proof}
+
+\paragraph{A small correction of large order.}
+Write $g=\gcd_i(b_i-1)$. Choosing a primitive direction for
+the differential in $E$ gives
+\[
+              H^q(E)=(\Z/g)^{\binom{r-1}{q-1}},
+\]
+using zero for out-of-range binomial coefficients. The remaining
+calculation in \eqref{e:anchor} uses the kernel of the displayed
+weighted sum on the single box $Y_B$. Taking the kernel on
+chains avoids any extension problem in the long exact sequence.
+
+\begin{cor}\label{c:pair}
+If the $b_i$ are pairwise coprime, then for $0\le q\le r$
+\[
+ H^q(X;\Z)\cong
+    \Z^{\binom rq}\ \oplus\
+       (\Z/g)^{\binom{r-1}{q-2}}\ \oplus\
+        \Z^{\one_{q=r}\prod_i(b_i-1)}.
+\]
+\end{cor}
+\begin{proof}
+The boxes split as products over the disjoint prime supports.
+Each one-direction graph is a disjoint union of paths,
+possibly points, by following the step vector. Thus $D^*$
+has cohomology only in degree $r$, free there of rank
+$\prod_i(b_i-1)$ by its Euler characteristic
+$\sum_S(-1)^{|S|}M_S$. The kernel of the map in top cohomology
+to $H^r(E)$ is a finite-index subgroup, free of the same rank.
+The result follows from \eqref{e:anchor} and the long exact
+sequence of $\epsilon$. The extension with this free quotient
+splits.
+\end{proof}
+
+\paragraph{Two independent calculations.}
+For $3,3,5,5$ the free ranks from degree zero are
+$1,4,14,68,121$. In degrees two through four there are
+respectively $1,2,1$ copies of $\Z/2$ and no other torsion.
+For $2,3,6$ the free ranks are $1,3,5,13$ with no torsion.
+The companion \texttt{check\_corners.py} compares the direct
+digit matrices with the box calculation on fifteen lists,
+including these two, and tests the interval marks and their
+cyclic differences through level 120.
+
+\paragraph{The first open dimension.}
+The retraction in Theorem~\ref{t:actual} detects all finite
+abelian torsion in fourth homology. Can the finite exchange
+space carry arbitrarily prescribed torsion in third homology
+when $g=1$? In the boxes this asks how close to the top
+dimension torsion can occur. For the corresponding question
+on the universal cover the first homology of an intersection
+of two grid ideals is decisive.
+
+\small\begin{thebibliography}{9}
+\bibitem{exchange}
+J. Gray and OpenAI Codex, \emph{Who Taught the Digits to Count?},
+December 2026,
+\href{https://github.com/Jason1649/Math/blob/9b6148fc64342995bf0056e5dfe31c765dbecc12/research/tensor-galois/stupid-questions/Exchange.tex#L371}{the exchange complex}.
+\bibitem{sus}
+J. Gray and OpenAI Codex, \emph{A New Base Suspends the Universe},
+December 2026,
+\href{https://github.com/Jason1649/Math/blob/28e874f24a79cbaeffc3e67ddc4dabe86ee267ca/research/tensor-galois/stupid-questions/Suspension.tex#L301}{the splitting}
+and \href{https://github.com/Jason1649/Math/blob/28e874f24a79cbaeffc3e67ddc4dabe86ee267ca/research/tensor-galois/stupid-questions/Suspension.tex#L451}{the choice of primes}.
+\bibitem{anderson}
+G. W. Anderson, \emph{A resolution of the universal ordinary
+distribution}, Appendix A to Y. Ouyang, \emph{Group cohomology
+of the universal ordinary distribution},
+\href{https://arxiv.org/abs/math/9911032}{arXiv:math/9911032},
+Theorem 1(2).
+\end{thebibliography}
+\end{document}
