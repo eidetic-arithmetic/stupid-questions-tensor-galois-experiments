@@ -1,0 +1,6 @@
+unrestricted sign identity over Z[p,q,a0,a1,a2,a3] after clearing 1+p^2
+2401 four-square fillings with zero anchor errors
+40 signed letters, 30 equations and two inequalities, exact polynomial comparison
+100 generators, 33 + 59 + 8, 3036 alternating terms
+20 integral lifts, full contraction unchanged on all 59 equations and zero on 33 rows
+40 quaternion corrections, exact changes only on the two sign components

@@ -1,0 +1,184 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,59,91}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Four Rows for a Sign},pdfauthor={Jason Gray and Nick Etz},pdfsubject={Eidetic Arithmetic. Research draft with OpenAI Codex assistance.}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\setlength{\emergencystretch}{1em}
+\title{\color{ink}Four Rows for a Sign\\[3pt]\large An integer inequality inside one alternating three-form}
+\author{Jason Gray and Nick Etz\\[-2pt]\small Eidetic Arithmetic, with OpenAI Codex assistance}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the presence of a normalized pair of rows, four further rows
+suffice to impose nonnegativity of an integer expression read by an
+equation coordinate. The coordinate itself remains unrestricted in the
+soundness argument. The three quaternion units give the sign, and
+Lagrange's theorem supplies the rows on a lift. Applied twice, this gives
+undecidable single integral cup membership on a closed hyperbolic
+three-manifold of first Betti number $100$.
+\end{abstract}
+
+\section{A sign from the other components}\label{s:sign}
+
+Let $x,y$ be two integral columns and call $(u(x),u(y))$ the
+row at the covector $u$. A two-form reads a sum of two-row
+determinants. Each summand $Q\wedge v$ of a three-form, with
+$Q$ independent of the coordinate $v$, contributes $Q(x,y)$
+to the $v$ component of the contraction. Throughout we have
+two rows $u_0,u_1$ of determinant one. Normalize them to
+$(1,0),(0,1)$ by a common integral change of columns of
+determinant one. The contraction is unchanged.
+
+\begin{lem}\label{l:sign}
+Let $v$ be an equation coordinate different from the two
+normalized coordinates. Suppose its residual, the component of the
+contraction minus its target, is $mD$ where $m$ is a positive
+integer. Add four new coordinates with zero targets. There is an
+integral addition to the three-form with the following properties.
+\begin{enumerate}
+\item Every solution of the new equations at $v$ and the four
+new coordinates satisfies $D\ge0$, whatever the row at $v$.
+\item If the row at $v$ is zero and $D$ is a nonnegative
+integer, the four new rows can be chosen to satisfy those five
+equations, with no change at any other coordinate.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+On the new four-space use the matrices $I,J,K$ of left
+multiplication by $i,j,k$ in the basis $1,i,j,k$ of the Hamilton
+quaternions. These integral orthogonal skew matrices satisfy
+$IJ=K$, $JK=I$, $KI=J$. Put
+$\omega_L(a,b)=\langle La,b\rangle$ for the ordinary dot
+product. Add
+\[
+            m(u_0\wedge\omega_I+u_1\wedge\omega_J
+                                      +v\wedge\omega_K).
+\]
+Write $(p,q)$ for the row at $v$ and $a,b$ for the two
+new column vectors. At the four new coordinates the equations are
+\[
+           (I+pK)b=(J+qK)a .
+\]
+The first matrix has square $-(1+p^2)\mathrm{Id}$. Hence
+\[
+  b=\frac{-K+qJ+pI+pq\,\mathrm{Id}}{1+p^2}a,\qquad
+  -\omega_K(a,b)=\frac{\|a\|^2}{1+p^2}.
+\]
+Indeed $a,Ia,Ja,Ka$ are pairwise orthogonal. The equation at $v$
+is $D=-\omega_K(a,b)$. Conversely, when $p=q=0$, take $a$
+with $\|a\|^2=D$ by the four-square theorem and set $b=-Ka$.
+Then $\omega_I(a,b)=\omega_J(a,b)=0$ too.
+\end{proof}
+
+The inequality may involve any of the old rows. Several applications
+use disjoint sets of four coordinates. The unrestricted row in the
+first assertion matters because the added coordinates take part in
+the same alternating form as the original equations.
+
+\section{The signed list with two inequalities}\label{s:count}
+
+\begin{thm}\label{t:cup}
+For every computably enumerable $S_0\subseteq\mathbb N$ there is
+a fixed closed connected oriented hyperbolic three-manifold with
+free integral homology, $b_1=100$, and an affine line of primitive
+classes $z(t)$ in $H^2$ such that
+\[
+ z(t)\in\{x\smile y:x,y\in H^1(-;\Z)\}
+               \quad\Longleftrightarrow\quad t\in S_0
+                          \qquad(t\in\mathbb N).
+\]
+The same is possible on a hyperbolic surface bundle of genus $100$
+with $b_1=101$ and primitive fibration class annihilating all
+one-classes under cup product.
+\end{thm}
+
+\begin{proof}
+Use the $46$ letters and $32$ equations in \cite[\S3]{digits},
+including the signed Lucas equations of \cite[\S2]{carry}.
+Delete the triples $(i,j,k)$ and $(s_1,s_2,s_3)$.
+Replace their two equations by $D_0,D_1\ge0$ with
+\[
+  D_0=16a^2\lambda^2-4(e^2+z^2),\qquad
+  D_1=J^2-4(C-D)^2-1 .
+\]
+For integer letters this is equivalent, since every nonnegative
+integer has the form $i^2+j^2+k(k+1)$. The sign alone gives
+all the estimates in the forward proof in \cite[\S3]{digits}
+and gives $J\ne0$, $|C/J-L'|<1/2$ in \cite[\S2]{carry}.
+
+Keep the two normalized rows. In the interpolation construction
+of \cite[\S4]{digits} shorten the path to $24$ rows
+$(a_{j-1},a_j)$, $0\le j\le23$, with $a_{-1}=a_{23}=0$.
+Keep the evaluations at slopes $0,\ldots,10$ and their
+denominators. In detail, evaluate $\sum_{i=0}^{22}a_i v^i$
+at each integer $v$ from zero to ten and divide by
+$\prod_{0\le j\le10,\,j\ne v}(v-j)$. Read in order
+\[
+  L,Y,Z',t,p,r,P_J,A,r_E,N,G .
+\]
+Read $a_{11},\ldots,a_{22}$ in order as
+\[
+       q,f',x,z,R,L',W,J,P_E,E,D,\gamma .
+\]
+As before the last coefficient gives the reading at infinity.
+The interpolation, products, and integral lift use just the
+remainder modulo $\prod_{j=0}^{10}(v-j)$ and the same telescoping
+minors. In particular the denominators of the finite evaluations
+are unchanged. The integrality argument of \cite[\S4]{digits}
+still applies. It only uses $(5!)^2r\in\Z$, and the estimates from
+$D_0\ge0$ hold for this relaxation as well.
+
+Keep the five extra rows and the two rows for the $H$ Pell
+equations. Keep the four shared coordinates and all the ordinary
+equation coordinates, with the two indicated residuals replaced by
+positive integer multiples of $D_0,D_1$. Apply
+Lemma~\ref{l:sign} to those two coordinates with the same multipliers.
+This proves soundness by the signed list. Conversely the cancellations
+of \cite[\S4]{digits} use only the coordinates for $Z,\Sigma,O$ and
+the path identifications and end zero. Both inequality coordinates
+are zero on that lift, so the two sets of four new rows exist and
+preserve every other component.
+
+There are $2+24+5+2=33$ old rows, $1+25+1+32=59$
+equation coordinates, and eight new coordinates, giving $100$.
+Use the determinant-one component for primitivity. The surgery,
+hyperbolic replacement and bundle construction of
+\cite[\S6]{carry} give the assertions.
+\end{proof}
+
+\paragraph{Reproduction.}
+The companion \texttt{check\_quaternion\_rows.py} checks the
+matrix identities and the unrestricted-row equations, compares the
+ordinary and shared residuals as polynomials, and checks the
+cancellations and the two four-square lifts on the integral form.
+The option \texttt{--emit} prints the form for the test list
+of \cite[\S4]{digits}.
+
+\begin{thebibliography}{2}
+\bibitem{carry}
+J. Gray, assisted by OpenAI Astra,
+\emph{Counting the Carries},
+\href{https://github.com/Jason1649/Math/blob/d46d78791580f57ad3a8308ea9cef2fda5b5fec8/research/tensor-galois/stupid-questions/Carry.tex}{source and proofs}.
+\bibitem{digits}
+J. Gray and N. Etz, with OpenAI Codex assistance,
+\emph{One Mask for Two Tests},
+\href{https://github.com/Jason1649/Math/blob/68e5c2ea73567e78fa1d950c6ec113f34305854f/research/tensor-galois/stupid-questions/Three-Digits.tex}{source and proofs}.
+\end{thebibliography}
+\end{document}
+
