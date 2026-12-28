@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{10,58,90}
+\definecolor{rust}{RGB}{172,65,23}
+\definecolor{sea}{RGB}{0,111,106}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A Ring That Needs Two Hands},
+pdfauthor={Jason Gray and Nick Etz, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\sma}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\localref}[2]{\href{https://github.com/Jason1649/Math/blob/28d23eda15ac2ef9090aabd1bee71c38e57ab89a/research/tensor-galois/stupid-questions/#1}{#2}}
+\setlength{\emergencystretch}{1.4em}
+\title{\textcolor{ink}{A Ring That Needs Two Hands}\\[4pt]
+\large One conic distinguishes what every polynomial in one variable misses}
+\author{Jason Gray and Nick Etz\\[2pt]\small Eidetic Arithmetic and Tensor Galois theory\\
+\small With research, verification and drafting assistance from OpenAI Codex}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two orders in $\Q^{12}$ have the same number of roots of every
+nonzero integer polynomial in one variable. The conic
+$84x(x-10)+105y(y-15)=74xy$ has 535 points in one and 534 in the other.
+The orders are connected, with locally isomorphic integral Frobenius
+structures. We determine all first collisions for three prime matchings.
+A second mechanism makes two open pieces commute in every one-variable
+experiment. With two variables the same pieces generate a free semigroup.
+A single fixed conic takes exponentially many values on one class of
+indistinguishable orders, even for simple bipartite graphs.
+Finally we obtain every variable threshold with two fixed prime
+partitions when their blocks may grow.
+\end{abstract}
+
+\section{The smallest change of question}\label{sec:question}
+
+You can give me an integer polynomial of any degree. I will tell you
+how many roots it has in my ring. We can play forever. If you want
+to know which of two rings I hold, what could possibly be left to ask?
+
+Try holding on to the first element while choosing a second.
+
+Fix three distinct primes $p,q,r$. Put a perfect matching of each
+color on the same $2m$ vertices, allowing edges of different colors
+to coincide. Give the graph $G$ the order
+\[
+ R_G=\{x\in\Z^{2m}: x_u\equiv x_v\pmod s
+              \text{ on each edge }uv\text{ of color }s\}.
+\]
+Products are coordinatewise. The question comes from
+\localref{RADICAL-HANDOFF.md\#what-the-proof-leaves-us-with}{the root experiment}
+following \localref{Stupid-Questions.tex\#L1462}{the surface calculation}.
+With two matchings one cubic suffices. With three matchings, for each
+fixed degree bound some orders agree up to that bound. We interchange
+the quantifiers.
+
+\begin{theorem}\label{th:first}
+Fix $p=2$ and any two distinct odd primes $q,r$. The least rank of
+two nonisomorphic orders in this family agreeing on every univariate
+root count is 12. At that rank there are precisely 15 nonsingleton
+classes, each of size two. With the further requirement that the graphs
+be bipartite, the least rank is 14. For three odd primes there is
+no collision through rank 12.
+
+One fixed integral quadratic in two variables separates the examples
+below at ranks 12 and 14. It has four ordinary integral points. Neither
+pair can be separated with three ordinary integral points, however
+many variables one uses.
+\end{theorem}
+
+The minimality and exact census use the finite proof in
+Section~\ref{sec:census}. The examples and all infinite-family results
+have direct proofs. The primes and their names are fixed. Rank can
+itself be read by asking for two roots congruent at all three primes.
+
+\subsection*{What the box returns}
+
+A query in $b$ variables has a finite ordinary integral zero set
+$D\subset\Z^b$. Conversely we can impose any such set by
+$\prod_{t\in D}\sum_j(x_j-t_j)^2=0$. Its answer in the order is the
+number of assignments of members of $D$ to the vertices, with equal
+residue vectors along each edge in its color. Define
+\[
+ X_{iac}=\#\{t\in D:(t\bmod p,t\bmod q,t\bmod r)=(i,a,c)\}.
+\]
+Then the answer is the contraction obtained by summing one label per
+edge and multiplying one copy of $X$ at every vertex. Indeed once the
+edge labels are fixed each vertex has exactly the indicated number
+of choices. Every nonnegative integer array of dimensions
+$p^b,q^b,r^b$ occurs by taking distinct lifts, by the Chinese remainder
+theorem. A polynomial identity on this grid is a formal identity, by
+successive univariate interpolation. For $b=1$ one can simply take
+the product of the distinct linear factors. No multiplicity is counted.
+
+An isomorphism extends rationally and permutes the primitive
+idempotents, thus the positions. The congruences holding identically
+modulo $s$ identify its pairs. Prescribe independent residues on the
+pairs at that prime and zero elsewhere to see this. Hence colored
+isomorphism is exactly ring isomorphism. For connected graphs the only
+idempotents are zero and one, since consecutive zero-one entries must agree.
+
+\section{A hexagon that forgets which way it faces}\label{sec:hex}
+
+Write $X_i$ for the $q^b$ by $r^b$ slice with index $i$.
+On an even cycle numbered from zero let the $r$-edges be
+$01,23,\ldots$ and let $q$ pair every even position to its predecessor.
+With the successive $p$-labels fixed, its contribution is
+\[
+ [i_0\ldots i_{2h-1}]=
+ \tr(X_{i_0}X_{i_1}\tp\cdots X_{i_{2h-2}}X_{i_{2h-1}}\tp).
+\]
+This is invariant under even rotations and reversal of the string.
+These operations preserve the alternating colors.
+
+Leave the $p$-ends of positions 0 and 4 of a hexagon free. Pair the
+others by $15,23$. The matrix seen at the two ends is
+\[
+                  L_{ij}=\sum_{a,b}[iabbja].
+\]
+Join two copies either straight across or crossed. Their answers
+differ by exactly
+\begin{equation}\label{eq:energy}
+ \tr(LL\tp)-\tr(L^2)=\sum_{i<j}(L_{ij}-L_{ji})^2 .
+\end{equation}
+Here we can turn any loss of symmetry into a test without guessing a
+second piece to expose it.
+
+\begin{center}
+\begin{tikzpicture}[scale=.83, every node/.style={font=\small},
+  redge/.style={line width=1.35pt,sea},
+  qedge/.style={line width=1.15pt,ink,densely dashed},
+  pedge/.style={line width=1.25pt,rust}]
+\foreach \base/\title in {0/{straight},8.55/{crossed}}{
+\begin{scope}[xshift=\base cm]
+\foreach \name/\sx/\shift in {a/1/0,b/-1/4.25}{
+ \begin{scope}[xshift=\shift cm,xscale=\sx]
+ \foreach \k in {0,...,5}{\coordinate (\name\k) at ({60+60*\k}:1.32);}
+ \foreach \i/\j in {0/1,2/3,4/5}{\draw[redge](\name\i)--(\name\j);}
+ \foreach \i/\j in {1/2,3/4,5/0}{\draw[qedge](\name\i)--(\name\j);}
+ \draw[pedge](\name1)--(\name5);
+ \draw[pedge](\name2) to[bend right=42] (\name3);
+ \end{scope}}
+\ifdim \base pt=0pt
+ \draw[pedge](a0)--(b0) (a4)--(b4);
+\else
+ \draw[pedge](a0)--(b4);
+ \draw[pedge,preaction={draw=white,line width=4pt}](a4)--(b0);
+\fi
+\foreach \name in {a,b}{\foreach \k in {0,...,5}{\fill[ink](\name\k) circle (2.3pt);}}
+\foreach \name in {a,b}{\node[above] at (\name0){0};\node[below] at (\name4){4};}
+\node at (2.125,-2.16){\title};
+\end{scope}}
+\end{tikzpicture}
+
+\small The $2$-edges are \textcolor{rust}{solid rust}, the $q$-edges
+\textcolor{ink}{dashed} and the $r$-edges \textcolor{sea}{solid green}.
+The two hexagons are mirror drawings of the same numbered piece.
+\end{center}
+
+\begin{lemma}\label{le:binary}
+For two slices, all three pairings of the four remaining positions
+give symmetric matrices, for arbitrary rectangular slices.
+\end{lemma}
+\begin{proof}
+For the only comparison, $01$ against $10$ on the ends, reduce each
+of the four internal binary assignments by the two word symmetries.
+The lexicographically least representatives with multiplicity, on
+\emph{either} orientation, are
+\[
+\begin{array}{c|cccc}
+ 12,35&000001&000111&010110&011111\\
+ 13,25&000001&001011&010110&011111\\
+ 15,23&000001&000111&001011&011111 .
+\end{array}
+\]
+This proves equality even before the traces are evaluated.
+\end{proof}
+
+For the smallest primes, ask for the zeros of
+\begin{equation}\label{eq:conic}
+                  84x(x-10)+105y(y-15)-74xy=0.
+\end{equation}
+Its ordinary integral points, in order, are
+$(0,0),(10,0),(0,15),(21,21)$. To check completeness the quadratic
+part dominates $47(x^2+y^2)$ and the linear part has coefficient
+norm less than 1800. It suffices to check $|x|,|y|\le39$, as in
+\texttt{check\_hands.py}. The residues give the following three nonzero
+slices after dropping empty rows and columns,
+\begin{equation}\label{eq:slices}
+ X_0=\sma1100^{\!\mathsf T},\qquad
+ X_1=\sma1000,\qquad X_2=\sma0100.
+\end{equation}
+Indeed modulo two the first two points agree, modulo three only the
+second point stands apart, and modulo five only the fourth does.
+Substitution gives
+\[
+ L=\begin{pmatrix}16&11&0\\10&7&0\\0&0&3\end{pmatrix},
+ \qquad \tr(LL\tp)=535,\qquad \tr(L^2)=534.
+\]
+The single unit of discrepancy in~\eqref{eq:energy} is the square of
+$11-10$. A single polynomial in one variable, even with a million
+distinct roots, still has only two slices.
+
+With at most three points either there are at most two slices, or each
+nonzero slice is one matrix unit. In the latter case a nonzero summand
+of $L_{ij}$ requires the slots of $i,j$ to agree. Each row index and
+each column index occurs evenly around the cycle and the internal
+slices occur twice. Within the same slot the slices are identical.
+Thus $L$ is again symmetric.
+
+\subsection*{One conic for any two odd primes}\label{sec:conics}
+Put $B=2r$, $C=qr$, $D=q(r+2)$ and $M=500D^3$. Use the integral
+polynomial $MD F_{1+1/M}$ where
+\[
+ F_t=x(x-B)+t y(y-C)-\frac{D-B+t(D-C)}D\,xy.
+\]
+Its four points are $(0,0),(B,0),(0,C),(D,D)$, with the same slices.
+At $t=1$ the smallest eigenvalue of the quadratic part is
+$(B+C)/(2D)\ge3/10$. The perturbation adds a nonnegative diagonal
+term and changes the mixed term by at most $|xy|/M$. The linear
+coefficient norm is at most $3D$, so any real zero has norm at most
+$15D$. There $|\partial_t(DF_t)|\le D\cdot15D\cdot31D<M$. At an
+integral zero this derivative is a multiple of $M$, since it cancels
+$MD F_1$. The two equations now factor as
+\[
+ x\left(x-B-\tfrac{D-B}{D}y\right)=
+ y\left(y-C-\tfrac{D-C}{D}x\right)=0.
+\]
+The oblique lines meet just at $(D,D)$.
+This gives the four points and exhausts them. A nonconstant linear
+equation in two variables with one integral point has infinitely many,
+so the degree is least among separating finite tests in two variables.
+
+\subsection*{Where the word proof stops}\label{sec:word}
+Suppose a single alternating cycle has two free $p$-ends with all
+other positions paired in color $p$. In three or more slices the
+\emph{formal word multiset} argument of Lemma~\ref{le:binary} can
+only detect an actual symmetry. Give the ends the labels $1,0$
+and every chord the label 2. A match after interchanging the ends
+must send the unique 1 to the other end. Even rotations and their
+composites with reversal act regularly on positions. Hence the map is
+unique, and the unique 0 shows it interchanges the two ends. Mark
+any one chord by 0 instead of 2. The same map is forced by the 1
+and must now take that chord to a chord. Varying it proves the claim.
+This leaves room for relations among the evaluated traces.
+
+Another temptation is to alternate over many gluings and ask a large
+automorphism group to identify all positive terms. Three free ends
+of one color are impossible, since the other matching makes the
+vertex count even. With four such ends on a connected piece, any
+automorphism fixing one fixes the graph by following colored walks.
+The group order divides four. Even two such groups cannot move
+transitively on twelve even gluings. We turn instead to an identity
+of \emph{open} pieces.
+
+\section{The two squares}\label{sec:squares}
+
+Joining the second end of one piece to the first of the next multiplies
+the matrices. Closing a chain takes its trace. Write $I$ for the bare
+wire and $S_{ij}=[ij]$ for the two-vertex piece. On four vertices put
+\[
+ F(C)_{ij}=\sum_{k,l} C_{kl}[ijkl],\qquad
+ H(C)_{ij}=\sum_{k,l} C_{kl}\tr(X_i\tp X_j X_k\tp X_l).
+\]
+Thus $C$ is attached to the last two positions and $H$ interchanges
+the $q,r$ matchings on the square only. Reversing the two ends of a
+piece takes its transpose. Set $T=F(I)$ and $U=H(I)$.
+
+\begin{theorem}\label{th:commute}
+In slice dimension two, for \emph{every} matrix $C$,
+\[
+ F(C)-H(C)=\kappa\big((\tr C)I-C\tp\big),\qquad
+ F(C)C\tp-H(C)C\tp=\kappa\det(C)I
+\]
+with the same $\kappa$ for all $C$. In particular $F(C)C\tp$ and
+$H(C)C\tp$ commute. Their order is immaterial in every surrounding
+graph, even if the two copies of $C$ themselves contain further squares.
+\end{theorem}
+\begin{proof}
+Before contraction, the difference
+$D_{ijkl}=[ijkl]-\tr(X_i\tp X_j X_k\tp X_l)$ changes sign under
+$i\leftrightarrow k$ and under $j\leftrightarrow l$ by cyclicity
+and transposition. Interchanging the ordered pairs $(i,k)$ and $(j,l)$
+fixes it. Thus we have a symmetric form on the second exterior power
+of the slice space. In dimension two this space is a line, giving
+$D_{ijkl}=\kappa\epsilon_{ik}\epsilon_{jl}$ for the alternating symbol
+with $\epsilon_{01}=1$ and $\kappa=D_{0011}$. Contracting and multiplying
+by $C\tp$ gives the adjugate identity, including when $C$ is singular.
+\end{proof}
+
+Here is a bipartite pair. Close $STUT$ and $STTU$. On every square
+take the first two positions as free ends and join the last two by
+one $p$-edge. All pieces have ends of opposite signs, and the joins
+can be made between opposite signs. There are $2+3\cdot4=14$ vertices.
+The theorem makes the unary counts equal. On~\eqref{eq:slices},
+using $V\oplus a$ for a block matrix with final scalar $a$, we get
+\[
+ S=\sma2111\oplus1,\qquad
+ T=\sma6443\oplus3,\qquad U=\sma6333\oplus1.
+\]
+The two traces are 1,584 and 1,587. Three points again cannot suffice.
+For singleton slices the parity argument puts each matrix in blocks
+indexed by common row and column slot. Within each block all entries
+of a given matrix agree, so they commute.
+
+\subsection*{The integral surface structures}\label{sec:surface}
+Give the vertices of each alternating cycle signs $s_v=\pm1$ in
+alternation. Put $P=2qr$. The functional
+\[
+                 \lambda(x)=P^{-1}\sum_v s_v x_v
+\]
+is integral. The odd primes see opposite signs and at 2 any sign works.
+For an edge of color $\ell$ in the localization at $\ell$, with signs
+$s,t$, use the basis $(1,1),(\ell,0)$. The matrix of $\lambda(xy)$
+on the pair is
+\[
+ \frac{\ell}{P}
+ \begin{pmatrix}(s+t)/\ell&s\\s&\ell s\end{pmatrix}.
+\]
+The inner determinant is $st$. At primes outside $P$ the
+pairing is diagonal with unit entries. This proves perfection globally.
+For bipartite graphs use their bipartition. At rank 12 take position
+zero positive in both hexagons. The two cross edges are $++$ in both
+closures, and all other edges have the same sign types as before.
+Thus in each comparison one can permute coordinates locally to match
+the Frobenius orders, including at 2. The closed oriented surface
+values and Smith factors of every handle power therefore agree,
+by base change of the Frobenius operations and local determination
+of integer Smith factors. None of these examples needs a nontrivial
+idempotent.
+
+\section{How many rings can one conic hear?}\label{sec:many}
+
+\begin{theorem}\label{th:exp}
+For each even $n$ tending to infinity there is a family of connected
+bipartite orders of rank $8n$ on which every unary answer is constant
+and the one fixed conic of Section~\ref{sec:hex} takes at least
+$2^{n-o(n)}$ different values. If the three matchings must be pairwise
+edge-disjoint, the same bound holds in rank $32n$.
+\end{theorem}
+\begin{proof}
+Take all words $W$ of length $n$ with $n/2$ each of $T,U$.
+Close $W$ followed by the reversed word. Theorem~\ref{th:commute}
+makes the result at two slices independent of $W$.
+At the conic, the leading blocks freely generate. On positive column
+ratios in $[4/3,2]$, both fractional linear transformations send
+the interval into itself, the first strictly below $3/2$ and the
+second strictly above it. Reading the image gives the first letter.
+Both are invertible, so cancel and repeat.
+
+We have $\binom n{n/2}$ distinct integral products
+$M=\sma abcd$ of the leading blocks, with the same positive determinant
+$D$. The blocks are symmetric, so after subtracting the common last
+scalar contribution $3^n$, the answer is
+$N=a^2+b^2+c^2+d^2$. Now
+\[
+ N+2D=(a+d)^2+(b-c)^2,\qquad N-2D=(a-d)^2+(b+c)^2.
+\]
+Both are positive and at most $\exp(O(n))$. Each has at most
+$\exp(o(n))$ representations as a sum of two squares, uniformly.
+Indeed unique factorization in the Euclidean ring $\Z[i]$ gives
+at most $4\tau(m)$ representations of $m>0$ by distributing the
+exponents of split primes between conjugate factors. For each
+$\delta>0$, $\tau(m)\le C_\delta m^\delta$ by $k+1\le2^k\le p^{\delta k}$
+at large primes and a fixed bound for $(k+1)p^{-\delta k}$ at
+each remaining prime. The two representations recover $a,b,c,d$.
+Dividing by the maximal multiplicity proves the first bound.
+
+For the simple graph assertion insert a hexagon between the last
+two positions of each square, using
+\[
+ C_{ij}=\sum_{k,l}[ikljkl].
+\]
+Its ports are opposite and its chords join opposite positions. It is
+$K_{3,3}$ with a $p$-edge removed. Use the two letters $A=F(C)C\tp$
+and $B=H(C)C\tp$. Each contains 16 vertices, has ends of opposite
+signs and contains no doubled edge. Edges joining the pieces are
+of color 2 only. On the same four points
+\[
+ C=\sma{13}885\oplus1,\quad
+ F(C)=\sma{90}{56}{56}{35}\oplus35,\quad
+ H(C)=\sma{94}{47}{47}{47}\oplus1,
+\]
+\[
+ A=\sma{1618}{1000}{1008}{623}\oplus35,\qquad
+ B=\sma{1598}{987}{987}{611}\oplus1 .
+\]
+The leading blocks have positive determinants and send every positive
+ratio below and above $161/100$, respectively. They again freely
+generate. The leading block of $C$ equals $R^2$ for
+$R=\sma3221$, of determinant $-1$. Conjugation by $R$ makes both
+leading blocks symmetric integral matrices. Conjugation preserves
+traces and determinants, so the preceding two-square argument applies
+to the reversed list of letters with each letter internally unchanged.
+\end{proof}
+
+\subsection*{A second price besides the number of variables}\label{sec:budget}
+One might now try the same four points in every comparison. Even
+allowing any four points in any number of variables fails.
+
+\begin{proposition}\label{prop:five}
+There is a connected bipartite pair of rank 30 agreeing on all unary
+counts and on every test with at most four ordinary points. A test
+with five ordinary points in two variables separates it.
+\end{proposition}
+\begin{proof}
+Let $A=S$, $B=TU$. Close $AABABB$ and the reversed word $BBABAA$,
+leaving the order inside $B$ fixed. For any two $2\times2$ matrices
+every word has the same trace as its reversal. Generically, over
+$\mathbb C$, diagonalize the first and use a diagonal conjugation to
+transpose the second, whose two off-diagonal entries are nonzero.
+Transposing the product and using the trace proves the claim on a
+dense set, hence identically. This works also for a real array whose
+slice span has dimension at most two. An orthogonal change on the slice
+index kills the surplus slices and cancels on every internal edge.
+
+For at most four points the singleton case was dealt with above.
+The only remaining case with more than two nonzero slices has three
+slices, one with two units at slots $a,b$ and two with one unit each.
+If $a=b$ the same singleton argument works with weights (each block
+is a scalar times the same outer product of the slice weights).
+Otherwise change row and column signs independently subject to
+$\chi_a=\chi_b$, where $\chi_{uv}$ is the product of the sign of row
+$u$ and that of column $v$. Each slice is multiplied by one character.
+Thus $S,T,U$ preserve the corresponding character spaces on the
+slice index, since every internal sign occurs twice. If the three
+characters are not all the same the blocks have size at most two.
+If they are all the same, each singleton slot has character $\chi_a$
+on the kernel of $\chi_a\chi_b$. In the full sign group its character
+is therefore $\chi_a$ or $\chi_b$, so the slot is $a$ or $b$ and
+the slice span has dimension at most two.
+
+Finally add one unit at the upper right of $X_0$ in~\eqref{eq:slices}.
+The two traces are $343091191$ and $343090944$ by ordinary matrix
+multiplication. The array is realized by five distinct lifts.
+\end{proof}
+
+\section{The finite proof of first occurrence}\label{sec:census}
+
+Normalize the alternating $q,r$ cycles by their half-length partition
+of $m$. Within each part use the numbering in Section~\ref{sec:hex}.
+All remaining choices occur by pairing the $2m$ positions in color $p$.
+For each connected component, start from a root, number vertices in
+order of discovery, scanning the numbered vertices in order and
+each one's neighbors in order $p,q,r$. Record the resulting table of
+neighbor numbers. Its minimum over roots is a complete isomorphism
+invariant. Indeed an isomorphism preserves the discovery order from
+corresponding roots, and equal tables exhibit an isomorphism. Sort the
+component codes. As a check, the number of roots giving the minimum
+is the automorphism order of that component by uniqueness of the
+rooted map. Multiply across components and include factorials for
+identical copies. Summing $(2m)!/|\operatorname{Aut}(G)|$ then
+gives $((2m-1)!!)^3$ in each row.
+
+Evaluate at the two slices
+\[
+ \begin{pmatrix}2&1&5&4&4\\3&2&9&2&7\\1&1&2&4&4\end{pmatrix},\quad
+ \begin{pmatrix}9&1&9&4&9\\7&4&8&5&1\\3&7&6&5&3\end{pmatrix}.
+\]
+For each of the $2^m$ labelings of the $p$-edges multiply the cycle
+traces and sum. The exact enumeration in \texttt{check\_hands.py} gives
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule Rank & Pairings tried & Graph types & Values & Pairs left\\\midrule
+2&1&1&1&0\\
+4&6&5&5&0\\
+6&45&16&16&0\\
+8&525&86&86&0\\
+10&6615&448&448&0\\
+12&114345&3580&3565&15\\\bottomrule
+\end{tabular}
+\end{center}
+To certify equality we separately list the pairs obtained by taking
+each of the three hexagons of Lemma~\ref{le:binary}, cutting any
+$p$-edge on any six further vertices with three matchings, and joining
+in the two ways. Discard isomorphic pairs. The resulting set is
+\emph{exactly} the nonsingleton fibers of this evaluation. Each contains
+an edge between odd positions on the hexagon, excluding bipartiteness.
+The proof of equality is the lemma, independent of the evaluation.
+For three odd primes, a further slice
+$\left(\begin{smallmatrix}1&2&0&1&3\\2&1&8&3&5\\4&6&7&1&2\end{smallmatrix}\right)$
+separates the members of each surviving pair. Both tests fit by zero
+padding, ordering the primes by size. This finishes
+Theorem~\ref{th:first}. Run \texttt{leancap-run python3 -B check\_hands.py}
+and compare with \texttt{hands-checks.txt}. The script also counts the
+two small examples directly by assigning integral pairs to vertices.
+
+\section{When two primes suffice for every threshold}\label{sec:partition}
+
+What made a third prime necessary? In the original family every
+local group of coordinates had size two. Remove that one assumption.
+Keep just two distinct primes $p,q$ and a partition of the same
+coordinates at each, requiring agreement modulo the corresponding
+prime within every block. Equivalently, regard the coordinates as
+edges of a bipartite multigraph, with the two sets of blocks as vertices.
+No vertex is isolated. A $b$-variable experiment chooses any nonnegative
+integer matrix $Y$ of size $p^b$ by $q^b$ and returns
+\[
+      \sum_{\text{block labels}}\prod_{\text{coordinates }uv}Y_{a_u b_v}.
+\]
+This follows from the same lifting argument as in Section~\ref{sec:question}.
+
+\begin{theorem}\label{th:partition}
+For any integer $n\ge3$ there are two connected, locally isomorphic
+orders of this kind separated in $b$ variables exactly when $p^b\ge n$.
+They have equal block sizes on each side, rank $n!\binom{n+1}{2}$,
+and the same two primes work for every $n$.
+\end{theorem}
+\begin{proof}
+Take $n$ left blocks. To make a half, take as right blocks either
+all even or all odd permutations $\sigma$ of $1,\ldots,n$. Put
+$j$ coordinates between $\sigma(j)$ and $\sigma$. Take two even
+halves on the same left blocks, or one even and one odd. This gives
+the stated rank. Connectivity is immediate. Each right degree is
+$\binom{n+1}{2}$, and in either half every left vertex occurs
+equally often in every position by transitivity of the alternating
+group. This proves local isomorphism since at a prime only its own
+block sizes matter.
+
+For a tuple $a$ of left labels, write
+\[
+ E(a)=\prod_{\sigma\ \mathrm{even}}
+       \left(\sum_c\prod_{j=1}^n Y_{a_{\sigma(j)},c}^{\,j}\right),
+ \qquad O(a)=\text{the corresponding odd product}.
+\]
+An odd permutation of positions exchanges the two functions. The
+difference of the answers is therefore
+\[
+ \sum_a E(a)^2-\sum_a E(a)O(a)=\tfrac12\sum_a(E(a)-O(a))^2.
+\]
+Repeated labels give zero in every summand by transposing equal
+positions. With $n$ available labels use $a=(1,\ldots,n)$ and give
+row $i$ the two entries $1,ti$ and zeros elsewhere. In $E-O$ the
+coefficient of $t^{\binom{n+1}{2}}$ is $\det(i^j)_{i,j=1}^n$, a
+nonzero Vandermonde times $n!$. Hence some positive integer $t$ works.
+The displayed square prevents cancellation by any other labeling.
+\end{proof}
+
+In fact this construction forces a second expense even with unlimited
+variables. In a separating summand retain only the columns positive
+in all $n$ selected rows, since the other columns contribute to no
+factor. There must be at least one. On those columns all $n$ row
+vectors must be distinct. Indeed two proportional rows give the same
+two products after a transposition, since each row occurs with the
+same total exponent. For a positive integer row of sum $s$ there
+are at most $2^{s-1}$ choices even allowing variable length, by
+marking cuts between $s$ units. Thus at least $n/2$ rows have sum
+at least $\lfloor\log_2 n\rfloor$. The required number of ordinary
+integral points is $\Omega(n\log n)$.
+
+The two squares of this paper have different sources. A form on a
+one-dimensional exterior power made two pieces commute. A difference
+that changes sign under a transposition made a gluing invisible until
+every block could have its own name. Both gave an identity in arbitrary
+weights, and in both cases a sum of squares converted the first lost
+identity into a discrepancy of individual rings.
+
+\paragraph{What remains.}
+For three perfect matchings with three fixed odd primes, can two
+nonisomorphic rings agree in every degree in one variable? For fixed
+$2,q,r$, can the first separation require arbitrarily many variables?
+Theorem~\ref{th:partition} spends large local blocks. The obstruction
+in Section~\ref{sec:word} limits one proof technique for retaining
+pairs. Neither settles these questions.
+
+\paragraph{Sources and scope.}
+The initial interface and two-prime comparison are from
+\localref{RADICAL-HANDOFF.md}{\emph{What is the next stupid question?}},
+especially Appendix B.1. The distinction between one fixed relation
+and a new choice at each occurrence goes back to the
+\href{https://github.com/Jason1649/Math/blob/28d23eda15ac2ef9090aabd1bee71c38e57ab89a/research/tensor-galois/PROGRAM.md}{founding Tensor Galois program}.
+For classical invariant theory of edge-coloring models see
+J.~Draisma, D.~Gijswijt, L.~Lov\'asz, G.~Regts and A.~Schrijver,
+\emph{Characterizing partition functions of the vertex model},
+J. Algebra \textbf{350} (2012), 197--206. Alternating linear relations
+among many graphs motivate the comparison. The assertions here
+concern pairs of individual three-colored graphs with one tensor
+reused everywhere. The arguments above are self-contained.
+\end{document}

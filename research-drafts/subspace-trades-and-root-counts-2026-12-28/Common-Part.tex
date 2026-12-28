@@ -1,0 +1,725 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{10,58,90}
+\definecolor{rust}{RGB}{172,65,23}
+\definecolor{sea}{RGB}{0,111,106}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Common Part},
+pdfauthor={Jason Gray and Nick Etz, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\sma}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/70691228486b6ba460081e39778afe6bf2cdaad7/#1}{#2}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\PG}{\mathbb P}
+\newcommand{\ann}{^{\circ}}
+\setlength{\emergencystretch}{1.4em}
+\title{\textcolor{ink}{The Common Part}\\[4pt]
+\large Minimum support, multiplicity and uniqueness for subspace trades}
+\author{Jason Gray and Nick Etz\\[2pt]\small Eidetic Arithmetic and Tensor Galois theory\\
+\small With research, verification and drafting assistance from OpenAI Codex}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many different subspaces have to change weight before a change
+can escape every test on $t$ vectors? For subspaces of one fixed dimension
+$d>t$ over $\F_q$ the sharp answer is $\prod_{i=0}^{t}(1+q^i)$,
+even with arbitrary real weights and all repetitions allowed.
+At equality all nonzero coefficients have the same magnitude. For
+$t\ge1$ the trade is unique up to linear equivalence and scale.
+These conclusions answer the support conjecture of Cho and the
+uniqueness question of Krotov. Projection from an uncovered point
+proves the support bound. A pencil of hyperplanes then forces a common
+subspace in every block. We classify minimum integral mass even when
+the dimensions vary. Slicing one split quadric interpolates between
+the two extremes, ordinary lattice inversion and the two families of
+maximal singular spaces. The bounds extend to submodules of any
+finite module over a finite ring.
+\end{abstract}
+
+\section{A count that remembers several things at once}
+
+A hidden distribution chooses a subspace $X$ of $V=\F_q^v$. We can ask
+whether $t$ specified vectors all belong to the \emph{same} $X$.
+Suppose two different distributions give all the same answers, in
+probability. How sparse can the ambiguity be?
+
+For a signed change $w$ on subspaces write
+\[
+ f(S)=\sum_{X\supseteq S}w_X,\qquad
+ B_r(q)=\prod_{i=0}^{r-1}(1+q^i),\qquad [a]=\frac{q^a-1}{q-1}.
+\]
+Call $w$ balanced through $t$ if $f(S)=0$ whenever $\dim S\le t$.
+This says precisely that the change is invisible. If all blocks
+(subspaces with nonzero coefficient) have dimension $d\ge t$, it
+suffices to test dimension $t$. Summing through a given smaller
+$s$-space counts each block above it $\gb{d-s}{t-s}$ times, where
+brackets denote Gaussian coefficients. This is the null design
+condition. Integral $w$ gives a subspace bitrade by separating signs and
+using absolute weights as multiplicities.
+
+\begin{theorem}[Support and rigidity]\label{th:main}
+Let $w\ne0$ be real, supported in dimension $d$, balanced through $t$,
+and put $r=t+1$. Then $d,v-d\ge r$ and
+\[
+                 |\supp w|\ \ge\ B_r(q).
+\]
+Equality is possible for every such $v,d$. At equality all nonzero
+coefficients have the same absolute value. For $r\ge2$ the only
+possibility, up to scale and linear coordinates, is the following.
+Choose $C\subset E\subseteq V$ of dimensions $d-r,d+r$. Identify
+$E/C$ with $A\oplus A^*$ for an $r$-space $A$, and set
+\[
+                 Q(a,\alpha)=\alpha(a).
+\]
+Take the inverse images of \emph{all} totally singular $r$-spaces $M$,
+with signs $(-1)^{r-\dim(M\cap A)}$. Their intersection is $C$ and
+their span is $E$. For $r=1$ any two distinct blocks with opposite
+equal weights work.
+\end{theorem}
+
+Consequently two measures on $d$-spaces supported on fewer than
+$B_r(q)/2$ atoms each are determined against one another. At exactly
+$B_r(q)/2$ the only failure for probability measures and $t\ge1$ is
+the pair of uniform laws on the two families above. Indeed equality
+leaves no room for common atoms.
+
+Cho \cite{cho,ranked} treated adjacent dimensions $d=t+1$.
+Krotov \cite[Theorem 1]{krotov} determined minimum \emph{total
+multiplicity} for all admissible dimensions and proved uniqueness
+for $t=1$. The two questions addressed here are in
+\cite[\S4]{krotov}. See also the formulation for real coefficients
+in \cite[\S3]{modular}. We work in characteristic zero for the
+coefficients throughout. Modular null designs have different bounds.
+
+The proof splits the work between two operations. To bound support,
+forget a point while keeping one chosen coefficient intact.
+To recognize the case of equality, keep a smallest subspace where
+the experiment \emph{does} detect a change. Keeping it will force a
+large part of the ambient space to have been common to every block.
+
+
+\section{The point we can safely forget}\label{sec:projection}
+
+We first prove the inequality and the assertion about absolute
+weights. Write $N=|\supp w|$. We induct on $t$, and at fixed $t$ on
+$v$. At $t=0$ the total is zero, giving both conclusions. A block of
+maximum dimension itself rules out $d\le t$.
+
+\paragraph{Duality.}
+For $D$ of codimension $h\le t$, the indicator of $X\subseteq D$
+on $d$-spaces is a polynomial of degree at most $h$ in
+$z=q^{\dim(X\cap D)}$. It is one at $q^d$ and zero at
+$q^{d-1},\ldots,q^{d-h}$. Its sum against $w$ is zero. Indeed the
+polynomials $\gb{\dim(X\cap D)}{i}$ for $0\le i\le h$ are a basis by
+the product formula, and each sum vanishes by counting $i$-spaces of
+$D$ in $X$. Taking $D$ a block excludes $v-d\le t$. Passing to
+annihilators thus preserves balance through $t$.
+
+\paragraph{Boundary.}
+If $v-d=r$, dualize so blocks have dimension $r$. In dimension $r$
+choose a block $A$ of maximum absolute weight. For $J\le A$ of
+codimension $j$, inversion on the subspace lattice gives
+\begin{equation}\label{eq:mu}
+           \sum_{X\cap A=J}w_X
+           =(-1)^j q^{\binom j2}w_A .
+\end{equation}
+Indeed all proper subspaces of $A$ have zero containment sum. Both the
+inversion coefficients and the sum of their absolute values follow by
+taking $z=-1,1$ in
+\[
+       \sum_{j=0}^a\gb aj q^{\binom j2}z^j
+         =\prod_{i=0}^{a-1}(1+q^iz),
+\]
+which follows by induction from the Gaussian recurrence. Hence
+$N|w_A|\ge\sum_X|w_X|\ge B_r(q)|w_A|$, with constant magnitude forced
+at equality.
+
+\paragraph{Interior.}
+Suppose $v-d\ge t+2$. Write $\mathcal P$ for the union of the
+projective points in the blocks. Keeping the blocks through a point
+of $\mathcal P$ and dividing out that point gives a nonzero design
+balanced through $t-1$. Counting incidences and applying induction,
+\[
+               N[d]\ \ge\ |\mathcal P|\, B_t(q).
+\]
+Thus $|\mathcal P|>(1+q^t)[d]$ gives strict inequality. In the
+remaining case fix \emph{any} block $X$. The $[v-d]$ spaces $L$ of
+dimension $d+1$ through $X$ partition the points outside $X$ by their
+parts off $X$. The average number of covered points in those parts
+satisfies
+\[
+ \frac{|\mathcal P|-[d]}{[v-d]}
+       \le \frac{q^t[d]}{[t+2]} < q^{d-1}.
+\]
+Choose one $L$ below the last bound. A second block in $L$ would
+supply $[d]-[d-1]=q^{d-1}$ points off $X$.
+So $X$ is alone there. As $L$ has $q^d$ points off $X$, we can
+choose a point $p$ of $L$ outside $\mathcal P$.
+
+Project all blocks into $V/p$, adding weights of coincident images.
+Every projection preserves block dimension. The projected weight
+at $L/p$ is precisely $w_X$. Balance persists. In fact, sum the
+original tests over all $s$-spaces lifting a given $s$-space of $V/p$,
+$s\le t$. Each block whose image contains the test contributes
+exactly once, by injectivity on that block. This proves the assertion.
+
+The nonzero projection has at least $B_r(q)$ blocks by induction on
+$v$. It has at most $N$. At equality projection must be injective on
+the support, so the equal magnitudes downstairs lift unchanged.
+This proves the support bound, including the part of the equality
+statement needed to pass to integral weights. \hfill$\square$
+
+\section{From the whole quadric to a single generator}\label{sec:mixed}
+
+Drop uniformity. Continue to require \emph{all} tests of dimensions
+$0,\ldots,t$. Two minimizations now give different answers.
+
+\begin{theorem}[Slices]\label{th:slices}
+Suppose $r=t+1\ge2$. Among nonzero integral changes balanced through
+$t$, the minimum of $\sum_X|w_X|$ is $B_r(q)$ whenever $v\ge r$.
+Every minimizer is obtained as follows, up to overall sign.
+\begin{enumerate}
+\item Start with the signed singular $r$-spaces in $A\oplus A^*$ from
+Theorem~\ref{th:main}. Fix any $U\le A^*$.
+\item Intersect every space with $A\oplus U$, adding coincident terms.
+\item Embed $A\oplus U$ in a quotient $V/C$ and take inverse images.
+\end{enumerate}
+All $0\le\dim U\le r$ are allowed subject to dimension. The minimum
+number of distinct blocks with real coefficients, allowing dimensions
+to vary, is instead $\sum_{j=0}^r\gb rj$. The only minimizers of this
+second problem have $U=0$, up to scale.
+\end{theorem}
+
+The extreme $U=0$ is precisely the lattice inversion example used
+for simultaneous membership costs in \cite{partners}. At $U=A^*$ it
+has turned into a uniform trade with no repeats. We give both directions
+of the classification, including the adjacent case of
+Theorem~\ref{th:main}.
+
+\subsection{Why the construction works}\label{sec:construction}
+
+Write $J\ann$ for the annihilator of $J\le A$. A singular $r$-space
+meeting $A$ in $J$ projects onto $J\ann$. Modulo $J$ it is the graph
+of a linear map $T:J\ann\to A/J$ with $\alpha(T\alpha)=0$ for every
+$\alpha\in J\ann$. These are the alternating forms on $J\ann$,
+including in even characteristic. There are exactly $q^{\binom j2}$
+choices when $\dim J\ann=j$. Thus total mass is $B_r(q)$.
+
+Every singular $(r-1)$-space $D$ has two extensions of opposite sign.
+Indeed write $J=D\cap A$ and $W$ for its projection to $A^*$.
+Then $W$ is a hyperplane of $J\ann$. Enlarging the intersection with
+$A$ forces the unique extension $D+W\ann$. Keeping $J$ forces the
+unique alternating extension to $J\ann$ of the graph data on $W$.
+In a basis ending with a complement vector only one column is missing,
+determined by skew symmetry and zero diagonal. A nonsingular test lies
+in no block. This proves balance, hence all lower tests too.
+Intersection with a fixed subspace preserves every test inside it.
+There is no cancellation since the intersection with $A$ is
+unchanged. Taking inverse images preserves the tests by passing to
+their images in the quotient.
+
+In fact over a given $J$ put $u=\dim(U\cap J\ann)$. The construction
+has
+\begin{equation}\label{eq:mult}
+    q^{\binom j2-\binom{j-u}2}\ \text{distinct blocks of dimension }
+    \dim C+r-j+u,\qquad
+    \text{each with multiplicity }q^{\binom{j-u}2}.
+\end{equation}
+Only an alternating form on the quotient of $J\ann$ by $U\cap J\ann$
+is lost on restricting the graph. This proves the formula.
+
+
+\subsection{The first detected change}\label{sec:discrepancy}
+
+Take a subspace $H$ of least dimension $h$ with $f(H)=c\ne0$.
+It exists by descending inversion and $h\ge r$. As in
+\eqref{eq:mu}, for each $J\le H$ of codimension $j$ we have
+\begin{equation}\label{eq:over}
+               \sum_{X\cap H=J}w_X=c(-1)^j q^{\binom j2}.
+\end{equation}
+Say such blocks lie \emph{over} $J$. Hence mass is at least
+$|c|B_h(q)$ and support is at least the number of subspaces of $H$.
+For equality in the latter bound with $h=r$, there is just one
+block over every $J$. Dividing by $c$ gives an integral minimizer.
+Thus we need only classify minimum integral mass. Then $h=r$,
+$c=1$ after changing sign, and over each $J$ we have exactly
+$q^{\binom j2}$ occurrences, all with sign $(-1)^j$.
+There is a unique block $A$ over $H$, and a unique block $B_L$ over
+each hyperplane $L$ of $H$.
+
+\subsection{Gluing the common part}\label{sec:core}
+
+Fix $P$ of codimension two in $H$. Above $P$ there are $q+1$ negative
+occurrences, precisely the $B_L$ with $P\subset L$. For every $x\in A$
+test $P+\langle x\rangle$. Its dimension is at most $r-1$, and $A$
+contributes. Thus
+\[
+                        A=\bigcup_{P\subset L}(A\cap B_L).
+\]
+Each intersection is proper since it cuts $H$ in $L$.
+
+\begin{lemma}[Pencil]\label{lem:pencil}
+A cover of an $a$-space by $q+1$ proper linear subspaces consists of
+the hyperplanes through a fixed subspace of codimension two.
+\end{lemma}
+\begin{proof}
+Enlarge to hyperplanes. Outside one hyperplane each other covers
+at most $q^{a-1}-q^{a-2}$ vectors. All $q$ must attain this and cover
+disjointly there. Thus each pair of the other hyperplanes intersects
+inside the first. Their intersections with it all agree by dimension.
+The part exclusive to each hyperplane spans it, so none was enlarged.
+\end{proof}
+
+For every nonzero $\alpha\in H^*$ there is a unique linear extension
+to $A$ whose kernel is $A\cap B_{\ker\alpha}$. Extend zero by zero.
+For each two-space of forms on $H$ the chosen extensions lie in a
+two-space by the pencil lemma. Restriction on that two-space is an
+isomorphism. Thus the extension operation is linear on every
+two-space, hence linear. Its common kernel $C$ satisfies $A=H\oplus C$.
+
+Every block contains $C$. This holds over $H$ and its hyperplanes.
+Induct on codimension $j\ge2$. For $J$ of codimension $j$ and $x\in C$
+compare the tests $J$ and $J+\langle x\rangle$. All terms above
+strict superspaces of $J$ in $H$ cancel by induction. All terms
+over $J$ have a single sign, so none can be lost. This proves the
+assertion. The common intersection is exactly $C$ by its definition
+on $A$. Quotient by $C$. Balance persists by lifting a basis for each
+test. From now on $A=H$ and the common intersection is zero.
+
+\subsection{Recovering the missing directions}\label{sec:directions}
+
+Call $L$ active if $B_L$ properly contains $L$. Each active $B_L$
+has dimension $r$. Indeed for $x\in B_L\setminus A$ the $r$-space
+$L+\langle x\rangle$ lies only in $B_L$, since only $A,B_L$ contain
+$L$. Apply the preceding common part argument to this discrepancy,
+interchanging signs. Its common part is zero, proving the claim.
+Write $b_L$ for the projective point given by the image of $B_L$
+modulo $A$.
+
+Return to $P$ of codimension two. Modulo $P$, the $q$ blocks $M$ over
+$P$ miss $A/P$ except at zero. Each active $B_L/P$ on the pencil
+has $q$ projective points outside $A/P$. Every one must meet a positive
+block by balance. Each $M/P$ can supply at most one such point on this
+line. Hence each supplies exactly one and those points occur once.
+No two negative lines can share an external point, as that point
+would then require two positive occurrences. Conversely every point
+of every $M/P$ must lie on one of these negative lines. Consequently
+the number of active hyperplanes on a pencil is
+\[
+               0,\quad 1,\quad\text{or}\quad q+1,
+\]
+the possible numbers of points of $M/P$. In the last case the $b_L$
+are distinct and fill a projective line, since projection is injective
+on $M/P$ modulo $A/P$.
+
+Any two distinct hyperplanes meet in such a $P$. Thus the active
+normals form the points of a linear subspace $U\le A^*$ and the $b_L$
+form those of a subspace $F'$ of the quotient by $A$. Their
+correspondence is bijective and carries lines onto lines.
+
+\paragraph{A second inversion.}
+For $x\notin A$ let $c_J(x)$ count occurrences over $J$ containing $x$.
+For $j\ge2$ the signed sum over all superspaces of $J$ in $A$ vanishes,
+by testing $J+\langle x\rangle$. At $j=1$ at most one hyperplane has
+nonzero count, since the $b_L$ are distinct. Thus either all counts
+vanish, or $x\in B_L$ for a unique active $L$ and
+\begin{equation}\label{eq:cx}
+        c_J(x)=\mathbf1_{J\subseteq L}\,q^{\binom{j-1}2}
+                     \qquad(j\ge1)
+\end{equation}
+by inversion inside $L$. Fix $J\le L$ and a nonzero quotient vector
+along $b_L$. It has $q^{j-1}$ lifts in $B_L$ modulo $J$. The sum of
+\eqref{eq:cx} over these lifts is $q^{\binom j2}$. Each block over
+$J$ contains at most one lift modulo $J$, so every block contains one.
+This proves that each block over $J$ projects onto precisely the
+directions corresponding to $U\cap J\ann$.
+
+Take any block $F$ over $0$. It projects isomorphically to $F'$,
+so all blocks lie in $A\oplus F$. By \eqref{eq:cx} each active $B_L$
+equals $L\oplus b_L$, identifying directions in $F'$ with their
+lifts in $F$.
+
+
+\subsection{Why there is no field twist}\label{sec:linear}
+
+On a fully active pencil the correspondence from normals to $b_L$
+is a projectivity. To see this, choose two occurrences $M$ over $P$.
+Their spaces modulo $P$ are graphs on the corresponding two-space
+in $F$ with values in $A/P$. The difference of the graph maps takes
+$b_L$ to $L/P$ and has no nonzero zero by the unique point counts
+above. Thus it is an isomorphism. The operation sending a normal in
+$(A/P)^*$ to its kernel in $A/P$ is itself a projectivity in dimension
+two, induced in coordinates by $(a,b)\mapsto(-b,a)$.
+
+For clarity, a bijection of projective spaces carrying every line
+projectively onto a line comes from a linear map. Choose a projective
+point with lift $e$ and fix its target lift $e'$. Take a complementary
+hyperplane and its image, which is a hyperplane by closure under lines
+and point count. In the affine charts with origins $e,e'$ the map
+$g$ has $g(0)=0$ and takes each parametrized line affinely onto its
+image, since it respects the point at infinity. So $g(sx)=s g(x)$.
+For independent $x,y$ the parallelogram through $0,x,y$ gives
+$g(x+y)=g(x)+g(y)$ by preservation of parallelism. This proves
+linearity and gives the lift, also covering the projective line.
+For a point or the empty set the lift is immediate.
+
+Identify $F$ with $U$ by this linear isomorphism. Then every block
+over $J$ is a graph modulo $J$ on $U\cap J\ann$ and is totally singular
+for $Q$, by \eqref{eq:cx} and the description of $B_L$. In particular
+all blocks have dimension at most $r$. The $r$-spaces occur exactly
+when $J\ann\le U$. Each has multiplicity one, since its containment
+sum is its coefficient, and \eqref{eq:over} based at any nonzero
+$r$-dimensional discrepancy bounds the absolute value by one.
+There are exactly $q^{\binom j2}$ possible graphs in this case.
+All of them occur.
+
+We now know every coefficient in dimension $r$. The difference from
+the construction of Section~\ref{sec:construction} is balanced through
+$r-1$ and supported in dimensions at most $r-1$. Descending inversion
+makes that difference zero. This proves the mass classification.
+For minimum mixed support \eqref{eq:mult} at $J=0$ forces $U=0$.
+Uniformity forces $U=A^*$, since otherwise some $B_L=L$.
+The same holds for an antichain of blocks at minimum integral mass.
+The singular generators span $A\oplus A^*$ and have zero common
+intersection as they include both summands. This proves
+Theorems~\ref{th:main} and \ref{th:slices}. \hfill$\square$
+
+\section{What survives without a field?}\label{sec:abelian}
+
+The experiment that led here counts solutions in orders of a number
+field. Its blocks start out as additive subgroups. The higher prime
+powers disappear at equality. There is a reason that also applies
+to invariant subspaces of several operators, even when the operators
+do not commute.
+
+Let $D$ be a finite left module over a finite ring $R$ with identity.
+A block is an $R$-submodule. Balance means that for any tuple of $t$
+elements of $D$ the weights of the blocks containing them sum to zero.
+Shorter tuples can be padded with zeros. Take $q$ a lower bound for
+the sizes of the simple composition factors of $D$, with $q\ge2$.
+As before $r=t+1$.
+
+\begin{theorem}[One simple type]\label{th:abelian}
+Assume $t\ge1$ and the change is nonzero and balanced.
+\begin{enumerate}
+\item Integral weights have total absolute mass at least $B_r(q)$.
+\item If the blocks have equal cardinality, arbitrary real weights
+have support at least $B_r(q)$.
+\end{enumerate}
+At equality in either statement, quotient by the common intersection.
+The sum of the resulting blocks is a direct sum of copies of
+\emph{one} simple module $S$ with $|S|=|\operatorname{End}_R S|=q$.
+On this section the action factors through the scalar field $\F_q$.
+The integral changes attaining the bound are exactly lifts of the slices of
+Theorem~\ref{th:slices}. Equal cardinality forces the whole split
+quadric, with a common nonzero scalar allowed in the real case.
+Conversely every such lift gives equality.
+\end{theorem}
+
+For a finite abelian group take $R=\Z/n$ with $n$ its exponent and
+$q$ the smallest prime dividing $n$. For a representation of a finite
+quiver over $\F_q$ one can take for $R$ the image of its path algebra.
+A tuple here specifies vectors at all vertices simultaneously, and
+one may take the base field size as the lower bound. At equality the
+subrepresentations can differ only in a section where every operator
+acts by a scalar. For an acyclic quiver this means changes at just one
+vertex.
+
+\subsection{Two elementary facts about finite modules}
+
+Write $\mathfrak a$ for the Jacobson radical of $R$. We recall the
+standard finite-ring structure theorem in the form used here.
+The radical is nilpotent and $R/\mathfrak a$ is a product of matrix
+rings $M_{a_i}(\F_{b_i})$ by Artin--Wedderburn and the finite
+division ring theorem. The $i$th simple $S_i$ has size
+$Q_i=b_i^{a_i}$, with endomorphism field of size $b_i$. The following
+descriptions apply on the right as well.
+\begin{itemize}
+\item If the top $H/\mathfrak a H$ of a left module is
+$\bigoplus_i S_i^{h_i}$, it can be generated by $t$ elements exactly
+when $h_i\le a_i t$ for every $i$. Indeed the regular semisimple
+module contains $a_i$ copies of $S_i$, and generating the top
+suffices, by iterating $H=L+\mathfrak a H$. The lattice of submodules
+in the top is the product of subspace lattices of $\F_{b_i}^{h_i}$,
+by taking multiplicity spaces.
+\item The additive character group $\widehat A$ of a left module
+$A$ is a right module via $(\chi c)(x)=\chi(cx)$. Its top is dual
+to the socle $\{x\in A:\mathfrak a x=0\}$, by taking annihilators
+of $\widehat A\mathfrak a$. Duality interchanges the corresponding
+simple left and right modules. In particular the multiplicities in
+this top count the copies in the socle.
+\end{itemize}
+
+\subsection{Integral weights}
+
+Choose an inclusion-minimal submodule $H$ with nonzero containment
+sum $c$. Inversion gives mass at least
+\[
+                    |c|\prod_i B_{h_i}(b_i).
+\]
+Indeed the interval coefficient at $J\le H$ is zero unless
+$J\supseteq\mathfrak a H$, and otherwise it is the product of the
+subspace coefficients on the top. This formula satisfies the defining
+upper-sum recursion, since summing it above $J$ sums the vector-space
+coefficients above $(J+\mathfrak a H)/\mathfrak a H$, and a proper $J$
+stays proper there. Since $H$ needs more than $t$ generators, some
+$h_i\ge a_i t+1$. Taking the factors with indices
+$0,a_i,2a_i,\ldots,t a_i$ alone gives $B_r(Q_i)\ge B_r(q)$.
+
+Equality forces $a_i=1$, $b_i=q$, $h_i=r$, all other multiplicities
+zero, $|c|=1$ and no cancellation. Every block contains
+$\mathfrak a H$ since the other interval coefficients vanish.
+Quotient by it and choose signs. Now $H=S^r$, $S=S_i$, with precisely
+the intersection counts of Section~\ref{sec:discrepancy}.
+
+The pencil argument works on $A$, the unique block containing $H$.
+Enlarge a cover by $q+1$ proper submodules to maximal submodules and
+fix one maximal of index $e$. Outside it every other supplies at most
+$(1-1/e)|A|/q$ elements, since distinct maximals sum to $A$ and all
+indices are at least $q$. Equality, holding any one of them fixed,
+forces distinct submodules of index $q$, pairwise intersecting in a
+common submodule of index $q^2$. Indeed every pair intersects inside
+each of the others, by the forced disjointness outside the fixed one.
+The exclusive part of each generates it, so nothing was enlarged.
+Each simple quotient is $S$ since restriction to $H$ is nonzero.
+The common quotient is $S^2$, by mapping into two such quotients.
+
+The normalized extensions of forms now belong to $\Hom_R(A,S)$.
+On the two-space of forms factoring through this common quotient,
+restriction to $H$ is injective with image the given pencil of forms.
+This gives linearity exactly as in Section~\ref{sec:core}.
+Testing generators and one extra element again gives a common
+intersection $C$ with $A=H\oplus C$. Divide it out. Now $A=H$.
+
+For a hyperplane $L$ with $B_L\ne L$, take a simple submodule in
+$B_L/L$ and let $N$ be its inverse image. Only $B_L$ contains $N$,
+since only $A,B_L$ contain $L$. A minimal discrepancy inside $N$
+must have a top of length $r$ by the same mass bound. But $N$ itself
+has length $r$. Hence $N$ is that discrepancy and is semisimple of
+the single type $S$, since it contains $L\ne0$. Repeat the common
+intersection proof at $N$. The common intersection is already zero,
+so $B_L=N$.
+
+Every element $x$ of a block outside $A$ belongs to some $B_L$.
+Otherwise testing generators of $J$ with $x$, in increasing
+codimension $j\ge2$, excludes $x$ from every block over $J$ by the
+single sign there. Thus the sum of the blocks is generated by copies
+of $S$. On this sum the action is by the whole scalar field since
+$a_i=1$. Theorem~\ref{th:slices} applies, and lifting through the
+quotient preserves tuple tests.
+
+
+\subsection{Isolating a coefficient}\label{sec:isolation}
+
+For the support statement induct on $t$, starting with the elementary
+two-block bound at zero. Let $m$ be the common block size,
+$P$ the union of the blocks and $N$ their number. Retaining all blocks
+through $y\in P$ gives a nonzero family of strength $t-1$, by testing
+$y$ with $t-1$ additional elements. Hence
+\[
+                       |P| B_t(q)\le mN.
+\]
+We need only consider $N\le B_r(q)$.
+
+Fix a block $X$ of largest absolute weight. Choose $L$ maximal among
+submodules containing $X$ and no other whole block. Write $A=D/L$,
+$H=\widehat A$. Each simple submodule of $A$ has an inverse image
+containing another block $Y$. Its image must be that simple module,
+so $m(1-1/Q_i)$ elements of $Y$ lie outside $L$ if the type is $i$.
+These contributions are disjoint. Counting the simple submodules
+of the socle, with $s_i$ the multiplicities in the top of $H$, gives
+\begin{equation}\label{eq:isolate}
+ \sum_i\frac{b_i^{s_i}-1}{b_i-1}(1-Q_i^{-1})
+              \le |P|/m-1\le q^t .
+\end{equation}
+
+The annihilators $Z_Y$ in $H$ of the block images are balanced with
+the original weights, adding equal images with multiplicity. Indeed
+multiply the tuple identities on $D$ by any product of $t$ additive
+characters from $H$, and sum. A block gives $m^t$ times its weight
+if all characters vanish on it and zero otherwise. Only $X$ gives
+$Z_X=H$. Therefore $H$ needs more than $t$ generators. Some
+$s_i\ge a_i t+1$.
+
+For $a_i\ge2$ the corresponding term in \eqref{eq:isolate} is at least
+\[
+              \frac{b_i Q_i^t-1}{b_i-1}(1-Q_i^{-1})>Q_i^t.
+\]
+Indeed $1-b_i/Q_i\ge1/2> (1-Q_i^{-1})/Q_i^t$. For $a_i=1$ the term
+is at least $Q_i^t-1/Q_i$. Taking $q$ equal to the smallest simple
+size (which suffices for any smaller lower bound), this forces
+$Q_i=q$ and $s_i=r$. There can be only one such index, since
+$2(q^t-1/q)>q^t$.
+
+Let $K=H\mathfrak a$. In $H/K=V_0\oplus V_1$ put the exceptional
+summand $V_0=\F_q^r$ first and all remaining types in $V_1$.
+The latter can be generated by a fixed $t$-tuple. Use this tuple in
+$V_1$ and vary the tuple freely in $V_0$. Sum balance over every lift
+to $H$, dividing by $|K|^t$. A term $Y$ survives only if its image
+$(Z_Y+K)/K$ contains $V_1$, since the types are distinct. For those
+terms write the image as $W_Y\oplus V_1$. The resulting weights on
+$W_Y$ are
+\[
+              w_Y\left(\frac{|Z_Y\cap K|}{|K|}\right)^t.
+\]
+They balance every proper subspace of $V_0$. Only $X$ gives $V_0$
+itself since generating the top suffices. Its weight is unchanged.
+Inversion on $V_0$ now gives
+\[
+                  N|w_X|\ \ge\ \sum_Y |w_Y|\ \ge\ B_r(q)|w_X|.
+\]
+Equality forces all magnitudes equal. Scale to the integral minimum
+just classified. This proves Theorem~\ref{th:abelian}.
+
+\begin{corollary}[Concentration before the next dimension]\label{cor:norm}
+For a real change balanced through $t$ on subspaces of the same
+dimension over $\F_q$, $t\ge1$, if
+$N<(1+q^r-1/q)B_t(q)$ then
+$\sum_X |w_X|\ge B_r(q)\max_X |w_X|$.
+\end{corollary}
+\begin{proof}
+In the field case there is just one type. If $s_1\ge r+1$, the
+first inequality in \eqref{eq:isolate} and the incidence count give
+$N\ge(1+q^r-1/q)B_t(q)$. Otherwise the same isolation and inversion
+work unchanged.
+\end{proof}
+
+\subsection{How many vectors are in one element?}\label{sec:matrix}
+
+The preceding bound need not be attainable for a particular module.
+For instance with $R=M_2(\F_2)$ one element tests \emph{two} vectors
+of the multiplicity space. When $t=1$ the sharp uniform support bound
+in sufficiently many copies of the natural module is $30$, whereas
+$B_2(4)=10$. Here is a version sensitive to this effect.
+
+\begin{theorem}[Fixed composition factors]\label{th:composition}
+If all blocks have the same multiplicities of simple composition
+factors, and $t\ge1$, a nonzero real balanced change has support at least
+\[
+                    \min_i B_{a_i t+1}(b_i)
+\]
+over types occurring in $D$. At equality just one minimizing type $i$
+varies. Modulo the common intersection the sum of the blocks is
+$S_i^{2(a_i t+1)}$. In its multiplicity space the blocks are exactly
+the generators of the split quadric with their two signs, up to scale.
+Every such section gives equality for a minimizing type.
+\end{theorem}
+
+\begin{proof}
+Use a complete orthogonal set of primitive idempotents of $R$ lifting
+the diagonal matrix units modulo the nilpotent radical. Recall that
+one can lift one idempotent at a time inside the complementary corner:
+if $e^2-e$ is in a nilpotent ideal, $3e^2-2e^3$ squares the order
+of the error. Within each matrix factor the $a_i$ lifts are equivalent.
+Indeed maps between two lifted summands lifting inverse matrix units
+have both composites invertible in their corners, being identities
+modulo the radical. Thus fix one idempotent $e_i$ per type. The other
+coordinates of that type are copies of $e_iD$ identified by multiplication
+by ring elements, compatibly with \emph{every} submodule.
+
+It follows that the column of all tuple answers for a block $Y$,
+after reindexing, is the tensor product over $i$ of the indicators
+of $(e_iY)^{a_i t}$. Each $e_iY$ is a module over $e_iRe_i$, a local
+ring with residue field $\F_{b_i}$. Its size is fixed, since applying
+$e_i$ to a composition series is exact and leaves just the factors of
+type $i$, each of size $b_i$. By Theorem~\ref{th:abelian} fewer than
+$B_{a_i t+1}(b_i)$ different columns in this factor are independent.
+
+In a shortest relation of length at most the displayed minimum,
+an independent coordinate list of distinct values would split the
+relation by its values. Thus each varying coordinate must have as
+many different values as the length of the relation, necessarily
+the displayed minimum. Such a list has a one-dimensional relation
+space, and every coefficient in its relation is nonzero. Contract
+all other coordinates by arbitrary linear functionals. Their tensor
+products must be proportional across the list, by this one-dimensional
+property. They are equal since each is one at the all-zero tuple.
+So only one type varies and that factor attains equality.
+
+Let $Z$ be the sum of the blocks modulo their intersection.
+The other coordinates of $Z$ vanish. On $e_iZ$ the corner radical
+$e_i\mathfrak a e_i$ acts by zero by the equality result.
+Consequently $e_i\mathfrak a Z=0$, by transporting each of the $a_i$
+copies to $e_iZ$. Hence $\mathfrak a Z=0$. The claimed description
+and converse now follow in the multiplicity space.
+\end{proof}
+
+\section{A small experiment and a boundary}\label{sec:example}
+
+With $q=2$, $r=3$ the mass is $30$. Increase $\dim U$ by one at a
+time. Formula~\eqref{eq:mult} gives the following counts of
+\emph{distinct} blocks with $C=0$.
+\begin{center}
+\begin{tabular}{c|rrrr|r}
+\toprule
+$\dim U$ & dimension 0 & dimension 1 & dimension 2 & dimension 3 & total\\
+\midrule
+0 & 1 & 7 & 7 & 1 & 16\\
+1 & 0 & 8 & 12 & 2 & 22\\
+2 & 0 & 0 & 24 & 6 & 30\\
+3 & 0 & 0 & 0 & 30 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+The penultimate slice already has no repeated blocks. It still
+contains comparable blocks. The checker \texttt{check\_common\_part.py}
+builds generators and slices, counts tests directly, and exercises
+projection and the equal-order lift. None of the proofs depends on a
+search.
+
+There is a useful failed shortcut in the projection proof. Give the
+binary $r=3$ example a one-dimensional common part in dimension eight.
+All 128 points outside its seven-dimensional span give injective
+projections. The 56 uncovered points in the span each annihilate the
+entire design. Indeed projection there leaves blocks of dimension four
+in a six-space, ruled out by duality. Being uncovered alone does not
+protect a coefficient.
+
+The support question invites a stability version. If a uniform
+balanced change has only slightly more than $B_r(q)$ blocks, must
+its intersection have codimension bounded in a block independently
+of $d$? In the point argument one can still project. The difficulty
+is to lift a nearly injective projection without the single signs
+in \eqref{eq:over}. At exact equality those signs have allowed us to
+recover the entire design from just two layers of its intersections.
+
+\begin{thebibliography}{9}
+\bibitem{cho} S.~Cho,
+\href{https://doi.org/10.1016/S0024-3795(98)10062-9}{Minimal null
+designs of subspace lattice over finite fields}, Linear Algebra Appl.
+\textbf{282} (1998), 199--220.
+\bibitem{ranked} S.~Cho,
+\href{https://doi.org/10.1007/s004939970009}{On the support size of
+null designs of finite ranked posets}, Combinatorica \textbf{19}
+(1999), 589--595.
+\bibitem{krotov} D.~S.~Krotov,
+\href{https://doi.org/10.1016/j.disc.2017.08.012}{The minimum volume
+of subspace trades}, Discrete Math. \textbf{340} (2017), 2723--2731.
+\href{https://arxiv.org/abs/1512.02592v2}{Author's version}, 2019.
+\bibitem{modular} D.~S.~Krotov,
+\href{https://arxiv.org/abs/2012.00037}{On minimal subspace
+$\mathbb Z_p$-null designs}, 2020, \S3.
+\bibitem{partners}
+\repo{research/operation-cost/partners.md\#L161-L186}{Who else uses
+this prime?}, Operation cost, \S7, simultaneous membership and the
+signed subspace construction.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,21 @@
+q=2, r=2: 35 ambient flats, 6 generators
+  dim U=0: [1, 3, 1] distinct by dimension, total 5
+  dim U=1: [0, 4, 2] distinct by dimension, total 6
+  dim U=2: [0, 0, 6] distinct by dimension, total 6
+additive lift: 768 elements, 6 blocks of size 192, core of order 48
+q=2, r=3: 1395 ambient flats, 30 generators
+  dim U=0: [1, 7, 7, 1] distinct by dimension, total 16
+  dim U=1: [0, 8, 12, 2] distinct by dimension, total 22
+  dim U=2: [0, 0, 24, 6] distinct by dimension, total 30
+  dim U=3: [0, 0, 0, 30] distinct by dimension, total 30
+lift d=4 r=3 v=8: 184 uncovered centers, 128 injective, 56 vanish
+M2(F2): 736 matrices covered, all single-element tests balance
+q=3, r=3: 33880 ambient flats, 80 generators
+  dim U=0: [1, 13, 13, 1] distinct by dimension, total 28
+  dim U=1: [0, 18, 24, 2] distinct by dimension, total 44
+  dim U=2: [0, 0, 72, 8] distinct by dimension, total 80
+  dim U=3: [0, 0, 0, 80] distinct by dimension, total 80
+q=4, r=2: 357 ambient flats, 10 generators
+  dim U=0: [1, 5, 1] distinct by dimension, total 7
+  dim U=1: [0, 8, 2] distinct by dimension, total 10
+  dim U=2: [0, 0, 10] distinct by dimension, total 10

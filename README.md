@@ -106,3 +106,7 @@ Part of the `eidetic-arithmetic` release series.
 - [Cup membership upper bound 100 — 27 December 2026](research-drafts/integral-cup-and-digit-geometry-2026-12-27/quaternion-rows/README.md): four quaternion rows per sign and fresh exact checker replay.
 
 - [Cup membership upper bound 99 — 27 December 2026](research-drafts/integral-cup-and-digit-geometry-2026-12-27/three-equations/README.md): two witness eliminations by a cross product; exact PDF and fresh 99-generator checker replay.
+
+## Sharp subspace-trade support and variable-count thresholds — 28 December 2026 UTC
+
+[Research-draft guide, exact source and verification scope](research-drafts/subspace-trades-and-root-counts-2026-12-28/README.md). Earlier editions are preserved; no external referee or new kernel certification is implied.

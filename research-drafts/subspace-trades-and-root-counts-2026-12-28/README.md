@@ -1,0 +1,10 @@
+# Subspace trade support and variable thresholds — 28 December 2026
+
+**Jason Gray and Nick Etz**, with OpenAI Codex assistance as credited on the manuscripts.
+
+* [The Common Part](Common-Part.pdf) ([TeX](Common-Part.tex), [checker](check_common_part.py), [recorded output](common-part-checks.txt)) claims sharp real-weight support ∏_{i=0}^t(1+q^i) for balanced uniform subspace trades, when dimension and codimension are at least t+1. At equality (t≥1), the claimed unique form is a split quadric on a quotient by a common part, with equal-magnitude weights. The draft also classifies minimum mass when dimensions vary and gives finite module extensions. This extends the previously known integral minimum; Krotov's [minimum-volume paper](https://arxiv.org/abs/1512.02592v2) establishes minimum cardinality and uniqueness at t=1, and the draft addresses its Section 4 questions and Cho's [earlier null design work](https://doi.org/10.1016/S0024-3795(98)10062-9). No exhaustive priority claim, full analytic proof replay or Lean certification is made here.
+* [A Ring That Needs Two Hands](Hands.pdf) ([TeX](Hands.tex), [checker](check_hands.py), [recorded output](hands-checks.txt)) claims the minimum three-prime-matching collision at rank 12 when one prime is 2 and the other two are distinct odd primes; a fixed two-variable conic distinguishes the displayed pair with counts 535 and 534. Larger local blocks permit unbounded first variable thresholds using two fixed primes. The corresponding unbounded threshold for three fixed matchings and collisions for three odd primes remain open.
+
+The numerical transcripts are source-reported finite checks, not a fresh independent execution. The exact originals and original authorship are retained, with the source pin and hashes in [manifest](GIT-BLOBS.tsv). The papers may contain references to historical private source context; the proof articles and checkers furnished here are the release scope.
+
+**Private source revision:** `b673abfb6d65dc5e9bad40878b8c191d556ead77` (28 December 2026 UTC). Each entry in the manifest records the original Git blob identity; files were copied without content modification.

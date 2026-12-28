@@ -1,0 +1,21 @@
+integral conic [(0, 0), (0, 15), (10, 0), (21, 21)]
+rank 12 direct 535 534
+rank 14 direct 1584 1587
+S (2, 1, 0) (1, 1, 0) (0, 0, 1)
+T (6, 4, 0) (4, 3, 0) (0, 0, 3)
+U (6, 3, 0) (3, 3, 0) (0, 0, 1)
+C (13, 8, 0) (8, 5, 0) (0, 0, 1)
+F (90, 56, 0) (56, 35, 0) (0, 0, 35)
+H (94, 47, 0) (47, 47, 0) (0, 0, 1)
+A (1618, 1000, 0) (1008, 623, 0) (0, 0, 35)
+B (1598, 987, 0) (987, 611, 0) (0, 0, 1)
+rank 30 reversal 343091191 343090944
+((1, 2), (3, 5)) 000001 000111 010110 011111
+((1, 3), (2, 5)) 000001 001011 010110 011111
+((1, 5), (2, 3)) 000001 000111 001011 011111
+rank 2 labeled trials 1 types 1 probe values 1 hexagon pairs 0
+rank 4 labeled trials 6 types 5 probe values 5 hexagon pairs 0
+rank 6 labeled trials 45 types 16 probe values 16 hexagon pairs 0
+rank 8 labeled trials 525 types 86 probe values 86 hexagon pairs 0
+rank 10 labeled trials 6615 types 448 probe values 448 hexagon pairs 0
+rank 12 labeled trials 114345 types 3580 probe values 3565 hexagon pairs 15
