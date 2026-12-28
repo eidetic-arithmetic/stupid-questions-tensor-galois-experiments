@@ -1,0 +1,9 @@
+unary agreement on all 243 words, count histogram [(0, 120), (1, 120), (5, 3)]
+10 distinct translates, local permutation (1 3)(2 5) verified
+quintic and linear graph equation, solution counts (1, 0)
+residues 11111 00000, orbit 12, contributions (12, 12)
+residues 11122 01001, orbit 60, contributions (0, 0)
+residues 12122 22100, orbit 60, contributions (0, 0)
+residues 22212 20001, orbit 60, contributions (0, 12)
+x^2 + 3 y^2 = 2628, solution counts (12, 24)
+independent trace enumeration: 255565 first and 16389 second candidates, same 192 pairs

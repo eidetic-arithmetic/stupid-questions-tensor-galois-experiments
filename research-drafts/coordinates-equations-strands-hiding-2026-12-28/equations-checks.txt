@@ -1,0 +1,18 @@
+Segre: two families of 3 planes, (k,j)=(2,2)
+Klein: regular orbits of 15 generators, (k,j)=(3,3), 3 inversion-compatible functionals
+triangular size 1: 1 input hyperplanes, group order 1
+triangular size 2: 3 input hyperplanes, group order 4
+triangular size 3: 7 input hyperplanes, group order 32
+triangular size 4: 15 input hyperplanes, group order 512
+quadratic delay: all tuple tests through 1, group order 1, thresholds (1, 1)
+quadratic delay: all tuple tests through 2, group order 4, thresholds (1, 2)
+quadratic delay: all tuple tests through 2, group order 4, thresholds (2, 2)
+quadratic delay: all tuple tests through 3, group order 16, thresholds (1, 3)
+quadratic delay: all tuple tests through 3, group order 16, thresholds (2, 3)
+quadratic delay: all tuple tests through 3, group order 32, thresholds (3, 3)
+quadratic delay: (2, 4) witness prefixes [[10, 6], [6, 2], [4, 0]]
+quadratic delay: (3, 4) witness prefixes [[3, 1], [2, 0]]
+switch: witness prefixes checked at thresholds (1, 3)
+switch: witness prefixes checked at thresholds (2, 3)
+switch: witness prefixes checked at thresholds (3, 3)
+compression k=3..12: translations checked [32, 512, 15, 21, 28, 36, 45, 55, 66, 78]

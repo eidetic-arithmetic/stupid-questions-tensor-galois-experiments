@@ -1,0 +1,9 @@
+Rank 46 (1, 2, 4, 9) difference 0
+Rank 46 (1, 4, 8, 3) difference 0
+Rank 46 (1, 2, 8, 5) difference 0
+Rank 46 (1, 2, 4, 11) difference 160
+Rank 108 370213856848748916 370213854815569140
+Hexagon (4, 9, 25) Jacobian (720, 900) rank 564
+Separate ranks 300 420
+After mixed derivatives 708
+After mixed derivatives 720

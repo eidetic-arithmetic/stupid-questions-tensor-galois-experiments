@@ -1,0 +1,769 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{10,58,90}
+\definecolor{rust}{RGB}{172,65,23}
+\definecolor{sea}{RGB}{0,111,106}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Three Strands},
+pdfauthor={Jason Gray and Nick Etz, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\sma}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/70691228486b6ba460081e39778afe6bf2cdaad7/#1}{#2}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\hands}[2]{\repo{research/tensor-galois/stupid-questions/Hands.tex\##1}{#2}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\emergencystretch}{1.4em}
+\title{\textcolor{ink}{Three Strands}\\[4pt]
+\large Odd primes and the recovery of a twisted chain}
+\author{Jason Gray and Nick Etz\\[2pt]\small Eidetic Arithmetic and Tensor Galois theory\\
+\small With research, verification and drafting assistance from OpenAI Codex}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can every polynomial in one variable miss how an order is glued
+even when all three gluing primes are odd? Yes. A connected pair of rank
+46 agrees on every such count at $3,q,r$. Six ordinary integral
+points are necessary and sufficient to separate it. A different
+identity gives unbounded classes of simple bipartite examples,
+with a sharp five-point test for one pair. The construction
+uses one line in a space of symmetric and alternating tensors.
+We then give a converse valid at every length. Two variables
+reconstruct every cyclic chain of alternating hexagons with arbitrary
+permutations between successive triples. In this problem each vertex
+carries the very same tensor. The proof builds matrix entries from that
+single tensor and uses mixed second derivatives to recover
+an entire contribution that can cancel in the closed chain.
+\end{abstract}
+
+\section{When three answers are available}
+
+Let $p,q,r$ be three distinct primes. On a set of $N$ vertices put
+one perfect matching of each color $p,q,r$. Different colors may
+coincide. This gives an order
+\[
+ R_G=\{x\in\Z^N:x_u\equiv x_v\bmod s
+             \text{ on every edge }uv\text{ of color }s\}.
+\]
+Ask for the number of solutions of one integer polynomial in $b$
+variables. The problem in \hands{L34}{\emph{A Ring That Needs Two Hands}}
+was to distinguish the orders by changing $b$ from one to two.
+The first examples use $p=2$. The proof there depends on an
+alternating \emph{pair} having only one independent value.
+Here even the smallest prime can be odd.
+
+\begin{theorem}\label{th:small}
+Take $p=3$. There are connected nonisomorphic orders of rank 46
+with identical unary answers. One equation in two variables
+distinguishes them with six ordinary integral points. Five points
+cannot suffice for this pair, with any number of variables.
+For any three odd primes there is no connected pair through rank 18.
+\end{theorem}
+
+\begin{theorem}\label{th:chain}
+Suppose $p=3$ and $q,r\ge5$.
+\begin{enumerate}
+\item There are simple connected bipartite examples of rank 108
+with a sharp five-point test in two variables.
+\item At rank $36\cdot 3^k$, $k\ge1$, a single unary class
+contains at least $2^k$ pairwise nonisomorphic simple connected
+bipartite orders.
+\item All these examples belong to the following one family. In a
+directed circle of $n\ge3$ alternating $q,r$ hexagons, join the three
+odd positions of each to the three even positions of the next by any
+permutation of $p$ edges. Two variables reconstruct \emph{every} member
+up to isomorphism within this family. A single equation suffices for the
+whole family at each fixed length.
+\end{enumerate}
+\end{theorem}
+
+The finite exclusion in Theorem~\ref{th:small} uses a large
+computation. The last two-variable bound uses a finite rank certificate and holds
+whenever $p^2\ge4$ and the two remaining alphabet sizes, in increasing
+order, are at least $9,25$. We make no restriction on the degree of
+that equation.
+
+\subsection*{The test}
+
+Recall the \hands{L65}{reduction to a repeated tensor}. For the ordinary
+integral zero set $D\subset\Z^b$ of a query, write
+\[
+ X_{iac}=\#\{t\in D:(t\bmod p,t\bmod q,t\bmod r)=(i,a,c)\}.
+\]
+For finite $D$, assign one label per edge in alphabets of sizes
+$p^b,q^b,r^b$ and sum the product of a copy of $X$ at each vertex.
+This is the answer because solutions are exactly compatible choices
+of members of $D$ at the vertices. Infinite $D$ gives a countably
+infinite answer by constant solutions. Every nonnegative integral
+tensor occurs. Take distinct lifts by Chinese remaindering and use
+$\prod_{t\in D}\sum_j (x_j-t_j)^2=0$. Polynomial identities on this
+grid hold over $\C$ by interpolation. Conversely, a finite collection
+of nonzero differences is simultaneously nonzero somewhere on the
+grid by applying interpolation to its product.
+
+Use dimensions $d,e,f$, the $X_i$ being $e$ by $f$ matrices.
+We may delete zero slices after an orthogonal change of basis in
+any index because the edge contraction is the ordinary bilinear form.
+An isomorphism of orders extends to a permutation of the rational
+coordinate idempotents. The pairs forced congruent modulo each prime
+are exactly its edges by Chinese remaindering. Thus isomorphism is
+colored graph isomorphism. Connectedness precludes nontrivial
+idempotents.
+
+On each alternating cycle of length $2h$ number positions from
+zero, taking $r$ first and $q$ next. With $p$ indices prescribed
+the contribution is
+\[
+ [i_0\ldots i_{2h-1}]
+ =\tr(X_{i_0}X_{i_1}\tp\cdots X_{i_{2h-2}}X_{i_{2h-1}}\tp).
+\]
+In the bipartite examples all edges join opposite signs. The
+functional $\sum_v(\pm x_v)/(pqr)$ with these signs gives an integral
+perfect pairing and the same local Frobenius orders at fixed rank, by
+the \hands{L317}{two-element computation}. This last assertion uses
+bipartiteness at the odd primes.
+
+\section{Two strands and a quarter turn}\label{sec:turn}
+
+Use a four-ended piece as a matrix from two $p$ indices to two
+$p$ indices. Compose by joining pairs. On $V\otimes V$,
+$V=\R^d$, let $J$ exchange the two factors. A quarter turn of the
+four ends in the order first input, first output, second input,
+second output gives the identity
+\[
+             M_{ik,jl}=M_{jl,ki}.
+\]
+Hence $M$ commutes with $J$ and $M\tp=MJ$. On the negative space
+$\bigwedge^2 V$ it is skew.
+
+For $A$ take an alternating octagon. Positions $0,2,4,6$ are the
+ends in the displayed order. Match opposite odd positions in color
+$p$. For $B$ insert an alternating digon with free $p$ ends on each
+of these two matches. Its matrix is $S_{ia}=[ia]$. Both pieces have
+the quarter turn. Finally let $H=S\otimes I$ use just one more
+digon on a single strand.
+
+\begin{center}
+\begin{tikzpicture}[scale=.88,every node/.style={font=\small}]
+\foreach \base/\labelname/\add in {0/A/0,5.4/B/1}{
+\begin{scope}[xshift=\base cm]
+\foreach \j in {0,...,7}{
+ \coordinate (v\j) at ({135-45*\j}:1.62);
+}
+\foreach \i/\j in {0/1,2/3,4/5,6/7}
+ \draw[sea,line width=1.25pt] (v\i)--(v\j);
+\foreach \i/\j in {1/2,3/4,5/6,7/0}
+ \draw[ink,dashed,line width=1.25pt] (v\i)--(v\j);
+\foreach \i/\letter in {0/i,2/j,4/k,6/l}{
+ \draw[rust,line width=1.2pt] (v\i)--({135-45*\i}:2.1)
+ node[pos=1.3] {$\letter$};}
+\foreach \i/\j in {1/5,3/7}{
+ \draw[rust,line width=1.2pt] (v\i)--(v\j);}
+\ifnum\add=1
+\foreach \angle in {0,90}{
+ \begin{scope}[rotate=\angle]
+ \draw[white,line width=3pt] (.42,0)--(1.07,0);
+ \draw[sea,line width=1.2pt] (.42,0) to[bend left=55] (1.07,0);
+ \draw[ink,dashed,line width=1.2pt] (.42,0) to[bend right=55] (1.07,0);
+ \fill (.42,0) circle (2.2pt) (1.07,0) circle (2.2pt);
+ \end{scope}}
+\fi
+\foreach \j in {0,...,7}\fill(v\j) circle(2.2pt);
+\node at (0,-2.17){$\labelname$};
+\end{scope}}
+\end{tikzpicture}
+
+\small The crossing at the center is free of vertices. The two
+digons in $B$ can slide along their respective edges.
+\end{center}
+
+Close the word $A^3 B A H$ straight or with one swap. Both graphs
+are connected and have $4\cdot8+12+2=46$ vertices. Their difference is
+\begin{equation}\label{eq:twodiff}
+ \tr((I-J)A^3 B A H)=2\tr(A_-^3 B_- A_- H_-),
+\end{equation}
+where a minus subscript denotes orthogonal compression. Only the
+first two pieces need commute with $J$. The compression $H_-$ is
+symmetric. For $d\le3$ the negative space has dimension at most
+three, so on it
+\[
+                 A_-^3=\tfrac12\tr(A_-^2)A_-
+\]
+by Cayley--Hamilton after padding by zeros. Now $A_- B_- A_-$ is
+skew and the trace vanishes.
+
+\subsection*{Why the sixth point is needed}
+
+Write $E_{ij}$ for a matrix unit, starting at zero. At
+\[
+ X=(E_{00},E_{01},E_{10},E_{00}+E_{01}+E_{11})
+\]
+the difference in \eqref{eq:twodiff} is $160$. Here and in the small
+checks below one can use \texttt{check\_strands.py}. For clarity the
+entire calculation is given by
+\begin{align*}
+ M(h)_{ik,jl}&=\sum_{a,b,c,u}(S^h)_{ac}(S^h)_{bu}
+                         [iajbkclu],\qquad A=M(0),\quad B=M(1),\\
+ M(h)_{-,ik,jl}&= M(h)_{ik,jl}-M(h)_{ik,lj},\qquad i<k,\quad j<l,\\
+ 2H_{-,ik,jl}&=S_{ij}\delta_{kl}-S_{il}\delta_{kj}
+                 -S_{kj}\delta_{il}+S_{kl}\delta_{ij}.
+\end{align*}
+The ordinary point count is the sum of all tensor entries.
+The dimensions $4,2,2$ fit two variables.
+
+Suppose now there are at most five points. We need only consider
+slice rank at least four. If every nonzero slice is supported in
+one slot, orthogonally combine repeated slots, leaving at most
+five weighted matrix units in different slots. The independent
+row and column signs act through distinct characters
+$\chi_{ij}=e_i+f_j$ in binary notation. All three matrices on the
+exterior square preserve the character spaces. Indeed each sign
+change in a slice can be undone by the same sign on its $p$ index,
+and all internal edges contract invariantly. Each character there
+has multiplicity at most two since for any proposed sum each
+index has at most one partner. The vanishing argument applies on
+each space separately.
+
+The remaining case is three singleton units and one slice on two
+different slots $a,b$, all four slices independent. Allow only signs
+with $\chi_a=\chi_b$. Characters of slots are then identified exactly
+in pairs differing by $\chi_a+\chi_b$ when both occur. The four slice
+characters have multiplicities at most two, since at most one of $a,b$
+can occur as a singleton. On the exterior square a character space
+of dimension at least four requires multiplicities $2+2$ on the
+slices. The trivial character has multiplicity at most
+two, and for any nonzero sum each class has at most one partner.
+Thus a singleton is from $a,b$, and the other two slots $c,u$ have
+$\chi_c+\chi_u=\chi_a+\chi_b$ before restriction. These four slots are
+one rectangle, since every row and column occurs evenly.
+Writing $1,2,4,8$ for $E_{00},E_{01},E_{10},E_{11}$ and adding for
+unions, only
+\[
+           (1,2,4,9),\qquad(1,4,8,3),\qquad(1,2,8,5)
+\]
+remain up to row, column and slice permutations. They give differences
+$0,0,0$ respectively. This proves the sharp point count.
+
+The quarter turn itself obstructs a bipartite version. In a
+connected piece the action on the four ports is faithful since
+a color-preserving automorphism fixing one vertex fixes all. A
+quarter turn thus generates a free action of order four.
+Each side of a bipartition has two ports by the complete $q$
+matching and the partial $p$ matching. The action must exchange
+sides. A matching within a single orbit would have to be
+antipodal, hence would pair the same side. The complete matching
+therefore needs an even number of orbits. The partial matching
+leaves out precisely one orbit and requires the opposite parity.
+
+\section{Three strands and one surviving line}\label{sec:line}
+
+Let $R$ cycle the positions of $V^{\otimes3}$ and let $J$ now be
+the transposition interchanging the last two. Write $W=\Fix(R)$.
+The negative eigenspace of $J$ on $W$ is exactly $\bigwedge^3 V$
+because a cycle and a reflection generate $S_3$. In particular
+\[
+      J|_W=I-2P,\qquad \rank P=\binom d3.
+\]
+The hexagon transfer from even to odd positions is
+\[
+      T_{(i,k,m),(j,l,u)}=[ijklmu].
+\]
+It commutes with $R$ and satisfies $T\tp=JTJ$ by reflection
+interchanging positions $0$ and $1$ of the hexagon. Joining with
+a transposition inserts $J$, and closing takes the trace.
+
+\begin{lemma}\label{le:substitute}
+Suppose $d\le3$ and a transfer $S$ preserves $W$. On $W$, the two
+lists of values
+\[
+           \tr(S^a),\qquad \tr(P S^a),\qquad a\ge1
+\]
+determine the same lists for every word in $S,J$ containing $S$.
+A word and its reverse give identical lists.
+\end{lemma}
+\begin{proof}
+Expand every $J=I-2P$. In a trace with at least one $P$, the
+successive gaps of $S$'s between the $P$'s, say $h_1,\ldots,h_l$,
+give the product $\prod_i\tr(P S^{h_i})$, since $P$ has rank at most
+one. Include $\tr(P)$ for gap zero. Reversal only reverses the
+cyclic gap list. The same argument works for powers and with a
+distinguished $P$ inserted at their seam. Terms without $P$ use
+the first list.
+\end{proof}
+
+Start at $S=T$ and repeat $k$ times, independently choosing
+\[
+                 S\longleftarrow S J S S
+           \quad\text{or}\quad S\longleftarrow S S J S .
+\]
+At the end close as
+\begin{equation}\label{eq:top}
+                        \tr(S J S^2 J S^3 J).
+\end{equation}
+The two nontrivial complex $R$-eigenspaces are exchanged by $J$.
+The total number of twists is odd, so only $W$ contributes to the
+trace. By the lemma all $2^k$ choices give the same answer.
+Each graph is simple, connected and bipartite.
+
+Here is a direct check of distinctness. Record a bit on each join
+according to the parity of its permutation. Any colored isomorphism
+permutes the $q,r$ hexagons by a rotation or a reflection of their
+circle. In the first case each hexagon acts on both triples by even
+rotations, in the second by odd reflections. Thus the bit necklace
+is preserved up to reversal. For the lowest substitution, two of
+the three residue classes modulo three are constant, one zero and
+one one. The third is nonconstant, carrying the subsequent choices
+and the top pattern. Restrict to it and repeat. At the end the
+twists have gaps $1,2,3$ in that cyclic order. This pattern admits
+no reflection, so an isomorphism preserves orientation at every
+step. Each pair of constant classes, read from the nonconstant
+one, now fixes the corresponding choice. This proves the class
+size assertion.
+
+\subsection*{The first pair in this construction}
+
+For $k=1$, let $S=TJT^2$. The other choice is $JS\tp J$.
+Transposing the closed trace and cyclically shifting shows that the
+two answers are
+\[
+            \tr(S J S^2 J S^3 J),\qquad
+            \tr(S J S^3 J S^2 J).
+\]
+On $X=(E_{00},E_{01},E_{10},E_{00}+E_{11})$ they are respectively
+\[
+   370\,213\,856\,848\,748\,916,\qquad
+   370\,213\,854\,815\,569\,140 .
+\]
+There are five ordinary points. Four can matter only if there are
+four independent slices, hence four distinct matrix units. Identify
+each with its row and column slot. For a triple write its rows as
+$a$ and columns as $c$. From the first index triple of $T$ to the
+second, the row list shifts one step to the left and the column list
+stays fixed, or the transition fails if a required slot is absent.
+
+Write $R$ for this shift. In reading $S$ one tests in succession
+\[
+ (a,c),\ (Ra,c),\ (JRa,Jc),\ (RJRa,Jc),\ (R^2JRa,Jc).
+\]
+Up to simultaneous permutations these test all three relative
+shifts, since $JRJ=R^{-1}$. Thus every row in the triple must occur
+with every column in it. This condition persists under all shifts
+and reflections. On the surviving triples $S$ acts by a reflection
+on each list, so $S^2=I$ there. In either trace we may discard the
+other triples at the first step. The two remaining words agree up
+to cyclic permutation. This proves minimality of the five points.
+
+\section{Separating what cannot vary independently}\label{sec:separate}
+
+We prove a stronger version of Theorem~\ref{th:chain}(3).
+\begin{theorem}\label{th:four}
+The entire repeated-tensor polynomial at dimensions
+\[
+                         d=4,\qquad e=9,\qquad f=25
+\]
+distinguishes all the chains in Theorem~\ref{th:chain}, at every length
+$n\ge3$. The last two dimensions can be interchanged. In particular
+the two-variable result holds even at $p=2,q=3,r=5$.
+\end{theorem}
+
+The interchange follows by transposing all slices and renumbering the
+hexagons in the opposite cyclic order within each hexagon, keeping
+position zero fixed. This preserves even and odd positions and merely
+renames the permutations between them.
+
+We first give the reason for the second derivative in the proof.
+Let $H=(F,G)$ be a polynomial map from a real vector space to a
+direct sum $U\oplus Z$. We want to compare functions that add across
+the two spaces.
+
+\begin{lemma}\label{le:split}
+Suppose that at one point $x$ the differentials of $F$ and $G$ are
+each onto, and
+\begin{equation}\label{eq:span}
+ \operatorname{im} DH_x+
+ \operatorname{span}\{D^2H_x[u,v]:u\in\ker DF_x,\ v\in\ker DG_x\}
+                   =U\oplus Z .
+\end{equation}
+If polynomials $a,b$ satisfy $a(F)+b(G)=0$, both are constant.
+\end{lemma}
+\begin{proof}
+Both conditions persist on a neighborhood, by continuously solving
+for the two kernels with fixed invertible minors. The covector
+$(Da,Db)$ at $(F,G)$ kills the first image by differentiation.
+On the indicated pairs of directions each outer Hessian term
+vanishes, so the same covector kills the second span. It vanishes
+on this neighborhood of inputs. Each projection has an open image,
+so both polynomial differentials vanish identically.
+\end{proof}
+
+Apply this to the map from $X$ to the 6-index tensor $T$ of the
+hexagon. The target $\mathcal H$ consists of all matrices satisfying
+\[
+                    TR=RT,\qquad T\tp=JTJ .
+\]
+In position coordinates these are precisely the linear conditions of
+invariance under the six color-preserving symmetries. Its dimension
+at $d=4$ is
+\[
+             (4^6+2\cdot4^2+3\cdot4^3)/6=720
+\]
+by counting fixed strings. Let $F$ be its restriction to $W$ and $G$
+its restriction to the complementary cyclic sectors. Each trace around
+the chain is a \emph{sum} of a polynomial in $F$ and a polynomial
+in $G$. Indeed both $T$ and every permutation of the strands preserve
+this decomposition.
+
+\begin{proposition}\label{pr:certificate}
+At $(4,9,25)$ the two separate differentials have full ranks
+$300,420$. The generic joint rank is $564$. The span in
+\eqref{eq:span} has dimension $720$ already with two choices of $u$.
+\end{proposition}
+\begin{proof}
+The following is a finite rank certificate. Details of its reproduction
+are included because using independent transfers without this step
+would leave a gap.
+
+Take one coordinate per orbit of strings, using the least
+lexicographic string. For each string $\alpha=(a,b,c,l,m,t)$,
+rotate its three odd positions while fixing the even positions.
+Projecting the resulting three strings back to orbit names gives
+a set of either one or three names. These sets partition the
+coordinates. They are the orbits after allowing the input and output
+rotations separately, as the original group already rotates both
+and its reflection exchanges the two triples up to reversal.
+On each set use the sum as an $F$ coordinate and the differences
+from the first member as $G$ coordinates. This is precisely the
+split above up to invertible linear changes on each side. Averaging
+the output triple projects onto $W$, and the complementary projection
+kills the constant coordinate on the set. There are 300 sets. Equivalently
+$\dim W=(4^3+2\cdot4)/3=24$, and $FJ|_W$ is arbitrary symmetric.
+The remaining dimension is $420$.
+
+Work modulo 1009. Take entries of $X$ in lexicographic order by
+starting with $z=159$ and, for each entry, updating
+\[
+ z\gets (1664525z+1013904223)\bmod 2^{32},\qquad
+ X_{iac}\gets\lfloor z/2^{16}\rfloor\bmod 1009 .
+\]
+For each of the six possible choices of a marked position, read the
+word from there with the $r$ step first. For this reading
+$(a,b,c,l,m,t)$ add
+\[
+                        X_t X_m\tp X_l X_c\tp X_b
+\]
+in slice $a$ of the gradient row. This differentiates the alternating
+trace, including all six contributions even for a periodic string.
+Call the resulting 720-row matrix $D$.
+
+Compute the two kernel bases by leftmost-pivot elimination, setting
+the free variables successively to the unit vectors in column order.
+Use the next 600 entries of the sequence as coefficients of the first
+basis to obtain $u_1$, and the following 600 to obtain $u_2$.
+For each, append the columns
+\[
+           \left.60\frac{d}{ds}DH_{X+s u_i}\right|_{s=0}v
+                     \qquad(v\text{ in the second basis}).
+\]
+For degree five, the weights $(-137,300,-300,200,-75,12)$ at the six
+integers from zero through five give 60 times the derivative at zero.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $DF$ & $DG$ & $D$ & append for $u_1$ & append for both\\
+\midrule
+Rank modulo 1009 &300&420&564&708&720\\
+\bottomrule
+\end{tabular}
+\end{center}
+See \texttt{check\_strands.py}. The kernel bases lift with the same
+free variables over the rationals, since both projection matrices
+have full row rank modulo the prime. Thus the final nonzero minor
+certifies \eqref{eq:span} in characteristic zero.
+
+For the joint upper bound, changes of the two auxiliary orthonormal
+bases remove $36+300$ dimensions. Generically their infinitesimal
+action is free. A skew left generator preserving $X_0 X_0\tp$ must
+commute with a matrix of simple spectrum and is zero. The right
+generator then kills all rows of the four matrices, which generically
+span $\R^{25}$. These two open conditions hold simultaneously. Thus
+$900-336=564$ is sharp.
+\end{proof}
+
+It follows that equality of the actual polynomials implies equality
+of both sector polynomials for \emph{arbitrary} arguments in their
+respective spaces. The possible constants from Lemma~\ref{le:split}
+vanish at zero. We can complexify these new identities. No choice
+of independent tensors at different vertices has been made.
+
+\section{Reading signs in either direction}\label{sec:deck}
+
+Here are the cyclic reconstruction facts we need, with proofs to
+specify exactly which data suffice. For a nonzero rational-valued list
+$f$ on a finite cyclic group, its correlations
+are the numbers
+\[
+ C_f(t_1,\ldots,t_k)=\sum_a f(a+t_1)\cdots f(a+t_k).
+\]
+Use $C_f(t)+C_f(-t)$ when the orientation is lost.
+
+\begin{lemma}\label{le:deck}
+The following reflected correlations recover the list up to translation
+and reversal, and also up to a common sign when only even orders are used.
+\begin{enumerate}
+\item All orders through 12.
+\item Even orders through 16.
+\item Even orders through 8 if $f$ takes values in $\{1,-1\}$ and
+either the group has odd order, or it is given on $\Z/(2n)$
+with $f(t+n)=-f(t)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fourier transform in the arguments of a correlation gives, up to
+a known factor, products of Fourier coefficients on zero-sum lists
+of frequencies. Reflection gives their real parts. Recover the
+products of up to half the allowed lengths simultaneously up to
+complex conjugation. Indeed we also know the real parts of
+$P\overline Q$ by concatenation, hence the Gram matrix of all
+imaginary parts. Reverse the competitor if necessary.
+
+Order two gives common support and unit ratios $c_x$ of Fourier
+coefficients there, with $c_{-x}=c_x^{-1}$. The product of ratios is
+one on each recovered list. By cyclotomic Galois symmetry the support
+contains every generator of each subgroup represented by a frequency
+in it. On a cyclic subgroup of order $m$ every member of the doubled
+subgroup is a sum of two generators. Choose the first unit to avoid
+zero and the target modulo every odd prime dividing $m$, and take it
+odd when necessary. Every other member is a sum of three generators,
+by first subtracting one generator.
+
+For the first case represent any member of any represented subgroup
+by at most three generators. Their ratio product is well defined
+even across different representations by order six. On each subgroup
+the pair products form a character on the doubled subgroup by comparing
+three pairs. For odd $m$ this gives the desired character already.
+For even $m$ extend by assigning $c_x$ to a generator $x$, permissible
+since its square has the right value. It agrees with each other
+generator by adding $x$ to it. The characters agree on all intersections
+by the representation comparison and extend to a single character by
+the generalized Chinese remainder theorem on their exponents.
+A character on the frequency group is a translation.
+
+For the second case the same pair argument still applies. The
+characters on doubled subgroups agree by order four. Divide out
+a common extension. Products on all pairs of generators of the same
+subgroup are now one, so a single residual sign remains for each
+represented order $m$. Let $N$ be the group order, $u=v_2(m)$
+and $v$ the largest such $u$. The element $y_u=N/2^u$ modulo $N$
+is a sum of three generators of the order-$m$ subgroup. Subtracting
+one generator leaves a member of its doubled subgroup. Comparing
+triples gives one sign per level $u$. For $u,w<v$, $y_u-y_w$ is a
+sum of two generators from a represented subgroup of maximal level.
+Comparing these two triples and the pair by order eight equates
+all lower signs. If $v>0$, translation by $2^{v-1}$ times the odd
+part of $N$ changes precisely the top sign. A common sign accounts
+for the rest.
+
+In the third case all frequencies on support have the same
+2-primary order, with a supported frequency of just that order.
+For odd $N$ use the nonzero sum of an odd number of signs. For
+$N=2n$ antiperiodicity forces odd frequencies. Project the list
+onto the 2-primary quotient of order $2^v$ by summing over the
+odd fibers. The entries are odd and opposite at half-period.
+The coefficient at a primitive $2^v$-th root cannot vanish,
+since divisibility by $1+X^{2^{v-1}}$ would force equal halves.
+
+Use coordinates $(p,o)$ for the 2-primary and odd parts of a
+frequency. For $v=0$ use $p=0$. All pairs $(p,0)$ with $p$ primitive
+are present. On these, ratios $c_{p,0}/c_{p',0}$ depend only on
+$p-p'$ by order four. They form a character on the doubled subgroup
+by telescoping, since the primitive elements are one coset of it.
+Divide out a character extension and a common sign to normalize
+these entries to one. Order four with two such entries now makes
+$c_{p,o}=b_o$ independent of $p$. All choices of primitive $p$ occur
+for each represented $o$, by Galois symmetry. Taking odd components
+$o,o,-2o,0$ and balancing the first components gives
+$b_{2o}=b_o^2$. For $o$ of odd order $l$, this shows by iteration
+that $b_o$ is a root of unity of odd order. It lies in $\Q(\zeta_l)$
+by invariance under units fixing $o$. Its order divides $l$, since
+adjoining a root of any other odd order would increase cyclotomic
+degree. Galois equivariance therefore identifies $b$ on the generators
+of this subgroup with one character. Order four compares its values
+on intersections by two-generator representations as before. This
+finishes the proof.
+\end{proof}
+
+\subsection*{How the marked positions enter}
+
+For signs $f_i$ on a circle, the trace of a word in two arbitrary
+symmetric matrices $M_{f_i}$ of size $h$ gives all reflected
+correlations through order $h$. For $k\ge3$ distinct marks, put
+independent diagonal variables on $k$ states, the same in both
+matrices. Put $f_i y_j$ on the undirected edge $j$ of a $k$-cycle
+in matrix $M_{f_i}$. Read the coefficient using each $y_j$ once,
+with loop exponents equal to the successive distances between marks
+minus one. The walk must traverse the cycle in one of two directions.
+Anchoring at the first named edge gives one term per translate
+in each direction. For two marks use a single edge twice, and for
+one mark use a diagonal entry $z+f_i y$. The known multiplicities
+are harmless. Repeated positions cancel in pairs. In the sum of the
+traces for $f$ and $-f$ this gives twice the even data.
+
+\section{The last rotation}\label{sec:voltage}
+
+\begin{proof}[Proof of Theorem~\ref{th:four}]
+Length follows by homogeneity. Number the hexagons modulo $n$ and
+write the joins in trace order as $g_i=R^{b_i}J^{t_i}$, $t_i\in\{0,1\}$.
+Rotating the frame of each hexagon replaces $g_i$ by
+$R^{u_i}g_iR^{-u_{i+1}}$. Recursively remove all rotations except at
+the last join. The product $g_0\cdots g_{n-1}$ changes by conjugation
+by $R^{u_0}$. Thus for odd total twist there is a single possibility
+given the bits, since the rotations conjugate all reflections. For
+even total twist retain the product $R^a$.
+
+On $W$ the test has the form
+\[
+                \tr\prod_{i=0}^{n-1} YJ^{1+t_i}
+\]
+for arbitrary symmetric $Y=FJ$. The sign dimensions of $J$ here
+are 20 and 4. A single negative diagonal state detects total
+parity. Suppose first that the total twist is odd. Define
+$f(0)=1$ and
+\[
+             f(i+1)/f(i)=(-1)^{1+t_i}.
+\]
+This is periodic on a circle of odd size $n$ for $n$ odd, and
+antiperiodic at $n$ for $n$ even.
+
+For each even $k\le8$ use the preceding marked cycle in $Y$ with
+alternating positive and negative states and unweighted marked edges
+$y_j$. The weight on a negative interval from jump $i$ to jump $j$
+is $f(i)f(j)$ by telescoping, using increasing lifts of the times.
+Starting with a jump into a negative state pairs successive endpoints.
+Reversing the walk pairs the reflected endpoints in reverse order.
+The coefficient therefore gives the reflected even correlation. For
+two marks anchor at the unique jump into the negative state, giving
+one copy of the correlation, already reflection invariant. If using
+the doubled circle the sum over translations there is twice the
+one read here, since the number of endpoints is even. Offsets can
+first be reduced modulo $n$ with the known sign per wrap, and
+repetitions then cancel. Lemma~\ref{le:deck}(3) recovers $f$ up to
+translation, reflection and overall sign, hence the bits up to a
+dihedral motion. This suffices in the odd case.
+
+Suppose instead that the total twist is even. Put
+$w_i=\sum_{j<i}t_j\bmod 2$ for $0\le i<n$, extended periodically.
+On the two nontrivial eigenspaces of $R$, of dimension 20 each,
+$T$ gives two independent symmetric matrices $A,B$.
+Indeed the bilinear form $x\tp Jy$ pairs each eigenspace
+nondegenerately with itself, with distinct eigenspaces orthogonal.
+The map $J$ transports an orthonormal basis of one to such a basis
+of the other. The condition on $T$ is self-adjointness for this
+form, separately in each space. We are working over $\C$.
+
+Write $L(w)$ for the trace of the word in $A,B$ with letters $w$,
+and $\bar w$ for its bitwise complement. For $\zeta$ a primitive
+cube root, the second sector polynomial is
+\[
+                      \zeta^a L(w)+\zeta^{-a} L(\bar w).
+\]
+This follows by moving the successive prefix permutations through
+the transfers to the end, interchanging the two matrices precisely
+when the prefix is odd. Setting $A=B=I$ detects $a=0$. If $a=0$,
+the sum recovers $(-1)^{w_i}$ up to overall sign and dihedral motion
+by the marked-position argument and Lemma~\ref{le:deck}(2).
+If $a\ne0$, exchanging $A,B$ gives a second linear equation with
+nonzero determinant. In comparing two chains, equal exponents
+then give equality of $L(w)$, and opposite exponents give equality
+with $L(\bar w)$ on the other side. Lemma~\ref{le:deck}(1) recovers
+the corresponding word up to dihedral motion.
+
+Finally, starting instead at hexagon $j$ in direction
+$\delta=\pm1$ gives the based data
+\[
+            w'_i=w_{j+\delta i}+w_j\bmod 2,\qquad
+            a'=(-1)^{w_j}a .
+\]
+A shift conjugates by the prefix. Reversal at the same base reflects
+each hexagon by $s\mapsto1-s$ and sends the total product $H$
+to $JH^{-1}J=H$ for a rotation. Thus a complemented reading is
+exactly the required change of base when the exponents are opposite,
+since a based word starts at zero. Removing rotations along the
+chain now identifies the graphs. Interpolation as in Section~1
+supplies one common equation at fixed length.
+\end{proof}
+
+\clearpage\section{Finite exclusion and limits}\label{sec:census}
+
+For the remaining assertion of Theorem~\ref{th:small},
+\texttt{check\_strands.cpp} enumerates the connected colored types.
+Start with a longest alternating $q,r$ cycle at a chosen vertex,
+taking $r$ first. Scan the vertices in order. At the first $p$ edge
+to a new cycle append the latter in the same convention rooted at
+the new mate. Connectedness exhausts the graph. Thus the code
+consists of the initial length followed by mate numbers, recording
+a length also at each discovery. Enumerate unused mates in the
+current list or start a new cycle of any permitted even length.
+Keep exactly codes minimal over the possible starting vertices.
+A rooted isomorphism is forced, so the number of minimizing roots
+is the automorphism order. As an independent mass check let
+$M_j=\sum_G j!/|\operatorname{Aut}G|$ at connected rank $j$.
+The verifier checks
+\[
+ ((N-1)!!)^3=\sum_{j=2,4,\ldots,N}
+ \binom{N-1}{j-1} M_j ((N-j-1)!!)^3
+\]
+by the component at vertex zero, with $(-1)!!=1$.
+
+Use the following three slices, testing first the initial two and
+then all three within each tie, modulo $2^{64}$.
+\[
+ \begin{pmatrix}2&1&5\\3&2&9\\1&1&2\end{pmatrix},\qquad
+ \begin{pmatrix}9&1&9\\1&9&7\\3&6&4\end{pmatrix},\qquad
+ \begin{pmatrix}1&7&4\\8&2&9\\2&6&5\end{pmatrix}.
+\]
+Sum over assignments on the $p$ edges, evaluating the alternating
+trace on each cycle. The program encodes the labels as digits in
+base two or three, where each edge contributes to its two positions.
+Unsigned operations implement the stated modulus. The two probes
+fit every triple of odd primes.
+
+\begin{center}
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+Rank&2&4&6&8&10&12&14&16&18\\
+\midrule
+Types&1&4&11&60&318&2806&29359&396196&6231794\\
+Pairs after two slices&0&0&0&0&0&15&302&4659&65430\\
+After both probes&0&0&0&0&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The zero row suffices for exclusion. No inference of polynomial
+equality is made from an accidental tie. The least connected rank
+for $3,q,r$ with $q,r$ odd is therefore between 20 and 46. It remains
+open whether an arbitrary connected system of three matchings can
+require more than two variables. Even within the chain problem,
+an upper bound on unary class size comparable to the construction
+would require substantially more information about how many words
+a single alternating line can conceal.
+
+\end{document}

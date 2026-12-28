@@ -1,0 +1,1044 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{10,58,90}
+\definecolor{rust}{RGB}{172,65,23}
+\definecolor{sea}{RGB}{0,111,106}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How Many Elements Must a Ring Remember?},
+pdfauthor={Jason Gray and Nick Etz, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\sma}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/70691228486b6ba460081e39778afe6bf2cdaad7/#1}{#2}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\RefHull}{Ref}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\common}[2]{\href{https://github.com/Jason1649/Math/blob/0c3ecc49e0ca156e68ad3a9d921c54c7581d154b/research/tensor-galois/stupid-questions/Common-Part.tex\##1}{#2}}
+\setlength{\emergencystretch}{1.4em}
+\title{\textcolor{ink}{How Many Elements Must a Ring Remember?}\\[4pt]
+\large Counting and existence for equations in orders of number fields}
+\author{Jason Gray and Nick Etz\\[2pt]\small Eidetic Arithmetic and Tensor Galois theory\\
+\small With research, verification and drafting assistance from OpenAI Codex}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the quintic subfield of $\Q(\zeta_{41})$, two orders have the same
+number of roots of every integer polynomial of one variable. Yet
+$x^2+3y^2=2628$ has $12$ solutions in one and $24$ in the other.
+Degree five is minimal. An observer can count solutions of any
+integer polynomial equation in an order. Another can ask only whether a
+solution exists. The least numbers of simultaneous variables needed
+to distinguish a pair are $k$ and $j$. Every pair $1\le k\le j$
+occurs, even in locally isomorphic orders in one number field,
+equal away from $2$ and containing $4\mathcal O_K$.
+With at most $g$ field automorphisms the largest possible thresholds
+are $\sqrt{2\log_2 g}+O(1)$ and $\lfloor\log_2(g+1)\rfloor$.
+We identify what happens at the sharp lower bounds on the group order.
+A smallest counting ambiguity gives a free action on the two families
+of a split quadric. It occurs in ranks two and three and is impossible
+from rank four on. A smallest existence ambiguity beyond rank two is
+detected already by counting in one variable.
+\end{abstract}
+
+\section{Two ways of listening to an equation}\label{sec:results}
+
+Tell me how many roots each integral polynomial in one variable
+has in your ring. You may erase the solutions, their names, and all
+record of which solution of one equation also solves another. Have you
+told me the ring?
+
+In a number field the minimal polynomial of a primitive element
+pinpoints its orbit. Even \emph{all} orbit counts need not suffice.
+The issue is whether a single automorphism puts several elements
+in the ring at once. Erasing the multiplicity of that automorphism
+makes a second, independently adjustable loss.
+
+Take two nonisomorphic orders $A,B$ in number fields. A query is one
+equation $P(x_1,\ldots,x_b)=0$ with $P\in\Z[x_1,\ldots,x_b]$,
+without coefficients naming elements of the fields. Write
+\begin{align*}
+ k&=\text{least $b$ for which the numbers of solutions differ},\\
+ j&=\text{least $b$ for which existence differs}.
+\end{align*}
+For both thresholds one may restrict to equations with finitely many
+solutions in each fraction field. We will prove this in
+Section~\ref{sec:orbit}. In particular, leaving in arbitrary equations
+and counting an infinite set by its cardinality gives the same answer.
+
+\begin{theorem}[Two thresholds]\label{th:two}
+The possible pairs are precisely $1\le k\le j<\infty$. Every pair
+occurs for orders in the same number field $K$ that are isomorphic
+over every $\Z_p$, agree away from $2$, and contain $4\OK$.
+The field can have elementary abelian $2$-group of automorphisms.
+In fact any finite list of pairs can be realized in one field.
+\end{theorem}
+
+For a common field put $G=\Aut(K)$ and $g=|G|$. Define
+\[
+       N_k=\prod_{i=1}^{k-1}(1+2^i),\qquad
+       m_k=\binom{k+1}{2}-1 .
+\]
+\begin{theorem}[Cost in automorphisms]\label{th:cost}
+Every pair satisfies
+\[
+                    g\ge N_k,\qquad g\ge 2^j-1 .
+\]
+\begin{enumerate}
+\item Equality $g=N_k$ is possible exactly for $k\le3$.
+For $k=2,3$ one can have $j=k$ and $g=3,15$, respectively.
+\item Equality $g=2^j-1$ is possible for every $j$. When $j\ge3$
+it forces $k=1$. The examples for $j\ge3$ can be taken in cyclic
+fields of degree $2^j-1$.
+\item For every $k$ there are examples with $j=k$ and $g=2^{m_k}$.
+For $k\ge3$ one can even take a Galois field of that degree.
+\end{enumerate}
+\end{theorem}
+
+Thus with at most $g$ automorphisms the worst counting threshold is
+$\sqrt{2\log_2 g}+O(1)$, since
+$\log_2 N_k=\binom k2+O(1)$ by convergence of
+$\prod_{i\ge1}(1+2^{-i})$. The existence maximum is exactly
+$\lfloor\log_2(g+1)\rfloor$. At $g=2^{m_k}$ the counting maximum
+is exactly $k$, since $N_{k+1}>2^{m_k}$. The same counting asymptotic
+holds with a bound on field degree. We distinguish the constructions
+with a local isomorphism from the ones optimized for degree.
+
+\section{What the equation really measures}\label{sec:orbit}
+
+If even unary existence agrees, the fraction fields embed in each
+other. Indeed scale an integral primitive element into each order and
+ask for a root of its minimal polynomial in the other. Identify the
+fields. All isomorphisms of orders then come from $G$, by extension
+to fractions.
+
+Choose $n>0$ with $n\OK\subseteq A\cap B$ and put $D=\OK/n\OK$.
+For an order $A$ and $\mathbf u\in D^b$ write
+\[
+           c_A(\mathbf u)
+               =\#\{\sigma\in G:\mathbf u\in(\sigma\ol A)^b\},
+       \qquad e_A(\mathbf u)=\mathbf1_{c_A(\mathbf u)>0}.
+\]
+Here $\ol A=A/n\OK$. The translates are counted with multiplicity.
+
+\begin{proposition}[Exact interface]\label{prop:interface}
+Equality of all $b$-variable counts is equivalent to $c_A=c_B$.
+Equality of all $b$-variable existence answers is equivalent to
+$e_A=e_B$. Both equivalences hold with or without the finiteness
+restriction.
+\end{proposition}
+\begin{proof}
+Lift a tuple to $\mathbf x\in\OK^b$ with $x_1$ primitive. To do so add
+integer multiples of $n$ times a fixed integral primitive element to
+the first coordinate. Each proper subfield forbids at most one multiple,
+and there are only finitely many by the normal closure. The minimal
+polynomial of $x_1$, together with equations expressing all other
+coordinates as rational polynomials in $x_1$ with denominators cleared,
+cuts out exactly the $G$-orbit in $K^b$. A single polynomial suffices.
+For any rational prime $\ell$ unramified in $K$, apply the form
+\[
+            z_0^b+\ell z_1^b+\cdots+\ell^{b-1}z_{b-1}^b
+\]
+to these $b$ equations. In a valuation above $\ell$ the finite term
+valuations are distinct modulo $b$, so simultaneous vanishing is forced.
+The orbit is free. Its count in $A$ is $c_A(\mathbf u)$, using
+inversion in $G$.
+
+Conversely the integral solutions in $\OK^b$ break up into $G$-orbits.
+The contribution of a tuple's orbit to the count in $A$ is
+$c_A(\ol{\mathbf x})/|\operatorname{Stab}_G(\mathbf x)|$.
+Positivity gives existence, even for infinitely many orbits.
+Finally, testing generators for $\ol A$ as an additive subgroup forces
+containment in a translate of $\ol B$ if all existence answers agree.
+Testing in both directions gives conjugacy by cardinality.
+\end{proof}
+
+Unary count equality implies $|A/n\OK|=|B/n\OK|$ by summation.
+Neither multiplication nor a choice of basis appears in the two
+finite tests. Getting back to rings from these tests will require a
+multiplicative construction.
+
+
+\section{Two lower bounds and a clash at equality}\label{sec:lower}
+
+The signed sum of the two lists of translates in $D$ is nonzero.
+It balances every tuple of length $k-1$. For $k\ge2$ the
+\common{L420}{finite-module theorem of \emph{The Common Part}}
+over $\Z/n$ gives
+\[
+                         2g\ge 2N_k .
+\]
+If $k\ge2$ and $g=N_k$, quotient by the intersection of every block. The span
+$E$ of their images is a split quadratic space of dimension $2k$
+over $\F_2$. Each family comprises exactly the generators of one
+sign, occurring once. In particular $G$ acts regularly on each family,
+hence faithfully on $E$. The union of the generators is the zero set
+of $Q(a,\alpha)=\alpha(a)$, as also follows from the spaces
+$\ker\alpha\oplus\langle\alpha\rangle$ and the coordinate summand.
+Preserving this set over $\F_2$ preserves $Q$ and its nondegenerate
+polar form. A basis of a generator witnesses failure of existence at
+$k$, so $j=k$. For $k=1$ the counting bound is immediate.
+
+\subsection{Covering the tuples}\label{sec:cover}
+
+For $j\ge2$ fix a missed $j$-tuple in a positive block $A_0$ after
+interchanging signs if needed. Let $H$ be the subgroup it generates.
+The intersections with the negative blocks are proper in $H$, but
+between them contain every $(j-1)$-tuple from $H$. Enlarge them to
+maximal subgroups. Each maximal subgroup is the inverse image of a
+hyperplane in $H/pH$ for some prime $p$. For at least one $p$ the
+corresponding hyperplanes cover all $(j-1)$-tuples there. Otherwise
+choose avoiding tuples independently for each prime and lift by
+the primary decomposition.
+
+The dimension of $H/pH$ is at most $j$, and must be $j$, since in
+smaller dimension one such tuple spans the whole space. By testing
+bases every hyperplane is required. Therefore
+\[
+                      g\ge \frac{p^j-1}{p-1}\ge 2^j-1 .
+\]
+For $j=1$ there is nothing to prove.
+
+\begin{lemma}[Sharp covers cannot also count]\label{lem:clash}
+If $g=2^j-1$ and $j\ge3$, then $k=1$.
+\end{lemma}
+\begin{proof}
+Suppose unary counts agree. At equality every chosen maximal subgroup
+comes from $p=2$ and the hyperplanes of $V=H/2H$ occur exactly once.
+Index the negative blocks $B_L$ by these hyperplanes. For $P\le V$
+of codimension two fix $j-2$ lifts of a basis in $H$. Append any
+$x\in A_0$. Some negative block contains the resulting tuple and
+its label must contain $P$. The three subgroups $B_L\cap A_0$ on this
+pencil therefore cover $A_0$. Each is proper since $B_L$ misses the
+original tuple. The
+\common{L493}{pencil argument for modules} shows they are kernels of
+characters to $\F_2$ on a common pencil. Their restrictions to $H$
+are the prescribed nonzero forms, since each kernel cuts $H$ inside
+the prescribed hyperplane.
+
+It follows that the normalized extensions from $V^*$ to
+$\Hom(A_0,\F_2)$ are linear. Their common kernel in $A_0$ has index
+$2^j$. By unary counts the intersection of all negative blocks
+equals the intersection of all positive blocks, say $C$. Thus this
+kernel is $C$. Quotient by $C$. Every positive block is now an
+elementary $j$-space by transitivity, every negative block also by
+unary coverage and equal size. Every opposite pair meets in dimension
+$j-1$ by transitivity on the positives.
+
+For $A_0$ the average size of intersection with a positive block,
+counting repetitions, is $2^{j-1}$ by summing unary counts inside
+$A_0$. One such intersection is $A_0$ itself. So some other positive
+$A_1$ meets it in dimension at most $j-2$. Any negative block meets
+both in hyperplanes, so the intersection has dimension exactly
+$j-2$ and lies in \emph{every} negative block. This contradicts
+$C=0$ in the quotient.
+\end{proof}
+
+
+\subsection{The two prices multiply}\label{sec:joint}
+
+The two lower bounds separately miss an interaction. Each time we
+freeze a test element, we can charge for the number of different
+elements on which we could have frozen the test.
+
+\begin{theorem}[Joint lower bound]\label{th:joint}
+For the two thresholds in a field,
+\[
+             g\ \ge\ (2^{j-k+1}-1)
+                              \prod_{i=1}^{k-1}(2^i+\tfrac12).
+\]
+More generally twice the right hand side bounds from below the total
+number of distinct blocks in two disjoint nonempty families of
+equal-order subgroups of a finite abelian group $D$. Give the blocks
+arbitrary positive weights. Take $1\le k\le j$. It suffices that weighted containment
+counts agree through $k-1$ and existence agrees through $j-1$.
+\end{theorem}
+\begin{proof}
+For $k=1$ fix one block. Its intersections with opposite blocks are
+proper and cover all $(j-1)$-tuples in it. As before some prime $p$
+gives a cover by hyperplanes, now in dimension $h$ possibly exceeding
+$j$. Their projective normals meet every dual subspace of codimension
+at most $j-1$. There are at least $[j]_p=(p^j-1)/(p-1)$ of them.
+Indeed $h\ge j$, and for $j\ge2$ every hyperplane in the dual must
+contain at least $[j-1]_p$ of the normals by induction. A random
+hyperplane contains each with probability
+$(p^{h-1}-1)/(p^h-1)<1/p$, giving the claim by integrality.
+Apply this argument on each side.
+
+Write $m$ for the common block size and $P$ for the covered union.
+For $k\ge2$ choose a maximal subgroup $L$ subject to containing one
+fixed block and no other whole block. The character group of $D/L$
+needs at least $k$ generators. Otherwise multiplying the count
+identities by the generating characters and summing over tuples
+would isolate the fixed block, as in
+\common{L530}{the isolation proof}. Thus for some prime $p$ the
+$p$-torsion of $D/L$ has rank at least $k$. Each of its lines has
+an inverse image containing a second block by maximality. The
+contributions off $L$ are disjoint, each of size $m(1-1/p)$. Hence
+\[
+          |P|/m\ \ge\ 1+(p^k-1)/p\ \ge\ 2^{k-1}+\tfrac12 .
+\]
+For each $x\in P$ the blocks through $x$ satisfy the hypotheses
+at $(k-1,j-1)$ by appending $x$ to tests. Sum the inductive bound
+over $P$ and divide by $m$. In the field case use the two orbits
+with their stabilizer weights. At $k=1$ use instead the cover
+bound of Section~\ref{sec:cover}, which needs no equal-size
+hypothesis.
+\end{proof}
+
+In particular $g\gg 2^{j-k}N_k$ with an absolute constant, since
+$\prod_{i\ge1}(2^i+1/2)/(2^i+1)>0$.
+
+\subsection{An obstruction from the regular action}\label{sec:odd}
+
+\begin{proposition}\label{prop:odd}
+For $k\ge4$ no group of order $N_k$ acts faithfully and linearly on
+a binary $2k$-space preserving a nondegenerate alternating form.
+\end{proposition}
+
+\begin{proof}
+First take $k\ge6$. By the primitive divisor theorem of Zsigmondy,
+there are primes $p_1,p_2$ with
+$\ord_{p_i}(2)=2(k-i)$ for $i=1,2$. The exponents here are even and
+at least eight. Each prime divides $2^{k-i}+1$ and hence $N_k$.
+The putative group has odd order, so is solvable by the
+Feit--Thompson theorem. By Hall's theorem take a Hall
+$\{p_1,p_2\}$-subgroup and in it a minimal nontrivial normal subgroup.
+This is elementary abelian for one prime $p$ of the two. It is cyclic.
+Indeed each nontrivial irreducible of an elementary abelian $p$-group
+over $\F_2$ has dimension $d=\ord_p(2)$ and cyclic image, by grouping
+linear characters in Frobenius orbits. Two such summands would require
+$2d>2k$ dimensions.
+
+An element of the other prime order $l$ normalizes this $C_p$.
+On the unique nontrivial irreducible summand its induced automorphism
+must preserve the Frobenius orbit, hence has order dividing $d$.
+The odd prime $l\ge 2(k-2)+1$ cannot divide either $2(k-i)$.
+So it centralizes $C_p$. But the centralizer in $\GL_{2k}(2)$ is
+\[
+                     \F_{2^d}^{\,*}\times\GL_{2k-d}(2).
+\]
+The other order $\ord_l(2)$ does not divide $d$ and is larger than
+$2k-d\le4$. Neither factor has order divisible by $l$, a contradiction.
+This part did not require the form.
+
+For $k=4,5$ we have $N_k=135,2295$ respectively. The Sylow subgroup
+for $p=5,17$ respectively has order $p$ and is normal, by checking
+the divisors of $27,135$ congruent to one modulo $p$. It is central
+since $p-1$ is a power of two. At $k=4$ two nontrivial irreducible
+summands for $C_5$ would place the group in $\GL_2(16)$, whose
+$3$-part is only $9$. Otherwise, in both cases, there is one
+nontrivial irreducible summand of dimension $d=4,8$ respectively.
+It is orthogonal to the fixed summand, and both are nondegenerate.
+On the irreducible summand the centralizer consists of field scalars.
+The adjoint sends a generator $\zeta$ of $C_p$ to
+$\zeta^{-1}=\zeta^{2^{d/2}}$. It acts by that field automorphism on
+the generated field, so isometric scalars have order dividing
+$2^{d/2}+1=p$. For $k=4$ the remaining $\GL_4(2)$ has $3$-part
+$9<27$. For $k=5$ the remaining $\GL_2(2)$ has order $6<135$.
+Both are impossible.
+\end{proof}
+
+Pairwise orders alone would have been a bad shortcut. For instance
+$5$ and $17$ coexist in $\F_{256}^*$ in dimension eight. The invariant
+pairing really enters the small cases in this argument.
+
+
+\section{Turning a linear action into orders}\label{sec:realize}
+
+We give two elementary devices for getting the right field and the
+right multiplication. Separating them is useful. It permits all
+experiments with the group action to take place over $\F_2$.
+
+\begin{lemma}[Split places]\label{lem:split}
+Let $G$ be a finite abelian group. For $d=1$ or any $d\ge3$ there
+exists a number field of degree $d|G|$ with automorphism group $G$,
+with $2$ split completely. Its ring of integers modulo $2$ is the
+algebra of binary functions on $d$ disjoint regular $G$-sets.
+\end{lemma}
+\begin{proof}
+First realize a cyclic factor of order $n$ using a prime $\ell\nmid 2n$
+splitting completely in $\Q(\zeta_n,2^{1/n})$, chosen by Chebotarev.
+Then $n\mid\ell-1$ and $2$ is an $n$th power modulo $\ell$. Thus
+it splits in the degree-$n$ subfield of $\Q(\zeta_\ell)$. Distinct
+prime conductors give linearly disjoint factors by the cyclotomic
+product formula. Take their compositum $F$, which suffices for $d=1$.
+
+For $d\ge3$ choose a monic degree-$d$ polynomial over $\Z$ splitting
+into distinct linear factors over $\Q_2$, and with squarefree
+factorization types
+\[
+                   (d),\qquad(d-1,1),\qquad(2,1,\ldots,1)
+\]
+at three sufficiently large distinct primes split in $F$. Simultaneous
+choice follows by the Chinese remainder theorem, approximating a
+product of distinct integral linear factors sufficiently closely at
+$2$ by Hensel's lemma. Over $F$ the splitting group contains the
+three indicated permutations by the Frobenius factorization theorem.
+It is transitive, then doubly transitive by the $(d-1)$-cycle, then
+all of $S_d$ by the transposition. Thus the rational splitting field
+has group $S_d$ and is linearly disjoint from $F$. Adjoin one root
+to $F$ to obtain $K$. The normalizer quotient of
+$\{1\}\times S_{d-1}$ in $G\times S_d$ is $G$. This proves the field
+assertions. At a completely split prime the permutation on places
+is free, giving the last statement.
+\end{proof}
+
+Write $V=(\OK/2\OK)/\F_2\mathbf1$. For a subspace $L\le V$ let
+$\widetilde L$ denote its full inverse image in $\OK$. Define
+\[
+                   R(L)=\Z+2\widetilde L .
+\]
+This contains $4\OK$, so products of the terms divisible by $2$ cause
+no difficulty. On $\Z+2\OK$ the additive map
+\[
+                  n+2x\longmapsto [x]\in V
+\]
+is well defined because constants disappear. Its inverse image of $L$
+is exactly $R(L)$. Thus the tuple tests for the orders are precisely
+those for the subspaces. A tuple outside the ambient order in any
+coordinate gives zero on both sides. A permutation of the places
+over $2$ matching the subspaces gives a local ring isomorphism, since
+it permutes factors of $\Z_2^{[K:\Q]}$.
+
+\begin{proposition}[Embedding an experiment]\label{prop:embed}
+Let $G$ be finite abelian and $W$ a finite-dimensional binary $G$-module. For any two
+subspaces of $W$ their translate counts and existence thresholds
+can be realized by orders in one field with automorphism group $G$.
+If the action extends to a finite overgroup $U$ and an element of
+$U$ carries one subspace to the other, the orders can be made locally
+isomorphic. A degree $d|G|$ suffices for any
+$d\ge\max(3,1+[U:G]\dim W)$, using $U=G$ for the first assertion.
+\end{proposition}
+\begin{proof}
+Embed $W$ equivariantly into the functions on $U$ with values in
+the underlying vector space of $W$ by
+$w\mapsto(h\mapsto h^{-1}w)$. This is injective by evaluation at
+the identity. In a basis these functions occupy $[U:G]\dim W$
+regular $G$-sets. Use Lemma~\ref{lem:split}, leaving a spare copy
+zero. The image therefore misses the constant line and embeds in
+$V$. The $U$-action is by permutations on these copies taken together,
+extended by the identity elsewhere. On the spare copies these auxiliary
+permutations need not give the field action. They agree on $W$, which
+is all that is needed. Tuple tests outside the embedded
+module vanish for every translate, and those inside are unchanged.
+Apply the order construction above.
+\end{proof}
+
+In fact for any two subspaces of the same dimension one may take
+the group of linear automorphisms of $W$ as the overgroup when the
+$G$-action is faithful. More generally use the product of that group
+with $G$, embedding $G$ by the graph of its action. The small
+overgroups below give much better degree bounds.
+
+
+\section{The first field is a quintic}\label{sec:quintic}
+
+\begin{theorem}[Minimum degree]\label{th:five}
+In degrees at most four, the number of roots of every integer
+polynomial of one variable determines the order up to isomorphism.
+In the quintic subfield of $\Q(\zeta_{41})$ two locally isomorphic
+orders have all those counts equal, yet
+\[
+                 \boxed{\quad x^2+3y^2=2628\quad}
+\]
+has $12$ solutions in the first and $24$ in the second.
+A second explicit equation has one solution in the first and none
+in the second.
+\end{theorem}
+
+\subsection{Small ranks and arbitrary conductors}\label{sec:small-lower}
+
+We prove a statement about finite abelian groups. Suppose every
+primary component of $D$ has rank at most three, a group $G$ of
+order at most four acts on $D$, and the sums of the indicators of
+the translates of $A,B\le D$ agree. Then $A,B$ are conjugate.
+
+Restricting to each primary component separately gives the local
+identity and hence equal sizes locally. The span of each orbit is
+detected by the support of this identity and the intersection by
+the locus where the sum is $|G|$. Work in each common span modulo
+the common intersection, calling the result $E$ and its subgroups
+$U,W$. The joint identity survives by lifting elements from the
+quotients. Each family spans and has zero intersection there. We
+may also dualize any chosen components independently. Partial
+Fourier transformation replaces the indicators by those of
+annihilators times the common subgroup size. Spanning and zero
+intersection are interchanged. All these operations preserve the
+condition that a particular $g$ matches the two subgroups.
+
+In each nonzero component we claim that $U,W$ are translates and
+that $U$ has an element belonging to no other distinct translate,
+possibly after dualizing. If $U$ is cyclic use a generator and
+equality of sizes. If its annihilator is cyclic, dualize first.
+Otherwise both ranks are at least two. Since $E/U$ has rank at
+least two, the image of $U$ in $E/pE$ has dimension at most one.
+It has dimension one because its translates span. Thus $E$ has
+rank three. The same image dimension holds for $W$ by summing
+counts on $pE$. The orbits of lines coincide by projection of the
+supports. The orbit size is at least three by spanning, so equals
+$|G|$, as it divides $|G|\le4$. Align the two lines by a translate.
+Over any nonzero vector of the line only one group element
+contributes on each side. Thus the nonempty fibers agree. Their
+differences give the kernel in $pE$ and the fiber generates the whole
+subgroup. This proves the claim.
+
+Now use one such exclusive element in each component simultaneously
+in the transformed identity. Some single $g$ puts every element
+in the corresponding $gW$. Local conjugacy and exclusivity imply
+$U=gW$ everywhere. Undo the transformations. In degree at most four
+use Proposition~\ref{prop:interface} and take
+$D=\OK/(\Z+n\OK)$, removing the common constants. Its primary ranks
+are at most three since $1$ extends to an integral basis.
+
+\subsection{Four lines, four choices of shift}\label{sec:planes}
+
+Let $K$ be the quintic subfield of $\Q(\zeta_{41})$. The prime $3$
+splits completely since $3^4\equiv-1\bmod 41$ and the subgroup
+fixing $K$ has order eight. Let $s$ be induced by
+$\zeta_{41}\mapsto\zeta_{41}^6$ and number the five places so that
+$s$ acts by left cyclic shift. In $V=\F_3^5/\langle\mathbf1\rangle$
+use the images of
+\[
+     a=(0,0,0,1,0),\quad b=(0,1,-1,0,0),\quad c=(1,-1,-1,0,0).
+\]
+Put $L=\langle a,b\rangle$ and $M=\langle a,c\rangle$.
+For the image map $\pi:\OK\to V$ the two orders are
+$\Z+3\pi^{-1}(L)$ and $\Z+3\pi^{-1}(M)$, exactly as in
+Section~\ref{sec:realize} with $3$ in place of $2$. The four
+projective points correspond by shifts since in $V$
+\[
+        a=a,\qquad s^2 b=c-a,\qquad s^3(b+a)=-(c+a),
+                         \qquad s(b-a)=c .
+\]
+Thus the sums of all translate indicators agree. But only $[a]$ in
+each plane has four equal coordinates, and no nonidentity shift fixes
+it. Since $b\notin M$, the planes are not translates. The permutation
+$(1\,3)(2\,5)$ fixes $a$ and sends $b$ to $c-a$ modulo constants.
+It is a local ring isomorphism at $3$. Elsewhere the orders coincide.
+
+
+\subsection{Twelve against twenty-four}\label{sec:conic}
+
+Here is a small certificate for the entire conic count.
+Write $\zeta=\zeta_{41}$, $H=\langle 3\rangle$ modulo $41$, and
+\[
+                   \eta_i=\sum_{h\in H}\zeta^{6^i h},
+                           \qquad 0\le i<5.
+\]
+A parenthesized five-tuple in the first two columns of the next
+table denotes integral coefficients on $\eta_0,\ldots,\eta_4$.
+The periods sum to $-1$ and $s$ shifts the \emph{coefficients} right.
+Write $\theta=(1,1,-1,0,-1)$ and $\delta=-1-\theta$. Modulo $3$,
+$\delta$ is an idempotent with $\delta\cdot s\delta=0$ and trace one.
+Hence it is supported on one coordinate, since the support has size
+$1\bmod 3$ and is disjoint from its shift. Choose it as the fourth
+coordinate, so the last two columns are actual place residues,
+before quotienting by constants.
+
+All solutions have $x=3u$, $y=3v$ with $u,v\in\OK$, by reducing
+modulo $3$ and then dividing the equation by $3$ and reducing again.
+Thus $u^2+3v^2=292$. Here are four solutions of this last equation.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$u$ & $v$ & $u\bmod 3$ & $v\bmod 3$\\
+\midrule
+$7$ & $9$ & $11111$ & $00000$\\
+$(-4,-2,2,-1,-2)$ & $(-2,-2,-2,-1,-4)$ & $11122$ & $01001$\\
+$(-6,-3,-1,-4,0)$ & $(-4,-3,-5,-4,-4)$ & $12122$ & $22100$\\
+$(-5,-5,-4,0,-4)$ & $(-5,-5,-4,-4,-6)$ & $22212$ & $20001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All period calculations here can be verified using just the rule
+\[
+  \eta_i\eta_j=\sum_{h,h'\in H}\zeta^{6^i h+6^j h'},\qquad
+  1=-\sum_i\eta_i .
+\]
+For residues, the five shifts of $\delta$ are the five coordinate
+idempotents. The exact products and residue conversions are included
+in \texttt{check\_quintic.py}.
+
+Since $2$ is unramified, reduction modulo $2$ gives $u\equiv v$.
+Thus $w=(u+v\sqrt{-3})/2$ is integral in $K(\sqrt{-3})$ and
+$w\bar w=73$. This prime splits completely there, since
+$73\equiv32\in H\bmod41$ and $73\equiv1\bmod3$. Its ten primes form
+five conjugate pairs. At most $2^5$ ideals $(w)$ are possible, each
+with at most six choices of generator of the specified norm.
+Indeed the ratio has all complex absolute values one, so is a root
+of unity by Kronecker's theorem. There are exactly six because the field
+lies in $\Q(\zeta_{123})$ and its degree excludes $\zeta_{41}$.
+We have an upper bound of $192$.
+
+Apply the five shifts, conjugation and the six unit rotations to
+each row. A generating rotation takes
+\[
+                  (u,v)\longmapsto ((u-3v)/2,(u+v)/2).
+\]
+It preserves integrality and has invertible reduction modulo $3$.
+The first residue word changes at most by overall sign under the
+twelve operations without shifts. Therefore the four rows are
+inequivalent, since the minority positions in the first word are empty,
+an adjacent pair, a nonadjacent pair, or a singleton. In the last
+three rows all five shifts are distinct even up to sign. The twelve
+operations without shifts act freely since $u,v$ are rationally
+independent, as their residues show. On $(7,9)$ the twelve images are
+also distinct by direct rotation and reflection. Hence we already have
+$12+3\cdot60=192$ solutions, exhausting the bound.
+
+It remains to apply the two membership tests. The twelve operations
+without shifts preserve the span of the two residue classes. A
+nonconstant two-valued word in either plane must have four equal
+coordinates, since a nonzero coefficient of $b$ or $c$ gives all three
+values away from the fourth coordinate. This excludes the two
+middle rows. The last row can work only as printed, with no shift,
+since its minority position must be fourth. There the two classes
+span $M$. The first row contributes twelve solutions to each order.
+This proves the conic count.
+
+
+\subsection{One against none}\label{sec:one-none}
+
+For an existence test put
+\begin{align*}
+ P(X)&=X^5-738X^3+5535X^2+19926X+9963,\\
+ D(X)&=-5X^4-12X^3+3645X^2-20142X-106272 .
+\end{align*}
+Use the single equation $P(X)^2+(2187Y-D(X))^2=0$.
+The period product rule gives $P(3\theta)=0$ and
+$D(3\theta)=2187\cdot3(s^2\theta-s\theta)$. Since $K$ is totally real
+and $\theta$ is nonrational by its residues, the solutions in $K$
+are just the five shifts of this pair. After dividing both coordinates
+by three their classes are $-a,-b$ and the corresponding shifts.
+Only the identity works in $L$ and none works in $M$.
+This completes the proof of Theorem~\ref{th:five}.
+
+\section{The three small geometries}\label{sec:small}
+
+\subsection{Existence at the minimum}\label{sec:singer}
+
+For $j\ge3$ take the cyclic field of degree $n=2^j-1$ from
+Lemma~\ref{lem:split}. On the dual of the binary regular module pick
+the two simple summands $U_+,U_-$ of exponents $1,-1$ modulo $n$.
+Explicitly the generator acts on copies of $\F_{2^j}$ by a primitive
+scalar and its inverse. Both occur by factoring the squarefree
+polynomial $x^n-1$ over $\F_2$. They are distinct since $2^i$ is
+never $-1$ modulo $n$ for $0\le i<j$. Both annihilate constants.
+
+Use as $L_+,L_-$ hyperplanes in $V$ with nonzero normals from the
+respective summands. Each orbit runs over all nonzero normals in
+its summand. Fewer than $j$ vectors always admit an annihilating
+nonzero normal in each. On $j$ vectors one can impose a basis of
+evaluations on $U_+$ and zero evaluations on $U_-$ by duality.
+This gives first existence difference $j$. Even one vector with
+nonzero evaluation on the first and zero on the second separates
+counts. Inversion of the regular set interchanges the two summands,
+so the orders can be chosen locally isomorphic.
+
+\subsection{Counting at three}\label{sec:klein}
+
+Take a cyclic field of degree $15$ with $2$ split. Put $T=\F_{16}$
+as a binary four-space, and let a generator act by multiplication by
+a primitive element. In $E=\bigwedge^2 T$ the six character exponents
+over the algebraic closure are $3,5,9,6,10,12$ modulo $15$, by adding
+pairs from $1,2,4,8$. They are distinct and nonzero. Hence $E$ embeds
+in $V$ by the same squarefree factorization. Inside $E$ use the two
+families
+\[
+              x\wedge T\quad(x\ne0),\qquad
+              \bigwedge\nolimits^2 H\quad(H\le T\text{ a hyperplane}).
+\]
+The cyclic action is regular on each, by its actions on vectors and
+on dual vectors. These are the two families of the Klein quadric.
+
+Here the counting identity can be checked without coordinates on the
+quadric. A nonzero vector lying in either family is decomposable
+(every bivector on a three-space is), and has an intrinsic support
+plane $P$, recovered as the kernel of wedging with that bivector.
+It occurs three times on each side, by counting nonzero vectors in
+$P$ and hyperplanes containing $P$. Two independent decomposable
+vectors occur together once on each side if their planes meet in a
+line, and zero times if they are disjoint. Dependent tuples and zero
+reduce to the same singleton counts. A basis of $x\wedge T$ separates
+the two families, since the support planes span $T$. Thus $k=j=3$.
+
+
+One can arrange the local isomorphism even in degree $15$. Use the
+nondegenerate symmetric form $B(x,y)=\operatorname{Tr}_{16/2}(xy)$
+on $T$. Define $*$ on $\bigwedge^2T$ by
+\[
+              \operatorname{vol}((*u)\wedge v)
+                  =(\bigwedge\nolimits^2 B)(u,v),
+\]
+where the right hand pairing is the two by two determinant.
+In an orthonormal basis for $B$ this sends a basis wedge to the
+complementary wedge. Such a basis exists since a nonalternating
+nondegenerate symmetric binary form diagonalizes by splitting off unit
+vectors and using $\langle1\rangle\perp\mathbb H\simeq I_3$ for an
+alternating hyperbolic plane $\mathbb H$ (the three unit vectors
+obtained by adding each nonzero plane vector to the unit vector are
+orthogonal). Here $B(x,x)=\operatorname{Tr}(x)$ is nonzero as a
+functional. Thus $*$ is an involution. It sends $x\wedge T$ onto
+$\bigwedge^2(x^\perp)$, since contracting $*(x\wedge y)$ with $B(x,-)$ gives zero by
+alternation, and both spaces have dimension three.
+Multiplication by a primitive element is self-adjoint for $B$ and
+preserves volume. Hence $*g=g^{-1}*$ on $E$.
+
+The two irreducible summands, of dimensions four and two, are
+preserved by $*$ since their exponents are closed under inversion.
+Choose a functional $\lambda$ on $E$ fixed by $*$ and nonzero on
+each summand, possible since an involution in characteristic two
+has a nonzero fixed vector on each nonzero invariant dual summand.
+Then $w\mapsto(h\mapsto\lambda(h^{-1}w))$ embeds $E$ in one regular
+copy, since the kernel can contain neither simple summand. Inversion on
+places realizes $*$, as required.
+
+
+\subsection{Counting at two}\label{sec:segre}
+
+Take $G=C_3$ acting on $T=\F_2^2$ by a generator of order three.
+On $E=T\otimes T$ use the diagonal action. Its two orbits of planes
+\[
+                         x\otimes T,\qquad T\otimes y
+                           \qquad(x,y\ne0)
+\]
+each contain every rank-one tensor once and every rank-two tensor
+zero times, meaning membership across the family. A basis of one
+plane distinguishes the two. Use $d=3$ in Lemma~\ref{lem:split}.
+The tensor module has two trivial dimensions and one irreducible
+two-space (add the exponents $1,2$ modulo three). It therefore
+embeds in three regular copies modulo constants. This gives $k=j=2$
+at automorphism order three and field degree nine. Together with
+the $k=j=1$ example below this proves all attainments at the two
+lower bounds.
+
+
+The swap of tensor factors commutes with $C_3$ and differs from the
+identity by rank one. It is the identity on the irreducible summand
+since $\F_4^*$ has odd order. On the two trivial dimensions it is
+therefore a nontrivial unipotent involution. Swapping the first two
+regular copies induces just such an involution on the three constant
+coordinates modulo the global constant. Use these for the trivial
+part and the irreducible in the third copy for the rest. This yields
+an embedding in which a permutation of the places swaps the families.
+
+\section{Translating a matrix}\label{sec:ref}
+
+There is another way to make the choices line up. It allows an
+arbitrary matrix space to govern which experiments succeed.
+Take binary spaces $X,Y$ and $H\le\Hom(X,Y)$. The additive group of
+$H$ acts on $X\oplus Y$ by $(x,y)\mapsto(x,y+hx)$. For a linear map
+$T$ use its graph $L_T$. Its translates are the graphs of $T+h$.
+On a tuple $(x_i,y_i)_{i=1}^b$ the number of successful translates
+is zero or the kernel size of the linear map
+\[
+              h\longmapsto(hx_1,\ldots,hx_b).
+\]
+Thus for two graphs counts and existence agree at exactly the same
+widths. At width $b$ the criterion is
+\[
+ T-T'\in\RefHull_b(H)=
+ \left(\operatorname{span}\{D\in H^\perp:\rank D\le b\}\right)^\perp ,
+\]
+under the trace pairing between maps in opposite directions.
+Indeed the evaluations of $T-T'$ must belong to the image of the
+displayed map for every input list. A separating functional gives
+$D=\sum_i x_i\otimes\phi_i$ with $\phi_i\in Y^*$, and every map of
+rank at most $b$ has this form. This is the simultaneous reflexivity
+criterion \cite{DMR,spectra} over the binary field. The transfer here
+uses the constant size of every nonempty fiber.
+
+\begin{theorem}[Smallest additive shear]\label{th:shear}
+If two graphs first differ at $k$ then $\dim H\ge m_k$. Equality is
+attainable in square size $k$, with a local isomorphism of the orders.
+\end{theorem}
+\begin{proof}
+Choose $D\in H^\perp$ of rank $k$ pairing to one with $T-T'$.
+On its row and column supports take the whole $k^2$-dimensional space
+of matrices, with $D$ identified with the identity. Intersect it with
+$H^\perp$ and impose pairing one. This affine space has dimension
+at least $k^2-\dim H-1$, and consists entirely of invertible matrices
+by minimality. An affine space $I+W$ of invertible binary $k$ by $k$
+matrices has dimension at most $\binom k2$. We recall a short proof
+of this trivial-spectrum bound \cite[Theorem 1]{trivial}.
+
+There exists $x\ne0$ such that $W$ contains no rank-one map with
+image $\langle x\rangle$. Otherwise choose $x\phi_x\in W$ of rank one
+for every nonzero $x$. Necessarily $\phi_x(x)=0$ since no member of
+$W$ fixes a nonzero vector. Draw an arrow from $x$ to $y$ when
+$\phi_x(y)=1$. There are no two-cycles, since then
+$x\phi_x+y\phi_y$ fixes $x+y$. But every outdegree is $2^{k-1}$ on
+$2^k-1$ vertices, impossible. Now $Wx$ has dimension at most $k-1$.
+The kernel of evaluation at $x$ maps injectively into endomorphisms
+of the quotient by $x$ by our choice of $x$. No induced member fixes a
+nonzero class, since a lift fixed modulo $x$ can be corrected by
+adding a multiple of $x$. Induction from dimension zero yields
+$(k-1)+\binom{k-1}2=\binom k2$. Thus $\dim H\ge m_k$.
+
+For equality let $H$ consist of the upper triangular $k$ by $k$
+matrices of trace zero. Use $T=0$ and $T'=E_{11}$. On any proper
+input subspace choose a nonzero annihilating row $\phi$, and let
+$i$ be its first nonzero coordinate. The rank-one matrix $e_i\phi$
+is upper triangular of trace one and vanishes on the inputs.
+It changes the trace without changing the answers. A basis determines
+the whole matrix, hence separates. All upper triangular shears give
+an overgroup of index two, so Proposition~\ref{prop:embed} supplies
+the local isomorphism.
+\end{proof}
+
+For $k=1$ this says that two different lines work with trivial
+automorphism group. For larger $k$ it also shows where attempts to
+improve the exponential cost of these examples must change the
+action.
+
+
+\section{Separating multiplicity from existence}\label{sec:independent}
+
+Here are two operations on an experiment. The first is economical
+for long delays. The second stays entirely in elementary abelian
+groups, and locates the first successful test by the dimension of a
+totally isotropic subspace.
+
+\subsection{Switching which coordinate is tested}\label{sec:switch}
+
+Let $H$ now be \emph{all} upper triangular binary $k$ by $k$ matrices,
+acting by shears as before. Put $\sigma(h)=\tr h$. For an input tuple
+$\mathbf u$ of pairs let $c_0,c_1$ count the successful matrices of
+each trace. They agree below width $k$. At width $k$ there is a tuple
+with $(c_0,c_1)=(1,0)$.
+
+Add two copies $W_0,W_1$ of $\F_{2^j}$ to the representation. Let
+$H$ interchange these copies according to $\sigma$, and the cyclic
+group $S=\F_{2^j}^*$ act by the same scalar on both. The actions
+commute. Use two subspaces, both requiring the original input to lie
+in the graph of zero, and imposing in addition
+$\operatorname{Tr}_{2^j/2}(w_i)=0$ for $i=0$ or $1$ respectively.
+An independent swap of the two copies interchanges these subspaces.
+
+For a tuple whose two extra lists span binary spaces of dimensions
+$r_0,r_1$, put $d_i=2^{j-r_i}-1$. The two translate counts under
+$H\times S$ and their difference are
+\[
+       c_0 d_0+c_1 d_1,\qquad c_0 d_1+c_1 d_0,\qquad
+                            (c_0-c_1)(d_0-d_1).
+\]
+Indeed every nonzero trace normal occurs once under $S$. At $k$ use
+the witness above with extra ranks $0,1$. Below $j$ both $d_i$ are
+positive, so the two counts vanish together. At $j$ pad the same
+witness with zeros and take extra ranks $0,j$. This proves both
+thresholds, with
+\[
+                         g=2^{m_k+1}(2^j-1).
+\]
+For $k=2$ one can even use the tensor planes of
+Section~\ref{sec:segre} and the commuting swap, in place of the
+triangular group, giving $g=6(2^j-1)$.
+
+If $g_{\min}(k,j)$ denotes the least possible number of automorphisms,
+then Theorem~\ref{th:joint} and this construction give, uniformly,
+\[
+ \boxed{\quad
+     \binom k2+j-k-O(1)\ \le\ \log_2 g_{\min}(k,j)\
+                        \le\ \binom k2+j+k .
+             \quad}
+\]
+The ratio of the middle term to $\binom k2+j-k$ tends to one as
+$k+j\to\infty$. For fixed $k$ the cost is $\Theta_k(2^j)$. These
+bounds hold also with local isomorphism required, using
+Proposition~\ref{prop:embed}.
+
+\subsection{A quadratic delay}\label{sec:delay}
+
+Put $h=k-1$, $s=j-k$, and $U=\F_2^{2s}$ with
+$Q(a)=\sum_{i=1}^s a_i a_{i+s}$. Let $J$ exchange its two halves.
+Use coordinates
+\[
+                  (x,y,u,z,c)\in
+             \F_2^h\oplus\F_2^h\oplus\F_2\oplus U\oplus\F_2 .
+\]
+On this space take two blocks indexed by $\epsilon=0,1$ specified by
+$y=0$, $c=\epsilon u$. Consider the maps fixing $x,u$ and sending
+\begin{align*}
+        y&\longmapsto y+Tx,\\
+        z&\longmapsto z+(Ja)u,\\
+        c&\longmapsto c+a\tp z+\big(Q(a)+\tr T\big)u+\nu x,
+\end{align*}
+where $T$ is upper triangular of size $h$, $\nu$
+a row of length $h$, and $a\in U$. These form an elementary abelian
+group with addition of the parameters, since
+$Q(a+a')=Q(a)+Q(a')+a\tp Ja'$. Adding the extra operation
+$c\mapsto c+u$ interchanges the two blocks. This gives
+\[
+                  \log_2 g=m_k+2(j-k).
+\]
+
+Write a width-$b'$ tuple as columns, using capital letters for the
+arrays. A successful translate requires
+\begin{equation}\label{eq:quad}
+     Y=TX,\qquad
+     C+a\tp Z+\big(Q(a)+\epsilon+\tr T\big)U_0+\nu X=0 ,
+\end{equation}
+where $U_0$ is the row of $u$ values. If $U_0$ is in the row span of $X$,
+choose $\lambda X=U_0$ and add $\lambda$ to $\nu$ to switch
+$\epsilon$. If the rows of $X$ are dependent, take a nonzero row
+$\phi$ with $\phi X=0$, and let $i$ be its first nonzero index.
+Adding $e_i\phi$ to $T$ preserves the first equation and changes
+the trace. Either operation pairs the tests.
+In particular counts agree below $k$.
+
+Otherwise $U_0$ and the $h$ rows of $X$ are independent. Change
+column basis so they become $e_k^\mathsf{T}$ and the first $h$
+coordinate rows respectively. The first equation determines $T$
+if soluble. For given $a$ the row $\nu$ absorbs the first $h$ entries
+of the second equation uniquely. Columns after $k$ impose at most
+$b'-k$ affine linear conditions on $a$, the same on both sides.
+Column $k$ asks for one of the two values of $Q(a)$ plus a linear
+form on $a$.
+
+Below $j$ the affine solution space, if nonempty, has dimension
+greater than $s$. No quadratic of this form is constant there.
+Otherwise its polar form would vanish on the direction space,
+which cannot be totally isotropic in those dimensions. Thus
+existence agrees. At $k$ use the displayed coordinate rows and
+all other entries zero. The two counts differ by
+$\sum_{a\in U}(-1)^{Q(a)}=2^s$ by summation over the two halves.
+At $j$ impose also that the first half of $a$ vanish, by putting
+the first $s$ coordinate vectors in the last $s$ columns of $Z$.
+Now $Q(a)=0$ throughout and just one side succeeds.
+
+This includes $h=0$ and $s=0$. Applying Proposition~\ref{prop:embed} proves
+Theorem~\ref{th:two}. For a finite list take the direct product
+of these elementary abelian groups, acting on the direct sum with
+each factor trivial elsewhere. In the individual experiment allow
+all the other summands freely. This multiplies the counts by a
+common factor and does not change the thresholds. Use all the
+commuting extra swaps in the overgroup.
+
+
+\section{Fitting the shear in a single regular representation}\label{sec:regular}
+
+The field construction in Section~\ref{sec:realize} spends extra
+copies of the regular representation. We finish Theorem~\ref{th:cost}
+by removing that cost in the square example. The following result
+concerns field degree. We do not need a local isomorphism here.
+
+\begin{proposition}\label{prop:regular}
+For $k\ge3$ the trace-zero triangular group $H$ realizes the two
+thresholds $k,k$ in the binary functions on $H$ modulo constants,
+with its regular translation action. Thus a multiquadratic field
+of degree $2^{m_k}$ suffices.
+\end{proposition}
+\begin{proof}
+We need independent matrices $z_1,\ldots,z_k\in H$ with the property
+that for each column $j$ the array $((z_i)_{\ell j})_{i,\ell}$
+is alternating. Pair the indices, pairing $1$ with $k$ and, for odd
+$k$, leaving $2$ unpaired. For each pair $\{i,\ell\}$ set
+\[
+                     (z_i)_{\ell k}=(z_\ell)_{ik}=1 .
+\]
+Also set $(z_1)_{22}=(z_2)_{12}=1$. All remaining entries vanish.
+These matrices are upper triangular. The first added entry cancels
+the sole trace defect, the second maintains alternation. The last
+columns prove independence, using also the extra entry in $z_2$
+when $2$ is unpaired.
+
+Extend the $z_i$ to a basis of $H$. Let $r_i$ be the corresponding
+dual coordinate functions. For each $j$ choose an alternating form
+$B_j$ on $H$ with
+\[
+                        B_j(z_i,M)=M_{ij}.
+\]
+The arrays just constructed give exactly the consistency conditions.
+Set all pairings on the complementary basis to zero. Choose quadratic
+refinements $Q_j$, for instance the sum of the cross terms in this
+basis. Let $C$ be the space of affine functions on $H$ whose linear
+parts vanish on all $z_i$. Modulo $C$ translation by $M$ sends
+\[
+               r_i\longmapsto r_i,\qquad
+               Q_j\longmapsto Q_j+\sum_i M_{ij}r_i.
+\]
+These $2k$ classes are independent. A relation with coefficients
+$x_j$ on the quadratics gives $Mx=0$ for every $M\in H$ by taking
+differences. The common kernel is zero, already by the trace-zero
+diagonal matrices. Independence of the linear classes is immediate.
+
+Use the spaces
+\[
+           C+\left\langle Q_j+\sum_i T_{ij}r_i:1\le j\le k\right\rangle,
+                     \qquad T=0,E_{11},
+\]
+in the regular module, and then divide by constants. All contain
+$C$ before this division. Inside their common ambient space modulo
+$C$ the action and tests are precisely those of Theorem~\ref{th:shear}.
+All tuples lift, and outside the common ambient space no translate
+succeeds. Use Lemma~\ref{lem:split} with $d=1$.
+\end{proof}
+
+\section{What the thresholds leave out}\label{sec:end}
+
+The split examples of \cite{hands} used local congruences on rational
+coordinates. The unary answers here determine the fraction field. They need not
+determine even an order specified by a single small prime and a
+plane of residues. The threshold is the cost of requiring a
+\emph{common} embedding for several choices. It can be arbitrarily
+large when all local rings are already known.
+
+The counting lower bound comes from a classification of equality in a
+linear problem. The group action prohibits most of its extremizers.
+The additive shear lower bound comes from affine spaces of nonsingular
+matrices. It says nothing about a different action. What is the true
+least $g$ for $k=4$? We have $135<g\le512$. More generally, can
+the gap between the two sides of Theorem~\ref{th:joint} and the
+constructions be bounded by an absolute multiplicative constant?
+Among cyclic fields of increasing degree, how large can the counting
+threshold be?
+
+\paragraph{Checks.}
+The program \texttt{check\_quintic.py} verifies the period identities.
+With \texttt{--lattice} it independently enumerates the conic by
+trace bounds. Here the Gram matrix of the periods is $41I-8J$ with
+$J$ all ones, by the period product rule. Its determinant $41^4$ is
+the field discriminant by tame total ramification at $41$, so the
+lattice is the full ring of integers. The second program,
+\texttt{check\_equations.py}, tests the finite geometry, threshold
+constructions and the compression identities.
+
+\begin{thebibliography}{9}
+\bibitem{hands} J.~Gray and N.~Etz, with OpenAI Codex,
+\repo{research/tensor-galois/stupid-questions/Hands.tex}{A Ring That
+Needs Two Hands}, Tensor Galois theory, 2026.
+\bibitem{common} J.~Gray and N.~Etz, with OpenAI Codex,
+\common{L420}{The Common Part}, Theorem 4.1, 2026.
+\bibitem{spectra}
+\repo{research/power-separation/Logarithmic-Target-Spectra-and-Arithmetic-Reconstruction.tex\#L1873-L1945}{Logarithmic target spectra and arithmetic reconstruction},
+reflexive reconstruction and sharp width, Power separation.
+\bibitem{DMR}
+K.~R.~Davidson, L.~W.~Marcoux and H.~Radjavi,
+\href{https://arxiv.org/abs/0706.2449}{Transitive spaces of operators},
+Integral Equations Operator Theory \textbf{61} (2008), 187--210.
+\bibitem{trivial}
+C.~de Seguins Pazzis,
+\href{https://arxiv.org/abs/1102.2493}{Large affine spaces of
+non-singular matrices}, Theorem 1.
+\end{thebibliography}
+\end{document}

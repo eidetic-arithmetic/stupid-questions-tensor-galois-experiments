@@ -1,0 +1,7 @@
+Noncommuting 2 by 2 packets, all path expansions checked 96
+Alternating readings with 1 through 5 hidden axes agree
+Triple example, direct probe comparisons 80
+Rotation s=1, proper tests 6, full gap -16
+Rotation s=2, proper tests 30, full gap -96
+Rotation s=3, proper tests 126, full gap -576
+Gram determinants at both Chebyshev levels through degree 13

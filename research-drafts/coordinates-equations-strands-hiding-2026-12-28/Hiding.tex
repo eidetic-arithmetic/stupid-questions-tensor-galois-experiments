@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{10,58,90}
+\definecolor{rust}{RGB}{172,65,23}
+\definecolor{sea}{RGB}{0,111,106}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What Must Survive Hiding?},
+pdfauthor={Jason Gray and Nick Etz, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\sma}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/70691228486b6ba460081e39778afe6bf2cdaad7/#1}{#2}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\trstar}{\operatorname{tr}_*}
+\newcommand{\Hid}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Cross}{\mathcal E}
+\newcommand{\varref}[2]{\href{https://github.com/Jason1649/Math/blob/ee28afcc414883d716d7139ee4cfe2a7dd38e483/research/eidetic-variational-theory/#1}{#2}}
+\newcommand{\Inv}[2]{\href{https://github.com/Jason1649/Math/blob/ee28afcc414883d716d7139ee4cfe2a7dd38e483/research/eidetic-proof-theory/Invention.md\##1}{#2}}
+\setlength{\emergencystretch}{1.4em}
+\title{\textcolor{ink}{What Must Survive Hiding?}\\[4pt]
+\large Exact arity and the price of a missing Euler interaction}
+\author{Jason Gray and Nick Etz\\[2pt]\small Eidetic Arithmetic and Tensor Galois theory\\
+\small With research, verification and drafting assistance from OpenAI Codex}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hide $s$ axes in the arithmetic Euler experiment. What must one
+keep to answer every later measurement? We give an exact expansion
+indexed by disjoint paths. All responses on at most $2s$ retained
+axes suffice, and $2s$ are necessary in the worst case, already at
+one fixed cyclic cubic level. If the first discrepancy is independent
+of the direct probes, the sharp cost for an $m$-axis discrepancy is
+$m$ hidden axes. This happens at the trivial level using a single
+smooth nonnegative time profile of arbitrarily short support. In
+this family we determine the optimal scalar memory and the sharp
+effect of an energy budget. A Chebyshev bound on two horizontal
+levels of one polynomial also gives an envelope valid with arbitrary
+hidden interactions in the positive chamber.
+\end{abstract}
+
+\section{Two different answers to the same question}\label{sec:main}
+
+An elimination is inexpensive if the next user only wants the best
+ordinary pair model. In the arithmetic Euler experiment all its
+parameters and its exact worst error follow from measurements on
+one or two retained axes \cite{elimination}. Suppose the next user
+can instead attach probes and hide more axes. How large a record
+will answer every such continuation?
+
+The \varref{SPECULATION.md\#L135-L225}{variational appendix} asks
+whether exact agreement on all small experiments can persist to
+arbitrarily high order at the trivial Galois level under one fixed
+compact support bound. There are two sharp prices.
+
+\begin{theorem}[Price in axes]\label{th:price}
+Use the normalized responses of Section~\ref{sec:experiment}.
+\begin{enumerate}
+\item With at most $s\ge1$ hidden axes all responses on at most
+$2s$ retained axes determine all responses. The assertion allows
+arbitrary internal interactions and either sign of the nonzero
+normalizing denominator.
+\item The bound $2s$ is sharp at the fixed Galois level
+$\Q(\zeta_7)^+$. Two systems agree on every proper subset of
+$2s$ axes for all direct probes. A matching of direct seams
+distinguishes the full responses.
+\item If two systems agree on every proper subset of $m$ axes
+and the full discrepancy is a nonzero constant for every probe,
+one system must have at least $m$ hidden axes. At the trivial
+level $m$ hidden axes on each side suffice.
+\end{enumerate}
+Both sharpness constructions have unit hidden widths, no internal
+seams, and compact nonnegative preparations with one common time
+profile in any prescribed window about zero of positive length.
+\end{theorem}
+
+Part 3 asks for the stronger kind of failure. The recipient cannot
+turn the missing interaction off by choosing the direct seams
+differently. Part 2 measures how many axes a recipient might need
+even with perfect freedom to choose the probes. By applying the
+theorem to $m=2s$, those examples also require at least $s$
+hidden axes in any competing pair in the same model. For an
+individual example the coefficients below give a lower bound
+without comparison with a second history.
+
+\section{The numerical experiment}\label{sec:experiment}
+
+We recall the exact hypotheses from the
+\varref{elimination.tex\#L13-L72}{cycle and elimination law}.
+At each vertex the adjusted real width $w_i$ is independently
+variable. The seam $X_{ij}$ is a packet of matrices, with
+$X_{ji}=X_{ij}^*$. Multiplication is blockwise, and
+\[
+             \trstar X=\sum_b\beta_b\operatorname{Re}\tr X_b,
+              \qquad \|X\|^2=\trstar(XX^*).
+\]
+The weights $\beta_b$ are positive integers in the real, complex
+and quaternionic block convention of \cite{elimination}. The
+packets form a Hilbert sum in this norm. Products along a finite
+path are again packets, by the Hilbert--Schmidt product inequality,
+and cycles of length at least two have absolutely convergent traces.
+For a finite axis set $I$ put
+\begin{equation}\label{eq:cycle}
+     Z_I=\sum_{\sigma\in\mathfrak S_I}
+         \prod_{i:\sigma i=i} w_i
+         \prod_{\substack{C\text{ cycle of }\sigma\\ |C|\ge2}}
+         \left(-\trstar\prod_{(i,j)\in C}^{\longrightarrow} X_{ij}\right).
+\end{equation}
+A fixed point always uses its width. The empty polynomial is one.
+The arithmetic realization gives this numerical Euler reading after
+the positive rectangular normalization and guards. At fixed packets
+$Z$ is real stable in the widths. We use these statements of the
+arithmetic cycle law with the same conventions as \cite{elimination}.
+
+Fix hidden axes $H$ with $|H|=s$, their data, and all crossings
+to a retained set $B$. For $S\subseteq B$ let
+\[
+        \Delta=Z_H\ne0,\qquad R_S(w,X)=Z_{H\cup S}/\Delta.
+\]
+Induced sets keep the adjusted widths. Probes vary widths and all
+direct seams among the retained axes. In particular a proposed
+record must work when those seams are zero. A new hiding of
+$J$ replaces the response on a disjoint $S$ by
+$R_{S\cup J}/R_J$ at the chosen data if $R_J\ne0$. We never use
+a limit across a zero denominator.
+
+For the examples we use the
+\varref{sampling.tex\#L10-L55}{arithmetic sampling theorem}. A
+balanced real preparation $f(t,g)$ at a finite group $G$ has
+Fourier data
+\[
+ B_\pi(y)=\int f(t,g)e^{iyt}\pi(g)^{-1}\,dt\,dg ,
+\]
+with uniform probability on $G$. Its packet is $B_\pi(\gamma)^*$
+at the spectral indices of the type $\pi$. The seam itself is
+$e^{-t/2}f$, preserving sign and support. We use unary compensation
+to keep the adjusted widths fixed. At a conjugate pair take one
+complex block with the order as weight. A nonzero compact smooth
+component has infinitely many nonzero readings, by the finite
+erasure bound \cite{sampling}. Only this consequence and square
+summability are needed here.
+
+
+\section{The record and its exact use}\label{sec:paths}
+
+Take disjoint retained vertices $I$ and endpoints of a matching $M$.
+On this set put all widths zero, put $t_e D_e$ on the directed
+matching edges (with adjoints on reversal), and put all other
+direct seams zero. Keep the multilinear coefficient
+\[
+      K_{I,M}((D_e)_{e\in M})
+          =\left[\prod_{e\in M}t_e\right]
+             R_{I\cup V(M)}(0,tD).
+\]
+In particular $K_{\varnothing,\varnothing}=1$. Each such reading
+can be obtained by interpolation. The multilinear forms are records
+of functions when the packet space is infinite dimensional.
+
+\begin{theorem}[Path expansion]\label{th:paths}
+The coefficient vanishes if $|I|+|M|>s$. For every retained set $S$,
+\begin{equation}\label{eq:paths}
+     R_S(w,X)=\sum_{\calP} Z_{S\setminus V(\calP)}(w,X)
+            K_{I(\calP),M(\calP)}
+           \left(\left(\prod_{e\in P}^{\longrightarrow}X_e\right)_{
+                            P\in\calP,\ |P|\ge2}\right).
+\end{equation}
+The sum is over unordered systems of vertex-disjoint simple paths in
+$S$, including single vertices and the empty system. Here $|P|$
+counts vertices, $I$ is the set of singletons, and $M$ pairs the
+ends of each nonsingleton path. Choose either orientation to take
+the product, using that orientation for the matching edge.
+\end{theorem}
+
+\begin{proof}
+In a contributing permutation for $K$ each matching edge occurs
+exactly once. It cannot lie in a transposition. With zero widths and
+no other direct edges, every isolated vertex and every oriented
+matching edge has its next vertex in $H$. These successors are
+distinct. This proves vanishing, even with hidden cycles.
+
+In a general permutation leave cycles entirely in $H$ unchanged.
+The cycles entirely in $S$ give precisely the leading factor for
+their set of vertices. In every mixed cycle remove the hidden
+vertices, marking the breaks. The maximal remaining runs form the
+paths in \eqref{eq:paths}. Compress each nonsingleton run to its
+two ends with the product seam. This preserves each trace, including
+the order of matrix multiplication. The coefficient in $K$ sums
+both orientations once and leaves the hidden passages untouched.
+Expansion of the runs is inverse to compression, so multiplicities
+and cycle signs agree. The same denominator is used throughout.
+\end{proof}
+
+Consequently these coefficients are both sufficient and recoverable
+from the permitted continuations. They still suffice upon introducing
+fresh vertices attached to retained ones with no new incidence to
+$H$. In the path formula an end meeting $H$ must then be an old
+vertex. All further nonzero divisions are legal using the same record.
+If one coefficient with $a$ singletons and $b$ edges is nonzero, any
+representation by hidden axes with the specified probe origin needs
+at least $a+b$ of them. In particular the only necessary subset sizes
+are at most $a+2b\le2s$. At zero direct seams and zero widths on all
+$m$ retained vertices, only the all-singleton term survives.
+This proves the sufficiency bound and the constant-case lower bound in Theorem~\ref{th:price}.
+
+
+\section{One pulse at the trivial level}\label{sec:onepulse}
+
+Choose any nonzero smooth nonnegative balanced bump in the prescribed
+time window at the trivial level. Normalize its packet $U$ to norm
+one. The scalar blocks give a list $\lambda$ consisting of $|U_b|^2$
+repeated $\beta_b$ times. It sums to one, with infinitely many
+positive entries. Write $e_l$ for an elementary symmetric function.
+For a summable positive list it is given by the absolutely convergent
+sum over $l$-element subsets.
+
+Use $s$ isolated hidden axes of width one. Give every crossing
+from $h$ the packet $\sqrt{a_h}\, U$ with $a_h\ge0$, independent of
+the retained endpoint. This keeps all preparations nonnegative.
+Each used hidden vertex contributes exactly one factor $a_h$, since
+both incident half-edges occur. The rest of the term is independent
+of its label. Therefore an experiment on $l$ retained vertices depends
+on $a$ only through $e_1(a),\ldots,e_{\min(l,s)}(a)$. This holds
+even with arbitrary direct probes.
+
+\begin{proposition}[The missing coefficient]\label{prop:coefficient}
+For $l$ retained axes the response at zero widths and zero direct seams is
+\begin{equation}\label{eq:missing}
+                 (-1)^l(l!)^2 e_l(\lambda)e_l(a).
+\end{equation}
+If two lists agree in elementary symmetric functions through $m-1$,
+on $m$ axes their full response difference is \eqref{eq:missing}
+with $l=m$ and $e_m(a)$ replaced by the difference, independently
+of every probe.
+\end{proposition}
+\begin{proof}
+At zero all retained vertices alternate with hidden vertices.
+Sending each retained vertex to the next hidden one uses an injection,
+giving the sum $l!e_l(a)$. From those hidden vertices return by an
+arbitrary permutation $\sigma$ of the retained vertices. Each cycle
+of length $d$ in $\sigma$ contributes $-\sum_b\lambda_b^d$, using
+the repeated list. Summing over permutations gives
+$(-1)^l l!e_l(\lambda)$. Indeed the sign is $(-1)^l\operatorname{sgn}
+\sigma$, and a labelling constant on cycles gives zero after signed
+summation over its stabilizer unless all its labels are distinct.
+For the second assertion every term using fewer than $m$ hidden
+vertices cancels. A term using $m$ has no room for a retained fixed
+point or direct seam.
+\end{proof}
+
+Take $s=m$ and two monic polynomials of degree $m$ with distinct
+positive roots and identical coefficients except for the constant.
+For instance perturb the constant of any polynomial with strictly
+positive simple roots by a sufficiently small nonzero amount.
+Use their root lists. As $e_m(\lambda)>0$, this proves part 3 of
+Theorem~\ref{th:price}. Both systems separately require $m$ hidden
+axes by the nonvanishing of their all-singleton readings.
+The construction uses $m$ positive amplitudes, replacing the
+$2^{m-1}$ hidden labels of the parity construction
+\cite[\S7]{spec}. The elementary symmetric calculation works
+over the trivial group without spectral localization.
+
+\paragraph{A three-axis calculation.}
+Take the lists $(0,3,3)$ and $(1,1,4)$. Both have sum six and pair
+sum nine. The first has product zero, the second four. Thus the
+first response minus the second is $144e_3(\lambda)$. Hide any
+two retained axes at common data with nonzero response $R_{12}$.
+The new single-axis readings differ by $144e_3(\lambda)/R_{12}$.
+All old pair readings agreed, including their optimal ordinary
+replacements. The next singleton is a legal operation on the
+continuation and detects the lost coefficient.
+
+\subsection{How many scalar places?}\label{sec:places}
+
+For this family the path record collapses to a familiar polynomial.
+With $n$ retained axes, $s$ hidden axes and $d=\min(n,s)$, the exact
+price is $d$ continuous real coordinates. If the responses through
+order $r\le d$ are already public, the additional price is $d-r$.
+
+To prove this, store the missing elementary symmetric functions.
+The coefficient of every prescribed experiment is a known linear
+combination of the $e_i(a)$, including $e_0=1$, by summing over
+injections. The measured values in \eqref{eq:missing} recover
+every one through $d$. Fix $s-d$ parameters and vary the other $d$
+in disjoint positive intervals. Their elementary symmetric functions
+give local coordinates by the Vandermonde determinant. Adding the
+fixed parameters is a unit triangular transformation on these
+coordinates. Thus even the fibers of the first $r$ readings contain
+open $(d-r)$-dimensional pieces in the remaining readings. Invariance
+of domain rules out fewer continuous coordinates. The same argument
+by semialgebraic dimension gives the same price for semialgebraic
+records with cases, as in \Inv{L2042-L2064}{the proof-theory
+dimension theorem}.
+
+On a compact box with interior the worst cost at accuracy $\eta$
+in these readings is
+\[
+                       (d-r)\log_2(1/\eta)+O(1)
+\]
+bits in addition to the public data. Pack a fixed open patch of
+a fiber for the lower bound and grid the remaining coordinates
+for the upper bound. The same leading price applies when all bounded
+direct probes are tested and any fixed finite number of further
+hidings with denominators bounded away from zero is allowed, provided
+the original finite tests are included. All coefficients are bounded
+on bounded probes by the product inequality, and division on this
+restricted set has bounded sensitivity. Without a lower bound on the
+denominators the three-axis example already warns against a uniform
+absolute error conclusion.
+
+
+\section{A rotating family at one cubic level}\label{sec:rotation}
+
+It is tempting to count a path from a retained vertex through a hidden
+one back to a retained vertex as costing two retained vertices. That
+count fails. In an alternating four-cycle the same two vertices pay
+for two paths. We must force a cancellation \emph{at every shared
+vertex}. Here a conserved phase does so.
+
+Take $G=C_3$ from the real cubic subfield of $\Q(\zeta_7)$, and a
+nontrivial character $\chi$. Use a nonzero smooth nonnegative bump
+of very short support and take its autocorrelation $b$. Thus $b$ is
+smooth, even, nonnegative, supported in the given window, with
+Fourier transform $B\ge0$. Put
+\[
+      0<\rho<1/2,\quad \zeta=\exp(2\pi i/s),\qquad
+      z_h=\exp(i\theta)\zeta^h,\quad 0\le h<s.
+\]
+Keep $s$ left vertices $L_i$ and $s$ right vertices $R_i$. The
+hidden vertices are isolated and have width one. On $h\to v$ use
+the balanced preparation
+\[
+      b(t)\big(1+\rho(c_{hv}\chi(g)+\overline{c_{hv}\chi(g)})\big),
+      \qquad
+      c_{hv}=\begin{cases}
+      1&v=L_i,\\ z_h&v=R_i.
+      \end{cases}
+\]
+This is nonnegative. In the complex block represented by
+$(\chi,\gamma)$ the packet is $\rho B(\gamma)\overline{c_{hv}}$.
+Its partner is $(\bar\chi,-\gamma)$, already included by taking the
+real trace. The trivial blocks transmit no phase.
+
+\begin{proof}[Proof of Theorem~\ref{th:price}, part 2]
+Expand each cycle trace into blocks, with the real part of a complex
+term expanded into two halves. In a cycle using $\chi$ the exponent
+of $e^{i\theta}$ is, up to the choice of conjugate, the number of
+$R\to H$ edges less the number of $H\to R$ edges. Its absolute value
+is bounded by the number of right vertices on the cycle. The net
+flow at the hidden vertices is zero, giving the very same bound by
+the number of left vertices. In particular two visits to the hidden
+set adjacent to the same retained vertex give cancelling exponents
+there. Summing over cycles, the Laurent degree on a retained set $S$
+is at most
+\[
+                     \min\{|S\cap L|,|S\cap R|\}.
+\]
+This holds for all direct seams independent of $\theta$. Absolute
+convergence permits the expansion. Increasing $\theta$ by $2\pi/s$
+just permutes the hidden indices. Consequently all proper responses
+are independent of $\theta$.
+
+Now put a direct seam on each $L_i\to R_i$, using the very same
+preparation with $c=1$. Put the other direct seams zero. To reach
+exponent $s$ every retained vertex must have one incidence with the
+hidden set and one direct incidence. Indeed, both the right and
+the left bound must be equalities in every cycle, and each vertex
+has to contribute one to its bound. All matching edges must occur.
+Every used hidden passage joins opposite sides, since a same-side
+passage contributes zero and there are only $s$ hidden vertices.
+Within each cycle choose the orientation traversing the direct
+edges from left to right. Its passages are
+$R_i\to h\to L_{\sigma(i)}$, giving a permutation $\sigma$ of the
+matched pairs and a bijection from the indices $i$ to the hidden
+labels $h$.
+
+In a cycle of length $k$ in $\sigma$, the two orientations cancel
+the factor $1/2$ of the real part when taking the top harmonic.
+Apart from the phases the cycle contributes
+$-\sum_\gamma\beta_\gamma (\rho^3 B(\gamma)^3)^k$. Thus by the
+signed sum of Proposition~\ref{prop:coefficient} the coefficient
+of $e^{is\theta}$ in the full response is
+\begin{equation}\label{eq:top}
+     (-1)^s(s!)^2\left(\prod_{h=0}^{s-1}\zeta^h\right)e_s(u),
+      \qquad
+     u=\big(\rho^3 B(\gamma)^3\text{ repeated }\beta_\gamma
+                                           \text{ times}\big)_\gamma .
+\end{equation}
+This is strictly negative. Indeed $\prod_h\zeta^h=(-1)^{s-1}$ and
+finite erasure applied to the real component $b(\chi+\bar\chi)$
+gives infinitely many positive entries. The only other possible
+modes are $-s$ and zero. The responses at $0$ and $\pi/s$ differ
+by four times \eqref{eq:top}.
+\end{proof}
+
+In both constructions the equality on a proper subset is an
+identity of functions on the completed probe space. The separating
+probe itself uses only compact nonnegative data. This avoids
+assuming that arithmetic preparation in a fixed time window permits
+a packet confined to a single spectral index.
+
+
+\section{How large can a missing answer be?}\label{sec:energy}
+
+Two systems may agree in every proper experiment and have a
+discrepancy too small to see at the available precision. One
+can bound its size by measurements on single axes. The following
+elementary form of an interval extremum is useful here. Compare
+the first moment inequality for equilibrium measures on the positive
+half-line \cite[Corollary 4.3]{blp}. For the full polynomial inverse
+image of an interval the equilibrium measure averages the root lists
+over the arcsine law. We give the analytic argument directly.
+
+\begin{lemma}[Two levels]\label{lem:cheb}
+Suppose two monic real polynomials of degree $m\ge2$ differ by a
+constant, have all roots nonnegative, and have common root sum $A$.
+The absolute constant difference satisfies
+\[
+                         D\le 4\left(\frac A{2m}\right)^m .
+\]
+When $A>0$ equality holds precisely at the levels $\pm 2c^m$ of
+\[
+                2c^m T_m\left(\frac{x-2c}{2c}\right),
+                \qquad c=A/(2m),
+\]
+where $T_m(\cos t)=\cos(mt)$.
+\end{lemma}
+
+\begin{proof}
+Take $D>0$, write $P$ for the midpoint, $d=D/2$,
+$c=(d/2)^{1/m}$ and $\mu=A/m$. Every intermediate level
+$P(x)=d\cos t$, $0\le t\le\pi$, has $m$ nonnegative real roots
+$r_j(t)$ with multiplicities. Indeed $P'$ interlaces both end
+levels. A repeated critical point would be a root at both levels,
+by Rolle's theorem and counting multiplicities. The values at zero
+and the critical points alternate weakly for both polynomials, hence
+strictly for intermediate ones. The same holds with the positive
+sign at infinity.
+
+For $z$ in the upper half-plane form
+\[
+     G(z)=\exp\left(\frac1{m\pi}\int_0^\pi
+                  \sum_{j=1}^m\log(z-r_j(t))\,dt\right),
+\]
+using arguments between zero and $\pi$. Thus $G$ maps the upper
+half-plane into itself, extends across $x<0$ with negative real
+values, and $G(z)=z-\mu+O(1/z)$ at infinity. We claim
+\[
+               |G|>c,\qquad
+               P=G^m+c^{2m}G^{-m}.
+\]
+Indeed $P(z)$ is outside $[-d,d]$, so there is a unique solution
+$W$ of $P=W+c^{2m}/W$ with $|W|>c^m$. Factor
+\[
+       P-d\cos t=W(1-c^m e^{it}/W)(1-c^m e^{-it}/W).
+\]
+The last two factors have combined mean log modulus zero by the
+convergent logarithmic series. Hence $|G^m|=|W|$. Analyticity and
+the leading term at infinity give $G^m=W$.
+
+Now $F=G+c^2/G$ maps the upper half-plane into itself and
+$F(z)=z-\mu+O(1/z)$. Schwarz--Pick gives $\operatorname{Im}F(z)
+\ge\operatorname{Im}z$ by comparing $z$ with $iR$ and sending
+$R\to\infty$ in
+\[
+ \frac{|F(z)-F(iR)|^2}{\operatorname{Im}F(z)\operatorname{Im}F(iR)}
+          \le \frac{|z-iR|^2}{R\operatorname{Im}z}.
+\]
+Taking boundary derivatives gives $F'(x)\ge1$ for $x<0$.
+Consequently
+\[
+                x-\mu\le F(x)\le-2c,\qquad x<0 .
+\]
+Let $x$ tend to zero to get $\mu\ge2c$. This is the inequality.
+Equality forces the nondecreasing function $F(x)-x$ to be constant,
+so $F=z-2c$ by continuation. Substitution into the formula for $P$
+gives the Chebyshev polynomial displayed above. Conversely its two
+levels have every root in $[0,4c]$ and give equality.
+\end{proof}
+
+
+\subsection{A bound using the observed singletons}
+
+Suppose in each system that the hidden data are in the positive
+chamber in the sense
+\[
+                    Z_H(w_H+y\mathbf1)>0\quad(y\ge0).
+\]
+This allows internal hidden seams. Write $R_i=w_i+\alpha_i$.
+
+\begin{theorem}[Upper envelope]\label{th:envelope}
+For two systems agreeing on every proper subset of $m\ge2$ retained
+vertices at zero direct seams and arbitrary widths, put
+$A=-\sum_i\alpha_i$. Then $A\ge0$ and
+\[
+               |R_B(w,0)-R'_B(w,0)|
+                          \le4\left(\frac A{2m}\right)^m .
+\]
+In particular this bounds a discrepancy constant for all probes.
+If the hidden vertices are isolated and of width one then
+$A=\sum_{h,i}\|X_{hi}\|^2$.
+\end{theorem}
+\begin{proof}
+Deleting a retained vertex differentiates its width. The difference
+is therefore constant at zero direct seams. In the monic polynomial
+$R_B(t\mathbf1,0)$ the sum of the roots is $A$ by the same deletion
+rule. The single-axis formula when hidden vertices are isolated
+follows by counting transpositions.
+
+Here is why every root is nonnegative. Shift the hidden widths by
+$y\mathbf1$, keeping $y\ge0$. The numerator before dividing is a
+real stable polynomial in $(t,y)$, and its leading coefficient in
+$t$ is nonzero throughout. Thus the roots are real by specialization.
+They are nonincreasing in $y$. Indeed away from collisions, a real
+analytic branch with positive derivative at $y$ would at $y+i\epsilon$
+give a zero with both coordinates in the upper half-plane. For
+persistent multiplicities take the square-free part over $\R(y)$
+first. Outside finitely many parameter values the distinct roots
+are analytic locally with constant multiplicities. Continuity of
+the ordered list covers the exceptions. As $y\to\infty$ the monic
+polynomial tends to $t^m$ by taking the leading hidden width term.
+This proves nonnegativity. Apply Lemma~\ref{lem:cheb}.
+\end{proof}
+
+\paragraph{What the envelope permits.}
+With zero direct seams alone the envelope is sharp even in a
+single scalar block of weight one. This is a finite numerical model.
+Take a real matrix of crossings $\sqrt c(I+P_\pm)$ where $P_\pm$
+is a cyclic shift with wrap sign $\pm1$. Hidden vertices have width
+one and no internal seams. In one scalar block \eqref{eq:cycle} is
+a determinant with diagonal widths and negative off-diagonal seams.
+The Schur complement gives
+\[
+        \det\left(\diag(w)-c(2I+P_\pm+P_\pm^\top)\right).
+\]
+On proper subsets the sign can be removed by conjugating by a
+diagonal sign matrix, since deleting a vertex cuts the cycle.
+For $m=2$ only the equal diagonals are needed. The full spectra are
+$2c+2c\cos((2j+\delta)\pi/m)$ for $0\le j<m$ and $\delta=0,1$.
+These are exactly the two extremal root lists. For $m\ge3$ a direct
+seam on the wrap edge can detect its sign on two vertices.
+Thus this example gives no sharpness assertion with all proper
+probes or a compact arithmetic realization.
+
+\subsection{An exact price with all probes in the one-pulse family}
+
+Fix the normalized packet of Section~\ref{sec:onepulse}. Take
+$s=m\ge2$, a common crossing energy $A>0$, and require equality
+for every probe on proper subsets. Then the maximum absolute
+discrepancy, independent of the full probe, is
+\begin{equation}\label{eq:pulsemax}
+        4(m!)^2 e_m(\lambda)\left(\frac A{2m^2}\right)^m .
+\end{equation}
+Indeed the two lists $a$ have sum $A/m$, and
+\eqref{eq:missing} recovers every coefficient of their monic
+polynomials except the constant. Lemma~\ref{lem:cheb} gives
+\eqref{eq:pulsemax} with equality at its two stated levels.
+A zero amplitude is legal. Strictly positive simple lists approach
+the same answer by moving both levels slightly inward.
+
+Allow the common smooth nonnegative profile to vary in a fixed
+window. The supremum now is
+\[
+                     4m!\left(\frac A{2m^2}\right)^m .
+\]
+It is never attained. In fact $m!e_m(\lambda)$ is the probability
+of no repeated label in $m$ independent draws from $\lambda$.
+This is strictly below one and the loss is at most
+$\binom m2\|\lambda\|_\infty$. Take nonnegative balanced bumps
+of integral one concentrating at zero. Before energy normalization
+their Fourier moduli are at most one and tend to one at each
+fixed reading. The sum of the squares therefore tends to infinity,
+since there are infinitely many readings. After normalization the
+largest weight tends to zero.
+
+\paragraph{Scope of the optimum.}
+The symmetry of the pulse is a real restriction. In a completion
+with disjoint spectral supports for distinct retained destinations,
+only crossing transpositions survive. Give each nonzero incidence
+squared norm $1/2$. Compare the two sets of hidden rows with supports
+\[
+             \{12,13,23,\varnothing\}
+                  \qquad\text{and}\qquad
+             \{123,1,2,3\}
+\]
+from \cite[\S7]{spec}. The total energy is three, each column sum
+is one, and each pair overlaps in one row. All proper responses
+agree for arbitrary direct probes. The counts of injections choosing
+one incident row per column are two and four respectively, so the
+gap is $1/4$. The one-pulse supremum at $m=3$ is $1/9$.
+Determining the optimum with unrestricted hidden rows, especially
+with all crossings compact and positive, is a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{elimination}
+\varref{elimination.tex}{A stationary law for hiding arithmetic axes},
+in the \varref{README.md}{eidetic variational theory}. See also
+\href{https://github.com/Jason1649/Math/blob/ee28afcc414883d716d7139ee4cfe2a7dd38e483/research/eidetic-synthetic-cohomology-comparison/Cycles.tex\#L86}{the arithmetic cycle law}
+and its hyperbolicity theorem.
+\bibitem{sampling}
+\varref{sampling.tex}{A sharp uncertainty law for arithmetic sections},
+Theorem on erasing Artin readings, in the same work.
+\bibitem{spec}
+\varref{SPECULATION.md}{What would force a mathematics?},
+\S\S7--8, on hidden interactions, compact preparations and memory.
+\bibitem{blp}
+A.~Baernstein II, R.~S.~Laugesen and I.~E.~Pritsker,
+\href{https://arxiv.org/abs/math/0702456}{Moment inequalities for
+equilibrium measures in the plane}, Corollary 4.3.
+\end{thebibliography}
+\end{document}

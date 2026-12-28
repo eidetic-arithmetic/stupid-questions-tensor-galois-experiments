@@ -110,3 +110,7 @@ Part of the `eidetic-arithmetic` release series.
 ## Sharp subspace-trade support and variable-count thresholds — 28 December 2026 UTC
 
 [Research-draft guide, exact source and verification scope](research-drafts/subspace-trades-and-root-counts-2026-12-28/README.md). Earlier editions are preserved; no external referee or new kernel certification is implied.
+
+## Further tensor experiments — exact coordinates, equation thresholds, three strands and hidden axes (28 December 2026 UTC)
+
+[Four dated research manuscripts, exact check sources and the independent Hiding audit](research-drafts/coordinates-equations-strands-hiding-2026-12-28/README.md). Proof boundaries and provenance are explicit; the earlier Common Part / Hands edition is retained.

@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{18,60,87}
+\definecolor{accent}{RGB}{0,105,99}
+\usepackage[colorlinks=true,allcolors=accent,pdfauthor={Jason Gray and Nick Etz},pdftitle={The shape of the first missing response}]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}PROOF AUDIT\quad / \quad HIDING}
+\fancyhead[R]{\small 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\sect}[1]{\subsection*{\color{ink}#1}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/118089cbc4660ac4694116a2945550260e7131f8/research/tensor-galois/stupid-questions/Hiding.tex\#L#1}{#2}}
+\begin{document}
+{\LARGE\bfseries\color{ink} The shape of the first missing response\par}
+{\large Jason Gray and Nick Etz}\quad{\small Independent audit and drafting by OpenAI Codex}\par
+{\small\color{accent} \src{1}{Hiding.tex}\quad$\cdot$\quad \texttt{118089cbc4}\quad$\cdot$\quad Checked against main \texttt{744fcdd4601f}}\par
+
+\textbf{Verdict.} The three assertions of \src{72}{Theorem 1.1} hold. The input on each subset is its entire function of adjusted widths and direct seams. The bound concerns the number of axes touched by one experiment. A function on an infinite-dimensional packet space may require infinitely many scalar readings. The cubic example realizes the worst arity with compact nonnegative data.
+
+\sect{1. A refinement of the path argument}
+
+Fix the crossings and hidden data of each history. Divide by its own $\Delta=Z_H\ne0$ and keep adjusted widths unchanged upon restriction. On singletons $I$ and endpoints of a disjoint matching $M$, take zero widths and only matching seams. The coefficient $K_{I,M}$ linear in every edge is
+\[
+ 2^{-|M|}\sum_{\epsilon\in\{-1,1\}^{M}}
+ \left(\prod_e\epsilon_e\right) R_{I\cup V(M)}(0,\epsilon D).
+\]
+Indeed each variable has degree at most two. A transposition is quadratic and disappears. The terminal vertex of each directed matching edge and each singleton must have distinct hidden successors, giving $|I|+|M|\le s$ for a nonzero coefficient.
+
+Cut mixed cycles at hidden vertices. Compress every nonsingleton run to its endpoints with the ordered product. Reversal takes the adjoint. Retained-only cycles give the ordinary $Z$ on the unused set. Hidden-only cycles remain inside $K$, so division by $\Delta$ occurs once. Expansion is unique, including for two-vertex runs. Products remain packets by the Hilbert--Schmidt inequality and weights at least one. Thus \src{175}{the path expansion} uses at most $|I|+2|M|\le2s$ vertices per coefficient. It permits further nonzero divisions and fresh vertices with no new hidden incidence, as specified in \href{https://github.com/Jason1649/Math/blob/744fcdd4601f/research/eidetic-variational-theory/elimination.tex\#L13}{the numerical experiment}.
+
+\textbf{First difference formula.} Suppose two histories with at most $s$ hidden axes each agree on all proper subsets of $B$, with $|B|=m\ge1$. Write $\delta$ for their difference. Then
+\[
+ \boxed{\displaystyle \delta R_B(w,X)=
+ \sum_{\substack{M\ \mathrm{matching\ on}\ B\\ |M|\ge m-s}}
+ \delta K_{B\setminus V(M),M}\big((X_e)_{e\in M}\big).}
+\]
+Every unused vertex or interior point of a path puts its coefficient on a proper subset. These terms cancel. The survivors cover $B$ by singletons and edges and cost $m-|M|$ hidden axes. Distinct edge sets have distinct multidegrees. Thus a degree-$j$ difference forces at least $m-j$ hidden axes in one history. A nonzero constant costs $m$. At $m=2s$ only perfect matchings survive, and a single matching can witness any difference.
+
+\newpage
+\sect{2. Sharpness and the real trace}
+
+For the \src{222}{common pulse} repeat $|U_b|^2$ with multiplicity $\beta_b$ to form the probability list $\lambda$. For $\ell$ retained vertices at zero probes, a chosen hidden set contributes $\ell!$ outward bijections. Return by a permutation. Its signed cycle sum is
+\[
+ \sum_{\sigma\in S_\ell}\prod_{C\text{ cycle of }\sigma}
+  \left(-\sum_j\lambda_j^{|C|}\right)=(-1)^\ell\ell!\,e_\ell(\lambda).
+\]
+Repeated labels cancel by the alternating sum over the stabilizer. Absolute convergence follows from summability. Summing the hidden sets gives $(-1)^\ell(\ell!)^2e_\ell(\lambda)e_\ell(a)$. Perturbing only the constant coefficient of a monic polynomial with distinct positive roots keeps the roots positive and real for small perturbations. Terms using fewer hidden indices agree by symmetry, even with direct probes. The lists $(0,3,3)$ and $(1,1,4)$ have product difference $-4$, giving the signed gap $+144e_3(\lambda)$. Hiding two vertices divides that gap by a common nonzero pair response. A missing three-axis datum can thus change a later singleton.
+
+At the \src{327}{cyclic cubic level} use the paper's autocorrelation $b$ with Fourier transform $B\ge0$. The group multiplier is at least $1-2\rho>0$. Uniform measure gives the packet $\rho B(\gamma)\overline{c_{hv}}$ on the nontrivial complex representative. The trivial block is phase independent. Write $\zeta=e^{2\pi i/s}$ and $z_h=e^{i\theta}\zeta^h$. In either half of a real trace the exponent counts entrances from right vertices to the hidden set minus exits to the right, up to sign. Two hidden incidences at a shared vertex cancel. Conservation gives the opposite count on the left. Taking absolute values cycle by cycle bounds the total degree by $\min(|S\cap L|,|S\cap R|)$, allowing independent conjugation choices. Rotation by $2\pi/s$ permutes hidden labels. Thus only the constant survives on proper subsets.
+
+On the matching probe, exponent $s$ exhausts both bounds. Each vertex has one direct and one hidden edge. All $s$ hidden passages cross sides. Orient cycles along the matching from left to right. There is a hidden bijection and a return permutation on the pairs. Each directed cycle has length at least three before compression, so its reverse is distinct. These two orientations cancel the factor $1/2$ of a real trace. A return cycle of length $k$ gives $-\sum_\gamma\beta_\gamma(\rho^3B(\gamma)^3)^k$ apart from phases. With $u$ the repeated list of bases, the coefficient is therefore
+\[
+ (-1)^s(s!)^2\zeta^{s(s-1)/2} e_s(u)=-(s!)^2 e_s(u).
+\]
+The \href{https://github.com/Jason1649/Math/blob/744fcdd4601f/research/eidetic-variational-theory/sampling.tex\#L29}{finite erasure theorem} applied to $b(\chi+\bar\chi)$ alone gives infinitely many positive entries. Otherwise one could erase them all at finite budget. The values at $0,\pi/s$ differ by four times the coefficient, including when $s=1$.
+
+\newpage
+\sect{3. Energy, memory and the trivial level}
+
+\textbf{The two levels.} In \src{429}{the interval lemma} write the midpoint as $P$, half the separation as $d>0$, and $c=(d/2)^{1/m}$. Interlacing at both ends precludes a multiple critical point, since it would have to be a root at both levels. The signs at zero, the extrema and infinity put every intermediate root in $[0,\infty)$. Thus $P$ maps the upper half-plane outside $[-d,d]$. For the analytic geometric mean $G$ of the root factors in the paper, averaging the logarithmic series gives $G^m=W$ for the outer root of $W+c^{2m}/W=P$. The quotient has constant modulus one and tends to one at infinity. In particular $|G|>c$.
+
+Now $F=G+c^2/G$ has positive imaginary part, $F(z)=z-A/m+O(1/z)$ and $F(x)\le-2c$ for negative $x$. Schwarz--Pick against $iR$ as $R\to\infty$ gives $\Im F(z)\ge\Im z$. Hence $F(x)-x$ is nondecreasing there, starting at $-A/m$. The limit at zero forces $A/m\ge2c$, and equality forces $F=z-2c$. This yields the stated Chebyshev equality cases.
+
+\textbf{The chamber.} For the \src{506}{envelope}, real stability from \href{https://github.com/Jason1649/Math/blob/744fcdd4601f/research/eidetic-synthetic-cohomology-comparison/Cycles.tex}{Cycles, Section 9} gives real roots and the positive chamber keeps the leading coefficient nonzero. Roots decrease weakly to zero as hidden widths increase. A positive derivative at a regular branch would give a forbidden upper-half-plane zero. Taking the square-free part first handles persistent collisions. The sharp scalar example at zero direct seams does not establish optimality with arbitrary proper probes.
+
+\textbf{The pulse restriction.} The energy is $m\sum a_h$, so the level bound uses root sum $A/m$. Multiplication by $(m!)^2e_m(\lambda)$ gives the printed optimum. The profile supremum uses $m!e_m(\lambda)\to1$ by the collision bound for narrowing pulses, with strict inequality for each fixed profile for $m\ge2$. The memory count assumes a known pulse. The first $\min(n,s)$ elementary sums have full local rank by the Vandermonde determinant after fixing excess parameters. Fixing $r$ readings leaves dimension $\min(n,s)-r$ on a regular patch. Uniform accuracy after divisions uses the stated denominator margin.
+
+\textbf{What remains.} In the unrestricted trivial-level packet completion choose $s$ distinct positive ordinates, use complex scalar packets of unit modulus there with the phases above, and zero elsewhere. The same calculation works. This leaves exact compact nonnegative realization at that level open. Arithmetic realization, stability and finite erasure are prior inputs to this audit.
+
+\textbf{Checks.} Running \texttt{python3 -B check\_hiding.py} reproduced \texttt{hiding-checks.txt}, including 96 matrix comparisons and matching gaps $-16,-96,-576$. The finite tests complement the general argument.
+
+\end{document}

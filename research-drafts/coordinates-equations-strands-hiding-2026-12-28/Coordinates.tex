@@ -1,0 +1,1378 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{10,58,90}
+\definecolor{rust}{RGB}{172,65,23}
+\definecolor{sea}{RGB}{0,111,106}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How Many Numbers Must Survive?},
+pdfauthor={Jason Gray and Nick Etz, with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\sma}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/70691228486b6ba460081e39778afe6bf2cdaad7/#1}{#2}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\trstar}{\operatorname{tr}_*}
+\newcommand{\Hid}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Cross}{\mathcal E}
+\newcommand{\varref}[2]{\href{https://github.com/Jason1649/Math/blob/ee28afcc414883d716d7139ee4cfe2a7dd38e483/research/eidetic-variational-theory/#1}{#2}}
+\newcommand{\Inv}[2]{\href{https://github.com/Jason1649/Math/blob/ee28afcc414883d716d7139ee4cfe2a7dd38e483/research/eidetic-proof-theory/Invention.md\##1}{#2}}
+\newcommand{\hide}[2]{\href{https://github.com/Jason1649/Math/blob/118089cbc4660ac4694116a2945550260e7131f8/research/tensor-galois/stupid-questions/Hiding.tex\##1}{#2}}
+\newcommand{\axes}[2]{\href{https://github.com/Jason1649/Math/blob/829fecc858e9ecc39cdca1b72fc45159fb7db598/research/tensor-galois/stupid-questions/Axes.tex\##1}{#2}}
+\newcommand{\Bool}{\mathcal B}
+\newcommand{\Even}{\mathcal E}
+\newcommand{\Odd}{\mathcal O}
+\newcommand{\jet}{\mathsf J}
+\newcommand{\grad}{\mathsf D}
+\newcommand{\val}{\mathsf E}
+\newcommand{\casea}{\mathrm B}
+\newcommand{\caseb}{\mathrm E}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\spanof}{span}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{1.4em}
+\title{\textcolor{ink}{How Many Numbers Must Survive?}\\[4pt]
+\large Exact interpolation and generic recovery of a sum of hidden rows}
+\author{Jason Gray and Nick Etz\\[2pt]\small Eidetic Arithmetic and Tensor Galois theory\\
+\small With research, verification and drafting assistance from OpenAI Codex}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take the square-free monomials in $n$ variables, or take the
+monomials of even total degree and individual degrees at most two.
+Omit the constant. Sum the resulting $N$-vector on $s$ unknown
+points with equal weights. Its generic differential has rank
+$\min(ns,N)$ for every $n,s$. We prove this by interpolation of
+gradients, separating the missing values from the missing derivative
+directions. An induction with neighboring points also gives all
+secant dimensions on both parity halves of the ternary grid.
+The rank gives the exact continuous and asymptotic bit costs of
+two Euler response records. For both lists the generic positive rows
+themselves are determined exactly in the strict range $ns<N$
+when $n>1$. We use the monodromy of critical points. At equality
+a topological degree argument forces ambiguity even on an open
+set of positive data.
+\end{abstract}
+
+\section{A short record and a long one}\label{sec:intro}
+
+Suppose a receiver will have to answer every later experiment on
+a boundary of $n$ axes after $s$ others have been hidden. Recording
+the original $ns$ incidences certainly works in a model with one
+amplitude per incidence. Sometimes a shorter list of numbers answers
+all the questions. Can clever coding beat both prices?
+
+Here are two polynomial records. In each case $f(x)$ lists the
+specified nonconstant monomials, one per exponent vector, and the
+record is
+\begin{equation}\label{eq:sum}
+                  F_s(x_1,\ldots,x_s)=\sum_{i=1}^s f(x_i).
+\end{equation}
+\[
+\begin{array}{lll}
+\toprule
+ &\text{Allowed exponents, excluding zero} &N\\
+\midrule
+ \Bool_n&\alpha\in\{0,1\}^n & 2^n-1\\
+ \Even_n&\alpha\in\{0,1,2\}^n,\quad \sum_i\alpha_i\text{ even}
+                                           &(3^n-1)/2\\
+\bottomrule
+\end{array}
+\]
+The first list is read by the disjoint spectral supports of the
+\varref{SPECULATION.md\#L135-L153}{variational appendix}. With
+parameters in $(0,1)$ it is also the moment list of an equal-weight
+mixture of Bernoulli product laws, multiplied by $s$. The second
+list is read by actual compact arithmetic profiles at one fixed
+level, by the \axes{L97}{matching inversion}. We return to these
+identifications in Section~\ref{sec:price}.
+
+The question of storage has an exact answer even when many lists
+give the same record. The question of recovering the list has a
+different boundary. For a quick test of that distinction, see the
+two positive columns in Section~\ref{sec:degree}.
+
+\begin{theorem}[Exact number of coordinates]\label{th:main}
+In either model the generic rank of $\dd F_s$ is $\min(ns,N)$
+for all $n,s\ge1$. This is the least number of continuous real
+coordinates encoding the record on a positive box with interior.
+At accuracy $\eta$ on a fixed compact such box, the optimal
+worst-case number of bits is
+\[
+                      \min(ns,N)\log_2(1/\eta)+O(1).
+\]
+\end{theorem}
+
+\begin{theorem}[Generic recovery]\label{th:recovery}
+In both models, for $n\ge2$ and $ns<N$, a general list of $s$
+strictly positive points is determined up to permutation among all
+lists of at most $s$ nonnegative points. Over $\C$ the same assertion
+holds with the freedom to negate each whole point in the even case.
+
+For $ns=N$ and $n\ge2$ there is a nonempty Euclidean open set
+of positive data with at least two inequivalent positive lists.
+For $ns>N$ general positive lists vary in positive-dimensional
+fibers. In one variable, one positive row is recovered directly.
+\end{theorem}
+
+We use \emph{general} for membership in a nonempty Zariski open set.
+In particular the exceptional real parameters have measure zero.
+These are uniqueness statements. They do not give a polynomial-time
+algorithm or control the conditioning of the inverse near a
+singular configuration. For $ns>N$ the general positive fiber has
+positive local dimension by the submersion theorem. The two prices
+in Theorem~\ref{th:main} therefore continue to be exact even when
+the generating list is ambiguous.
+
+For perspective, when $n=10$ the shorter test list has $1{,}023$
+entries and the longer one has $29{,}524$. The recovery guarantees
+reach $102$ and $2{,}952$ rows, respectively. A method partitioning
+the indices into three disjoint groups and requiring $s$
+independent columns of single-coordinate readings in each group
+would already require $3s\le n$.
+
+
+\subsection{The interpolation theorem}
+
+Work over $\C$. In any polynomial space in $n$ variables, write
+$\val(p)$ for evaluation at $p$, $\grad(p)$ for the $n$ first
+partial derivatives there and $\jet(p)$ for the jet consisting of
+all $n+1$ rows together. A list of rows also denotes its span when
+taking quotients. Use the symbols $\Bool_n,\Even_n$ for the linear
+spaces with the displayed bases. Let $\Odd_n$ consist of the odd
+total degree part on the same ternary grid, and set
+$\Even_n^+=\C\oplus\Even_n$.
+
+\begin{theorem}[Gradient and jet interpolation]\label{th:jets}
+For any $n,s\ge1$ the following systems at $s$ general points have
+rank the smaller of the number of rows and the dimension of the
+polynomial space.
+\[
+\begin{array}{lll}
+\toprule
+\text{Rows at each point} & \text{Spaces} & \text{Rows per point}\\
+\midrule
+ \grad & \Bool_n,\Even_n,\Odd_n & n\\
+ \jet  & \Even_n^+,\Odd_n,\Even_n & n+1\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+The gradient matrices are the transposes of the Jacobians in
+\eqref{eq:sum}. The jet assertion means that arbitrary nonzero
+weights on the points, now varied as well, give the expected
+dimension of the image. Indeed varying a weight gives the missing
+value row and the other rows are scaled derivatives. Equivalently
+each projective toric variety parametrized by one of the three
+ternary lists in the second line has $s$-point secant dimension
+$\min(s(n+1),\dim\text{ space})-1$.
+We include the version with the constant removed, since in some
+experiments the total mass is unavailable.
+
+The corresponding free-weight Boolean problem with the constant
+is the Segre problem solved by Catalisano, Geramita and Gimigliano
+\cite[Theorem 4.1]{cgg}. It has an exception at $n=4,s=3$.
+Omitting one row per point can remove dependences and also
+increases the number of points needed to saturate. The gradient
+case requires its own argument. For a different problem of fast
+reconstruction with access to a probability generating polynomial
+see Agarwal, Dutta and Bl\"aser \cite{adb}.
+
+\section{When a shortfall must grow}\label{sec:reserve}
+
+We need a way to add arbitrary general points to an arrangement
+of special ones. We use the exchange argument of Blomenhofer and
+Casarotti \cite[Lemma 3.2]{bc}. Their irreducible ambient module
+hypothesis is lost on making an arbitrary projection. Instead,
+leading monomials bound the dimension of any surviving quotient.
+
+\begin{lemma}[Adding rows after a projection]\label{lem:reserve}
+Let $V$ be a linear space of polynomials in $l$ variables
+of individual degrees at most $b-1$, $b\ge2$. Quotient the dual
+by any fixed subspace, leaving dimension $D$. Use one of the
+following types of rows.
+\begin{enumerate}
+\item Jets, with $a=l+1$ rows per point. Set $P_d=b^{d-1}$.
+\item Gradients, with $a=l$ rows per point, assuming that $V$
+contains no nonzero constant. Set $P_d=b^d-1$.
+\end{enumerate}
+Suppose $a\ge2$ and
+\begin{equation}\label{eq:project}
+              D>\frac{aP_d}{d}-2(a-d)\qquad(1\le d<a).
+\end{equation}
+Then successive generic increments in rank are strictly decreasing
+once they are positive and below $a$. In particular $u$ general
+points add $au$ independent rows whenever
+\begin{equation}\label{eq:reserve}
+                         D-au\ge\binom a2 .
+\end{equation}
+In the jet case further general simple evaluations fill any
+remaining dimension one at a time.
+\end{lemma}
+
+\begin{proof}
+For a general point $p$ let $L(p)$ be the space of its projected
+rows. These spaces span, since a polynomial vanishing everywhere
+is zero and a polynomial with zero gradient is constant. The rank
+increments are nonincreasing by inclusion of spans and generic
+exchange of the points. Suppose increments $k+1,k+2$ coincide
+at $d$ with $0<d<a$. Write $S$ for the sum of $k$ general spaces.
+For general $p$ the subspace $L(p)\cap S$ is unchanged by adding
+one more general space to $S$. Thus it is unchanged on replacing
+any one of the $k$ summands by a fresh one, comparing both
+intersections with the intersection for their sum. Replacing all
+of them shows it depends only on $p$ generically.
+
+Write $W$ for the span of these intersections as $p$ varies
+generically. It lies in a general $S$. Indeed intersections depend
+rationally on the points on the open set of constant ranks, so a
+general finite tuple of the $p$'s suffices to span $W$ and can use
+one common general $S$. This includes $k=0$ with $W=0$.
+In the further quotient by $W$ the general plane has dimension
+$d$, since its intersection with $W$ is exactly the old intersection
+with $S$. The two increments remain $d$, so by monotonicity all
+the first $k+2$ increments are $d$. If $P$ is the dimension in this
+quotient, we obtain
+\[
+          (k+2)d\le P,\qquad
+          D\le k(a-d)+P\le aP/d-2(a-d).
+\]
+
+It remains to see $P\le P_d$. The $P$ independent polynomials
+in the dual of the last quotient have a basis with distinct leading
+monomials. In the gradient case their map has generic differential
+rank $d$. Its coordinate ring has transcendence degree $d$ by
+the Jacobian criterion in characteristic zero. Adjoin the constant
+one to the basis. The exponents of the $P+1$ leading monomials lie
+in a linear space of dimension at most $d$, since independent
+exponent vectors give algebraically independent polynomials by
+multiplication of leading terms. Projection onto some $d$ coordinates
+is injective there. Thus $P+1\le b^d$.
+
+For jets multiply all $P$ polynomials by one more variable $z$.
+Their differential rank is $d$ again, the $z$ derivative supplying
+the value row. The leading exponents now have final coordinate
+one, so the original leading exponents lie in an affine space
+of dimension at most $d-1$. This gives $P\le b^{d-1}$.
+Either estimate contradicts \eqref{eq:project}.
+The positive increments below $a$ can now account for at most
+$\binom a2$ dimensions in total, giving \eqref{eq:reserve}.
+Simple evaluations span the dual, proving the last assertion.
+\end{proof}
+
+The proof also works with $P_d$ given by the largest number of
+available exponents on a $(d-1)$-dimensional affine subspace for
+jets, or on a $d$-dimensional linear subspace for gradients with
+the constant omitted. For jets we will use just the sufficient
+inequality $D>a b^{a-2}/(a-1)$, since $b^{d-1}/d$ is nondecreasing.
+
+
+\section{Gradients on the Boolean cube of exponents}\label{sec:boolean}
+
+Here and in the ternary proof let $D_0$ be the dimension of the
+original space and $d_0$ the number of rows per point. It suffices
+to treat $s=\lfloor D_0/d_0\rfloor,\lceil D_0/d_0\rceil$. One
+may discard points from an independent configuration, or add them
+to a spanning one. A limit of row operations at special points
+suffices, since rank cannot increase at a finite limit. All limits
+below may be taken successively. At each step we retain the rows
+obtained in the preceding limit. The small cases are certified
+in Section~\ref{sec:finite}.
+
+Suppose $n\ge10$. Put $m=n-1$, $L=2^m$ and write
+\[
+           A(x)+zB(x),\qquad
+           A\in\Bool_m,\quad B\in\C\oplus\Bool_m .
+\]
+Write $L-1=ma+r$, $0\le r<m$. In fact $r>0$, and
+$\epsilon=ns-(2L-1)$ is nonzero as well. No integer $v>1$
+divides $2^v-1$. Otherwise $v$ would be odd, and at the smallest prime divisor $p$ of
+$v$ the order of two would divide both $v$ and $p-1$, forcing
+it to be one.
+
+Place $a$ general points at $z=0$. They give gradients on $A$
+and simple values on $B$. Put one point at $(p,1)$. Its $x$
+derivatives project onto the remaining $r$ dimensions of $A$
+by induction at $a+1$ points. After taking pivots there, the
+additional rows left on $B$ are $\val(p)$ and derivatives at $p$
+in a subspace $U$ of dimension $m-r$. Here $U$ is the kernel of
+the map from derivative directions to the residual $A$ quotient.
+Take the remaining $b=s-a-1$ points to infinity in $z$. Dividing
+their $x$ derivatives by $z$ gives, with the $z$ derivative,
+ordinary jets on $B$ alone.
+
+There is a dependence to manage. The old $a$ value points also
+define $U$. We arrange that the interpolation test on $B$ uses
+the \emph{full} jet at $p$, handling the difference from $U$ by
+nearby jets with exactly known intersections. Let
+\[
+          h=\begin{cases}2\lfloor r/2\rfloor&\epsilon<0,\\
+                          2\lceil r/2\rceil&\epsilon>0.
+             \end{cases}
+\]
+Choose $h$ axes so $U$ projects with maximal possible rank onto
+the remaining $m-h$ axes, using a nonzero minor. Pair the chosen
+axes. Use $h/2$ of the $b$ jets at points agreeing with $p$ except
+that both coordinates of the corresponding pair go to infinity.
+
+In coordinates centered at $p$ a limiting jet for a pair
+$\{i,j\}$ reads exactly the coefficients indexed by
+\[
+              \{i,j\},\quad\{i\},\quad\{j\},\quad
+                     \{i,j,k\}\quad(k\notin\{i,j\}).
+\]
+Indeed use reciprocal coordinates in $i,j$ and multiply the
+polynomial by the two reciprocal variables, an invertible change
+of jet rows before the limit. The paired jets use mutually disjoint
+indices. With the full $\jet(p)$ their span has dimension
+$n(1+h/2)-h$. Apply Lemma~\ref{lem:reserve} on $B$ after this seed
+to the $b-h/2$ other general jets. The remaining dimension before
+these jets and afterwards satisfies
+\begin{align*}
+    D&=L-n(1+h/2)+h>\frac{n2^{n-2}}{n-1},\\
+    D-n(b-h/2)&=a+h-r-\epsilon\ge a-n\ge\binom n2 .
+\end{align*}
+Indeed $h\le m$ and $|\epsilon|\le n-1$. The displayed estimates
+and $b\ge h/2$ follow from $a=\lfloor(2^{n-1}-1)/(n-1)\rfloor$
+and $s\ge(2^n-1)/n-1$, starting at $n=10$. For instance
+$2^{n-1}\ge 1+(n-1)(\binom n2+n+1)$ there and thereafter by
+doubling. Thus the other general jets are independent modulo the seed.
+
+If $\epsilon<0$ then $h\le r$, so the actual partial jet at $p$
+is independent modulo the paired jets by the choice of axes.
+Even with the full jet, all $a$ further simple values on $B$
+are independent, since $h-r-\epsilon\ge0$. This gives independence
+of the original rows by the pivot count. If $\epsilon>0$ then
+$h\ge r$ and the actual partial jet with the pairs already spans
+the full seed. The $a$ values fill what remains since
+$h-r-\epsilon\le0$. This gives spanning.
+
+To justify the generic choices, for every fixed pairing the
+interpolation with the full jet at $p$ is a nonempty open condition
+on the values, $p$ and the other general points. It is independent
+of $U$. These finitely many open conditions hold simultaneously
+with the gradient ranks on $A$. Only then need we choose the
+pairing by the minor of $U$. This proves the Boolean induction.
+
+
+\section{A movable dependence on the ternary grid}\label{sec:neighbors}
+
+Let $m=n-1\ge7$. A cluster consists of a general center $p$
+in $m$ variables and one neighbor $y_i=p+t_i e_i$ along each of
+a chosen subset of distinct coordinate axes, with general nonzero
+parameters $t_i$.
+
+\begin{lemma}[Neighbors]\label{lem:neighbors}
+In either $\Even_m^+$ or $\Odd_m$, take the jets at one or two
+such clusters with general centers. All relations among these rows
+are generated freely by one per neighbor,
+\begin{equation}\label{eq:mid}
+     \val(p)+\tfrac12t_i\partial_i(p)=
+                \val(y_i)-\tfrac12t_i\partial_i(y_i).
+\end{equation}
+In particular the neighbor jets alone are independent and meet
+their center jet exactly in the displayed directions.
+\end{lemma}
+
+\begin{proof}
+For the full grid and a single cluster this follows by Taylor
+expansion at $p$. Each axial restriction is quadratic and the
+value and axial derivative at the neighbor add one pure quadratic
+coefficient to the central jet. Each transverse derivative in
+direction $j\ne i$ adds its own coefficient of $x_i^2 x_j$ in
+centered coordinates with nonzero multiplier $t_i^2$.
+
+To separate clusters in either parity include also their negatives,
+for up to four centers in all. At each chosen center all the
+relevant Taylor coefficients have total order at most three.
+For any centered monomial of order at most three within the grid,
+multiply by three coordinate factors vanishing at each of the other
+centers, using distinct coordinates for each group of three.
+This is possible within the individual degree bounds. The unused
+capacities total at least $2m-3\ge11$, with at most two slots per
+coordinate. For three other centers take nine slots in coordinate
+order and distribute cyclically among the three, putting repeated
+coordinates into different groups. For a single other center use
+three distinct available coordinates.
+
+At any unwanted center and any of its neighbors at least two
+factors still vanish, killing the jet. At the chosen center the
+multiplier is nonzero since the centers have pairwise distinct
+entries in each coordinate. The Taylor coefficient matrix through
+degree three is triangular by degree with nonzero diagonal. Thus
+the relevant local tests are independent between clusters apart
+from \eqref{eq:mid}. Symmetrizing or antisymmetrizing under
+negation proves the parity assertion.
+\end{proof}
+
+The point of \eqref{eq:mid} is that by varying $t_i$ we can
+exchange a required derivative for a linear combination involving
+the value. This handles both rounding errors and missing
+directions after a projection.
+
+\subsection{Values and gradients together}\label{sec:jetind}
+
+Take a ternary jet problem of Theorem~\ref{th:jets} with $n\ge8$.
+Write the polynomial as
+\[
+                       A(x)+zB(x)+z^2 C(x).
+\]
+Let $L$ be the dimension of the full parity space of the chosen
+sign on $m$ variables and $M=3^m-L$ the dimension of the opposite
+parity. Thus $C$ has dimension $L$, $B$ has dimension $M$.
+The space of $A$ has dimension $L_0=L$, except for $\Even_n$
+where $L_0=L-1$. Put
+\[
+  D_0=L_0+M+L,\quad d_0=n+1,\quad
+  \epsilon=d_0s-D_0,\qquad
+  L_0=na+r,\quad 0\le r<n,\quad e=\mathbf1_{r>0}.
+\]
+Here $\mathbf1$ denotes an indicator. We check the numerical room
+for the construction in Section~\ref{sec:finite}.
+
+Put $a$ points with general $x$ at $z=0$. They give $a$ ordinary
+jets of size $n$ on $A$ and $a$ simple values on $B$. When $e=1$
+add $(p,z)$ with $z$ tending to zero. Its value and $x$ derivatives
+project onto the remaining $r$ dimensions of $A$ by induction.
+Keep $r$ pivot rows in the limit. For combinations in the kernel
+subtract the old $A$ rows and divide by $z$. They give the
+corresponding combinations of $B$ jet rows at $p$. The $z$
+derivative separately gives $\val_B(p)$. No pure value is in the
+kernel since a further general value on $A$ is independent before
+saturation. We have therefore added the value and a derivative
+subspace $U$ of dimension $n-r$ on $B$. Select $h=r-1$ coordinate
+directions complementing $U$ in the $m$ derivative directions.
+If $e=0$ omit $p$ and set $h=0$. At this stage $A$ is exhausted
+by pure rows and the added partial jet on $B$ has size $e(n+1-r)$.
+
+Keep one final point $(q,1)$. Divide the other $t=s-a-e-1$
+points into $b+c=t$ by the rule
+\[
+                   L-1-t=mc+k,\qquad 0\le k<m .
+\]
+Use $c$ general points at infinity in $z$. In the reciprocal
+coordinate $w=1/z$ the polynomial becomes $C+wB+w^2 A$ after
+trivializing by $w^2$. These points give $\jet(C)$ and $\val(B)$.
+Take the $b$ points to zero in $z$ after exhaustion of $A$.
+Modulo $A$ the value and $z$ derivative separate $\val(B),\val(C)$
+for $z\ne0$, and the $x$ derivatives divided by $z$ tend to the
+derivatives on $B$. Thus each gives $\jet(B)$ and $\val(C)$.
+The final point $(q,1)$ gives the two values and $m$ paired rows
+$\partial_i B(q)+\partial_i C(q)$.
+
+Of the $b$ points use $h$ neighbors of $p$ on the chosen axes
+and $k$ neighbors of $q$ on any set $I$ of $k$ axes. All others
+are general. On $B$ the partial jet at $p$ with its neighbors
+spans the full cluster without any redundant rows, by the
+choice of complementary directions in \eqref{eq:mid}. Likewise
+the neighbors of $q$ with $\val_B(q)$ already supply the
+derivatives there on $I$. Use the paired rows on $I$ to obtain
+pure $C$ derivatives there.
+
+On $C$ the $h+k$ neighbor values, $\val_C(q)$ and the $k$
+derivatives at $q$ on $I$ are independent by Lemma~\ref{lem:neighbors}.
+In particular each $q$ neighbor value adds its axial quadratic.
+The $c$ general jets add $nc$ rows by Lemma~\ref{lem:reserve}.
+Indeed the dimension then left is
+\[
+                   L-h-2k-1-nc=b-h-k .
+\]
+The $b-h-k$ general simple values fill $C$ exactly. So the
+remaining paired rows now supply pure $B$ derivatives, completing
+$\jet_B(q)$.
+
+On $B$ the full clusters, $b-h-k$ general jets and $a+c$ general
+simple values have count, after removing the midpoint relations,
+\[
+               a+c+bn+e(n+1-r)+n-k=M+\epsilon .
+\]
+The reserve before the simple values is $a+c-\epsilon$.
+Thus the reserve lemma followed by simple evaluation gives exactly
+the required rank. As before the full cluster tests on $B$ use the
+$a$ simple values freely and are independent of the subspace $U$.
+For every fixed choice of axes the tests on both $B,C$ hold on
+nonempty opens of their parameters. Their inverse images in the
+common space of points and neighbor parameters are dense open.
+A finite intersection lets us choose the axes after computing $U$.
+This proves the three jet assertions by induction.
+
+
+\subsection{Gradients alone on either parity}\label{sec:gradind}
+
+Now in the same splitting let $L,M$ have their former meanings,
+$L_0=L-1$ for the even gradient problem and $L_0=L$ for the odd.
+Put $D_0=L_0+M+L$, $\epsilon=ns-D_0$, and
+\begin{align*}
+                L_0&=ma+r,&0\le r<m,&\qquad e=\mathbf1_{r>0},\\
+                L&=nc+k,&0\le k<n,&\qquad f=\mathbf1_{k>0}.
+\end{align*}
+Use $a$ general points at $z=0$. They give gradients on $A$ and
+simple values on $B$. If $e=1$ add $(p,z)$ tending to $z=0$.
+By the gradient induction we have $r$ pivots on $A$, with a kernel
+of derivative directions of dimension $m-r$. Subtracting old
+$A$ rows from the kernel combinations and dividing by $z$ gives
+those directions on $B$ at $p$. The $z$ derivative adds the value.
+Select $h=r$ coordinate axes complementing those directions,
+with $h=0$ and $p$ omitted when $e=0$.
+
+The $c$ general points at infinity give $\jet(C)$ alone, by
+dividing the $x$ derivatives by $z^2$ and the $z$ derivative by
+$2z$. The jet theorem in $m$ variables gives rank $nc$.
+If $f=1$ take $(q,1)$. Modulo $A$ its rows are
+\[
+              \val_B(q)+2\val_C(q),\qquad
+              \partial_i B(q)+\partial_i C(q)\quad(1\le i\le m).
+\]
+Projection to the residual $C$ quotient has rank $k$ by the same
+jet theorem. Label the $n$ row symbols by the $B$ jet at $q$
+and let $T$ be this projection, so the value symbol maps to twice
+the $C$ value. Choose $k$ distinct axes $i$ so that
+\[
+                     T(\val+\tfrac12t_i\partial_i)
+\]
+are independent for general $t_i$. If $k$ derivative images are
+independent, use the coefficient of the product of their $k$
+parameters in the corresponding minor. Otherwise the value image
+and $k-1$ derivative images are independent. Add one unused axis,
+possible since $k\le m$, and take the coefficient using just those
+$k-1$ parameters. This proves the assertion in both cases.
+The kernel giving pure $B$ rows at $q$ thus complements precisely
+the $k$ directions in \eqref{eq:mid}. Omit $q$ when $f=0$.
+
+The remaining $b=s-a-e-c-f$ points are taken to zero after
+$A$ has been eliminated by pure pivots. Dividing the $x$
+derivatives by $z$ gives pure jets on $B$ with the $z$ derivative,
+regardless of the $B$ parts of the pivots for $C$.
+Use $h$ neighbors of $p$, $k$ of $q$ and $b-h-k$ other general
+points. Both partial jets with neighbors span their full clusters
+without redundancy. On $B$ the resulting count is
+\[
+                  a+bn+e(n-r)+f(n-k)=M+\epsilon.
+\]
+The reserve before the $a$ simple evaluations is $a-\epsilon$,
+so Lemma~\ref{lem:reserve} and the simple evaluations give maximal
+rank. The full cluster tests are independent of the two partial
+subspaces, hence compatible with the finitely many axis choices
+exactly as in the jet proof. This finishes the gradient induction.
+
+\subsection{Room for the constructions and finite certificates}\label{sec:finite}
+
+For both ternary inductions $n\ge8$. Put $X=(3^{n-1}-1)/2$.
+Then $L,M\in[X,X+1]$ and $L_0\in[X-1,X+1]$. The seed on
+either $B$ or $C$ has at most $2n^2$ rows, and
+\[
+                     X-2n^2>\frac{n3^{n-2}}{n-1}.
+\]
+This gives \eqref{eq:project}. The other estimates for the two critical values of $s$ are
+\[
+ \frac{X-1}n-1\le a\le\frac{X+1}{n-1},
+    \qquad a-n\ge\binom n2,\qquad
+    \frac{3X-1}{n+1}-1\le s\le\frac{3X+3}{n}+1 .
+\]
+In the jet case $0<t=s-a-e-1<L-1$, so $c\ge0$ there too.
+In both cases $c\le(X+1)/(n-1)$. Therefore
+\[
+ b\ \ge\ \frac{3X-1}{n+1}-\frac{2(X+1)}{n-1}-3
+          \ \ge\ \frac{3X}{8n}-4
+          \ \ge\ \binom n2+2(n-1).
+\]
+For the middle inequality use $(n-5)/(n^2-1)\ge3/(8n)$.
+The estimates in $X$ hold at $n=8$ and persist by exponential
+growth. For example the first follows from
+$3^{n-1}(n-3)>3(n-1)(4n^2+1)$, and the last requires
+$3X\ge 8n(\binom n2+2(n-1)+4)$. In both cases the polynomial
+bounds after isolating the exponential grow by a factor less than
+two per step. As $|\epsilon|\le n$ and $h,k\le n-1$, all required
+reserves are at least $\binom n2$.
+
+For the bases of induction the accompanying program
+\texttt{check\_coordinates.cpp} computes ranks over
+$\F_{1000003}$. For zero-based point $i$ and coordinate $j$ it uses
+\[
+            x_{ij}=2^{((in+j+1)^5\bmod 1000003)}
+                         \pmod {1000003}.
+\]
+All coordinates are units. Logarithmic derivatives have entries
+$\alpha_j x_i^\alpha$, obtained by multiplying each ordinary
+derivative row by the corresponding coordinate. A nonzero minor
+certifies a nonzero polynomial minor over the integers and hence
+in characteristic zero. The program checks both critical counts
+for Boolean gradients through $n=10$ and all five ternary systems
+through $n=7$. In each case it verifies the smaller of row and
+column counts. A zero floor requires no test. This completes
+Theorem~\ref{th:jets}.
+
+
+\section{How can a sum name its summands?}\label{sec:critical}
+
+Rank alone does not give uniqueness. A typical point can have
+several isolated lists, as will happen at the dimensional boundary.
+The extra information in the strict range is a polynomial $g$.
+Take it in the normal space to the image at the given record, so
+all rows of the list are critical points of $g$. Every other list
+has to choose from the very same critical points. We will show
+that these points admit no competing choice with the same sum.
+
+Throughout the next three sections take $n\ge4$ for $\Bool_n$
+and $n\ge3$ for $\Even_n$. Work on the complex torus
+$(\C^\times)^n$. In the even case identify $x$ and $-x$. This
+involution acts freely on the torus. The coordinates of $f$
+separate the resulting points, by the linear terms in the Boolean
+case and by the full list of quadratic terms in the even case.
+
+\begin{lemma}[A nondegenerate critical point]\label{lem:morse}
+Put $s_*=\lfloor(N-1)/n\rfloor$. For a general tuple of $s_*$
+points in either problem, the kernel of the gradient tests contains
+a polynomial whose Hessian at the first point is nonsingular.
+\end{lemma}
+
+We prove this lemma below. We first show why it suffices.
+The kernel varies as a vector bundle over the open of independent
+gradients. Existence of a nonsingular Hessian there is open by
+solving for pivot coefficients locally. Deleting points preserves
+the property. By permuting indices and intersecting nonempty opens,
+for any $1\le s\le s_*$ a general kernel polynomial at a general
+tuple has nonsingular Hessian at every point of the tuple.
+The incidence of these tuples and their kernel polynomials then
+dominates the entire coefficient space $\C^N$. Indeed the implicit
+function theorem continues the $s$ critical points under any
+small perturbation of the polynomial.
+
+\begin{lemma}[Moving the critical points]\label{lem:monodromy}
+Assume Lemma~\ref{lem:morse}. For general $g$ the torus critical
+points are finite and simple. Their permutation group under
+continuation in coefficient space acts doubly transitively on the
+points, with the sign identification in the even case.
+\end{lemma}
+\begin{proof}
+For a single point the incidence is a vector bundle of dimension
+$N$ before the sign identification. Indeed the gradients at one
+torus point have rank $n$. Its projection to coefficient space is
+dominant as above, so generically finite and separable. After
+shrinking the coefficient open it gives a finite \'etale cover.
+One can see the finiteness by clearing denominators in integral
+equations for the coordinate generators over the function field,
+then excluding the image of Hessian degeneracy. The sign quotient
+is again finite \'etale. We show that the cover of ordered pairs
+of distinct points is irreducible. This is equivalent to the
+claimed transitivity by path lifting on the complex open.
+
+Pairs imposing $2n$ conditions give an irreducible incidence, a
+vector bundle over an open set before any sign identifications.
+The exceptional pairs will have rank loss less than their
+codimension and hence do not dominate.
+
+For $\Bool_n$, translating the first point to zero preserves the
+space modulo constants. Write $y$ for the translated second point
+and $t$ for its number of nonzero coordinates. A common direction
+of the two gradient spans must use the same derivative coefficients
+$v_i$ on both sides by the linear terms. The mixed quadratics give
+\[
+                         v_i y_j+v_j y_i=0\qquad(i\ne j).
+\]
+Thus $v$ is supported where $y$ is nonzero. For $t\ge3$ the
+equations force $v=0$, and for $t=1,2$ there is at most one
+dimension of loss, less than $n-t$.
+
+For $\Even_n$, the quadratic coordinates identify a derivative
+at $x$ with a symmetric product of $x$ and the derivative direction.
+For linearly independent points $x,y$ the projected planes meet
+in just the line of their symmetric product, as one sees by using
+$x,y$ as the first two basis vectors. A common vector therefore
+requires $\dd f_x(y)=\dd f_y(x)$. The coordinates $x_i^2x_j^2$,
+with $t_i=y_i/x_i$, require
+\[
+                     (t_i+t_j)(1-t_it_j)=0\qquad(i\ne j).
+\]
+Each $t_j$ for $j>1$ is determined up to two choices by $t_1$,
+giving codimension at least $n-1>1$. If $y=t x$ with $t^2\ne1$,
+the quadratics fix the ratio of derivative directions. The
+quartics then require a derivative at $x$ annihilating every
+$x_i^2 x_j^2$. The sums of its two respective logarithmic
+components must vanish on all pairs, forcing zero.
+
+These dimension bounds exclude all exceptional pairs after a
+further shrinking. There are pairs to consider by dominance for
+two-point tuples. This proves irreducibility and the lemma.
+\end{proof}
+
+
+\begin{proposition}[Distinct sums of critical values]\label{prop:sums}
+Under the same hypotheses, for any fixed $s$, a general $g$
+admits no two different multisets of $s$ torus critical points
+with the same sum of values, using the same sign convention.
+\end{proposition}
+\begin{proof}
+On a simply connected open order the branches of critical points
+$p_1,\ldots,p_D$. A persistent equality gives an identity
+$\sum c_i g(p_i)=0$ with a nonzero vector of integers of sum zero.
+It continues around all loops. By double transitivity the complex
+span of the permuted coefficient vectors is the whole sum-zero
+space. Indeed the commuting algebra of the permutation representation
+has dimension two, since its matrices are constant on the two
+orbits on ordered pairs. Complete reducibility and the constant
+line give irreducibility on the complement. Thus all critical
+values would agree identically. Differentiating with respect to
+the coefficients of $g$ gives equality of $f(p_i)$ since the
+point derivatives vanish at critical points. This contradicts
+separation.
+
+There are only finitely many candidate equalities for fixed $s$.
+On the finite cover ordering the points each defines a proper
+algebraic closed locus on every component, by the argument just
+given. Their images can be removed. This yields the assertion
+on a Zariski open.
+\end{proof}
+
+\begin{proof}[Strict part of Theorem~\ref{th:recovery}, assuming Lemma~\ref{lem:morse}]
+The image closure has dimension $ns$ by Theorem~\ref{th:jets}.
+Smaller lists, or lists with any coordinate zero, have images of
+smaller dimension. The same is true of any fixed proper closed
+exceptional set of $s$-tuples. Take a general tuple with smooth
+image point on this closure. Its differential spans the tangent
+space. By dominance, a general annihilator $g$ of that tangent
+space satisfies Proposition~\ref{prop:sums}. Indeed the good open
+meets the incidence bundle in a dense open, hence meets a general
+fiber over the tuples.
+
+At any other presentation each separate derivative still lies
+in that tangent space. Thus its points are also critical for $g$.
+Pairing the two equal records with the coefficient vector of $g$
+gives equality of sums of critical values. The proposition forces
+identical multisets.
+
+For the small dimensions outside this argument, one point is
+immediate. The only additional case is $\Bool_3$ with two points.
+Their sum gives their mean, and the mixed quadratic moments then
+give every pair product of distinct coordinates of their half
+difference. For three general coordinates these recover the half
+difference up to sign, which interchanges the points.
+\end{proof}
+
+\subsection{A device for keeping a nondegenerate zero}\label{sec:simple}
+
+We will use this observation twice. Consider an affine family of
+polynomials $B_0+K$ within given individual degree bounds. Suppose
+$B$ in the family is square-free, reaches every individual bound
+and has a desired open property. Evaluations on its affine zero
+set span the dual of $K$ if $B\notin K$, and have codimension one
+there if $B\in K$. Indeed by the Nullstellensatz any member of $K$
+vanishing on that set is a multiple of $B$. Degree additivity in
+each variable makes the multiplier constant.
+
+Consequently any number of further simple zero conditions up to
+this rank can be imposed at general points while preserving the
+open property for some member. First choose an independent list
+of evaluations on the zero set. As the points move, solve for
+pivot coefficients in $K$ to continue $B$, keeping the open
+condition. This argument needs no irreducibility of the zero set.
+In a multiaffine space square-freeness is automatic for nonzero
+polynomials. In individual degree two it suffices to have full
+degree and nonzero discriminant on a general line parallel to
+each axis. A repeated nonconstant factor would give a repeated
+root on general lines in a variable on which it depends.
+
+Set $s=s_*$ and $\ell=N-ns\in[1,n]$. In the proofs below the
+number of gradient rows is strictly below the number of columns,
+even when a smaller-dimensional interpolation problem is exactly
+square. It suffices to exhibit independent limiting rows with a
+kernel polynomial having nonsingular Hessian at a specified point
+which stays finite. Pivot solving again transports that property
+back through the limits.
+
+
+\section{Nondegenerate critical points on the ternary grid}\label{sec:evenmorse}
+
+We prove Lemma~\ref{lem:morse} in the even case. The proof works
+also for the odd gradient space, a fact used later. Take $n\ge8$,
+with smaller cases handled below. Use the construction in
+Section~\ref{sec:gradind} with a slight change in rounding. Keep
+$L_0=ma+r$, $0\le r<m$, but write
+\[
+               L=nc+k,\qquad 1\le k\le n .
+\]
+Always use a point $(q,1)$, and take
+$b=s-a-e-c-1$. The estimates are unchanged since
+$c+1=\lceil L/n\rceil$. Keep $h=r$ neighbors of $p$ if $p$ is
+used, but use only $k-1$ neighbors of $q$.
+
+In the limit $A$ is exhausted by the pure gradient pivots at zero,
+so a kernel polynomial is $zB+z^2 C$. The $c$ ordinary jet
+conditions at infinity leave a $k$-dimensional space of possible
+$C$'s. Its jet at $q$ is injective by Theorem~\ref{th:jets} in
+$m$ variables, with nonzero value functional by simple evaluation.
+The gradient condition at $(q,1)$ is
+\begin{equation}\label{eq:morseq}
+                B(q)=-2C(q),\qquad B'(q)=-C'(q).
+\end{equation}
+Choose $k-1$ axes whose derivatives at $q$ together with the
+value form a basis on the residual $C$ space. Require
+\[
+                2C(q)+\tfrac12t_i C_i(q)=0
+\]
+on those axes, with $C_i=\partial_i C$. These relations leave a
+line with $C(q)\ne0$ on its nonzero members. They are exactly the
+compatibility conditions of \eqref{eq:morseq} with vanishing $B$
+jets at the $q$ neighbors, by \eqref{eq:mid}. Fix such a nonzero
+$C$.
+
+On $B$ take the full homogeneous $p$ cluster on any fixed $h$
+axes, the prescribed $q$ cluster and the other $b-h-k+1$ general
+jets. Postpone the $a$ simple values. The homogeneous space of
+variations has dimension
+\begin{equation}\label{eq:roomB}
+             M-bn-e(n-r)-(n-k+1)=a+\ell-1 .
+\end{equation}
+Here the central jet at $q$ adds $n-(k-1)$ rows to the neighbor
+jets. We check that the prescriptions are consistent and leave
+the following extra freedom before the $a$ values are imposed.
+\begin{enumerate}
+\item All the off-diagonal entries of $B''(q)$ and all the
+diagonal entries on axes without a $q$ neighbor can be prescribed.
+For the clusters alone this follows from the proof of
+Lemma~\ref{lem:neighbors}. At $q$ one can vary a mixed Taylor
+coefficient freely, correcting each transverse neighbor derivative
+with the coefficient of $x_i^2 x_j$ in centered coordinates.
+The axial neighbor equations fix just the indicated pure second
+derivatives. The same separating multipliers kill both values
+and derivatives on all unwanted clusters. Correction at another
+center preserves all second-order data at $q$ since three factors
+vanish there.
+
+\item Separately, for any fixed coordinate $i$, an arbitrary
+quadratic on a general parallel line can be prescribed.
+To see this before adding general jets, choose six other axes.
+Make a product $P$ of coordinate factors killing the four clusters
+at $p,q,-p,-q$, using an auxiliary $p$ if needed. Use the first
+three axes once each for $p$ and once each for $q$, and the last
+three in the same way for $-p,-q$. Thus $P$ vanishes to order
+at least two at their neighbors, and $P(x)$ and $P(-x)$ are
+not proportional. Multiply by an arbitrary quadratic in $x_i$,
+then project to the required parity. On a general parallel line
+both $P(x)+P(-x)$ and $P(x)-P(-x)$ are nonzero constants. This
+allows all three coefficients.
+\end{enumerate}
+
+Indeed even after adding either set of data to the cluster tests,
+Lemma~\ref{lem:reserve} applies to the other general jets.
+The extra row cost is at most $\binom n2$, and
+\[
+       X-2n^2-\binom n2>\frac{n3^{n-2}}{n-1},\qquad
+                  a\ge 2\binom n2 ,
+           \qquad X=(3^{n-1}-1)/2 .
+\]
+These follow at $n=8$ and persist as in Section~\ref{sec:finite}.
+Together with \eqref{eq:roomB} these estimates give the required
+reserve, so the rank count and both separate surjectivities hold
+for general remaining jets.
+
+At $(q,1)$ the Hessian of $zB+z^2 C$ is
+\[
+                \begin{pmatrix}
+                 B''(q)+C''(q)& C'(q)\\
+                  C'(q)^\top & 2C(q)
+                \end{pmatrix},
+\]
+where gradients are columns. Fix all available diagonal entries
+and vary the off-diagonals of the upper block by the same scalar.
+The leading determinant coefficient is $2C(q)$ times the
+determinant of the all-ones matrix minus the identity in size $m$,
+and is nonzero. Hence a general $B$ in the affine family gives
+a nonsingular Hessian. By the parallel line tests we can and do
+also choose it square-free and of full individual degrees.
+
+Finally impose the $a$ simple values on $B$ by
+Section~\ref{sec:simple}. Here $B$ is outside the homogeneous
+space since $B(q)\ne0$, so \eqref{eq:roomB} allows all $a$.
+The homogeneous dimension remaining is $\ell-1$, and the line
+of possible $C$'s contributes one more, giving exactly $\ell$.
+The construction with the full $p$ cluster holds on an open for
+each fixed set of its axes. Intersect these opens before selecting
+the axes complementary to the actual kernel directions at $p$.
+The full cluster is then exactly what the partial rows and
+neighbors require. This gives independent limiting tests and a
+nonsingular Hessian at the designated point, as required.
+
+
+\section{Moving the Boolean pairs}\label{sec:booleanmorse}
+
+For $\Bool_n$ take $n\ge11$. Keep the notation of
+Section~\ref{sec:boolean}. In particular $L=2^m$,
+$L-1=ma+r$ with $1\le r<m$, and $b=s-a-1$. This time always take
+\[
+                h=2\lceil r/2\rceil,\qquad
+                 \delta=h-r\in\{0,1\},\qquad g=b-h/2 .
+\]
+Write $y$ for the $a$ general points in the $x$ variables used
+at $z=0$. Let $R$ be the space of gradients at $p$ of polynomials
+$A$ whose gradients vanish at $y$. It has dimension $r$, with
+the map to $R$ injective, by Boolean interpolation in $m$ variables.
+Choose $h$ axes such that projection $\pi$ to them is injective
+on $R$, and pair them as before.
+
+Use the mixed point $(p,1)$, the $h/2$ paired jets at infinity
+and the remaining $g$ ordinary $B$ jets at general points $w_j$.
+Initially the paired jets include the selected singleton coefficients
+of $B$ in coordinates centered at $p$. The mixed equations
+\[
+                      B(p)=0,\qquad A'(p)+B'(p)=0
+\]
+therefore force $A=0$. Call the resulting kernel on $B$ alone
+$K$. It is given by vanishing of the full jet at $p$, the paired
+jets, the $g$ jets at $w_j$ and the $a$ simple values at $y$.
+By the count below its dimension is $\ell+\delta$.
+If $\delta=1$ there is one redundant equation. In either case
+the Hessian at the mixed point is singular since $B'(p)=0$.
+We will move the pairs so that $A$ reappears to first order.
+
+\subsection{Freedom in the Hessian}
+
+Let $H=B''(p)$ and let $\mathcal S$ be the space of symmetric
+$m$ by $m$ matrices with zero diagonal and zeros at the paired
+positions. First fix any pairing, postponing the choice using $R$.
+Before imposing $y$, the rank of the seed at $p$ with the paired
+jets is $S=n(1+h/2)-h$. Its supports in centered coordinates use
+degrees at most three. It leaves all $\binom m2-h/2$ other mixed
+coefficients, so $H$ is arbitrary in $\mathcal S$.
+Separately one may prescribe arbitrary off-diagonal entries of
+the Hessian at any one $w_j$, together with its jet. Indeed
+multiply any centered square-free monomial through order two
+there by four factors in distinct other coordinates vanishing at
+$p$. The products kill all seed coefficients, and the multipliers
+are nonzero at $w_j$. Triangularity gives the assertion.
+
+For each of these separate tests add all remaining general jets
+by Lemma~\ref{lem:reserve}. Here are explicit bounds. The initial
+cost is at most
+\[
+      n(2+m/2)+\binom m2=n^2+1
+                < 2^m\frac{m-1}{2m}.
+\]
+Before the $a$ simple values and any extra Hessian tests, the
+remaining dimension is
+\[
+                         L-S-ng=a+\ell+\delta.
+\]
+Since $2^m-1\ge m^3$ for $m\ge10$, $a\ge m^2$, so the reserve
+is at least $\binom n2$ even after $\binom m2$ extra tests.
+Also $g\ge m$ by $s\ge(2L-1)/n-1$ and $h\le m$.
+Thus the indicated freedom persists. In particular all the
+Hessians at $w_j$ can be nonsingular simultaneously, since each
+can separately be a nonsingular zero-diagonal matrix. Such a $B$
+depends on every variable and is automatically square-free.
+By Section~\ref{sec:simple} these nonsingular Hessians are still
+possible after imposing the $a$ general simple zeros. This gives
+the dimension and independence assertions above for $K$.
+
+We need $H$ general even relative to $R$, which itself depends
+on $y$. Hold general $y,p$ fixed, and let the $w_j$ and $B\in K$
+move together. Over the open of independent tests this incidence
+is smooth, being a vector bundle. At a general solution the
+Hessians at the $w_j$ are invertible. A change $D$ of $B$
+respecting the fixed seed, $y$ values and just the \emph{values}
+at $w_j$ is achievable to first order. The remaining equations are
+\[
+                      B''(w_j)\,\dd w_j=-D'(w_j),
+\]
+which can be solved separately. These changes $D$ yield arbitrary
+changes in $\mathcal S$, since the $a+g$ general simple evaluations
+remain independent after fixing $H$. Indeed
+\[
+              L-S-\dim\mathcal S-a-g
+                      =mg+\ell+\delta-\dim\mathcal S\ge0 .
+\]
+Thus the map to $H$ is dominant even for fixed general $y,p$.
+
+A general $H\in\mathcal S$ is invertible with every diagonal
+cofactor nonzero. The complete graph minus a matching, even after
+deleting a vertex, has a spanning cycle. Place the forbidden pairs
+at cyclic distance $\lfloor d/2\rfloor$ on the $d$ vertices.
+The cycle monomial occurs in the determinant with coefficient
+$\pm2$ from its two orientations. Hence for a given nonzero
+$u\in R$ the expression $u^\top H^{-1}u$ is generically nonzero.
+To see this rescale $H$ on both sides by a variable diagonal matrix.
+An inverse square of a rescaling variable at $u_i\ne0$ has
+nonzero coefficient. Also each block $H[I,I^c]$ on a chosen
+pair $I$ against the other $m-2$ columns has rank two.
+
+
+When $\delta=1$ we need one more fact. There is a two-dimensional
+subspace of $K$ in which each nonzero $B$ has every such block
+of rank two. Before imposing the $a$ values, the rank-drop locus
+for a specified pair has codimension $m-3$ since the $2$ by
+$m-2$ block is free. On projectivizing, each further general simple
+zero lowers the dimension of each component by one or eliminates
+it. Indeed the evaluation functionals span the dual, so a general
+one vanishes identically on no component. Impose the $a$ zeros
+and then $\ell+\delta-2$ auxiliary general simple zeros. The common
+space has dimension two with bad projective locus of dimension at
+most $1-(m-3)<0$. In particular for any nonzero linear combination
+of the two rows in a block, the map from $K$ to that row vector
+has rank at least two.
+
+These assertions hold simultaneously for all finitely many fixed
+pairings on general parameters. We may now use the pairing adapted
+to $R$ and take a general $B\in K$ satisfying the stated conditions.
+
+\subsection{First variation}
+
+At each paired jet at infinity move its other coordinates from $p$
+by $\tau v_I$, independently, with $v_I$ zero on the pair $I$.
+The two singleton tests for this pair become
+\[
+                S_i(\tau)=B_i(p+\tau v_I),\qquad i\in I .
+\]
+Here the right side denotes a row acting on $B$, with $B_i$ its
+$i$-th partial. This is exactly what the two reciprocal-coordinate
+derivatives read in the limit. The other rows also vary analytically.
+Write
+\[
+                    F_v(B)=\bigoplus_I H[I,I^c]\,v_{I^c}^{(I)}
+\]
+for the first variation of the chosen singleton rows, with
+$v_{I^c}^{(I)}$ the unrestricted coordinates of $v_I$.
+By the two-row ranks, $v\mapsto F_v(B)$ is onto $\C^h$.
+
+For $\delta=0$ choose $v$ with $F_v(B)=\pi u$ for some $u\in R$
+with $u^\top H^{-1}u\ne0$. For $\delta=1$ take a nonzero covector
+$\lambda$ annihilating $\pi R$. We can make the same choice while
+requiring the functional $\lambda F_v$ on $K$ to be nonzero.
+Indeed in a block where $\lambda_I\ne0$ the two-dimensional
+subspace argument supplies $B_*\in K$ for which the row
+$\lambda_I H_*[I,I^c]$ is not proportional to the corresponding
+row for $B$. Hence $v\mapsto\lambda F_v(B_*)$ does not vanish
+identically on the hyperplane $\lambda F_v(B)=0$. On that hyperplane
+$F_v(B)$ still ranges over $\pi R$. The two nonvanishing conditions
+hold simultaneously on a dense open of the hyperplane.
+
+Here is the row operation when $\delta=1$. Write $M$ for the
+selected mixed derivatives $\pi(A'(p)+B'(p))$ and $Y$ for the
+old $A$-gradient rows at $y$. Since $\lambda$ kills $\pi R$,
+there is a row of coefficients $c$ with
+$\lambda\pi A'(p)=cY$ identically on $A$. Replace one $S_i(\tau)$
+with $\lambda_i\ne0$ by
+\[
+                   \frac{\lambda(S(\tau)-M)+cY}{\tau}.
+\]
+The numerator vanishes identically at zero. This is an invertible
+row operation for $\tau\ne0$ and breaks the sole redundancy at
+zero, since the limit on $K$ is $\lambda F_v\ne0$. The chosen
+$B$ remains in the limiting kernel by construction.
+
+In both cases the limiting tests are now independent. Continue
+the kernel element $(0,B)$ analytically as $(A_\tau,B_\tau)$
+by pivot solving. The original mixed and singleton equations
+for $\tau\ne0$ give
+\[
+       \pi A_\tau'(p)=-\pi B_\tau'(p)
+                   =\tau F_v(B)+O(\tau^2)=\tau\pi u+O(\tau^2).
+\]
+Since $\pi$ is injective on $R$ and $A_\tau'(p)\in R$, the
+Hessian at $(p,1)$ is
+\[
+            \begin{pmatrix}
+                H+O(\tau)&-\tau u+O(\tau^2)\\
+                -\tau u^\top+O(\tau^2)&0
+            \end{pmatrix}.
+\]
+Its determinant has coefficient $-\det(H)\,u^\top H^{-1}u\ne0$
+at order two. Fix a small nonzero $\tau$, then return through
+the limits to ordinary finite points and perturb into the torus.
+This proves the required open condition.
+
+\paragraph{Small dimensions.}
+The same finite program as in Section~\ref{sec:finite} tests
+Lemma~\ref{lem:morse} through $n=10$ for Boolean gradients and
+through $n=7$ for both ternary parities, starting at $n=3$.
+At $s_*$ the rows are independent. In the echelon system set
+the first free coefficient to one, the others to zero, and solve
+backwards. At the first point the logarithmic Hessian
+\[
+           \left(\sum_\alpha c_\alpha\alpha_i\alpha_j
+                                          x^\alpha\right)_{ij}
+\]
+of this kernel polynomial has full rank. At a critical torus
+point it is congruent to the ordinary Hessian. The pivot minor
+is a unit modulo the prime, so this kernel vector lifts by solving
+the same square subsystem over the rationals. Its Hessian
+determinant remains nonzero. This finishes Lemma~\ref{lem:morse}.
+
+
+\section{Equality, and a different use of signs}\label{sec:degree}
+
+At the threshold there is no normal polynomial left.
+A real degree calculation detects the failure.
+
+\begin{proof}[Boundary and excess in Theorem~\ref{th:recovery}]
+Suppose $ns=N$, $n\ge2$. The Boolean case is impossible by the
+divisibility argument of Section~\ref{sec:boolean}. In the even
+case $n\mid 3^n-1$ forces $n$ even. Otherwise at the smallest
+prime divisor $p$ of $n$ the order of three divides both $n$
+and $p-1$, giving $p\mid 2$, impossible.
+
+The real map $F_s\colon\R^N\to\R^N$ is proper, since sums of
+squares of all input coordinates occur among the readings. Its
+Brouwer degree is zero since it misses every value with a negative
+square reading. At a regular value the sum of the signs of the
+Jacobian determinants is therefore zero. Independent row sign
+changes and row permutations act freely on this fiber. Indeed a
+nonidentity stabilizer would give a nonidentity linear map fixed
+by composition with the invertible differential. They preserve
+orientation since $n$ is even. Thus every nonempty regular fiber
+has an even number of inequivalent real lists.
+
+This alone would allow the other lists to have mixed signs.
+Consider the value at $s$ copies of the all-ones row. For any
+real preimage the quadratic readings give
+$\sum_h(x_{hi}-x_{hj})^2=0$ for all $i,j$, so the columns agree.
+Write their common entries as $u_h$. A square and a product of
+two squares now give
+\[
+                          \sum_h u_h^2=\sum_h u_h^4=s .
+\]
+Thus every $u_h^2=1$. By properness, throughout a neighborhood of
+this value \emph{every} real preimage can be signed row by row
+to have all entries strictly positive. Otherwise a sequence of
+counterexamples would have a convergent subsequence contradicting
+this description of the fiber. Full rank holds arbitrarily near
+the all-ones input by Theorem~\ref{th:jets}. Its nearby images
+therefore contain an open set of regular values with preimages,
+by the inverse function theorem and exclusion of the critical
+values. Properness makes the critical value set closed. On this
+open set at least two positive lists survive modulo permutations.
+
+For $ns>N$ the submersion theorem gives the asserted ambiguity,
+and the one-variable assertion follows from the single reading
+$x$ or $x^2$.
+\end{proof}
+
+\paragraph{The first square case.}
+Take $n=s=2$ in the even problem. The record of columns $x,y$
+consists of their Gram matrix and $\sum_i x_i^2 y_i^2$.
+Exchange the two normalized directions, retaining each column's
+original length. Both quantities survive, even the two terms in
+the last sum separately. For example
+\[
+       (x,y)=\big((1,2)^\top,(2,3)^\top\big)
+       \quad\longmapsto\quad
+       \big(\sqrt{5/13}\,y,\sqrt{13/5}\,x\big).
+\]
+These are inequivalent positive lists. The degree argument
+extends the phenomenon to every square case, even where this
+interchange ceases to preserve the other monomials.
+
+\subsection{Odd moments}
+
+There is a second reconstruction theorem in which the coordinates
+of the record change sign under negation of a point.
+
+\begin{corollary}\label{cor:odd}
+Take all odd-total-degree monomials of individual degrees at most
+two, numbering $N=(3^n-1)/2$. For $ns<N$ a general complex list
+of $s$ points is determined up to permutation among all lists of
+at most $s$ points.
+\end{corollary}
+\begin{proof}
+One point follows from the linear terms. Take $n\ge3$.
+The ternary nondegeneracy argument works with $B$ even and $C$
+odd. In the critical cover keep both signs. The gradient of an
+odd polynomial is even, so negation commutes with continuation.
+We claim the group is transitive on the points and also on ordered
+pairs unrelated by sign, when such pairs exist.
+
+The single-point argument is unchanged. For two torus points
+$x,y$ write $t_i=y_i/x_i$. A common derivative vector must use
+the same direction $v$ at both points by the linear tests.
+With $w_i=v_i/x_i$ the cubics $x_i^2x_j$ require
+\[
+             (1-t_i^2)w_j+2(1-t_i t_j)w_i=0\qquad(i\ne j).
+\]
+If all ratios are signs but not all the same, opposite pairs
+force every $w_i=0$. Otherwise choose $i$ with $t_i^2\ne1$.
+All $w_j$ are determined by $w_i$, so the rank loss is at most
+one. A nonzero solution requires
+\[
+                   (1-t_i^2)(1-t_j^2)-4(1-t_it_j)^2=0
+\]
+for every $j\ne i$. For fixed $t_i$ this polynomial in $t_j$
+has linear coefficient $8t_i\ne0$. The exceptional ratio locus
+has dimension at most one. As in Lemma~\ref{lem:monodromy},
+its codimension exceeds the rank loss, proving the claim.
+
+For any persistent equality of two critical sums average the
+coefficient vector of the difference over the stabilizer of
+a branch $x$. The points outside $\{x,-x\}$ form a single orbit
+if present, and their values sum to zero by oddness. Hence
+$(c_x-c_{-x})g(x)=0$ identically. The critical value cannot be
+identically zero since differentiation with respect to a linear
+coefficient gives a nonzero coordinate of $x$. Thus the two
+coefficients agree at each opposite pair. Excluding the finitely
+many nonpersistent loci works just as before. A general original
+list has no opposite pair, so any other list needs at least one
+matching point for each original point, with the original sign.
+The tangent-space argument of Theorem~\ref{th:recovery} now
+gives the result.
+\end{proof}
+
+
+\section{Memory under future measurements}\label{sec:price}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $r=\min(ns,N)$. The rank claim follows from the gradient
+theorem and holds on every positive box with interior in the
+sense of a dense open. Store the shorter of the full input list
+and the full moment list, using $r$ real coordinates. A nonzero
+$r$-minor gives a local slice on which $r$ readings themselves are
+coordinates. Any sufficient continuous encoding is injective
+there. Invariance of domain rules out fewer than $r$ coordinates.
+Here the encoding is allowed to see the ordered input. The same
+lower bound for semialgebraic codes with cases follows by dimension,
+as in the \Inv{L2042-L2064}{proof-theory dimension argument}.
+
+On a compact box, gridding the shorter list gives
+$r\log_2(1/\eta)+O(1)$ bits for absolute accuracy $\eta$, since
+the moment map has bounded derivatives there. Packing separated
+points in the open set of $r$ coordinates gives the reverse
+inequality. Any fixed norm on the readings gives the same leading
+term.
+\end{proof}
+
+The conclusions transfer to full response records in two distinct
+experiments.
+\begin{enumerate}
+\item Give each retained destination a disjoint spectral support
+in the completion and take the input coordinates to be crossing
+energies. The square-free moments are obtained by the finite
+logarithm of the transposition operator, and recover the operator
+by the finite exponential \cite[\S7]{spec}.
+\item At the trivial level use unit isolated hidden axes and one
+fixed nonzero smooth compact profile per destination, with the
+input coordinates as amplitude multipliers. The
+\axes{L125}{matching calculation} gives the even list from finitely
+many direct probes by triangular polynomial inversion with fixed
+nonzero divisors. It gives every response back by the formula
+for sums over distinct labels.
+\end{enumerate}
+Consequently these memory prices apply to all real numerical
+responses on bounded probes containing the finite inversion tests.
+Both forward and reverse polynomial calculations have bounded
+sensitivity on compact input boxes. For infinite packet spaces
+the uniform bound on the forward calculation follows from the
+Hilbert--Schmidt product inequality in the
+\hide{L102}{cycle formula}. One may include boundedly many later
+attachments to retained axes and divisions for hiding, with
+bounded data, bounded numbers of vertices and denominators bounded
+away from zero. The finite inversion tests must still be available.
+The operations can then be evaluated with uniformly bounded
+error amplification. No stability of inversion to the original
+list is required for this assertion.
+
+\subsection{Can the zero-seam experiment approach the first model?}
+
+Consider again the second experiment, now with identical norm-one
+packet $U$ at every destination, and require all direct seams to
+be zero. The \axes{L211}{two-axis calculation} disproves the
+identification with square-free moments. Nevertheless their
+dimension and a form of recovery persist in a limit.
+
+\begin{proposition}\label{prop:diffuse}
+Use normalized smooth nonnegative balanced bumps of integral one
+before packet normalization, with support shrinking to zero.
+For fixed $n,s$, all sufficiently narrow members of this family
+give a zero-seam record of generic rank $\min(ns,2^n-1)$, with
+the corresponding exact continuous and bit prices on compact positive
+boxes with interior. If $ns<2^n-1$, every fixed compact subset of the general
+positive locus of the Boolean recovery theorem where the differential has full rank, in squared
+amplitude variables, is recovered up to permutation among all
+nonnegative lists of length at most $s$, for sufficiently narrow
+bumps depending on that subset.
+\end{proposition}
+\begin{proof}
+The largest squared spectral entry tends to zero by the
+\hide{L560}{normalization argument}. Every nontrivial cycle at
+zero direct seams alternates. A transposition contributes minus
+the corresponding squared amplitude. An alternating cycle with
+$k\ge2$ hidden vertices has an additional factor
+$\sum_b |U_b|^{2k}$, with repeated weights, at most
+$\|U\|_\infty^{2k-2}$. Thus the $2^n-1$ nonempty readings at zero
+widths converge coefficientwise in the amplitudes to the disjoint
+transposition readings. Widths supply no other coefficients by
+deletion. The latter record is polynomially equivalent to the
+Boolean moments of squared amplitudes. A nonzero Jacobian minor
+in the limit stays nonzero, proving the rank and price assertions.
+
+For recovery take the open in Theorem~\ref{th:recovery} also to
+require full rank. If the assertion failed, take a sequence in
+the compact set and rival lists giving equal readings, padding
+by zero rows. Equality of the singleton readings bounds every
+rival amplitude since the sum of their squares in each column is
+known. Take convergent subsequences. Their limits agree up to
+permutation by the Boolean theorem. Reorder and work near this
+common positive limit. Some $ns$ readings of the limiting map
+have invertible derivative there. On a sufficiently small convex
+ball the corresponding derivatives for all sufficiently late
+maps, multiplied by the fixed inverse derivative, differ from the
+identity in norm by less than $1/2$. Integrating on segments gives
+injectivity, a contradiction.
+\end{proof}
+
+The quantifiers matter. This last argument does not supply one
+fixed profile with uniqueness on the whole generic locus. It
+also does not estimate the smallest singular value at a prescribed
+configuration. Quantitative recovery when the points approach
+the exceptional arrangements of \cite{axes} remains open.
+
+\paragraph{Reproduction.}
+From the source directory compile \texttt{check\_coordinates.cpp}
+as C++17 with optimization and assertions enabled. The companion
+\texttt{coordinate-checks.txt} lists the ranks. In each gradient
+case with $n\ge3$ it also reports the Hessian test at the last
+strict count. The program checks the prime by trial division
+and recomputes the vanishing gradients of the kernel polynomials.
+The certificates concern only the finite bases. Dimension growth,
+monodromy and degree are proved above.
+
+\begin{thebibliography}{9}
+\bibitem{cgg}
+M.~V.~Catalisano, A.~V.~Geramita and A.~Gimigliano,
+\href{https://arxiv.org/abs/0809.1701}{Secant varieties of
+$\mathbb P^1\times\cdots\times\mathbb P^1$ ($n$ times) are
+not defective for $n\ge5$}, Theorem 4.1.
+\bibitem{bc}
+A.~T.~Blomenhofer and A.~Casarotti,
+\href{https://arxiv.org/abs/2312.12335}{Nondefectivity of
+invariant secant varieties}, Lemma 3.2 and Theorem 3.4.
+\bibitem{adb}
+S.~Agarwal, P.~Dutta and M.~Bl\"aser,
+\href{https://proceedings.mlr.press/v306/agarwal26b.html}{Fast
+reconstruction of mixtures of Bernoulli product distributions},
+ICML 2026, Theorem 1.2.
+\bibitem{spec}
+J.~Gray and N.~Etz, with OpenAI Codex,
+\varref{SPECULATION.md\#L135-L225}{What would force a mathematics?},
+\S\S7--8 of the appendix to \emph{The price of a history}.
+\bibitem{axes}
+J.~Gray and N.~Etz, with OpenAI Codex,
+\axes{L78}{What Is a Sign Worth?}, 28 December 2026.
+See also \hide{L72}{What Must Survive Hiding?}
+\end{thebibliography}
+\end{document}

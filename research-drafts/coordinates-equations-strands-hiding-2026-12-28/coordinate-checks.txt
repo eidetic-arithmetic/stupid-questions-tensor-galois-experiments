@@ -1,0 +1,45 @@
+D Boolean n=1 N=1  s=1 rank 1
+D Boolean n=2 N=3  s=1 rank 2  s=2 rank 3
+D Boolean n=3 N=7  s=2 rank 6  Hessian at s=2 rank 3  s=3 rank 7
+D Boolean n=4 N=15  s=3 rank 12  Hessian at s=3 rank 4  s=4 rank 15
+D Boolean n=5 N=31  s=6 rank 30  Hessian at s=6 rank 5  s=7 rank 31
+D Boolean n=6 N=63  s=10 rank 60  Hessian at s=10 rank 6  s=11 rank 63
+D Boolean n=7 N=127  s=18 rank 126  Hessian at s=18 rank 7  s=19 rank 127
+D Boolean n=8 N=255  s=31 rank 248  Hessian at s=31 rank 8  s=32 rank 255
+D Boolean n=9 N=511  s=56 rank 504  Hessian at s=56 rank 9  s=57 rank 511
+D Boolean n=10 N=1023  s=102 rank 1020  Hessian at s=102 rank 10  s=103 rank 1023
+D even    n=1 N=1  s=1 rank 1
+D even    n=2 N=4  s=2 rank 4
+D even    n=3 N=13  s=4 rank 12  Hessian at s=4 rank 3  s=5 rank 13
+D even    n=4 N=40  Hessian at s=9 rank 4  s=10 rank 40
+D even    n=5 N=121  s=24 rank 120  Hessian at s=24 rank 5  s=25 rank 121
+D even    n=6 N=364  s=60 rank 360  Hessian at s=60 rank 6  s=61 rank 364
+D even    n=7 N=1093  s=156 rank 1092  Hessian at s=156 rank 7  s=157 rank 1093
+D odd     n=1 N=1  s=1 rank 1
+D odd     n=2 N=4  s=2 rank 4
+D odd     n=3 N=13  s=4 rank 12  Hessian at s=4 rank 3  s=5 rank 13
+D odd     n=4 N=40  Hessian at s=9 rank 4  s=10 rank 40
+D odd     n=5 N=121  s=24 rank 120  Hessian at s=24 rank 5  s=25 rank 121
+D odd     n=6 N=364  s=60 rank 360  Hessian at s=60 rank 6  s=61 rank 364
+D odd     n=7 N=1093  s=156 rank 1092  Hessian at s=156 rank 7  s=157 rank 1093
+J even+   n=1 N=2  s=1 rank 2
+J even+   n=2 N=5  s=1 rank 3  s=2 rank 5
+J even+   n=3 N=14  s=3 rank 12  s=4 rank 14
+J even+   n=4 N=41  s=8 rank 40  s=9 rank 41
+J even+   n=5 N=122  s=20 rank 120  s=21 rank 122
+J even+   n=6 N=365  s=52 rank 364  s=53 rank 365
+J even+   n=7 N=1094  s=136 rank 1088  s=137 rank 1094
+J odd     n=1 N=1  s=1 rank 1
+J odd     n=2 N=4  s=1 rank 3  s=2 rank 4
+J odd     n=3 N=13  s=3 rank 12  s=4 rank 13
+J odd     n=4 N=40  s=8 rank 40
+J odd     n=5 N=121  s=20 rank 120  s=21 rank 121
+J odd     n=6 N=364  s=52 rank 364
+J odd     n=7 N=1093  s=136 rank 1088  s=137 rank 1093
+J even    n=1 N=1  s=1 rank 1
+J even    n=2 N=4  s=1 rank 3  s=2 rank 4
+J even    n=3 N=13  s=3 rank 12  s=4 rank 13
+J even    n=4 N=40  s=8 rank 40
+J even    n=5 N=121  s=20 rank 120  s=21 rank 121
+J even    n=6 N=364  s=52 rank 364
+J even    n=7 N=1093  s=136 rank 1088  s=137 rank 1093
